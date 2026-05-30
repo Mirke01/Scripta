@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "203114915336",
+    "project_id": "scripta-development",
+    "storage_bucket": "scripta-development.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:203114915336:android:6178e9e205fcb30c5113bd",
+        "android_client_info": {
+          "package_name": "com.scripta.scripta"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDm4aSTxLLlAIK2HdRk6xnk6gxOosP9nPM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
