@@ -3,6 +3,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:scripta/firebase_options.dart';
 
+// TODO: Promeniti dizajn i izgled login stranice da bude privlacniji za oci
+
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
 
