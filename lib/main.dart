@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart'; // Glavni dart paket
+import 'package:firebase_core/firebase_core.dart'; // Paket koji omogucava rad sa Firebase serverom
+import 'package:firebase_auth/firebase_auth.dart'; // Paket za autentifikaciju korisnika na Firebase server
+import 'package:scripta/firebase_options.dart';
 import 'package:scripta/views/login_view.dart'; // Fajl u kome se nalazi login stranica
 import 'package:scripta/views/register_view.dart'; // Fajl u kome se nalazi registarska stranica
+import 'package:scripta/views/verify_email_view.dart'; // Fajl u kome se nalazi stranica za verifikaciju email-a
+import 'package:scripta/views/main_menu_view.dart'; // Fajl u kome se nalazi stranica koja predstavlja glavni meni aplikacije
+import 'package:scripta/constants/routes.dart'; // Fajl u kome se nalaze putanje do stranica
 
-// TODO: Dodati opcije jezika odmah na resitarskoj stranici
+// TODO: Dodati opcije jezika odmah na resitarskoj stranici?
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized(); // miricV: Potrebno za hendlovanje asihronih poziva(npr. Firebase.InitializeApp())
@@ -11,7 +17,42 @@ void main() {
       title: 'Flutter Demo',
       theme: ThemeData(primarySwatch: Colors.blue),
       // home: const RegisterView(),
-      home: const LoginView(),
+      home: const HomePage(),
+      routes: {
+        loginRoute: (context) => const LoginView(),
+        registerRoute: (context) => const RegisterView(),
+        mainMenuRoute: (context) => const MainMenuView(),
+      },
     ),
   );
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder(
+      future: Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      ),
+      builder: (context, asyncSnapshot) {
+        switch (asyncSnapshot.connectionState) {
+          case ConnectionState.done:
+            final user = FirebaseAuth.instance.currentUser;
+            if (user != null) {
+              if (user.emailVerified) {
+                return const MainMenuView();
+              } else {
+                return const VerifyEmailView();
+              }
+            } else {
+              return const LoginView();
+            }
+          default: // miricV: Ovo je za slucaj da je korisniku jako spora mreza/uredjaj, pa da vidi tekstualni prikaz da mu se ocitava registracija
+            return CircularProgressIndicator();
+        }
+      },
+    );
+  }
 }

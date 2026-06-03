@@ -1,7 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:scripta/constants/routes.dart';
 import 'package:scripta/firebase_options.dart';
+import 'dart:developer' as devtools show log;
 
 // TODO: Promeniti dizajn i izgled login stranice da bude privlacniji za oci
 
@@ -37,65 +39,62 @@ class _LoginViewState extends State<LoginView> {
     // Body     -> Sredisnji deo stranice. U njemu ce biti registar i lgoin dugme:
     // Email    -> Text polje u koje korisnik unosi email
     // Password -> Text polje u koje korisnik unosi svoju lozinku
-    // Login    -> Kada je pritisnuto, user se sign in-uje sa Firebase serverom
+    // Login    -> Kada je pritisnuto, user se sign in-uje sa Firebase serverom. Dodatno, ako su mu lozinka i email tacni, prebacuje se na mainMenu igrice
     return Scaffold(
-      appBar: AppBar(title: const Text('Login Page')),
-      body: FutureBuilder(
-        future: Firebase.initializeApp(
-          options: DefaultFirebaseOptions.currentPlatform,
-        ),
-        builder: (context, asyncSnapshot) {
-          switch (asyncSnapshot.connectionState) {
-            case ConnectionState.done:
-              return Column(
-                children: [
-                  TextField(
-                    controller: _email,
-                    enableSuggestions: false,
-                    autocorrect: false,
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(
-                      hintText: 'Enter your email here',
-                    ),
-                  ),
-                  TextField(
-                    controller: _password,
-                    obscureText: true,
-                    enableSuggestions: false,
-                    autocorrect: false,
-                    decoration: const InputDecoration(
-                      hintText: 'Enter your password here',
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: () async {
-                      final email = _email.text;
-                      final password = _password.text;
-                      try {
-                        final userCredential = await FirebaseAuth.instance
-                            .signInWithEmailAndPassword(
-                              email: email,
-                              password: password,
-                            );
-                        print(userCredential);
-                      } on FirebaseAuthException catch (e) {
-                        if (e.code == 'user-not-found') {
-                          print('Invalid Credential');
-                        } else if (e.code == 'wrong-password') {
-                          print("Wrong passsword");
-                        }
-                      }
-                    },
-                    child: Text('Login'),
-                  ),
-                ],
-              );
-            default: // miricV: Ovo je za slucaj da je korisniku jako spora mreza/uredjaj, pa da vidi tekstualni prikaz da mu se ocitava registracija
-              return Center(
-                child: const Text('Loading...'),
-              ); // TODO: Moze umesto ovoga da bude progressBar neki
-          }
-        },
+      appBar: AppBar(title: const Text('Login')),
+      body: Column(
+        children: [
+          TextField(
+            controller: _email,
+            enableSuggestions: false,
+            autocorrect: false,
+            keyboardType: TextInputType.emailAddress,
+            decoration: const InputDecoration(
+              hintText: 'Enter your email here',
+            ),
+          ),
+          TextField(
+            controller: _password,
+            obscureText: true,
+            enableSuggestions: false,
+            autocorrect: false,
+            decoration: const InputDecoration(
+              hintText: 'Enter your password here',
+            ),
+          ),
+          TextButton(
+            onPressed: () async {
+              final email = _email.text;
+              final password = _password.text;
+              try {
+                await FirebaseAuth.instance.signInWithEmailAndPassword(
+                  email: email,
+                  password: password,
+                );
+                if (context.mounted) {
+                  Navigator.of(
+                    context,
+                  ).pushNamedAndRemoveUntil(mainMenuRoute, (route) => false);
+                }
+              } on FirebaseAuthException catch (e) {
+                if (e.code == 'user-not-found') {
+                  devtools.log('Invalid Credential');
+                } else if (e.code == 'wrong-password') {
+                  devtools.log("Wrong passsword");
+                }
+              }
+            },
+            child: Text('Login'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).pushNamedAndRemoveUntil(registerRoute, (route) => false);
+            },
+            child: const Text('Not registered yet? Register here'),
+          ),
+        ],
       ),
     );
   }
