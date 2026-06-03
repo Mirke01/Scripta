@@ -37,21 +37,29 @@ class HomePage extends StatelessWidget {
         options: DefaultFirebaseOptions.currentPlatform,
       ),
       builder: (context, asyncSnapshot) {
-        switch (asyncSnapshot.connectionState) {
-          case ConnectionState.done:
-            final user = FirebaseAuth.instance.currentUser;
-            if (user != null) {
-              if (user.emailVerified) {
-                return const MainMenuView();
-              } else {
-                return const VerifyEmailView();
-              }
-            } else {
+        if (asyncSnapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        return StreamBuilder<User?>(
+          stream: FirebaseAuth.instance.authStateChanges(),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            final user = snapshot.data;
+            if (user == null) {
               return const LoginView();
             }
-          default: // miricV: Ovo je za slucaj da je korisniku jako spora mreza/uredjaj, pa da vidi tekstualni prikaz da mu se ocitava registracija
-            return CircularProgressIndicator();
-        }
+
+            if (user.emailVerified) {
+              return const MainMenuView();
+            }
+
+            return const VerifyEmailView();
+          },
+        );
       },
     );
   }
