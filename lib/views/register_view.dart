@@ -1,9 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
-import 'package:scripta/firebase_options.dart';
-import 'dart:developer' as devtools show log;
+import 'package:scripta/common_functions/showErrorDialog.dart';
 
 // TODO: Promeniti dizajn i izgled registarske stranice da bude privlacniji za oci
 
@@ -71,20 +69,25 @@ class _RegisterViewState extends State<RegisterView> {
               final password = _password.text;
               // Metoda koja kreira korisnika uz pomoc lozinke i email-a na Firebase
               try {
-                final userCredential = await FirebaseAuth.instance
-                    .createUserWithEmailAndPassword(
-                      email: email,
-                      password: password,
-                    );
-                devtools.log(userCredential.toString());
+                await FirebaseAuth.instance.createUserWithEmailAndPassword(
+                  email: email,
+                  password: password,
+                );
+                final user = FirebaseAuth.instance.currentUser;
+                user?.sendEmailVerification();
+                Navigator.of(context).pushNamed(verifyEmailRoute);
               } on FirebaseAuthException catch (e) {
                 if (e.code == 'weak-password') {
-                  devtools.log("Passwork is too weak!");
+                  await showErrorDialog(context, 'Weak Password');
                 } else if (e.code == 'email-already-in-use') {
-                  devtools.log('Email is already in use!');
+                  await showErrorDialog(context, 'Email already in use');
                 } else if (e.code == 'invalid-email') {
-                  devtools.log('Invalid email entered!');
+                  await showErrorDialog(context, 'This is an invalid email');
+                } else {
+                  await showErrorDialog(context, 'Error: ${e.code}');
                 }
+              } catch (e) {
+                await showErrorDialog(context, e.toString());
               }
             },
             child: Text('Register'),

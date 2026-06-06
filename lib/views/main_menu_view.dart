@@ -6,6 +6,7 @@ import 'package:scripta/constants/routes.dart';
 
 enum MenuActions { logout }
 
+// Funkcija za prikazivanje dialoga kada korisnik pritisne na tri tacke u gornjem desnom uglu
 Future<bool> showLogOutDialog(BuildContext context) {
   return showDialog<bool>(
     context: context,
@@ -77,7 +78,7 @@ class _MainMenuViewState extends State<MainMenuView> {
       body: Column(
         children: [
           Center(child: const Text('Hello world. Welcome to Scripta!')),
-          // TextButton(onPressed: () {}, child: const Text('Nova igra')),
+          // TextButton(onPressed: () {}, child: const Text('New game')),
           // TextButton(onPressed: () {}, child: const Text('Sacuvaj igru')),
           // TextButton(onPressed: () {}, child: const Text('Ocitaj igra')),
           // TextButton(onPressed: () {}, child: const Text('Podesavanja')),

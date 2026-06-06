@@ -22,6 +22,7 @@ void main() {
         loginRoute: (context) => const LoginView(),
         registerRoute: (context) => const RegisterView(),
         mainMenuRoute: (context) => const MainMenuView(),
+        verifyEmailRoute: (context) => const VerifyEmailView(),
       },
     ),
   );
