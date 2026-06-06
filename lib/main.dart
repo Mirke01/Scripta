@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart'; // Glavni dart paket
-import 'package:firebase_core/firebase_core.dart'; // Paket koji omogucava rad sa Firebase serverom
-import 'package:firebase_auth/firebase_auth.dart'; // Paket za autentifikaciju korisnika na Firebase server
-import 'package:scripta/firebase_options.dart';
-import 'package:scripta/views/login_view.dart'; // Fajl u kome se nalazi login stranica
-import 'package:scripta/views/register_view.dart'; // Fajl u kome se nalazi registarska stranica
-import 'package:scripta/views/verify_email_view.dart'; // Fajl u kome se nalazi stranica za verifikaciju email-a
-import 'package:scripta/views/main_menu_view.dart'; // Fajl u kome se nalazi stranica koja predstavlja glavni meni aplikacije
-import 'package:scripta/constants/routes.dart'; // Fajl u kome se nalaze putanje do stranica
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:scripta/sevices/auth/auth_service.dart';
+import 'package:scripta/views/login_view.dart';
+import 'package:scripta/views/register_view.dart';
+import 'package:scripta/views/verify_email_view.dart';
+import 'package:scripta/views/main_menu_view.dart';
+import 'package:scripta/constants/routes.dart';
 
 // TODO: Dodati opcije jezika odmah na resitarskoj stranici?
 
@@ -34,16 +33,15 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
-      future: Firebase.initializeApp(
-        options: DefaultFirebaseOptions.currentPlatform,
-      ),
+      future: AuthService.firebase().initiliaze(),
       builder: (context, asyncSnapshot) {
         if (asyncSnapshot.connectionState != ConnectionState.done) {
           return const Center(child: CircularProgressIndicator());
         }
 
         return StreamBuilder<User?>(
-          stream: FirebaseAuth.instance.authStateChanges(),
+          stream: FirebaseAuth.instance
+              .authStateChanges(), // NOTE(optional): Unaprediti nas firebase layer da ima i ovu funkciju i tako eleminisati svaku direktnu komuniakciju izmedju UI koda i Firebas-a
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());

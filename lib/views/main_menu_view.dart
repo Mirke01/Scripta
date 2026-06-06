@@ -1,8 +1,7 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'dart:developer' as devtools show log;
 
 import 'package:scripta/constants/routes.dart';
+import 'package:scripta/sevices/auth/auth_service.dart';
 
 enum MenuActions { logout }
 
@@ -57,7 +56,7 @@ class _MainMenuViewState extends State<MainMenuView> {
                 case MenuActions.logout:
                   final shouldLogOut = await showLogOutDialog(context);
                   if (shouldLogOut) {
-                    await FirebaseAuth.instance.signOut();
+                    await AuthService.firebase().logOut();
                     Navigator.of(
                       context,
                     ).pushNamedAndRemoveUntil(loginRoute, (_) => false);

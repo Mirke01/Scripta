@@ -1,7 +1,8 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/common_functions/showErrorDialog.dart';
+import 'package:scripta/sevices/auth/auth_exceptions.dart';
+import 'package:scripta/sevices/auth/auth_service.dart';
 
 // TODO: Promeniti dizajn i izgled registarske stranice da bude privlacniji za oci
 
@@ -69,25 +70,20 @@ class _RegisterViewState extends State<RegisterView> {
               final password = _password.text;
               // Metoda koja kreira korisnika uz pomoc lozinke i email-a na Firebase
               try {
-                await FirebaseAuth.instance.createUserWithEmailAndPassword(
+                await AuthService.firebase().createUser(
                   email: email,
                   password: password,
                 );
-                final user = FirebaseAuth.instance.currentUser;
-                user?.sendEmailVerification();
+                AuthService.firebase().sendEmailVerification();
                 Navigator.of(context).pushNamed(verifyEmailRoute);
-              } on FirebaseAuthException catch (e) {
-                if (e.code == 'weak-password') {
-                  await showErrorDialog(context, 'Weak Password');
-                } else if (e.code == 'email-already-in-use') {
-                  await showErrorDialog(context, 'Email already in use');
-                } else if (e.code == 'invalid-email') {
-                  await showErrorDialog(context, 'This is an invalid email');
-                } else {
-                  await showErrorDialog(context, 'Error: ${e.code}');
-                }
-              } catch (e) {
-                await showErrorDialog(context, e.toString());
+              } on WeakPasswordAuthException {
+                await showErrorDialog(context, 'Weak Password');
+              } on EmailAlreadyInUseAuthException {
+                await showErrorDialog(context, 'Email already in use');
+              } on InvalidEmailAuthException {
+                await showErrorDialog(context, 'This is an invalid email');
+              } on GenericAuthException {
+                await showErrorDialog(context, 'Failed to Register');
               }
             },
             child: Text('Register'),
