@@ -1,9 +1,11 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/firebase_options.dart';
-import 'dart:developer' as devtools show log;
+import 'package:scripta/common_functions/showErrorDialog.dart';
 
 // TODO: Promeniti dizajn i izgled login stranice da bude privlacniji za oci
 
@@ -78,10 +80,14 @@ class _LoginViewState extends State<LoginView> {
                 }
               } on FirebaseAuthException catch (e) {
                 if (e.code == 'user-not-found') {
-                  devtools.log('Invalid Credential');
+                  await showErrorDialog(context, 'User not found');
                 } else if (e.code == 'wrong-password') {
-                  devtools.log("Wrong passsword");
+                  await showErrorDialog(context, 'Wrong credentials!');
+                } else {
+                  await showErrorDialog(context, 'Error: ${e.code}');
                 }
+              } catch (e) {
+                await showErrorDialog(context, e.toString());
               }
             },
             child: Text('Login'),
