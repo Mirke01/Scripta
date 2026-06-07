@@ -10,34 +10,79 @@ class VerifyEmailView extends StatefulWidget {
 }
 
 class _VerifyEmailViewState extends State<VerifyEmailView> {
+  bool _isSending = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Verify email')),
-      body: Column(
-        children: [
-          const Text(
-            "We've sent you an email verification. Check spam folder also!",
+      body: Center(
+        child: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Card(
+                elevation: 2,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Verify your email',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        "We've sent you a verification email. Please check your inbox.",
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        "If you don't see it, check your spam/junk folder and the Promotions tab.",
+                        style: TextStyle(fontSize: 14),
+                      ),
+                      const SizedBox(height: 16),
+                      ElevatedButton(
+                        onPressed: _isSending
+                            ? null
+                            : () async {
+                                setState(() => _isSending = true);
+                                await AuthService.firebase()
+                                    .sendEmailVerification();
+                                setState(() => _isSending = false);
+                              },
+                        child: _isSending
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Text('Resend verification'),
+                      ),
+                      const SizedBox(height: 8),
+                      Center(
+                        child: TextButton(
+                          onPressed: () async {
+                            await AuthService.firebase().logOut();
+                            Navigator.of(context).pushNamedAndRemoveUntil(
+                              registerRoute,
+                              (route) => false,
+                            );
+                          },
+                          child: const Text('Restart'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ),
-          const Text(
-            "If you haven't receive a verification email yet, press the button bellow",
-          ),
-          TextButton(
-            onPressed: () async {
-              await AuthService.firebase().sendEmailVerification();
-            },
-            child: const Text('Send email verification'),
-          ),
-          TextButton(
-            onPressed: () async {
-              await AuthService.firebase().logOut();
-              Navigator.of(
-                context,
-              ).pushNamedAndRemoveUntil(registerRoute, (route) => false);
-            },
-            child: const Text('Restart'),
-          ),
-        ],
+        ),
       ),
     );
   }
