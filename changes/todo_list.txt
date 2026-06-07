@@ -20,3 +20,19 @@ Datum: 2026-06-07
   - TODO: Implement `Settings` -> language selection and persist chosen locale.
 
 Datum: 2026-06-07
+
+--- Asset setup ---
+
+- Copy your desktop logo into the project assets:
+  - Source (on your machine): `C:\Users\nisam_trebo_unutra\Desktop\scripta_logo.png`
+  - Destination (project): `assets/images/scripta_logo.png`
+
+- You can run this PowerShell command from the project root to copy:
+
+```powershell
+New-Item -ItemType Directory -Path assets\images -Force | Out-Null
+Copy-Item -Path "C:\Users\nisam_trebo_unutra\Desktop\scripta_logo.png" -Destination assets\images\scripta_logo.png -Force
+```
+
+- After copying, run `flutter pub get` and rebuild the app (`flutter run`) to see the logo.
+

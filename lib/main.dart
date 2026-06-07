@@ -7,8 +7,6 @@ import 'package:scripta/views/verify_email_view.dart';
 import 'package:scripta/views/main_menu_view.dart';
 import 'package:scripta/constants/routes.dart';
 
-// TODO: Dodati opcije jezika odmah na resitarskoj stranici?
-
 void main() {
   WidgetsFlutterBinding.ensureInitialized(); // miricV: Potrebno za hendlovanje asihronih poziva(npr. Firebase.InitializeApp())
   runApp(
