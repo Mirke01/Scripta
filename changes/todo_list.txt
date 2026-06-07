@@ -1,0 +1,22 @@
+TODO - UI & Auth improvements
+
+- Ubaciti logo u `login` i `register` view (fajlovi: lib/views/login_view.dart, lib/views/register_view.dart) kada logo bude dostupan.
+- Na `login` stranici dodati mehanizam za "Zaboravljenu lozinku":
+  - Pritiskom se šalje email sa linkom za reset lozinke (magic link).
+  - Kada korisnik klikne link, omogućiti mu reset lozinke bez gubitka napretka u igri (preserve session/progress).
+  - Implementacija može koristiti Firebase Dynamic Links / email action link; dogovoriti detalje pre implementacije.
+- Napomena: Ne menjati postojeću autentikaciju ili backend logiku bez prethodnog dogovora.
+
+Datum: 2026-06-07
+
+--- MainMenu UI Todos ---
+
+- Implement `MainMenu` UI skeleton in `lib/views/main_menu_view.dart` (logo placeholder + menu buttons).
+  - TODO: Replace logo placeholder with `assets/images/logo.png` and add the asset to `pubspec.yaml` under `flutter.assets:`.
+  - TODO: Implement `New Game` slots (UI shows up to 5 slots). Connect to persistent save logic later.
+  - TODO: Implement `Load Game` slots (UI shows up to 10 save slots). Connect to persistent save logic later.
+  - TODO: Implement `Select Campaign` unlock (locked until Campaign 2 release).
+  - TODO: Implement `Chapter Select` unlock (locked until Chapter 2 release).
+  - TODO: Implement `Settings` -> language selection and persist chosen locale.
+
+Datum: 2026-06-07
