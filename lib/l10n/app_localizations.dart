@@ -393,6 +393,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You wake on stone.\nAt first you think your face is in water. But it is not water. The stone is only cold and wet - from damp, breath, something you do not want to understand.\nYou try to move. Your body barely obeys.\nYou do not know who you are.\nYou do not know where you are.\nYou do not know how you got here.'**
   String get sceneOneBody;
+
+  /// No description provided for @sceneOneChoiceLookAtSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at yourself'**
+  String get sceneOneChoiceLookAtSelf;
+
+  /// No description provided for @sceneOneChoiceSearchRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the room'**
+  String get sceneOneChoiceSearchRoom;
+
+  /// No description provided for @sceneOneChoiceInspectWallCorpse.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the corpse by the wall'**
+  String get sceneOneChoiceInspectWallCorpse;
+
+  /// No description provided for @sceneOneChoiceInspectDoorCorpse.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the corpse by the door'**
+  String get sceneOneChoiceInspectDoorCorpse;
+
+  /// No description provided for @sceneOneChoiceForceDoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to force the door'**
+  String get sceneOneChoiceForceDoor;
+
+  /// No description provided for @sceneOneChoicePickLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to pick the lock'**
+  String get sceneOneChoicePickLock;
+
+  /// No description provided for @sceneOneChoiceUnlockDoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to unlock the door'**
+  String get sceneOneChoiceUnlockDoor;
+
+  /// No description provided for @sceneOneChoiceExitRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Go outside'**
+  String get sceneOneChoiceExitRoom;
+
+  /// No description provided for @sceneOneChoiceCallForHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Call for help'**
+  String get sceneOneChoiceCallForHelp;
+
+  /// No description provided for @sceneOneChoiceInspectThirdCorpse.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the corpse under the table'**
+  String get sceneOneChoiceInspectThirdCorpse;
+
+  /// No description provided for @sceneOneLookAtSelfOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You lower your gaze.\nYou are wearing a coarse peasant shirt. The sleeves are too short. The cloth scratches at your neck - as if it is not yours.\nOn your left wrist you see a paler mark around the skin. Thin, even. As if something had rested there for a long time and is now missing.\nThere is blood under your fingernails.\nYou do not know if it is yours.\n\nMaybe you are not only a victim.'**
+  String get sceneOneLookAtSelfOutput;
+
+  /// No description provided for @sceneOneSearchRoomFirstOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sight slowly clears.\nNot enough for the world to become normal. Only enough for it to stop falling apart. Walls gain edges. The floor becomes floor. The door becomes door.\nWith clarity comes something worse.\nAgainst the cold wall lies a body. Motionless. Twisted at a strange angle, as if someone had simply thrown it there. Another sits by the door, head sunk onto its chest.\nTwo bodies. Two dead.\nYou do not know who they are. You do not know who you are. Worst of all - you do not know why you are the one still alive.'**
+  String get sceneOneSearchRoomFirstOutput;
+
+  /// No description provided for @sceneOneSearchRoomRepeatOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You try to look more carefully.\nIt sounds easier than it is. Every time you move your gaze, the room follows it for a moment.\nYou see nothing new. Or you do not yet know how to look properly.'**
+  String get sceneOneSearchRoomRepeatOutput;
+
+  /// No description provided for @sceneOneSearchRoomPotionOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Now you see better.\nAnd because of that, you notice something you missed before. Under the table, barely visible in this shadow, lying down -\nA third body.'**
+  String get sceneOneSearchRoomPotionOutput;
+
+  /// No description provided for @sceneOneForceDoorFirstOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You approach the door. The wood is thick, damp, reinforced with iron bands.\nYou pull once. It does not move. You pull harder. Something clouds in your stomach and you have to lean your whole body against it until it passes.\nIt is locked. From the other side.'**
+  String get sceneOneForceDoorFirstOutput;
+
+  /// No description provided for @sceneOneForceDoorSecondOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You strike it with your shoulder. Pain spills down your arm, dull and deep. White dots flare before your eyes. You have to grab the iron band to keep from falling.\nThe door is not only stronger than you. Right now, it is stronger than the body you have.\n\nSomeone did not want you to get out.'**
+  String get sceneOneForceDoorSecondOutput;
+
+  /// No description provided for @sceneOneForceDoorRepeatOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You know you cannot do it. You try because you have no better idea. Your shoulder would be grateful if you stopped.'**
+  String get sceneOneForceDoorRepeatOutput;
+
+  /// No description provided for @sceneOneForceDoorSuccessOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You set your shoulder against the door.\nThis time the world does not flee from you. Your legs are still weak, but they obey. Your hands tremble, but they do not give up.\nYou strike once. The wood groans. The second time you aim lower, where damp has eaten the edge. You do not know why there. You only see that it is weaker. The third blow breaks something in the frame. Not the lock. The wood around it.\nCold air enters through the crack.\nThe door opens enough for you to slip through.'**
+  String get sceneOneForceDoorSuccessOutput;
+
+  /// No description provided for @sceneOnePickLockOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You push the wire into the lock.\nThe first motion does nothing. The second catches. The third nearly snaps the wire.\nThen you stop trying by force. You only listen. Metal scrapes metal. Somewhere inside, a small tooth refuses to move.\nYour fingers steady. Your breathing slows.\nThat frightens you. A man who woke among the dead should not pick a lock this calmly.\nYou press once more.\nClick.\nThe lock gives.'**
+  String get sceneOnePickLockOutput;
+
+  /// No description provided for @sceneOneUnlockDoorOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The key is cold and smaller than you expected.\nIt does not look like a key for a heavy door. More like a key for something that does not want to be noticed.\nYou put it in the lock. It enters without resistance. You turn it once - then a little more, deeper than an ordinary lock should allow.\nBehind the wood, something heavy shifts. Not only the latch. Some inner barrier.\nThe door unlocks.'**
+  String get sceneOneUnlockDoorOutput;
+
+  /// No description provided for @sceneOneCallForHelpFirstOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You try to shout.\nOnly a rough sound comes out of your throat, dry and unrecognizable. As if it is not yours.\nThe second attempt is stronger. \"Heeey!\"\nNo one answers.'**
+  String get sceneOneCallForHelpFirstOutput;
+
+  /// No description provided for @sceneOneCallForHelpRepeatOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You stop. You think you heard something. Outside. Or maybe you did not. In this kind of silence, it is hard to know the difference.'**
+  String get sceneOneCallForHelpRepeatOutput;
+
+  /// No description provided for @sceneOneWallCorpsePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'You kneel beside the body by the wall.\nThis leads to scene 2.'**
+  String get sceneOneWallCorpsePlaceholder;
+
+  /// No description provided for @sceneOneDoorCorpsePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'You approach the body by the door.\nThis leads to scene 3.'**
+  String get sceneOneDoorCorpsePlaceholder;
+
+  /// No description provided for @sceneOneThirdCorpsePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'You crouch beside the body under the table.\nThis leads to scene 4.'**
+  String get sceneOneThirdCorpsePlaceholder;
+
+  /// No description provided for @sceneOneExitPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'You squeeze through the opening.\nThis leads to scene 5.'**
+  String get sceneOneExitPlaceholder;
 }
 
 class _AppLocalizationsDelegate

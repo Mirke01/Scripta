@@ -161,4 +161,101 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sceneOneBody =>
       'Despiertas sobre la piedra.\nAl principio piensas que tienes el rostro en el agua. Pero no es agua. La piedra solo está fría y húmeda - por la humedad, el aliento, algo que no quieres descubrir.\nIntentas moverte. El cuerpo apenas te obedece.\nNo sabes quién eres.\nNo sabes dónde estás.\nNo sabes cómo llegaste aquí.';
+
+  @override
+  String get sceneOneChoiceLookAtSelf => 'Mírate';
+
+  @override
+  String get sceneOneChoiceSearchRoom => 'Registrar la habitación';
+
+  @override
+  String get sceneOneChoiceInspectWallCorpse =>
+      'Examinar el cadáver junto a la pared';
+
+  @override
+  String get sceneOneChoiceInspectDoorCorpse =>
+      'Examinar el cadáver junto a la puerta';
+
+  @override
+  String get sceneOneChoiceForceDoor => 'Intentar forzar la puerta';
+
+  @override
+  String get sceneOneChoicePickLock => 'Intentar forzar la cerradura';
+
+  @override
+  String get sceneOneChoiceUnlockDoor => 'Intentar abrir con la llave';
+
+  @override
+  String get sceneOneChoiceExitRoom => 'Salir afuera';
+
+  @override
+  String get sceneOneChoiceCallForHelp => 'Pedir ayuda';
+
+  @override
+  String get sceneOneChoiceInspectThirdCorpse =>
+      'Examinar el cadáver bajo la mesa';
+
+  @override
+  String get sceneOneLookAtSelfOutput =>
+      'Bajas la mirada.\nLlevas una camisa campesina áspera. Las mangas son demasiado cortas. La tela raspa el cuello - como si no fuera tuya.\nEn la muñeca izquierda ves una marca más clara alrededor de la piel. Fina, regular. Como si algo hubiera estado allí durante mucho tiempo y ahora faltara.\nTienes sangre bajo las uñas.\nNo sabes si es tuya.\n\nQuizá no seas solo una víctima.';
+
+  @override
+  String get sceneOneSearchRoomFirstOutput =>
+      'La vista se te aclara poco a poco.\nNo lo suficiente para que el mundo vuelva a ser normal. Solo lo suficiente para que deje de deshacerse. Las paredes recuperan sus bordes. El suelo vuelve a ser suelo. La puerta vuelve a ser puerta.\nCon la claridad llega algo peor.\nJunto al muro frío yace un cuerpo. Inmóvil. Torcido en un ángulo extraño, como si alguien lo hubiera arrojado allí. Otro está sentado junto a la puerta, con la cabeza caída sobre el pecho.\nDos cuerpos. Dos muertos.\nNo sabes quiénes son. No sabes quién eres. Y lo peor de todo - no sabes por qué tú sigues con vida.';
+
+  @override
+  String get sceneOneSearchRoomRepeatOutput =>
+      'Intentas mirar con más atención.\nSuena más fácil de lo que es. Cada vez que mueves la mirada, la habitación la sigue por un instante.\nNo ves nada nuevo. O todavía no sabes mirar como deberías.';
+
+  @override
+  String get sceneOneSearchRoomPotionOutput =>
+      'Ahora ves mejor.\nY por eso notas algo que antes pasaste por alto. Bajo la mesa, apenas visible en esta sombra, tendido -\nUn tercer cuerpo.';
+
+  @override
+  String get sceneOneForceDoorFirstOutput =>
+      'Te acercas a la puerta. La madera es gruesa, húmeda, reforzada con bandas de hierro.\nTiras una vez. No se mueve. Tiras con más fuerza. Algo se nubla en tu estómago y tienes que apoyar todo el cuerpo hasta que pase.\nEstá cerrada. Desde el otro lado.';
+
+  @override
+  String get sceneOneForceDoorSecondOutput =>
+      'Golpeas con el hombro. El dolor se derrama por el brazo, sordo y profundo. Puntos blancos aparecen ante tus ojos. Tienes que agarrarte a la banda de hierro para no caer.\nLa puerta no es solo más fuerte que tú. Ahora mismo es más fuerte que el cuerpo que tienes.\n\nAlguien no quería que salieras.';
+
+  @override
+  String get sceneOneForceDoorRepeatOutput =>
+      'Sabes que no puedes. Lo intentas porque no tienes una idea mejor. Tu hombro te agradecería que pararas.';
+
+  @override
+  String get sceneOneForceDoorSuccessOutput =>
+      'Apoyas el hombro contra la puerta.\nEsta vez el mundo no huye de ti. Las piernas siguen débiles, pero obedecen. Las manos tiemblan, pero no se rinden.\nGolpeas una vez. La madera gime. La segunda vez apuntas más abajo, donde la humedad se ha comido el borde. No sabes por qué ahí. Solo ves que es más débil. El tercer golpe rompe algo en el marco. No la cerradura. La madera que la rodea.\nEl aire frío entra por la grieta.\nLa puerta se abre lo suficiente para que puedas pasar.';
+
+  @override
+  String get sceneOnePickLockOutput =>
+      'Empujas el alambre dentro de la cerradura.\nEl primer movimiento no hace nada. El segundo se atasca. El tercero casi rompe el alambre.\nEntonces dejas de intentarlo por la fuerza. Solo escuchas. Metal contra metal. En algún lugar dentro, un pequeño diente se niega a moverse.\nTus dedos se calman. La respiración se vuelve lenta.\nEso te asusta. Un hombre que despertó entre los muertos no debería abrir una cerradura con tanta calma.\nPresionas una vez más.\nClic.\nLa cerradura cede.';
+
+  @override
+  String get sceneOneUnlockDoorOutput =>
+      'La llave está fría y es más pequeña de lo que esperabas.\nNo parece una llave para una puerta pesada. Parece más bien la llave de algo que no quiere ser notado.\nLa metes en la cerradura. Entra sin resistencia. La giras una vez - luego un poco más, más hondo de lo que una cerradura común debería permitir.\nDetrás de la madera se mueve algo pesado. No solo el pestillo. Alguna barrera interior.\nLa puerta se abre.';
+
+  @override
+  String get sceneOneCallForHelpFirstOutput =>
+      'Intentas gritar.\nDe tu garganta solo sale un sonido áspero, seco e irreconocible. Como si no fuera tuyo.\nEl segundo intento es más fuerte. \"¡Heeey!\"\nNadie responde.';
+
+  @override
+  String get sceneOneCallForHelpRepeatOutput =>
+      'Te detienes. Crees haber oído algo. Afuera. O quizá no. En un silencio así, es difícil distinguirlo.';
+
+  @override
+  String get sceneOneWallCorpsePlaceholder =>
+      'Te arrodillas junto al cuerpo de la pared.\nEsto conduce a la escena 2.';
+
+  @override
+  String get sceneOneDoorCorpsePlaceholder =>
+      'Te acercas al cuerpo junto a la puerta.\nEsto conduce a la escena 3.';
+
+  @override
+  String get sceneOneThirdCorpsePlaceholder =>
+      'Te agachas junto al cuerpo bajo la mesa.\nEsto conduce a la escena 4.';
+
+  @override
+  String get sceneOneExitPlaceholder =>
+      'Te deslizas por la abertura.\nEsto conduce a la escena 5.';
 }
