@@ -3,10 +3,197 @@ import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
-class SceneOneView extends StatelessWidget {
-  const SceneOneView({super.key, this.gameState = const GameState.initial()});
+class SceneOneView extends StatefulWidget {
+  const SceneOneView({
+    super.key,
+    this.initialGameState = const GameState.initial(),
+  });
 
-  final GameState gameState;
+  final GameState initialGameState;
+
+  @override
+  State<SceneOneView> createState() => _SceneOneViewState();
+}
+
+class _SceneOneViewState extends State<SceneOneView> {
+  late GameState _gameState;
+  final List<String> _eventOutputs = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _gameState = widget.initialGameState;
+  }
+
+  void _applyChoice(String output, GameState gameState) {
+    setState(() {
+      _eventOutputs.add(output);
+      _gameState = gameState;
+    });
+  }
+
+  String _sceneBody(AppLocalizations localizations) {
+    if (_eventOutputs.isEmpty) {
+      return localizations.sceneOneBody;
+    }
+
+    return '${localizations.sceneOneBody}\n\n${_eventOutputs.join('\n\n')}';
+  }
+
+  List<NarrativeChoice> _choices(AppLocalizations localizations) {
+    return [
+      if (!_gameState.lookedAtSelf)
+        NarrativeChoice(
+          label: localizations.sceneOneChoiceLookAtSelf,
+          onSelected: () => _lookAtSelf(localizations),
+        ),
+      NarrativeChoice(
+        label: localizations.sceneOneChoiceSearchRoom,
+        onSelected: () => _searchRoom(localizations),
+      ),
+      if (_gameState.roomSearched) ...[
+        NarrativeChoice(
+          label: localizations.sceneOneChoiceInspectWallCorpse,
+          onSelected: () => _applyChoice(
+            localizations.sceneOneWallCorpsePlaceholder,
+            _gameState,
+          ),
+        ),
+        NarrativeChoice(
+          label: localizations.sceneOneChoiceInspectDoorCorpse,
+          onSelected: () => _applyChoice(
+            localizations.sceneOneDoorCorpsePlaceholder,
+            _gameState,
+          ),
+        ),
+      ],
+      if (_gameState.thirdBodyRevealed)
+        NarrativeChoice(
+          label: localizations.sceneOneChoiceInspectThirdCorpse,
+          onSelected: () => _applyChoice(
+            localizations.sceneOneThirdCorpsePlaceholder,
+            _gameState,
+          ),
+        ),
+      NarrativeChoice(
+        label: _doorChoiceLabel(localizations),
+        onSelected: () => _interactWithDoor(localizations),
+      ),
+      NarrativeChoice(
+        label: localizations.sceneOneChoiceCallForHelp,
+        onSelected: () => _callForHelp(localizations),
+      ),
+    ];
+  }
+
+  String _doorChoiceLabel(AppLocalizations localizations) {
+    if (_gameState.doorOpened) {
+      return localizations.sceneOneChoiceExitRoom;
+    }
+    if (_gameState.hasKey) {
+      return localizations.sceneOneChoiceUnlockDoor;
+    }
+    if (_gameState.hasBobbyPin) {
+      return localizations.sceneOneChoicePickLock;
+    }
+    return localizations.sceneOneChoiceForceDoor;
+  }
+
+  void _lookAtSelf(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneOneLookAtSelfOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(lookedAtSelf: true, innerDoubtUnlocked: true),
+    );
+  }
+
+  void _searchRoom(AppLocalizations localizations) {
+    if (!_gameState.roomSearched) {
+      _applyChoice(
+        localizations.sceneOneSearchRoomFirstOutput,
+        _gameState.copyWith(roomSearched: true),
+      );
+      return;
+    }
+
+    if (_gameState.potionIngested && !_gameState.thirdBodyRevealed) {
+      _applyChoice(
+        localizations.sceneOneSearchRoomPotionOutput,
+        _gameState.copyWith(thirdBodyRevealed: true),
+      );
+      return;
+    }
+
+    _applyChoice(localizations.sceneOneSearchRoomRepeatOutput, _gameState);
+  }
+
+  void _interactWithDoor(AppLocalizations localizations) {
+    if (_gameState.doorOpened) {
+      _applyChoice(localizations.sceneOneExitPlaceholder, _gameState);
+      return;
+    }
+
+    if (_gameState.hasKey) {
+      _applyChoice(
+        localizations.sceneOneUnlockDoorOutput,
+        _gameState
+            .applyDelta(const GameStateDelta(awareness: 1))
+            .copyWith(doorOpened: true),
+      );
+      return;
+    }
+
+    if (_gameState.hasBobbyPin) {
+      _applyChoice(
+        localizations.sceneOnePickLockOutput,
+        _gameState
+            .applyDelta(const GameStateDelta(awareness: 2, conviction: 1))
+            .copyWith(doorOpened: true),
+      );
+      return;
+    }
+
+    if (_gameState.potionIngested && _gameState.health >= 65) {
+      _applyChoice(
+        localizations.sceneOneForceDoorSuccessOutput,
+        _gameState
+            .applyDelta(const GameStateDelta(health: -10))
+            .copyWith(doorOpened: true),
+      );
+      return;
+    }
+
+    final nextAttempt = _gameState.forceDoorAttempts + 1;
+    final output = switch (nextAttempt) {
+      1 => localizations.sceneOneForceDoorFirstOutput,
+      2 => localizations.sceneOneForceDoorSecondOutput,
+      _ => localizations.sceneOneForceDoorRepeatOutput,
+    };
+    final delta = nextAttempt == 1
+        ? const GameStateDelta()
+        : const GameStateDelta(conviction: 1, health: -5);
+
+    _applyChoice(
+      output,
+      _gameState
+          .applyDelta(delta)
+          .copyWith(
+            forceDoorAttempts: nextAttempt,
+            doorSuspicionUnlocked: nextAttempt >= 2,
+          ),
+    );
+  }
+
+  void _callForHelp(AppLocalizations localizations) {
+    final nextAttempt = _gameState.callForHelpAttempts + 1;
+    _applyChoice(
+      nextAttempt == 1
+          ? localizations.sceneOneCallForHelpFirstOutput
+          : localizations.sceneOneCallForHelpRepeatOutput,
+      _gameState.copyWith(callForHelpAttempts: nextAttempt),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +201,8 @@ class SceneOneView extends StatelessWidget {
 
     return NarrativeSceneView(
       title: localizations.sceneOneTitle,
-      body: localizations.sceneOneBody,
+      body: _sceneBody(localizations),
+      choices: _choices(localizations),
     );
   }
 }

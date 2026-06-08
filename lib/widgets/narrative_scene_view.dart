@@ -31,6 +31,7 @@ class NarrativeSceneView extends StatefulWidget {
     super.key,
     required this.title,
     required this.body,
+    this.choices = const [],
     this.continueText,
     this.onContinue,
     this.enableDebugScrollFiller = false,
@@ -38,12 +39,20 @@ class NarrativeSceneView extends StatefulWidget {
 
   final String title;
   final String body;
+  final List<NarrativeChoice> choices;
   final String? continueText;
   final VoidCallback? onContinue;
   final bool enableDebugScrollFiller;
 
   @override
   State<NarrativeSceneView> createState() => _NarrativeSceneViewState();
+}
+
+class NarrativeChoice {
+  const NarrativeChoice({required this.label, required this.onSelected});
+
+  final String label;
+  final VoidCallback onSelected;
 }
 
 class _NarrativeSceneViewState extends State<NarrativeSceneView> {
@@ -56,6 +65,15 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
     _autoScrollStartTimer?.cancel();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant NarrativeSceneView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.body != widget.body || oldWidget.title != widget.title) {
+      _autoScrollStartTimer?.cancel();
+      _autoScrollStarted = false;
+    }
   }
 
   void _startAutoScrollIfNeeded() {
@@ -167,6 +185,32 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
                               ],
                             ),
                       ),
+                      if (widget.choices.isNotEmpty) ...[
+                        const SizedBox(height: 32),
+                        for (final choice in widget.choices) ...[
+                          SizedBox(
+                            width: double.infinity,
+                            child: OutlinedButton(
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: Colors.orangeAccent,
+                                side: const BorderSide(
+                                  color: Colors.orangeAccent,
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 18,
+                                  vertical: 14,
+                                ),
+                              ),
+                              onPressed: choice.onSelected,
+                              child: Text(
+                                choice.label,
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                      ],
                       if (widget.continueText != null &&
                           widget.onContinue != null) ...[
                         const SizedBox(height: 32),
