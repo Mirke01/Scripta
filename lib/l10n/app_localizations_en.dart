@@ -142,4 +142,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get todoLanguageSelection =>
       'TODO: add language selection (e.g., English / Serbian)';
+
+  @override
+  String get introSceneTitle => 'Prologue';
+
+  @override
+  String get introSceneBody =>
+      'There are places that refuse for a long time to admit that something has changed.\nMorning comes. Smoke rises. The bell calls.\nAnd the world, for a moment, looks as if it ought to be trusted.\nThen the small things appear.\nA cough that lasts longer than it should.\nDoors that close a little earlier.\nA mother who does not let her child outside, but does not say why.\nA man who crosses himself twice instead of once.\nNo one speaks the truth.\nNot because they do not know it.\nBut because, spoken aloud, it would become real.\nSo they wait.\nThey wait for it to pass.\nThey wait for someone else to admit it first.\nBut some mornings fix nothing.\nThey only bring more silence.\n\nSomewhere beneath the church, a man opens his eyes.\nHe does not know where he is.\nHe does not know his name.\nHe does not know who left him there, or why he is the only one still alive.\nHe only feels the cold beneath his cheek.\nThe smell of something kept shut away for too long.\nAnd blood under his fingernails that may not be his.\nSomeone locked the door.\nSomeone had a reason.';
+
+  @override
+  String get introSceneContinue => 'Continue';
 }
