@@ -52,4 +52,38 @@ void main() {
     expect(find.text('Scena 1 - Buđenje u donjoj sobi'), findsWidgets);
     expect(find.textContaining('Budiš se na kamenu.'), findsOneWidget);
   });
+
+  testWidgets('scene one choices update the scene state', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('sr'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(),
+      ),
+    );
+
+    final lookAtSelf = find.text('Pogledaj sebe');
+    await tester.ensureVisible(lookAtSelf);
+    await tester.tap(lookAtSelf);
+    await tester.pump();
+
+    expect(find.text('Pogledaj sebe'), findsNothing);
+    expect(find.textContaining('Možda nisi samo žrtva.'), findsOneWidget);
+
+    final searchRoom = find.text('Pretraži prostoriju');
+    await tester.ensureVisible(searchRoom);
+    await tester.tap(searchRoom);
+    await tester.pump();
+
+    expect(find.text('Pregledaj leš kod zida'), findsOneWidget);
+    expect(find.text('Pregledaj leš kod vrata'), findsOneWidget);
+  });
 }
