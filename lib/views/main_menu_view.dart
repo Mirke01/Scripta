@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart'; // Uvezen lokalizacioni paket
 import 'package:scripta/sevices/auth/auth_service.dart';
+import 'package:scripta/common_functions/showLanguageDialog.dart';
 
 enum MenuActions { logout }
 
@@ -378,10 +379,16 @@ class _MainMenuViewState extends State<MainMenuView> {
                 leading: const Icon(Icons.language),
                 title: Text(AppLocalizations.of(context)!.language),
                 subtitle: Text(
-                  AppLocalizations.of(context)!.todoLanguageSelection,
+                  // miricV: Dohvatamo kod trenutnog jezika (sr, en, es) i prikazujemo lep tekst korisniku
+                  Localizations.localeOf(context).languageCode == 'sr'
+                      ? 'Srpski'
+                      : Localizations.localeOf(context).languageCode == 'es'
+                      ? 'Español'
+                      : 'English',
                 ),
                 onTap: () {
-                  // TODO: implementirati otvaranje dijaloga za izbor jezika
+                  Navigator.of(context).pop();
+                  showLanguageDialog(context);
                 },
               ),
             ],
