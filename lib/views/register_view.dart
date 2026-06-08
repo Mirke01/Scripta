@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/common_functions/showErrorDialog.dart';
+import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/sevices/auth/auth_exceptions.dart';
 import 'package:scripta/sevices/auth/auth_service.dart';
 
@@ -16,7 +17,7 @@ class _RegisterViewState extends State<RegisterView> {
   // _email i _password su kontroleri u koje ce biti upisani stringovi za email i lozinku koje korisnik unese
   late final TextEditingController _email;
   late final TextEditingController _password;
-  // prati da li je lozinka vidljiva (promene iz `changes/`)
+  // prati da li je lozinka vidljiva
   bool _obscurePassword = true;
 
   @override
@@ -35,15 +36,19 @@ class _RegisterViewState extends State<RegisterView> {
 
   @override
   Widget build(BuildContext context) {
-    // miricV: Cilj ovog Scaffold-a jeste da vrati izgled registarske stranice, kao i da definise njenu funkcionalnost
-    // AppBar   -> Definise naslov i eventualno gornje delove stranice
-    // Body     -> Sredisnji deo stranice. U njemu ce biti registar i lgoin dugme:
-    // Email    -> Text polje u koje korisnik unosi email
-    // Password -> Text polje u koje korisnik unosi svoju lozinku
-    // Register -> Kada je pritisnuto, user se registruje na firebase server. Kada korisnik unese
-    //             validan mejl i lozinku, prebacuje se na verifyEmail stranicu
+    // miricV: Cilj ovog Scaffold-a jeste da vrati izgled registarske stranice, kao i da definise njenu funkcionalnost.
+    // AppBar           -> Definise gornju traku ekrana sa lokalizovanim naslovom za registraciju.
+    // Body             -> Sredisnji deo stranice koji sadrzi formu za registraciju novog korisnika.
+    // SingleChildScrollView -> Omogucava skrolovanje ekrana i sprecava greske sa preklapanjem kada se tastatura podigne.
+    // Card             -> Estetski izdvaja formu sa senkom i oblim ivicama na sredini ekrana.
+    // Column           -> Vertikalno nize elemente forme i automatski ih siri celom dostupnom sirinom.
+    // Text (Register)  -> Glavni naslov unutar kartice prilagodjen trenutno izabranom jeziku.
+    // Email TextField  -> Polje sa ikonicom koverte u koje korisnik unosi svoj buduci email nalog.
+    // Password TextField -> Polje za lozinku sa ikonicom katanca i mehanizmom za sakrivanje/prikazivanje teksta na klik oka.
+    // ElevatedButton    -> Glavno dugme koje pokrece asinhroni Firebase proces kreiranja korisnika i slanja verifikacije.
+    // TextButton       -> Pomocno dugme na dnu koje vraca vec registrovane korisnike nazad na ekran za prijavu.
     return Scaffold(
-      appBar: AppBar(title: const Text('Register')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.register)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Center(
@@ -59,16 +64,19 @@ class _RegisterViewState extends State<RegisterView> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 8),
-                  const Text(
-                    'Register',
+                  Text(
+                    AppLocalizations.of(context)!.register,
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Create an account to get started',
+                  Text(
+                    AppLocalizations.of(context)!.createAccountToGetStarted,
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 14, color: Colors.black54),
+                    style: const TextStyle(fontSize: 14, color: Colors.black54),
                   ),
                   const SizedBox(height: 24),
                   TextField(
@@ -76,11 +84,11 @@ class _RegisterViewState extends State<RegisterView> {
                     enableSuggestions: false,
                     autocorrect: false,
                     keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(
-                      labelText: 'Email',
-                      prefixIcon: Icon(Icons.email),
-                      hintText: 'Enter your email here',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: AppLocalizations.of(context)!.email,
+                      prefixIcon: const Icon(Icons.email),
+                      hintText: AppLocalizations.of(context)!.enterEmailHint,
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -90,9 +98,9 @@ class _RegisterViewState extends State<RegisterView> {
                     enableSuggestions: false,
                     autocorrect: false,
                     decoration: InputDecoration(
-                      labelText: 'Password',
+                      labelText: AppLocalizations.of(context)!.password,
                       prefixIcon: const Icon(Icons.lock),
-                      hintText: 'Enter your password here',
+                      hintText: AppLocalizations.of(context)!.enterPasswordHint,
                       border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
                         icon: Icon(
@@ -120,24 +128,34 @@ class _RegisterViewState extends State<RegisterView> {
                             password: password,
                           );
                           AuthService.firebase().sendEmailVerification();
-                          Navigator.of(context).pushNamed(verifyEmailRoute);
+                          if (context.mounted) {
+                            Navigator.of(context).pushNamed(verifyEmailRoute);
+                          }
                         } on WeakPasswordAuthException {
-                          await showErrorDialog(context, 'Weak Password');
+                          await showErrorDialog(
+                            context,
+                            AppLocalizations.of(context)!.errorWeakPassword,
+                          );
                         } on EmailAlreadyInUseAuthException {
                           await showErrorDialog(
                             context,
-                            'Email already in use',
+                            AppLocalizations.of(
+                              context,
+                            )!.errorEmailAlreadyInUse,
                           );
                         } on InvalidEmailAuthException {
                           await showErrorDialog(
                             context,
-                            'This is an invalid email',
+                            AppLocalizations.of(context)!.errorInvalidEmail,
                           );
                         } on GenericAuthException {
-                          await showErrorDialog(context, 'Failed to Register');
+                          await showErrorDialog(
+                            context,
+                            AppLocalizations.of(context)!.errorFailedToRegister,
+                          );
                         }
                       },
-                      child: const Text('Register'),
+                      child: Text(AppLocalizations.of(context)!.register),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -147,7 +165,9 @@ class _RegisterViewState extends State<RegisterView> {
                         context,
                       ).pushNamedAndRemoveUntil(loginRoute, (route) => false);
                     },
-                    child: const Text('Already registered? Login here'),
+                    child: Text(
+                      AppLocalizations.of(context)!.alreadyRegistered,
+                    ),
                   ),
                 ],
               ),

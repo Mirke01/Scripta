@@ -1,9 +1,12 @@
 // ignore_for_file: use_build_context_synchronously
 import 'package:flutter/material.dart';
+import 'package:scripta/common_functions/showLanguageDialog.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/common_functions/showErrorDialog.dart';
+import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/sevices/auth/auth_exceptions.dart';
 import 'package:scripta/sevices/auth/auth_service.dart';
+import 'package:scripta/sevices/language_storage_service.dart'; // Uvezen servis za proveru lokalne memorije
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -23,6 +26,21 @@ class _LoginViewState extends State<LoginView> {
     _email = TextEditingController();
     _password = TextEditingController();
     super.initState();
+
+    // miricV: Nakon što se LoginView bezbedno iscrta, proveravamo lokalni storage.
+    // Ako korisnik vec ima sacuvan jezik od ranije, necemo ga ponovo pitati.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkLanguagePreference();
+    });
+  }
+
+  // miricV: Pomocna asinhrona metoda koja proverava postojanje kesiranog jezika
+  Future<void> _checkLanguagePreference() async {
+    final savedLocale = await LanguageStorageService.getCachedLocale();
+    if (savedLocale == null && mounted) {
+      // Ako u uredjaju ne postoji upisan jezik (prvo pokretanje ikada), otvaramo dijalog za izbor
+      showLanguageDialog(context);
+    }
   }
 
   @override
@@ -32,16 +50,21 @@ class _LoginViewState extends State<LoginView> {
     super.dispose();
   }
 
+  // miricV: Cilj ovog Scaffold-a jeste da vrati izgled login stranice, kao i da definise njenu funkcionalnost.
+  // AppBar           -> Definise gornju traku ekrana sa lokalizovanim naslovom za prijavu.
+  // Body             -> Sredisnji deo stranice koji sadrži formu za prijavu.
+  // SingleChildScrollView -> Omogucava skrolovanje ekrana ukoliko se tastatura podigne, sprecavajući overflow greske.
+  // Card             -> Vizuelno izoluje formu pomocu senke i zaobljenih ivica radi lepseg korisnickog iskustva.
+  // Column           -> Vertikalno poravnava elemente unutar kartice i siri ih celom sirinom ekrana.
+  // Text (Login)     -> Glavni naslov unutar kartice koji jasno stavlja do znanja korisniku gde se nalazi.
+  // Email TextField  -> Tekstualno polje sa ikonicom koverte u koje korisnik unosi svoj email.
+  // Password TextField -> Polje sa ikonicom katanca za lozinku, koje podrzava sakrivanje i prikazivanje teksta na klik ikonice oka.
+  // ElevatedButton    -> Glavno dugme koje pokrece asinhroni Firebase proces prijave i proverava verifikaciju email-a.
+  // TextButton       -> Pomocno dugme na dnu koje preusmerava neregistrovane korisnike na stranicu za registraciju.
   @override
   Widget build(BuildContext context) {
-    // miricV: Cilj ovog Scaffold-a jeste da vrati izgled registarske stranice, kao i da definise njenu funkcionalnost
-    // AppBar   -> Definise naslov i eventualno gornje delove stranice
-    // Body     -> Sredisnji deo stranice. U njemu ce biti registar i lgoin dugme:
-    // Email    -> Text polje u koje korisnik unosi email
-    // Password -> Text polje u koje korisnik unosi svoju lozinku
-    // Login    -> Kada je pritisnuto, user se sign in-uje sa Firebase serverom. Dodatno, ako su mu lozinka i email tacni, prebacuje se na mainMenu igrice
     return Scaffold(
-      appBar: AppBar(title: const Text('Login')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.login)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Center(
@@ -57,16 +80,19 @@ class _LoginViewState extends State<LoginView> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 8),
-                  const Text(
-                    'Login',
+                  Text(
+                    AppLocalizations.of(context)!.login,
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Sign in to continue',
+                  Text(
+                    AppLocalizations.of(context)!.signInToContinue,
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 14, color: Colors.black54),
+                    style: const TextStyle(fontSize: 14, color: Colors.black54),
                   ),
                   const SizedBox(height: 24),
                   TextField(
@@ -74,11 +100,11 @@ class _LoginViewState extends State<LoginView> {
                     enableSuggestions: false,
                     autocorrect: false,
                     keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(
-                      labelText: 'Email',
-                      prefixIcon: Icon(Icons.email),
-                      hintText: 'Enter your email here',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: AppLocalizations.of(context)!.email,
+                      prefixIcon: const Icon(Icons.email),
+                      hintText: AppLocalizations.of(context)!.enterEmailHint,
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -88,9 +114,9 @@ class _LoginViewState extends State<LoginView> {
                     enableSuggestions: false,
                     autocorrect: false,
                     decoration: InputDecoration(
-                      labelText: 'Password',
+                      labelText: AppLocalizations.of(context)!.password,
                       prefixIcon: const Icon(Icons.lock),
-                      hintText: 'Enter your password here',
+                      hintText: AppLocalizations.of(context)!.enterPasswordHint,
                       border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
                         icon: Icon(
@@ -134,17 +160,23 @@ class _LoginViewState extends State<LoginView> {
                             }
                           }
                         } on UserNotFoundAuthException {
-                          await showErrorDialog(context, 'User not found');
+                          await showErrorDialog(
+                            context,
+                            AppLocalizations.of(context)!.errorUserNotFound,
+                          );
                         } on WrongPasswordAuthException {
-                          await showErrorDialog(context, 'Wrong credentials!');
+                          await showErrorDialog(
+                            context,
+                            AppLocalizations.of(context)!.errorWrongCredentials,
+                          );
                         } on GenericAuthException {
                           await showErrorDialog(
                             context,
-                            'Authentification error',
+                            AppLocalizations.of(context)!.errorAuthError,
                           );
                         }
                       },
-                      child: const Text('Login'),
+                      child: Text(AppLocalizations.of(context)!.login),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -155,7 +187,7 @@ class _LoginViewState extends State<LoginView> {
                         (route) => false,
                       );
                     },
-                    child: const Text('Not registered yet? Register here'),
+                    child: Text(AppLocalizations.of(context)!.notRegisteredYet),
                   ),
                 ],
               ),

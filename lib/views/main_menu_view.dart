@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
 import 'package:scripta/constants/routes.dart';
+import 'package:scripta/l10n/app_localizations.dart'; // Uvezen lokalizacioni paket
 import 'package:scripta/sevices/auth/auth_service.dart';
 
 enum MenuActions { logout }
@@ -12,20 +11,20 @@ Future<bool> showLogOutDialog(BuildContext context) {
     context: context,
     builder: (context) {
       return AlertDialog(
-        title: const Text('Sign out'),
-        content: const Text('Are you sure you want to log out?'),
+        title: Text(AppLocalizations.of(context)!.signOutTitle),
+        content: Text(AppLocalizations.of(context)!.logoutConfirmation),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.of(context).pop(false);
             },
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context)!.cancel),
           ),
           TextButton(
             onPressed: () {
               Navigator.of(context).pop(true);
             },
-            child: const Text('Log out'),
+            child: Text(AppLocalizations.of(context)!.logout),
           ),
         ],
       );
@@ -48,23 +47,30 @@ class _MainMenuViewState extends State<MainMenuView> {
   @override
   Widget build(BuildContext context) {
     // miricV: Cilj ovog Scaffold-a jeste da vrati izgled Glavnog menija i da korisniku omoguci pocetak/load igre, izbor kampanje ili chaptera, kao i da mu omoguci
-    //         da menja podesavanje igrice
-    // AppBar          -> Definise naslov i log out logiku. Pritiskom na tri tacke u gornjem desnom uglu, korisniku se otvara log out dijalog
-    // Body            -> Sredisnji deo stranice. U backgroud-u je definisan container koji ce sadrzati logo igrice i bice prikazivan u pozadini. Dodatno preko containera
-    //                    body sadrzi glavnu UI logiku koja se sastoji od vise dugmadi
-    // New Game        -> Dugme za zapocinjanje nove igre. Pritiskom na njega, korisniku se otvara do 5 slotova, svaki startuje novu igru
-    // Load Game       -> Dugme za ocitavanje stanja igre. Pritislo, na njega, korisniku se otvara do 10 slotova, svaki moze imati korisnikovo sacuvano stanje igre
-    // Select Campaign -> Dugme za odabir kampanja(Trenutno zakljucano, jer imamo samo jednu kampanju)
-    // Chapter Select  -> miricV: NOTE: Jos uvek nije odluceno koja mu je funkcionalnost, da li korisnik moze da replay-uje chaptere ili samo da gleda statistiku?
-    // Settings        -> Dugme koje otvara podesavanja. Za sada ce korisniku biti omoguceno samo da menja jezik
+    //         menjanje podesavanje igrice.
+    // AppBar           -> Providna gornja traka sa stilizovanim naslovom i padajucim menijem za odjavu sa sistema.
+    // PopupMenuButton  -> Dugme sa tri tacke koje na selekciju otvara dijalog za odjavu.
+    // Body             -> Pozadina i sredisnji sadrzaj organizovani radi slojevitog prikaza.
+    // Stack            -> Omogucava postavljanje elemenata menija direktno preko pozadinske slike logotipa.
+    // Positioned.fill  -> Siri pozadinsku sliku (ili placeholder tekst u slucaju greske) preko celog ekrana.
+    // Center           -> Pozicionira karticu sa opcijama menija tacno na sredinu ekrana.
+    // ConstrainedBox   -> Ogranicava sirinu glavnog menija na maksimalno 480 piksela radi konzistentnosti na tabletima.
+    // Card             -> Poluprovidna crna kartica koja daje vizuelni kontrast i odvaja opcije od pozadinske slike.
+    // Column           -> Vertikalno poravnava naslov igre i sva akciona dugmad jedno ispod drugog unutar kartice.
+    // Text (Scripta)   -> Glavni stilizovani naslov igre sa narandzastim akcentom i efektom senke u pozadini.
+    // New Game Button  -> Pokrece modalni prozor sa dna ekrana za odabir slobodnog slota i pocetak nove partije.
+    // Load Game Button -> Otvara listu postojecih slotova sa dna ekrana za ucitavanje prethodno sacuvanog progresa.
+    // Select Campaign  -> Dugme za izbor kampanje koje je trenutno onemoguceno (disabled) i vizuelno zakljucano.
+    // Chapter Select   -> Dugme za izbor pojedinacnih poglavlja koje takodje ceka buducu implementaciju logike.
+    // Settings Button  -> Otvara brza podesavanja sa dna ekrana gde je za sada predvidjena izmena jezika aplikacije.
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(
-          'Main menu',
-          style: TextStyle(
+          AppLocalizations.of(context)!.mainMenuTitle,
+          style: const TextStyle(
             color: Colors.orangeAccent,
             fontWeight: FontWeight.w700,
             shadows: [
@@ -85,17 +91,19 @@ class _MainMenuViewState extends State<MainMenuView> {
                   final shouldLogOut = await showLogOutDialog(context);
                   if (shouldLogOut) {
                     await AuthService.firebase().logOut();
-                    Navigator.of(
-                      context,
-                    ).pushNamedAndRemoveUntil(loginRoute, (_) => false);
+                    if (context.mounted) {
+                      Navigator.of(
+                        context,
+                      ).pushNamedAndRemoveUntil(loginRoute, (_) => false);
+                    }
                   }
               }
             },
             itemBuilder: (context) {
-              return const [
+              return [
                 PopupMenuItem<MenuActions>(
                   value: MenuActions.logout,
-                  child: Text('Log out'),
+                  child: Text(AppLocalizations.of(context)!.logout),
                 ),
               ];
             },
@@ -104,8 +112,6 @@ class _MainMenuViewState extends State<MainMenuView> {
       ),
       body: Stack(
         children: [
-          // Background logo (full-page). Uses asset `assets/images/scripta_logo.png`.
-          // If the asset is missing, the errorBuilder falls back to the placeholder.
           Positioned.fill(
             child: Image.asset(
               'assets/images/scripta_logo.png',
@@ -113,7 +119,7 @@ class _MainMenuViewState extends State<MainMenuView> {
               errorBuilder: (context, error, stackTrace) {
                 return Container(
                   color: Colors.grey.shade200,
-                  child: Center(
+                  child: const Center(
                     child: Opacity(
                       opacity: 0.08,
                       child: FittedBox(
@@ -133,8 +139,6 @@ class _MainMenuViewState extends State<MainMenuView> {
               },
             ),
           ),
-
-          // Foreground menu
           Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
@@ -147,7 +151,6 @@ class _MainMenuViewState extends State<MainMenuView> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // TODO: Replace Text with Image.asset when logo is available.
                       Text(
                         'Scripta',
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -163,7 +166,6 @@ class _MainMenuViewState extends State<MainMenuView> {
                         ),
                       ),
                       const SizedBox(height: 16),
-
                       ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.orangeAccent,
@@ -175,10 +177,9 @@ class _MainMenuViewState extends State<MainMenuView> {
                         ),
                         onPressed: () => _showNewGameSlots(context),
                         icon: const Icon(Icons.add),
-                        label: const Text('New Game'),
+                        label: Text(AppLocalizations.of(context)!.newGame),
                       ),
                       const SizedBox(height: 8),
-
                       ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.orangeAccent,
@@ -190,19 +191,14 @@ class _MainMenuViewState extends State<MainMenuView> {
                         ),
                         onPressed: () => _showLoadGameSlots(context),
                         icon: const Icon(Icons.folder_open),
-                        label: const Text('Load Game'),
+                        label: Text(AppLocalizations.of(context)!.loadGame),
                       ),
                       const SizedBox(height: 8),
-
-                      // Select Campaign: Zakljucano dok ne budemo imali dve kampanje
                       ElevatedButton.icon(
                         style: ButtonStyle(
                           backgroundColor:
-                              MaterialStateProperty.resolveWith<Color?>((
-                                states,
-                              ) {
-                                // Keep orange look even when disabled
-                                if (states.contains(MaterialState.disabled)) {
+                              WidgetStateProperty.resolveWith<Color?>((states) {
+                                if (states.contains(WidgetState.disabled)) {
                                   return Colors.orange.shade700.withOpacity(
                                     0.6,
                                   );
@@ -210,32 +206,28 @@ class _MainMenuViewState extends State<MainMenuView> {
                                 return Colors.orangeAccent;
                               }),
                           foregroundColor:
-                              MaterialStateProperty.resolveWith<Color?>((
-                                states,
-                              ) {
+                              WidgetStateProperty.resolveWith<Color?>((states) {
                                 return Colors.black87;
                               }),
-                          padding: MaterialStateProperty.all(
+                          padding: WidgetStateProperty.all(
                             const EdgeInsets.symmetric(
                               vertical: 14,
                               horizontal: 20,
                             ),
                           ),
                         ),
-                        onPressed: null, // locked
+                        onPressed: null,
                         icon: const Icon(Icons.flag),
-                        label: const Text('Select Campaign (Locked)'),
+                        label: Text(
+                          AppLocalizations.of(context)!.selectCampaignLocked,
+                        ),
                       ),
                       const SizedBox(height: 8),
-
-                      // Chapter select: locked until Chapter 2 release
                       ElevatedButton.icon(
                         style: ButtonStyle(
                           backgroundColor:
-                              MaterialStateProperty.resolveWith<Color?>((
-                                states,
-                              ) {
-                                if (states.contains(MaterialState.disabled)) {
+                              WidgetStateProperty.resolveWith<Color?>((states) {
+                                if (states.contains(WidgetState.disabled)) {
                                   return Colors.orange.shade700.withOpacity(
                                     0.6,
                                   );
@@ -243,25 +235,23 @@ class _MainMenuViewState extends State<MainMenuView> {
                                 return Colors.orangeAccent;
                               }),
                           foregroundColor:
-                              MaterialStateProperty.resolveWith<Color?>((
-                                states,
-                              ) {
+                              WidgetStateProperty.resolveWith<Color?>((states) {
                                 return Colors.black87;
                               }),
-                          padding: MaterialStateProperty.all(
+                          padding: WidgetStateProperty.all(
                             const EdgeInsets.symmetric(
                               vertical: 14,
                               horizontal: 20,
                             ),
                           ),
                         ),
-                        onPressed: null, // locked
+                        onPressed: null,
                         icon: const Icon(Icons.book),
-                        label: const Text('Chapter Select (Locked)'),
+                        label: Text(
+                          AppLocalizations.of(context)!.chapterSelectLocked,
+                        ),
                       ),
                       const SizedBox(height: 8),
-
-                      // Settings: language option
                       ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.orangeAccent,
@@ -269,7 +259,7 @@ class _MainMenuViewState extends State<MainMenuView> {
                         ),
                         onPressed: () => _showSettings(context),
                         icon: const Icon(Icons.settings),
-                        label: const Text('Settings'),
+                        label: Text(AppLocalizations.of(context)!.settings),
                       ),
                       const SizedBox(height: 8),
                     ],
@@ -291,28 +281,30 @@ class _MainMenuViewState extends State<MainMenuView> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Padding(
-                padding: EdgeInsets.all(12),
+              Padding(
+                padding: const EdgeInsets.all(12),
                 child: Text(
-                  'Create New Game - Choose a slot (up to 5)',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  AppLocalizations.of(context)!.createNewGameTitle,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
-              // TODO: Implementirati logiku za slotove, UI trenutno pokazuje samo placeholdere
               ListView.builder(
                 shrinkWrap: true,
                 itemCount: 5,
                 itemBuilder: (context, index) {
                   return ListTile(
                     leading: const Icon(Icons.save_outlined),
-                    title: Text('New Slot ${index + 1}'),
-                    subtitle: const Text('TODO: show slot preview / metadata'),
+                    title: Text(
+                      '${AppLocalizations.of(context)!.newSlot} ${index + 1}',
+                    ),
+                    subtitle: Text(
+                      AppLocalizations.of(context)!.todoSlotPreview,
+                    ),
                     trailing: ElevatedButton(
                       onPressed: () {
-                        // TODO: Start new game in selected slot
                         Navigator.of(context).pop();
                       },
-                      child: const Text('Start'),
+                      child: Text(AppLocalizations.of(context)!.start),
                     ),
                   );
                 },
@@ -332,30 +324,30 @@ class _MainMenuViewState extends State<MainMenuView> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Padding(
-                padding: EdgeInsets.all(12),
+              Padding(
+                padding: const EdgeInsets.all(12),
                 child: Text(
-                  'Load Game - Select a save slot (up to 10)',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  AppLocalizations.of(context)!.loadGameTitle,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
-              // TODO: Populate with real save slots from persistent storage
               ListView.builder(
                 shrinkWrap: true,
                 itemCount: 10,
                 itemBuilder: (context, index) {
                   return ListTile(
                     leading: const Icon(Icons.save),
-                    title: Text('Save Slot ${index + 1}'),
-                    subtitle: const Text(
-                      'TODO: show save timestamp / progress',
+                    title: Text(
+                      '${AppLocalizations.of(context)!.saveSlot} ${index + 1}',
+                    ),
+                    subtitle: Text(
+                      AppLocalizations.of(context)!.todoSaveTimestamp,
                     ),
                     trailing: ElevatedButton(
                       onPressed: () {
-                        // TODO: Load game from this slot
                         Navigator.of(context).pop();
                       },
-                      child: const Text('Load'),
+                      child: Text(AppLocalizations.of(context)!.load),
                     ),
                   );
                 },
@@ -375,22 +367,21 @@ class _MainMenuViewState extends State<MainMenuView> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Padding(
-                padding: EdgeInsets.all(12),
+              Padding(
+                padding: const EdgeInsets.all(12),
                 child: Text(
-                  'Settings',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  AppLocalizations.of(context)!.settings,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
-              // TODO: Implement language switcher that persists the selected locale
               ListTile(
                 leading: const Icon(Icons.language),
-                title: const Text('Language'),
-                subtitle: const Text(
-                  'TODO: add language selection (e.g., English / Serbian)',
+                title: Text(AppLocalizations.of(context)!.language),
+                subtitle: Text(
+                  AppLocalizations.of(context)!.todoLanguageSelection,
                 ),
                 onTap: () {
-                  // TODO: open language selection
+                  // TODO: implementirati otvaranje dijaloga za izbor jezika
                 },
               ),
             ],

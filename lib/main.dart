@@ -1,32 +1,96 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:scripta/sevices/auth/auth_service.dart';
+import 'package:scripta/sevices/language_storage_service.dart'; // Uvezen lokalni keš servis
 import 'package:scripta/views/login_view.dart';
 import 'package:scripta/views/register_view.dart';
 import 'package:scripta/views/verify_email_view.dart';
 import 'package:scripta/views/main_menu_view.dart';
 import 'package:scripta/constants/routes.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'l10n/app_localizations.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized(); // miricV: Potrebno za hendlovanje asihronih poziva(npr. Firebase.InitializeApp())
-  runApp(
-    MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(primarySwatch: Colors.blue),
-      // home: const RegisterView(),
-      home: const HomePage(),
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const MainApp()); // Pokrećemo MainApp koji drži stanje jezika
+}
+
+// MainApp klasa koja:
+//  1. Poseduje metodu koja omogucava potomcima u stablu da pristupe stanju i promene jezik
+//  2. Vrsi razne "konfiguracije" cele aplikacije(npr. potporu za jezike)
+//  3. Pokrece build metodu klase Scripta
+class MainApp extends StatefulWidget {
+  const MainApp({super.key});
+
+  static void setLocale(BuildContext context, Locale newLocale) {
+    _MainAppState? state = context.findAncestorStateOfType<_MainAppState>();
+    state?.changeLocale(newLocale);
+  }
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+  Locale? _locale; // Kada je null, Flutter koristi sistemski jezik uređaja
+  bool _isLoadingLanguage = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedLanguage();
+  }
+
+  Future<void> _loadSavedLanguage() async {
+    final savedLocale = await LanguageStorageService.getCachedLocale();
+    setState(() {
+      _locale = savedLocale;
+      _isLoadingLanguage = false;
+    });
+  }
+
+  void changeLocale(Locale locale) {
+    setState(() {
+      _locale = locale;
+    });
+    LanguageStorageService.cacheLocale(locale.languageCode);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_isLoadingLanguage) {
+      return const MaterialApp(
+        home: Scaffold(body: Center(child: CircularProgressIndicator())),
+      );
+    }
+
+    return MaterialApp(
+      locale: _locale,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations
+          .supportedLocales, // Koristi automatski generisane lokale iz ARB fajlova
       routes: {
         loginRoute: (context) => const LoginView(),
         registerRoute: (context) => const RegisterView(),
         mainMenuRoute: (context) => const MainMenuView(),
         verifyEmailRoute: (context) => const VerifyEmailView(),
       },
-    ),
-  );
+      home: const Scripta(),
+    );
+  }
 }
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+// Scripta klasa:
+//  1. Inicijalizuje aplikaciju na Firebase server
+//  2. Odlucuje da li korisniku da prikaze LoginView, MainMenuVied ili VerifyEmailView
+//    2.1 Dok neki od 3 View-a nije ucitan, prikazuje ocitavajuci bar(simbolizuje loading...)
+class Scripta extends StatelessWidget {
+  const Scripta({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -38,8 +102,7 @@ class HomePage extends StatelessWidget {
         }
 
         return StreamBuilder<User?>(
-          stream: FirebaseAuth.instance
-              .authStateChanges(), // NOTE(optional): Unaprediti nas firebase layer da ima i ovu funkciju i tako eleminisati svaku direktnu komuniakciju izmedju UI koda i Firebas-a
+          stream: FirebaseAuth.instance.authStateChanges(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());
