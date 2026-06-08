@@ -149,8 +149,15 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get introSceneBody =>
-      'Postoje mesta koja dugo ne priznaju da se nešto promenilo.\nJutro dođe. Dim se podigne. Zvono pozove.\nI svet, na trenutak, izgleda kao da mu treba verovati.\nOnda se pojave sitnice.\nKašalj koji traje duže nego što bi smeo.\nVrata koja se zatvore malo ranije.\nMajka koja ne pusti dete napolje, ali ne kaže zašto.\nČovek koji se prekrsti dvaput umesto jednom.\nNiko ne govori istinu.\nNe zato što je ne zna.\nVeć zato što bi, izgovorena naglas, postala stvarna.\nPa čekaju.\nČekaju da prođe.\nČekaju da neko drugi prvi prizna.\nAli neka jutra ne popravljaju ništa.\nSamo donesu više tišine.\n\nNegde ispod crkve, jedan čovek otvara oči.\nNe zna gde je.\nNe zna svoje ime.\nNe zna ko ga je tu ostavio — ni zašto je on jedini ostao živ.\nSamo oseća hladnoću pod obrazom.\nMiris nečega što je predugo bilo zatvoreno.\nI krv ispod noktiju koja možda nije njegova.\nNeko je zaključao vrata.\nNeko je imao razlog.';
+      'Postoje mesta koja dugo ne priznaju da se nešto promenilo.\nJutro dođe. Dim se podigne. Zvono pozove.\nI svet, na trenutak, izgleda kao da mu treba verovati.\nOnda se pojave sitnice.\nKašalj koji traje duže nego što bi smeo.\nVrata koja se zatvore malo ranije.\nMajka koja ne pusti dete napolje, ali ne kaže zašto.\nČovek koji se prekrsti dvaput umesto jednom.\nNiko ne govori istinu.\nNe zato što je ne zna.\nVeć zato što bi, izgovorena naglas, postala stvarna.\nPa čekaju.\nČekaju da prođe.\nČekaju da neko drugi prvi prizna.\nAli neka jutra ne popravljaju ništa.\nSamo donesu više tišine.\n\nNegde ispod crkve, jedan čovek otvara oči.\nNe zna gde je.\nNe zna svoje ime.\nNe zna ko ga je tu ostavio - ni zašto je on jedini ostao živ.\nSamo oseća hladnoću pod obrazom.\nMiris nečega što je predugo bilo zatvoreno.\nI krv ispod noktiju koja možda nije njegova.\nNeko je zaključao vrata.\nNeko je imao razlog.';
 
   @override
   String get introSceneContinue => 'Nastavi';
+
+  @override
+  String get sceneOneTitle => 'Scena 1 - Buđenje u donjoj sobi';
+
+  @override
+  String get sceneOneBody =>
+      'Budiš se na kamenu.\nPrvo pomisliš da si licem u vodi. Ali nije voda. Kamen je samo hladan i mokar - od vlage, daha, nečega što ne želiš da saznaš.\nPokušavaš da se pomeriš. Telo te jedva sluša.\nNe znaš ko si.\nNe znaš gde si.\nNe znaš kako si dospeo ovde.';
 }

@@ -381,6 +381,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get introSceneContinue;
+
+  /// No description provided for @sceneOneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene 1 - Awakening in the lower room'**
+  String get sceneOneTitle;
+
+  /// No description provided for @sceneOneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You wake on stone.\nAt first you think your face is in water. But it is not water. The stone is only cold and wet - from damp, breath, something you do not want to understand.\nYou try to move. Your body barely obeys.\nYou do not know who you are.\nYou do not know where you are.\nYou do not know how you got here.'**
+  String get sceneOneBody;
 }
 
 class _AppLocalizationsDelegate

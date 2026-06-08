@@ -154,4 +154,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get introSceneContinue => 'Continuar';
+
+  @override
+  String get sceneOneTitle => 'Escena 1 - Despertar en la sala inferior';
+
+  @override
+  String get sceneOneBody =>
+      'Despiertas sobre la piedra.\nAl principio piensas que tienes el rostro en el agua. Pero no es agua. La piedra solo está fría y húmeda - por la humedad, el aliento, algo que no quieres descubrir.\nIntentas moverte. El cuerpo apenas te obedece.\nNo sabes quién eres.\nNo sabes dónde estás.\nNo sabes cómo llegaste aquí.';
 }

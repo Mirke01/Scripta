@@ -152,4 +152,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get introSceneContinue => 'Continue';
+
+  @override
+  String get sceneOneTitle => 'Scene 1 - Awakening in the lower room';
+
+  @override
+  String get sceneOneBody =>
+      'You wake on stone.\nAt first you think your face is in water. But it is not water. The stone is only cold and wet - from damp, breath, something you do not want to understand.\nYou try to move. Your body barely obeys.\nYou do not know who you are.\nYou do not know where you are.\nYou do not know how you got here.';
 }
