@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart'; // Uvezen lokalizacioni paket
 import 'package:scripta/sevices/auth/auth_service.dart';
-import 'package:scripta/common_functions/showLanguageDialog.dart';
-// import 'package:scripta/common_functions/show_language_dialog.dart';
+import 'package:scripta/common_functions/show_language_dialog.dart';
 
 enum MenuActions { logout }
 
