@@ -1,0 +1,199 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+const _narrativeScrollPixelsPerSecond = 18.0;
+const _narrativeScrollStartDelay = Duration(seconds: 4);
+const _debugNarrativeScrollFiller = '''
+
+DEBUG SCROLL TEST
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+END DEBUG SCROLL TEST
+''';
+
+class NarrativeSceneView extends StatefulWidget {
+  const NarrativeSceneView({
+    super.key,
+    required this.title,
+    required this.body,
+    this.continueText,
+    this.onContinue,
+    this.enableDebugScrollFiller = false,
+  });
+
+  final String title;
+  final String body;
+  final String? continueText;
+  final VoidCallback? onContinue;
+  final bool enableDebugScrollFiller;
+
+  @override
+  State<NarrativeSceneView> createState() => _NarrativeSceneViewState();
+}
+
+class _NarrativeSceneViewState extends State<NarrativeSceneView> {
+  final _scrollController = ScrollController();
+  Timer? _autoScrollStartTimer;
+  bool _autoScrollStarted = false;
+
+  @override
+  void dispose() {
+    _autoScrollStartTimer?.cancel();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _startAutoScrollIfNeeded() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _autoScrollStarted || !_scrollController.hasClients) {
+        return;
+      }
+
+      final maxScrollExtent = _scrollController.position.maxScrollExtent;
+      if (maxScrollExtent <= 0) {
+        return;
+      }
+
+      _autoScrollStarted = true;
+      _autoScrollStartTimer = Timer(_narrativeScrollStartDelay, () {
+        if (!mounted || !_scrollController.hasClients) {
+          return;
+        }
+
+        final currentMaxScrollExtent =
+            _scrollController.position.maxScrollExtent;
+        final remainingScrollDistance =
+            currentMaxScrollExtent - _scrollController.position.pixels;
+        if (remainingScrollDistance <= 0) {
+          return;
+        }
+
+        final seconds =
+            (remainingScrollDistance / _narrativeScrollPixelsPerSecond).ceil();
+        _scrollController.animateTo(
+          currentMaxScrollExtent,
+          duration: Duration(seconds: seconds),
+          curve: Curves.linear,
+        );
+      });
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final body = kDebugMode && widget.enableDebugScrollFiller
+        ? '${widget.body}$_debugNarrativeScrollFiller'
+        : widget.body;
+
+    _startAutoScrollIfNeeded();
+
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        foregroundColor: Colors.orangeAccent,
+        title: Text(widget.title),
+      ),
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: const BoxDecoration(color: Color(0xFF0D0A08)),
+              child: Opacity(
+                opacity: 0.18,
+                child: Image.asset(
+                  'assets/images/scripta_logo.png',
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) =>
+                      const SizedBox.shrink(),
+                ),
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: SingleChildScrollView(
+                  controller: _scrollController,
+                  padding: const EdgeInsets.fromLTRB(24, 32, 24, 32),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.title,
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              color: Colors.orangeAccent,
+                              fontWeight: FontWeight.w700,
+                              shadows: const [
+                                Shadow(
+                                  blurRadius: 8,
+                                  color: Colors.black87,
+                                  offset: Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                      ),
+                      const SizedBox(height: 24),
+                      Text(
+                        body,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              color: Colors.white,
+                              height: 1.55,
+                              shadows: const [
+                                Shadow(
+                                  blurRadius: 6,
+                                  color: Colors.black87,
+                                  offset: Offset(0, 1),
+                                ),
+                              ],
+                            ),
+                      ),
+                      if (widget.continueText != null &&
+                          widget.onContinue != null) ...[
+                        const SizedBox(height: 32),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.orangeAccent,
+                              foregroundColor: Colors.black,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 24,
+                                vertical: 14,
+                              ),
+                            ),
+                            onPressed: widget.onContinue,
+                            child: Text(widget.continueText!),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

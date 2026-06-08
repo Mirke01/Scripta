@@ -1,187 +1,23 @@
-import 'dart:async';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
+import 'package:scripta/widgets/narrative_scene_view.dart';
 
-const _introScrollPixelsPerSecond = 18.0;
-const _introScrollStartDelay = Duration(seconds: 4);
-const _debugIntroScrollFiller = '''
-
-DEBUG SCROLL TEST
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
-END DEBUG SCROLL TEST
-''';
-
-class IntroSceneView extends StatefulWidget {
+class IntroSceneView extends StatelessWidget {
   const IntroSceneView({super.key});
-
-  @override
-  State<IntroSceneView> createState() => _IntroSceneViewState();
-}
-
-class _IntroSceneViewState extends State<IntroSceneView> {
-  final _scrollController = ScrollController();
-  Timer? _autoScrollStartTimer;
-  bool _autoScrollStarted = false;
-
-  @override
-  void dispose() {
-    _autoScrollStartTimer?.cancel();
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  void _startAutoScrollIfNeeded() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _autoScrollStarted || !_scrollController.hasClients) {
-        return;
-      }
-
-      final maxScrollExtent = _scrollController.position.maxScrollExtent;
-      if (maxScrollExtent <= 0) {
-        return;
-      }
-
-      _autoScrollStarted = true;
-      _autoScrollStartTimer = Timer(_introScrollStartDelay, () {
-        if (!mounted || !_scrollController.hasClients) {
-          return;
-        }
-
-        final currentMaxScrollExtent =
-            _scrollController.position.maxScrollExtent;
-        final remainingScrollDistance =
-            currentMaxScrollExtent - _scrollController.position.pixels;
-        if (remainingScrollDistance <= 0) {
-          return;
-        }
-
-        final seconds = (remainingScrollDistance / _introScrollPixelsPerSecond)
-            .ceil();
-        _scrollController.animateTo(
-          currentMaxScrollExtent,
-          duration: Duration(seconds: seconds),
-          curve: Curves.linear,
-        );
-      });
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    final introBody = kDebugMode
-        ? '${localizations.introSceneBody}$_debugIntroScrollFiller'
-        : localizations.introSceneBody;
 
-    _startAutoScrollIfNeeded();
-
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        foregroundColor: Colors.orangeAccent,
-        title: Text(localizations.introSceneTitle),
-      ),
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: const BoxDecoration(color: Color(0xFF0D0A08)),
-              child: Opacity(
-                opacity: 0.18,
-                child: Image.asset(
-                  'assets/images/scripta_logo.png',
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) =>
-                      const SizedBox.shrink(),
-                ),
-              ),
-            ),
-          ),
-          SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 720),
-                child: SingleChildScrollView(
-                  controller: _scrollController,
-                  padding: const EdgeInsets.fromLTRB(24, 32, 24, 32),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        localizations.introSceneTitle,
-                        style: Theme.of(context).textTheme.headlineMedium
-                            ?.copyWith(
-                              color: Colors.orangeAccent,
-                              fontWeight: FontWeight.w700,
-                              shadows: const [
-                                Shadow(
-                                  blurRadius: 8,
-                                  color: Colors.black87,
-                                  offset: Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                      ),
-                      const SizedBox(height: 24),
-                      Text(
-                        introBody,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              color: Colors.white,
-                              height: 1.55,
-                              shadows: const [
-                                Shadow(
-                                  blurRadius: 6,
-                                  color: Colors.black87,
-                                  offset: Offset(0, 1),
-                                ),
-                              ],
-                            ),
-                      ),
-                      const SizedBox(height: 32),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.orangeAccent,
-                            foregroundColor: Colors.black,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 24,
-                              vertical: 14,
-                            ),
-                          ),
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                          },
-                          child: Text(localizations.introSceneContinue),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+    return NarrativeSceneView(
+      title: localizations.introSceneTitle,
+      body: localizations.introSceneBody,
+      continueText: localizations.introSceneContinue,
+      enableDebugScrollFiller: true,
+      onContinue: () {
+        Navigator.of(context).pushReplacementNamed(sceneOneRoute);
+      },
     );
   }
 }
