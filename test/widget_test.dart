@@ -1,30 +1,89 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:scripta/main.dart';
+import 'package:scripta/l10n/app_localizations.dart';
+import 'package:scripta/views/intro_scene_view.dart';
+import 'package:scripta/views/scene_one_view.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('intro scene uses the selected locale', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('sr'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: IntroSceneView(),
+      ),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Prolog'), findsWidgets);
+    expect(
+      find.textContaining(
+        'Postoje mesta koja dugo ne priznaju da se nešto promenilo.',
+      ),
+      findsOneWidget,
+    );
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('scene one uses the selected locale', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('sr'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(),
+      ),
+    );
+
+    expect(find.text('Scena 1 - Buđenje u donjoj sobi'), findsWidgets);
+    expect(find.textContaining('Budiš se na kamenu.'), findsOneWidget);
+  });
+
+  testWidgets('scene one choices update the scene state', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('sr'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(),
+      ),
+    );
+
+    final lookAtSelf = find.text('Pogledaj sebe');
+    await tester.ensureVisible(lookAtSelf);
+    await tester.tap(lookAtSelf);
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Pogledaj sebe'), findsNothing);
+    expect(find.textContaining('Možda nisi samo žrtva.'), findsOneWidget);
+
+    final searchRoom = find.text('Pretraži prostoriju');
+    await tester.ensureVisible(searchRoom);
+    await tester.tap(searchRoom);
+    await tester.pump();
+
+    expect(find.text('Pregledaj leš kod zida'), findsOneWidget);
+    expect(find.text('Pregledaj leš kod vrata'), findsOneWidget);
   });
 }

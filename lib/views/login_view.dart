@@ -1,8 +1,8 @@
 // ignore_for_file: use_build_context_synchronously
 import 'package:flutter/material.dart';
-import 'package:scripta/common_functions/showLanguageDialog.dart';
+import 'package:scripta/common_functions/show_error_dialog.dart';
+import 'package:scripta/common_functions/show_language_dialog.dart';
 import 'package:scripta/constants/routes.dart';
-import 'package:scripta/common_functions/showErrorDialog.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/sevices/auth/auth_exceptions.dart';
 import 'package:scripta/sevices/auth/auth_service.dart';

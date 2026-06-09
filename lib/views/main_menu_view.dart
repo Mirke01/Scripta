@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart'; // Uvezen lokalizacioni paket
 import 'package:scripta/sevices/auth/auth_service.dart';
-import 'package:scripta/common_functions/showLanguageDialog.dart';
+import 'package:scripta/common_functions/show_language_dialog.dart';
 
 enum MenuActions { logout }
 
@@ -144,7 +144,7 @@ class _MainMenuViewState extends State<MainMenuView> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
               child: Card(
-                color: Colors.black.withOpacity(0.55),
+                color: Colors.black.withValues(alpha: 0.55),
                 elevation: 4,
                 margin: const EdgeInsets.all(16),
                 child: Padding(
@@ -200,8 +200,8 @@ class _MainMenuViewState extends State<MainMenuView> {
                           backgroundColor:
                               WidgetStateProperty.resolveWith<Color?>((states) {
                                 if (states.contains(WidgetState.disabled)) {
-                                  return Colors.orange.shade700.withOpacity(
-                                    0.6,
+                                  return Colors.orange.shade700.withValues(
+                                    alpha: 0.6,
                                   );
                                 }
                                 return Colors.orangeAccent;
@@ -229,8 +229,8 @@ class _MainMenuViewState extends State<MainMenuView> {
                           backgroundColor:
                               WidgetStateProperty.resolveWith<Color?>((states) {
                                 if (states.contains(WidgetState.disabled)) {
-                                  return Colors.orange.shade700.withOpacity(
-                                    0.6,
+                                  return Colors.orange.shade700.withValues(
+                                    alpha: 0.6,
                                   );
                                 }
                                 return Colors.orangeAccent;
@@ -277,7 +277,7 @@ class _MainMenuViewState extends State<MainMenuView> {
   void _showNewGameSlots(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
-      builder: (context) {
+      builder: (sheetContext) {
         return SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -303,7 +303,8 @@ class _MainMenuViewState extends State<MainMenuView> {
                     ),
                     trailing: ElevatedButton(
                       onPressed: () {
-                        Navigator.of(context).pop();
+                        Navigator.of(sheetContext).pop();
+                        Navigator.of(context).pushNamed(introSceneRoute);
                       },
                       child: Text(AppLocalizations.of(context)!.start),
                     ),

@@ -6,6 +6,8 @@ import 'package:scripta/views/login_view.dart';
 import 'package:scripta/views/register_view.dart';
 import 'package:scripta/views/verify_email_view.dart';
 import 'package:scripta/views/main_menu_view.dart';
+import 'package:scripta/views/intro_scene_view.dart';
+import 'package:scripta/views/scene_one_view.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
@@ -79,6 +81,8 @@ class _MainAppState extends State<MainApp> {
         registerRoute: (context) => const RegisterView(),
         mainMenuRoute: (context) => const MainMenuView(),
         verifyEmailRoute: (context) => const VerifyEmailView(),
+        introSceneRoute: (context) => const IntroSceneView(),
+        sceneOneRoute: (context) => const SceneOneView(),
       },
       home: const Scripta(),
     );

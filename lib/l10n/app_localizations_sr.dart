@@ -143,4 +143,115 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get todoLanguageSelection =>
       'TODO: dodaj izbor jezika (npr. engleski / srpski)';
+
+  @override
+  String get introSceneTitle => 'Prolog';
+
+  @override
+  String get introSceneBody =>
+      'Postoje mesta koja dugo ne priznaju da se nešto promenilo.\nJutro dođe. Dim se podigne. Zvono pozove.\nI svet, na trenutak, izgleda kao da mu treba verovati.\nOnda se pojave sitnice.\nKašalj koji traje duže nego što bi smeo.\nVrata koja se zatvore malo ranije.\nMajka koja ne pusti dete napolje, ali ne kaže zašto.\nČovek koji se prekrsti dvaput umesto jednom.\nNiko ne govori istinu.\nNe zato što je ne zna.\nVeć zato što bi, izgovorena naglas, postala stvarna.\nPa čekaju.\nČekaju da prođe.\nČekaju da neko drugi prvi prizna.\nAli neka jutra ne popravljaju ništa.\nSamo donesu više tišine.\n\nNegde ispod crkve, jedan čovek otvara oči.\nNe zna gde je.\nNe zna svoje ime.\nNe zna ko ga je tu ostavio - ni zašto je on jedini ostao živ.\nSamo oseća hladnoću pod obrazom.\nMiris nečega što je predugo bilo zatvoreno.\nI krv ispod noktiju koja možda nije njegova.\nNeko je zaključao vrata.\nNeko je imao razlog.';
+
+  @override
+  String get introSceneContinue => 'Nastavi';
+
+  @override
+  String get sceneOneTitle => 'Scena 1 - Buđenje u donjoj sobi';
+
+  @override
+  String get sceneOneBody =>
+      'Budiš se na kamenu.\nPrvo pomisliš da si licem u vodi. Ali nije voda. Kamen je samo hladan i mokar - od vlage, daha, nečega što ne želiš da saznaš.\nPokušavaš da se pomeriš. Telo te jedva sluša.\nNe znaš ko si.\nNe znaš gde si.\nNe znaš kako si dospeo ovde.';
+
+  @override
+  String get sceneOneChoiceLookAtSelf => 'Pogledaj sebe';
+
+  @override
+  String get sceneOneChoiceSearchRoom => 'Pretraži prostoriju';
+
+  @override
+  String get sceneOneChoiceInspectWallCorpse => 'Pregledaj leš kod zida';
+
+  @override
+  String get sceneOneChoiceInspectDoorCorpse => 'Pregledaj leš kod vrata';
+
+  @override
+  String get sceneOneChoiceForceDoor => 'Pokušaj da razvališ vrata';
+
+  @override
+  String get sceneOneChoicePickLock => 'Pokušaj da obiješ vrata';
+
+  @override
+  String get sceneOneChoiceUnlockDoor => 'Pokušaj da otključaš vrata';
+
+  @override
+  String get sceneOneChoiceExitRoom => 'Izađi napolje';
+
+  @override
+  String get sceneOneChoiceCallForHelp => 'Pozovi pomoć';
+
+  @override
+  String get sceneOneChoiceInspectThirdCorpse => 'Pregledaj leš ispod stola';
+
+  @override
+  String get sceneOneLookAtSelfOutput =>
+      'Spuštaš pogled.\nNa sebi imaš grubu seljačku košulju. Rukavi su prekratki. Tkanina grebe na vratu - kao da nije tvoja.\nNa levom zglobu vidiš svetliji trag oko kože. Tanak, pravilan. Kao da je dugo stajalo nešto što sada nedostaje.\nIspod noktiju imaš krv.\nNe znaš da li je tvoja.\n\nMožda nisi samo žrtva.';
+
+  @override
+  String get sceneOneSearchRoomFirstOutput =>
+      'Vid ti se polako bistri.\nNe dovoljno da svet postane normalan. Samo dovoljno da prestane da se raspada. Zidovi dobijaju ivice. Pod postaje pod. Vrata postaju vrata.\nSa jasnoćom dolazi i nešto gore.\nUz hladan zid leži telo. Nepomično. Iskrivljeno pod čudnim uglom, kao da ga je neko tu samo odbacio. Drugo sedi pored vrata, glava spuštena na grudi.\nDva tela. Dvoje mrtvih.\nNe znaš ko su. Ne znaš ko si ti. I najgore od svega - ne znaš zašto si baš ti još uvek živ.';
+
+  @override
+  String get sceneOneSearchRoomRepeatOutput =>
+      'Pokušavaš da pogledaš pažljivije.\nZvuči lakše nego što jeste. Svaki put kad pomeriš pogled, soba za trenutak krene za njim.\nNišta novo ne vidiš. Ili ne umeš još da gledaš kako treba.';
+
+  @override
+  String get sceneOneSearchRoomPotionOutput =>
+      'Sada vidiš bolje.\nI zbog toga primetiš nešto što si pre propustio. Ispod stola, jedva vidljivo u ovoj senci, u ležećem položaju -\nTreće telo.';
+
+  @override
+  String get sceneOneForceDoorFirstOutput =>
+      'Prilaziš vratima. Drvo je debelo, vlažno, ojačano gvozdenim trakama.\nPovlačiš jednom. Ne pomera se. Povlačiš jače. Nešto ti se zamuti u stomaku i moraš da se nasloniš celim telom dok ne prođe.\nZaključana su. Sa druge strane.';
+
+  @override
+  String get sceneOneForceDoorSecondOutput =>
+      'Udariš ramenom. Bol ti se razlije niz ruku, tup i dubok. Bele tačke pred očima. Moraš da se uhvatiš za gvozdenu traku da ne padneš.\nVrata nisu jača samo od tebe. Trenutno su jača od tela koje imaš.\n\nNeko nije hteo da izađeš.';
+
+  @override
+  String get sceneOneForceDoorRepeatOutput =>
+      'Znaš da ne možeš. Pokušavaš jer nemaš bolju ideju. Rame bi ti bilo zahvalno kad bi prestao.';
+
+  @override
+  String get sceneOneForceDoorSuccessOutput =>
+      'Nasloniš rame na vrata.\nOvog puta svet ne beži od tebe. Noge su ti i dalje slabe, ali slušaju. Ruke ti se tresu, ali ne odustaju.\nUdariš jednom. Drvo zastenji. Drugi put ciljaš niže, tamo gde je vlaga pojela ivicu. Ne znaš zašto baš tamo. Samo vidiš da je slabije. Treći udarac razbije nešto u okviru. Ne bravu. Drvo oko nje.\nHladan vazduh uđe kroz pukotinu.\nVrata se otvore dovoljno da se provučeš.';
+
+  @override
+  String get sceneOnePickLockOutput =>
+      'Guraš žicu u bravu.\nPrvi pokret ne uradi ništa. Drugi zapne. Treći skoro slomi žicu.\nOnda prestaneš da pokušavaš na silu. Samo slušaš. Metal grebe metal. Negde unutra mali zubac odbija da se pomeri.\nPrsti ti se smire. Disanje ti se uspori.\nTo te uplaši. Čovek koji se probudio među mrtvima ne bi trebalo ovako mirno da obija vrata.\nPritisneš još jednom.\nKlik.\nBrava popusti.';
+
+  @override
+  String get sceneOneUnlockDoorOutput =>
+      'Ključ je hladan i manji nego što si očekivao.\nNe izgleda kao ključ za teška vrata. Više kao ključ za nešto što ne želi da bude primećeno.\nStavljaš ga u bravu. Ulazi bez otpora. Okreneš ga jednom - zatim još malo, dublje nego što bi obična brava dozvolila.\nIza drveta se pomeri nešto teško. Ne samo jezičak brave. Neka unutrašnja prepreka.\nVrata se otključaju.';
+
+  @override
+  String get sceneOneCallForHelpFirstOutput =>
+      'Pokušaš da vičeš.\nIz grla izađe samo hrapav zvuk, suv i neprepoznatljiv. Kao da nije tvoj.\nDrugi pokušaj je jači. \"Heeej!\"\nNiko ne odgovara.';
+
+  @override
+  String get sceneOneCallForHelpRepeatOutput =>
+      'Zastaješ. Čini ti se da si nešto čuo. Napolju. Ili možda nisi. U ovakvoj tišini teško je znati razliku.';
+
+  @override
+  String get sceneOneWallCorpsePlaceholder =>
+      'Klečiš pored tela uz zid.\nOvo vodi ka sceni 2.';
+
+  @override
+  String get sceneOneDoorCorpsePlaceholder =>
+      'Prilaziš telu pored vrata.\nOvo vodi ka sceni 3.';
+
+  @override
+  String get sceneOneThirdCorpsePlaceholder =>
+      'Spuštaš se pored tela ispod stola.\nOvo vodi ka sceni 4.';
+
+  @override
+  String get sceneOneExitPlaceholder =>
+      'Provlačiš se kroz otvor.\nOvo vodi ka sceni 5.';
 }
