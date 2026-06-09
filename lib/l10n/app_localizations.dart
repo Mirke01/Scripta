@@ -562,6 +562,108 @@ abstract class AppLocalizations {
   /// **'You squeeze through the opening.\nThis leads to scene 5.'**
   String get sceneOneExitPlaceholder;
 
+  /// No description provided for @sceneTwoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene 2 - The corpse by the wall'**
+  String get sceneTwoTitle;
+
+  /// No description provided for @sceneTwoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The man by the wall died young.\nOr the sickness was merciful enough to leave him his face.\nHe lies on his side, one hand beneath his coat, the other across his stomach. As if he is guarding something even death failed to take from him. Dry foam clings to his lips. There is no ring on his finger. But the skin in one place says there used to be.'**
+  String get sceneTwoBody;
+
+  /// No description provided for @sceneTwoChoiceSearchCoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the coat'**
+  String get sceneTwoChoiceSearchCoat;
+
+  /// No description provided for @sceneTwoChoiceReadLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the letter'**
+  String get sceneTwoChoiceReadLetter;
+
+  /// No description provided for @sceneTwoChoiceSearchBoots.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the boots'**
+  String get sceneTwoChoiceSearchBoots;
+
+  /// No description provided for @sceneTwoChoiceTakeKnife.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the knife'**
+  String get sceneTwoChoiceTakeKnife;
+
+  /// No description provided for @sceneTwoChoiceLeaveKnife.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the knife'**
+  String get sceneTwoChoiceLeaveKnife;
+
+  /// No description provided for @sceneTwoChoiceSearchCorpseCarefully.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the corpse more carefully'**
+  String get sceneTwoChoiceSearchCorpseCarefully;
+
+  /// No description provided for @sceneTwoChoiceInspectDoorCorpse.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the corpse by the door'**
+  String get sceneTwoChoiceInspectDoorCorpse;
+
+  /// No description provided for @sceneTwoChoiceLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the body'**
+  String get sceneTwoChoiceLeaveBody;
+
+  /// No description provided for @sceneTwoSearchCoatOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You slide your hand beneath the coat. The fabric is cold and stiff with dried damp.\nYour fingers find a folded paper.\nA letter. Opened many times.'**
+  String get sceneTwoSearchCoatOutput;
+
+  /// No description provided for @sceneTwoReadLetterOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The letter says:\n\nDo not wait for me by the square. My husband locked the back door, and old Portforio watches through the window even when he sleeps.\nIf you are still alive when this passes, go to the dry creek. Where the stone splits - do not take the left path. The left leads to Ravnica.\nThe right leads where even the dead do not ask for a name.\nDo not come if you cough.\nDo not come if you stood in the line.'**
+  String get sceneTwoReadLetterOutput;
+
+  /// No description provided for @sceneTwoSearchBootsOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'One of his boots is loose.\nWhen you pull it free, a short knife falls out. It is not military. It is not a kitchen knife either. It is too well hidden to be accidental.'**
+  String get sceneTwoSearchBootsOutput;
+
+  /// No description provided for @sceneTwoTakeKnifeOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You put it away. It is cold and lighter than it looks.'**
+  String get sceneTwoTakeKnifeOutput;
+
+  /// No description provided for @sceneTwoLeaveKnifeOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You put the boot back in place. The dead man still looks as if he is guarding something.'**
+  String get sceneTwoLeaveKnifeOutput;
+
+  /// No description provided for @sceneTwoSearchCorpseCarefullyOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You have to turn him over.\nThat sounds simple until you try. When you move him, the smell that rises from his clothes nearly knocks you down. You wait for it to pass, then continue.\nSomething slips from beneath his neck.\nYou pick it up from the stone. Half of a thin ring, broken through the middle. As if someone snapped off exactly one half and left with it. On the inner side, only one letter is carved.\nM.\nYou do not know whose it is. You do not know why it is here.\nBut as you hold it, you feel that it matters.'**
+  String get sceneTwoSearchCorpseCarefullyOutput;
+
+  /// No description provided for @sceneTwoDoorCorpsePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'You approach the corpse by the door.\nThis leads to scene 3.'**
+  String get sceneTwoDoorCorpsePlaceholder;
+
   /// Title for the chapter selection screen
   ///
   /// In en, this message translates to:

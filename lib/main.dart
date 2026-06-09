@@ -11,6 +11,7 @@ import 'package:scripta/views/verify_email_view.dart';
 import 'package:scripta/views/main_menu_view.dart';
 import 'package:scripta/views/intro_scene_view.dart';
 import 'package:scripta/views/scene_one_view.dart';
+import 'package:scripta/views/scene_two_view.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
@@ -85,7 +86,10 @@ class _MainAppState extends State<MainApp> {
         mainMenuRoute: (context) => const MainMenuView(),
         verifyEmailRoute: (context) => const VerifyEmailView(),
         introSceneRoute: (context) => const IntroSceneView(),
-        sceneOneRoute: (context) => const SceneOneView(),
+        sceneOneRoute: (context) =>
+            const SceneOneView(loadSavedGameState: true),
+        sceneTwoRoute: (context) =>
+            const SceneTwoView(loadSavedGameState: true),
         chapterSelectRoute: (context) => const ChapterSelectView(),
         fpTutorialRoute: (context) => const FpTutorialView(),
         fpOpeningSceneRoute: (context) => const FpOppeningSceneView(),

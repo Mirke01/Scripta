@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:scripta/models/game_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalStorageService {
@@ -6,6 +9,7 @@ class LocalStorageService {
   static const String _localeKey = 'selected_language_code';
   static const String _routeKeyPrefix = 'saved_route_';
   static const String _progressKeyPrefix = 'chapter_progress_';
+  static const String _gameStateKeyPrefix = 'chapter_game_state_';
 
   // miricV: Pomoćna metoda za dobijanje SharedPreferences instance kako ne bismo ponavljali kod
   static Future<SharedPreferences> _getPrefs() async =>
@@ -66,5 +70,35 @@ class LocalStorageService {
   static Future<double> getChapterProgress(String chapterId) async {
     final prefs = await _getPrefs();
     return prefs.getDouble('$_progressKeyPrefix$chapterId') ?? 0.0;
+  }
+
+  // ==========================================
+  // 4. GAME STATE SNAPSHOT
+  // ==========================================
+
+  static Future<void> saveChapterGameState(
+    String chapterId,
+    GameState gameState,
+  ) async {
+    final prefs = await _getPrefs();
+    await prefs.setString(
+      '$_gameStateKeyPrefix$chapterId',
+      jsonEncode(gameState.toJson()),
+    );
+  }
+
+  static Future<GameState?> getChapterGameState(String chapterId) async {
+    final prefs = await _getPrefs();
+    final rawGameState = prefs.getString('$_gameStateKeyPrefix$chapterId');
+    if (rawGameState == null) {
+      return null;
+    }
+
+    final decodedGameState = jsonDecode(rawGameState);
+    if (decodedGameState is! Map<String, dynamic>) {
+      return null;
+    }
+
+    return GameState.fromJson(decodedGameState);
   }
 }

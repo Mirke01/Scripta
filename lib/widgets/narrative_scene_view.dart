@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:scripta/l10n/app_localizations.dart';
+import 'package:scripta/models/game_state.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 
 const _narrativeScrollPixelsPerSecond = 18.0;
@@ -64,11 +65,13 @@ class SaveGameData {
     required this.chapterId,
     required this.routeName,
     required this.progress,
+    this.gameState,
   });
 
   final String chapterId;
   final String routeName;
   final double progress;
+  final GameState? gameState;
 }
 
 class _NarrativeSceneViewState extends State<NarrativeSceneView> {
@@ -147,6 +150,13 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
       saveGameData.chapterId,
       saveGameData.progress,
     );
+    final gameState = saveGameData.gameState;
+    if (gameState != null) {
+      await LocalStorageService.saveChapterGameState(
+        saveGameData.chapterId,
+        gameState,
+      );
+    }
 
     // check if user is on current screen - if not, just close function (crash save)
     if (!mounted) {

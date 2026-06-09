@@ -266,6 +266,67 @@ class AppLocalizationsEs extends AppLocalizations {
       'Te deslizas por la abertura.\nEsto conduce a la escena 5.';
 
   @override
+  String get sceneTwoTitle => 'Escena 2 - El cadáver junto a la pared';
+
+  @override
+  String get sceneTwoBody =>
+      'El hombre junto a la pared murió joven.\nO la enfermedad fue lo bastante misericordiosa como para dejarle el rostro.\nYace de lado, una mano bajo el abrigo y la otra sobre el estómago. Como si protegiera algo que ni la muerte logró arrebatarle. Tiene espuma seca en los labios. No lleva anillo en el dedo. Pero la piel en un punto dice que alguna vez lo hubo.';
+
+  @override
+  String get sceneTwoChoiceSearchCoat => 'Registrar el abrigo';
+
+  @override
+  String get sceneTwoChoiceReadLetter => 'Leer la carta';
+
+  @override
+  String get sceneTwoChoiceSearchBoots => 'Registrar las botas';
+
+  @override
+  String get sceneTwoChoiceTakeKnife => 'Tomar el cuchillo';
+
+  @override
+  String get sceneTwoChoiceLeaveKnife => 'Dejar el cuchillo';
+
+  @override
+  String get sceneTwoChoiceSearchCorpseCarefully =>
+      'Registrar el cadáver con más cuidado';
+
+  @override
+  String get sceneTwoChoiceInspectDoorCorpse =>
+      'Examinar el cadáver junto a la puerta';
+
+  @override
+  String get sceneTwoChoiceLeaveBody => 'Dejar el cuerpo';
+
+  @override
+  String get sceneTwoSearchCoatOutput =>
+      'Deslizas la mano bajo el abrigo. La tela está fría y rígida por la humedad seca.\nTus dedos encuentran un papel doblado.\nUna carta. Abierta muchas veces.';
+
+  @override
+  String get sceneTwoReadLetterOutput =>
+      'La carta dice:\n\nNo me esperes junto a la plaza. Mi marido cerró la puerta trasera, y el viejo Portforio mira por la ventana incluso cuando duerme.\nSi sigues vivo cuando esto pase, ve al arroyo seco. Donde la piedra se divide, no tomes el camino de la izquierda. El izquierdo lleva a Ravnica.\nEl derecho lleva adonde ni los muertos preguntan el nombre.\nNo vengas si toses.\nNo vengas si estuviste en la fila.';
+
+  @override
+  String get sceneTwoSearchBootsOutput =>
+      'Una de sus botas está suelta.\nCuando tiras de ella, cae un cuchillo corto. No es militar. Tampoco es de cocina. Está demasiado bien escondido para ser casualidad.';
+
+  @override
+  String get sceneTwoTakeKnifeOutput =>
+      'Lo guardas contigo. Está frío y es más ligero de lo que parece.';
+
+  @override
+  String get sceneTwoLeaveKnifeOutput =>
+      'Vuelves a colocar la bota en su sitio. El hombre muerto sigue pareciendo que protege algo.';
+
+  @override
+  String get sceneTwoSearchCorpseCarefullyOutput =>
+      'Tienes que darle la vuelta.\nSuena simple hasta que lo intentas. Cuando lo mueves, el olor que sale de la ropa casi te derriba. Esperas a que pase y continúas.\nAlgo se desliza desde debajo de su cuello.\nLo recoges de la piedra. La mitad de un anillo fino, roto por el centro. Como si alguien hubiera partido exactamente una mitad y se hubiera marchado con ella. En el interior solo hay una letra grabada.\nM.\nNo sabes de quién es. No sabes por qué está aquí.\nPero mientras lo sostienes, sientes que importa.';
+
+  @override
+  String get sceneTwoDoorCorpsePlaceholder =>
+      'Te acercas al cadáver junto a la puerta.\nEsto conduce a la escena 3.';
+
+  @override
   String get chapterSelectTitle => 'Selección de Capítulos';
 
   @override
