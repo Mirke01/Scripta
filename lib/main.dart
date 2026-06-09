@@ -4,6 +4,7 @@ import 'package:scripta/sevices/auth/auth_service.dart';
 import 'package:scripta/sevices/local_storage_service.dart'; // Uvezen lokalni keš servis
 import 'package:scripta/views/chapter_select_view.dart';
 import 'package:scripta/views/fp_chapter1_views/fp_tutorial_view.dart';
+import 'package:scripta/views/fp_chapter1_views/oppening_scene_view.dart';
 import 'package:scripta/views/login_view.dart';
 import 'package:scripta/views/register_view.dart';
 import 'package:scripta/views/verify_email_view.dart';
@@ -87,6 +88,7 @@ class _MainAppState extends State<MainApp> {
         sceneOneRoute: (context) => const SceneOneView(),
         chapterSelectRoute: (context) => const ChapterSelectView(),
         fpTutorialRoute: (context) => const FpTutorialView(),
+        fpOpeningSceneRoute: (context) => const FpOppeningSceneView(),
       },
       home: const Scripta(),
     );
