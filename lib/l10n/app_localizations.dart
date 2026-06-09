@@ -363,6 +363,8 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'TODO: add language selection (e.g., English / Serbian)'**
   String get todoLanguageSelection;
+
+  String? get changeLanguage => null;
 }
 
 class _AppLocalizationsDelegate
