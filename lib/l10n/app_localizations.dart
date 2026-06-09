@@ -549,6 +549,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You squeeze through the opening.\nThis leads to scene 5.'**
   String get sceneOneExitPlaceholder;
+
+  /// Title for the chapter selection screen
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter Select'**
+  String get chapterSelectTitle;
+
+  /// Label for the back button to return to the main menu
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Menu'**
+  String get backToMenuButton;
+
+  /// Title for Male Protagonist Chapter 1
+  ///
+  /// In en, this message translates to:
+  /// **'Who am I?'**
+  String get chapterMpCh1Title;
+
+  /// Title for Female Protagonist Chapter 1
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Cage'**
+  String get chapterFpCh1Title;
 }
 
 class _AppLocalizationsDelegate

@@ -17,7 +17,6 @@ Datum: 2026-06-07
   - TODO: Implement `Load Game` slots (UI shows up to 10 save slots). Connect to persistent save logic later.
   - TODO: Implement `Select Campaign` unlock (locked until Campaign 2 release).
   - TODO: Implement `Chapter Select` unlock (locked until Chapter 2 release).
-  - TODO: Implement `Settings` -> language selection and persist chosen locale.
 
 Datum: 2026-06-07
 
@@ -36,3 +35,5 @@ Copy-Item -Path "C:\Users\nisam_trebo_unutra\Desktop\scripta_logo.png" -Destinat
 
 - After copying, run `flutter pub get` and rebuild the app (`flutter run`) to see the logo.
 
+Datum: 2026-06-09
+-TODO: Dodati podfajlove u vies folder i napraviti pametan raspored scena: Primer user_login_views, mp_chapter1_views, fp_chapter1_views

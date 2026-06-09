@@ -73,5 +73,9 @@
     "sceneOneWallCorpsePlaceholder": "Te arrodillas junto al cuerpo de la pared.\nEsto conduce a la escena 2.",
     "sceneOneDoorCorpsePlaceholder": "Te acercas al cuerpo junto a la puerta.\nEsto conduce a la escena 3.",
     "sceneOneThirdCorpsePlaceholder": "Te agachas junto al cuerpo bajo la mesa.\nEsto conduce a la escena 4.",
-    "sceneOneExitPlaceholder": "Te deslizas por la abertura.\nEsto conduce a la escena 5."
+    "sceneOneExitPlaceholder": "Te deslizas por la abertura.\nEsto conduce a la escena 5.",
+    "chapterSelectTitle": "Selección de Capítulos",
+    "backToMenuButton": "Volver al Menú",
+    "chapterMpCh1Title": "¿Quién soy yo?",
+    "chapterFpCh1Title": "Jaula de oro"
 }

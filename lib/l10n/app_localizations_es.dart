@@ -258,4 +258,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sceneOneExitPlaceholder =>
       'Te deslizas por la abertura.\nEsto conduce a la escena 5.';
+
+  @override
+  String get chapterSelectTitle => 'Selección de Capítulos';
+
+  @override
+  String get backToMenuButton => 'Volver al Menú';
+
+  @override
+  String get chapterMpCh1Title => '¿Quién soy yo?';
+
+  @override
+  String get chapterFpCh1Title => 'Jaula de oro';
 }

@@ -79,5 +79,21 @@
     "sceneOneWallCorpsePlaceholder": "You kneel beside the body by the wall.\nThis leads to scene 2.",
     "sceneOneDoorCorpsePlaceholder": "You approach the body by the door.\nThis leads to scene 3.",
     "sceneOneThirdCorpsePlaceholder": "You crouch beside the body under the table.\nThis leads to scene 4.",
-    "sceneOneExitPlaceholder": "You squeeze through the opening.\nThis leads to scene 5."
+    "sceneOneExitPlaceholder": "You squeeze through the opening.\nThis leads to scene 5.",
+    "chapterSelectTitle": "Chapter Select",
+    "@chapterSelectTitle": {
+        "description": "Title for the chapter selection screen"
+    },
+    "backToMenuButton": "Back to Menu",
+    "@backToMenuButton": {
+        "description": "Label for the back button to return to the main menu"
+    },
+    "chapterMpCh1Title": "Who am I?",
+    "@chapterMpCh1Title": {
+        "description": "Title for Male Protagonist Chapter 1"
+    },
+    "chapterFpCh1Title": "Golden Cage",
+    "@chapterFpCh1Title": {
+        "description": "Title for Female Protagonist Chapter 1"
+    }
 }

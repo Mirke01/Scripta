@@ -254,4 +254,16 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get sceneOneExitPlaceholder =>
       'Provlačiš se kroz otvor.\nOvo vodi ka sceni 5.';
+
+  @override
+  String get chapterSelectTitle => 'Izbor Poglavlja';
+
+  @override
+  String get backToMenuButton => 'Nazad u Meni';
+
+  @override
+  String get chapterMpCh1Title => 'Ko sam ja?';
+
+  @override
+  String get chapterFpCh1Title => 'Zlatni kavez';
 }

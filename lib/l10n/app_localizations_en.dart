@@ -256,4 +256,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sceneOneExitPlaceholder =>
       'You squeeze through the opening.\nThis leads to scene 5.';
+
+  @override
+  String get chapterSelectTitle => 'Chapter Select';
+
+  @override
+  String get backToMenuButton => 'Back to Menu';
+
+  @override
+  String get chapterMpCh1Title => 'Who am I?';
+
+  @override
+  String get chapterFpCh1Title => 'Golden Cage';
 }

@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'; // Uvezi generisanu lokalizaciju
 import 'package:scripta/constants/routes.dart';
+import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/chapter_item.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 
@@ -21,17 +22,19 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
     _chapters = [
       const ChapterItem(
         id: 'mp_ch1',
-        title: 'Who am I?',
+        title:
+            '', // Prevodiće se dinamički u build-u preko ID-ja kako bi podržao lokalizaciju
         protagonist: ProtagonistType.male,
-        imageAsset: 'assets/images/chapters/male_intro.png',
+        imageAsset: 'assets/images/chapters/mp_ch1.png',
         route: introSceneRoute, // Podrazumevana ruta ako nema save-a
         currentProgress: 0.0,
       ),
       const ChapterItem(
         id: 'fp_ch1',
-        title: 'Chapter 1 (TBD)',
+        title:
+            '', // Prevodiće se dinamički u build-u preko ID-ja kako bi podržao lokalizaciju
         protagonist: ProtagonistType.female,
-        imageAsset: 'assets/images/chapters/female_intro.png',
+        imageAsset: 'assets/images/chapters/fp_ch1.png',
         route: fpTutorialRoute, // Podrazumevana ruta ako nema save-a
         currentProgress: 0.0,
       ),
@@ -79,8 +82,11 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
 
   @override
   Widget build(BuildContext context) {
+    // Inicijalizacija lokalizacijskog objekta za dinamičke prevode
+    final localizations = AppLocalizations.of(context)!;
+
     // miricV: Cilj ovog Scaffold-a jeste da vrati izgled stranice za izbor poglavlja i da mu omoguci da klikom na odredjeno poglavlje,
-    //         zapocne odredjeni deo igrice.
+    //          zapocne odredjeni deo igrice.
     // _isLoading        -> Prikazuje kruzni indikator dok se podaci o progresu i ruti ucitavaju iz memorije telefona.
     // GridView.builder -> Kreira mrezu postera (2 u redu) koji se prilagodjavaju sirini kartice.
     // InkWell          -> Omogucava klik na poster sa prelepim vizuelnim efektom (ripple).
@@ -94,9 +100,9 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
         elevation: 0,
         centerTitle: false,
         iconTheme: const IconThemeData(color: Colors.orangeAccent),
-        title: const Text(
-          'Chapter Select', // TODO: Zameniti sa lokalizovanim kljucem na kraju
-          style: TextStyle(
+        title: Text(
+          localizations.chapterSelectTitle, // Lokalizovano preko ARB ključa
+          style: const TextStyle(
             color: Colors.orangeAccent,
             fontWeight: FontWeight.w700,
             shadows: [
@@ -186,6 +192,12 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
                               final chapter = _chapters[index];
                               final isMale =
                                   chapter.protagonist == ProtagonistType.male;
+
+                              // Dinamički dohvatamo lokalizovani naslov na osnovu jedinstvenog ID-ja poglavlja
+                              final localizedTitle = _getLocalizedTitle(
+                                context,
+                                chapter.id,
+                              );
 
                               return InkWell(
                                 onTap: () {
@@ -279,7 +291,7 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
                                             Text(
-                                              chapter.title,
+                                              localizedTitle, // Prosleđujemo lokalizovani naslov umesto statičnog chapter.title
                                               style: const TextStyle(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.bold,
@@ -326,9 +338,10 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
                         ),
                         onPressed: () => Navigator.of(context).pop(),
                         icon: const Icon(Icons.arrow_back),
-                        label: const Text(
-                          'Back to Menu',
-                        ), // TODO: Zameniti sa lokalizovanim kljucem na kraju
+                        label: Text(
+                          localizations
+                              .backToMenuButton, // Lokalizovano preko ARB ključa
+                        ),
                       ),
                     ],
                   ),
@@ -339,5 +352,18 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
         ],
       ),
     );
+  }
+
+  // Pomoćna metoda za dinamičko mapiranje lokalizovanih naslova poglavlja preko njihovog ID-ja
+  String _getLocalizedTitle(BuildContext context, String chapterId) {
+    final localizations = AppLocalizations.of(context)!;
+    switch (chapterId) {
+      case 'mp_ch1':
+        return localizations.chapterMpCh1Title;
+      case 'fp_ch1':
+        return localizations.chapterFpCh1Title;
+      default:
+        return '';
+    }
   }
 }

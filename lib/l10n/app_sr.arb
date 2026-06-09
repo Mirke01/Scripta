@@ -73,5 +73,9 @@
     "sceneOneWallCorpsePlaceholder": "Klečiš pored tela uz zid.\nOvo vodi ka sceni 2.",
     "sceneOneDoorCorpsePlaceholder": "Prilaziš telu pored vrata.\nOvo vodi ka sceni 3.",
     "sceneOneThirdCorpsePlaceholder": "Spuštaš se pored tela ispod stola.\nOvo vodi ka sceni 4.",
-    "sceneOneExitPlaceholder": "Provlačiš se kroz otvor.\nOvo vodi ka sceni 5."
+    "sceneOneExitPlaceholder": "Provlačiš se kroz otvor.\nOvo vodi ka sceni 5.",
+    "chapterSelectTitle": "Izbor Poglavlja",
+    "backToMenuButton": "Nazad u Meni",
+    "chapterMpCh1Title": "Ko sam ja?",
+    "chapterFpCh1Title": "Zlatni kavez"
 }
