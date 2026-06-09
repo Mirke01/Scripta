@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 // miricV: Enum koji jasno definise o kom protagonisti se radi unutar kampanje
 enum ProtagonistType { male, female }
 

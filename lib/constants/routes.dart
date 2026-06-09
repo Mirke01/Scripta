@@ -6,3 +6,4 @@ const introSceneRoute = '/introScene/';
 const sceneOneRoute = '/sceneOne/';
 const chapterSelectRoute = '/chapter-select/';
 const fpTutorialRoute = '/fp-tutorial/';
+const fpOpeningSceneRoute = '/fp-opening-scene/';
