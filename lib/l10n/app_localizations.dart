@@ -292,11 +292,11 @@ abstract class AppLocalizations {
   /// **'Select Campaign (Locked)'**
   String get selectCampaignLocked;
 
-  /// No description provided for @chapterSelectLocked.
+  /// No description provided for @chapterSelect.
   ///
   /// In en, this message translates to:
-  /// **'Chapter Select (Locked)'**
-  String get chapterSelectLocked;
+  /// **'Chapter Select'**
+  String get chapterSelect;
 
   /// No description provided for @settings.
   ///
@@ -363,8 +363,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'TODO: add language selection (e.g., English / Serbian)'**
   String get todoLanguageSelection;
-
-  String? get changeLanguage => null;
 
   /// No description provided for @introSceneTitle.
   ///

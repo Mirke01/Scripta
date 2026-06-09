@@ -31,7 +31,7 @@
     "newGame": "Nueva partida",
     "loadGame": "Cargar partida",
     "selectCampaignLocked": "Seleccionar campaña (Bloqueado)",
-    "chapterSelectLocked": "Seleccionar capítulo (Bloqueado)",
+    "chapterSelect": "Seleccionar capítulo",
     "settings": "Ajustes",
     "createNewGameTitle": "Nueva partida - Elige un espacio (hasta 5)",
     "loadGameTitle": "Cargar partida - Elige un espacio (hasta 10)",

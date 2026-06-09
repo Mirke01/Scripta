@@ -1,7 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:scripta/sevices/auth/auth_service.dart';
-import 'package:scripta/sevices/language_storage_service.dart'; // Uvezen lokalni keš servis
+import 'package:scripta/sevices/local_storage_service.dart'; // Uvezen lokalni keš servis
+import 'package:scripta/views/chapter_select_view.dart';
+import 'package:scripta/views/fp_chapter1_views/fp_tutorial_view.dart';
 import 'package:scripta/views/login_view.dart';
 import 'package:scripta/views/register_view.dart';
 import 'package:scripta/views/verify_email_view.dart';
@@ -44,7 +46,7 @@ class _MainAppState extends State<MainApp> {
   }
 
   Future<void> _loadSavedLanguage() async {
-    final savedLocale = await LanguageStorageService.getCachedLocale();
+    final savedLocale = await LocalStorageService.getCachedLocale();
     setState(() {
       _locale = savedLocale;
       _isLoadingLanguage = false;
@@ -55,7 +57,7 @@ class _MainAppState extends State<MainApp> {
     setState(() {
       _locale = locale;
     });
-    LanguageStorageService.cacheLocale(locale.languageCode);
+    LocalStorageService.cacheLocale(locale.languageCode);
   }
 
   @override
@@ -83,6 +85,8 @@ class _MainAppState extends State<MainApp> {
         verifyEmailRoute: (context) => const VerifyEmailView(),
         introSceneRoute: (context) => const IntroSceneView(),
         sceneOneRoute: (context) => const SceneOneView(),
+        chapterSelectRoute: (context) => const ChapterSelectView(),
+        fpTutorialRoute: (context) => const FpTutorialView(),
       },
       home: const Scripta(),
     );

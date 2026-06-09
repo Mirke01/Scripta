@@ -31,7 +31,7 @@
     "newGame": "Nova igra",
     "loadGame": "Učitaj igru",
     "selectCampaignLocked": "Izaberi kampanju (Zaključano)",
-    "chapterSelectLocked": "Izbor poglavlja (Zaključano)",
+    "chapterSelect": "Izbor poglavlja",
     "settings": "Podešavanja",
     "createNewGameTitle": "Nova igra - Izaberite slot (do 5)",
     "loadGameTitle": "Učitaj igru - Izaberite slot (do 10)",

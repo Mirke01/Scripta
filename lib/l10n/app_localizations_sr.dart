@@ -108,7 +108,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get selectCampaignLocked => 'Izaberi kampanju (Zaključano)';
 
   @override
-  String get chapterSelectLocked => 'Izbor poglavlja (Zaključano)';
+  String get chapterSelect => 'Izbor poglavlja';
 
   @override
   String get settings => 'Podešavanja';

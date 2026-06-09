@@ -6,7 +6,7 @@ import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/sevices/auth/auth_exceptions.dart';
 import 'package:scripta/sevices/auth/auth_service.dart';
-import 'package:scripta/sevices/language_storage_service.dart'; // Uvezen servis za proveru lokalne memorije
+import 'package:scripta/sevices/local_storage_service.dart'; // Uvezen servis za proveru lokalne memorije
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -36,7 +36,7 @@ class _LoginViewState extends State<LoginView> {
 
   // miricV: Pomocna asinhrona metoda koja proverava postojanje kesiranog jezika
   Future<void> _checkLanguagePreference() async {
-    final savedLocale = await LanguageStorageService.getCachedLocale();
+    final savedLocale = await LocalStorageService.getCachedLocale();
     if (savedLocale == null && mounted) {
       // Ako u uredjaju ne postoji upisan jezik (prvo pokretanje ikada), otvaramo dijalog za izbor
       showLanguageDialog(context);

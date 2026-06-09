@@ -108,7 +108,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get selectCampaignLocked => 'Seleccionar campaña (Bloqueado)';
 
   @override
-  String get chapterSelectLocked => 'Seleccionar capítulo (Bloqueado)';
+  String get chapterSelect => 'Seleccionar capítulo';
 
   @override
   String get settings => 'Ajustes';

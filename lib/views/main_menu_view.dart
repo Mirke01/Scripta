@@ -62,7 +62,7 @@ class _MainMenuViewState extends State<MainMenuView> {
     // New Game Button  -> Pokrece modalni prozor sa dna ekrana za odabir slobodnog slota i pocetak nove partije.
     // Load Game Button -> Otvara listu postojecih slotova sa dna ekrana za ucitavanje prethodno sacuvanog progresa.
     // Select Campaign  -> Dugme za izbor kampanje koje je trenutno onemoguceno (disabled) i vizuelno zakljucano.
-    // Chapter Select   -> Dugme za izbor pojedinacnih poglavlja koje takodje ceka buducu implementaciju logike.
+    // Chapter Select   -> Dugme za izbor pojedinacnih poglavlja. Trenutno su samo dva dostupna. mp_ch1(who am I) i fp_ch1(TODO: dati ime poglavlju)
     // Settings Button  -> Otvara brza podesavanja sa dna ekrana gde je za sada predvidjena izmena jezika aplikacije.
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -167,6 +167,7 @@ class _MainMenuViewState extends State<MainMenuView> {
                         ),
                       ),
                       const SizedBox(height: 16),
+                      // New game dugme
                       ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.orangeAccent,
@@ -181,6 +182,7 @@ class _MainMenuViewState extends State<MainMenuView> {
                         label: Text(AppLocalizations.of(context)!.newGame),
                       ),
                       const SizedBox(height: 8),
+                      // Load game dugme
                       ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.orangeAccent,
@@ -195,6 +197,7 @@ class _MainMenuViewState extends State<MainMenuView> {
                         label: Text(AppLocalizations.of(context)!.loadGame),
                       ),
                       const SizedBox(height: 8),
+                      // Select Campaign dugme
                       ElevatedButton.icon(
                         style: ButtonStyle(
                           backgroundColor:
@@ -224,35 +227,24 @@ class _MainMenuViewState extends State<MainMenuView> {
                         ),
                       ),
                       const SizedBox(height: 8),
+                      // Chapter select dugme
                       ElevatedButton.icon(
-                        style: ButtonStyle(
-                          backgroundColor:
-                              WidgetStateProperty.resolveWith<Color?>((states) {
-                                if (states.contains(WidgetState.disabled)) {
-                                  return Colors.orange.shade700.withValues(
-                                    alpha: 0.6,
-                                  );
-                                }
-                                return Colors.orangeAccent;
-                              }),
-                          foregroundColor:
-                              WidgetStateProperty.resolveWith<Color?>((states) {
-                                return Colors.black87;
-                              }),
-                          padding: WidgetStateProperty.all(
-                            const EdgeInsets.symmetric(
-                              vertical: 14,
-                              horizontal: 20,
-                            ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.orangeAccent,
+                          foregroundColor: Colors.black,
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 14,
+                            horizontal: 20,
                           ),
                         ),
-                        onPressed: null,
+                        onPressed: () => _showChapters(context),
                         icon: const Icon(Icons.book),
                         label: Text(
-                          AppLocalizations.of(context)!.chapterSelectLocked,
+                          AppLocalizations.of(context)!.chapterSelect,
                         ),
                       ),
                       const SizedBox(height: 8),
+                      // Settings dugme
                       ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.orangeAccent,
@@ -397,5 +389,9 @@ class _MainMenuViewState extends State<MainMenuView> {
         );
       },
     );
+  }
+
+  void _showChapters(BuildContext context) {
+    Navigator.of(context).pushNamed(chapterSelectRoute);
   }
 }
