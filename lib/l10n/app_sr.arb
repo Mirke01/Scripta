@@ -39,6 +39,8 @@
     "saveSlot": "Sačuvan slot",
     "start": "Pokreni",
     "load": "Učitaj",
+    "saveGameButton": "Sacuvaj igru",
+    "saveGameSuccessMessage": "Igra je sacuvana.",
     "language": "Jezik",
     "todoSlotPreview": "TODO: prikaži pregled slota / metapodatke",
     "todoSaveTimestamp": "TODO: prikaži vreme čuvanja / napredak",

@@ -131,6 +131,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get load => 'Load';
 
   @override
+  String get saveGameButton => 'Save Game';
+
+  @override
+  String get saveGameSuccessMessage => 'Game saved successfully!';
+
+  @override
   String get language => 'Language';
 
   @override

@@ -39,6 +39,8 @@
     "saveSlot": "Espacio guardado",
     "start": "Comenzar",
     "load": "Cargar",
+    "saveGameButton": "Guardar partida",
+    "saveGameSuccessMessage": "Partida guardada.",
     "language": "Idioma",
     "todoSlotPreview": "TODO: mostrar vista previa / metadatos del espacio",
     "todoSaveTimestamp": "TODO: mostrar fecha de guardado / progreso",

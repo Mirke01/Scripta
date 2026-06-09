@@ -132,6 +132,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get load => 'Cargar';
 
   @override
+  String get saveGameButton => 'Guardar partida';
+
+  @override
+  String get saveGameSuccessMessage => 'Partida guardada.';
+
+  @override
   String get language => 'Idioma';
 
   @override

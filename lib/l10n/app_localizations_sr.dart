@@ -132,6 +132,12 @@ class AppLocalizationsSr extends AppLocalizations {
   String get load => 'Učitaj';
 
   @override
+  String get saveGameButton => 'Sacuvaj igru';
+
+  @override
+  String get saveGameSuccessMessage => 'Igra je sacuvana.';
+
+  @override
   String get language => 'Jezik';
 
   @override

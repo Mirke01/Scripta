@@ -340,6 +340,18 @@ abstract class AppLocalizations {
   /// **'Load'**
   String get load;
 
+  /// Label for the button that saves the current chapter route and progress locally
+  ///
+  /// In en, this message translates to:
+  /// **'Save Game'**
+  String get saveGameButton;
+
+  /// Snackbar message shown after the current game progress is saved
+  ///
+  /// In en, this message translates to:
+  /// **'Game saved successfully!'**
+  String get saveGameSuccessMessage;
+
   /// No description provided for @language.
   ///
   /// In en, this message translates to:

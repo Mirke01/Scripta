@@ -45,6 +45,14 @@
     "saveSlot": "Save Slot",
     "start": "Start",
     "load": "Load",
+    "saveGameButton": "Save Game",
+    "@saveGameButton": {
+        "description": "Label for the button that saves the current chapter route and progress locally"
+    },
+    "saveGameSuccessMessage": "Game saved successfully!",
+    "@saveGameSuccessMessage": {
+        "description": "Snackbar message shown after the current game progress is saved"
+    },
     "language": "Language",
     "todoSlotPreview": "TODO: show slot preview / metadata",
     "todoSaveTimestamp": "TODO: show save timestamp / progress",

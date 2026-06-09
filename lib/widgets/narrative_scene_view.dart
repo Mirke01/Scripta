@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:scripta/l10n/app_localizations.dart';
+import 'package:scripta/sevices/local_storage_service.dart';
 
 const _narrativeScrollPixelsPerSecond = 18.0;
 const _narrativeScrollStartDelay = Duration(seconds: 4);
@@ -34,6 +36,7 @@ class NarrativeSceneView extends StatefulWidget {
     this.choices = const [],
     this.continueText,
     this.onContinue,
+    this.saveGameData,
     this.enableDebugScrollFiller = false,
   });
 
@@ -42,6 +45,7 @@ class NarrativeSceneView extends StatefulWidget {
   final List<NarrativeChoice> choices;
   final String? continueText;
   final VoidCallback? onContinue;
+  final SaveGameData? saveGameData;
   final bool enableDebugScrollFiller;
 
   @override
@@ -55,10 +59,23 @@ class NarrativeChoice {
   final VoidCallback onSelected;
 }
 
+class SaveGameData {
+  const SaveGameData({
+    required this.chapterId,
+    required this.routeName,
+    required this.progress,
+  });
+
+  final String chapterId;
+  final String routeName;
+  final double progress;
+}
+
 class _NarrativeSceneViewState extends State<NarrativeSceneView> {
   final _scrollController = ScrollController();
   Timer? _autoScrollStartTimer;
   bool _autoScrollStarted = false;
+  bool _isSaving = false;
 
   @override
   void dispose() {
@@ -112,11 +129,46 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
     });
   }
 
+  Future<void> _saveGame(AppLocalizations localizations) async {
+    final saveGameData = widget.saveGameData;
+    if (saveGameData == null || _isSaving) {
+      return;
+    }
+
+    setState(() {
+      _isSaving = true;
+    });
+
+    await LocalStorageService.saveChapterRoute(
+      saveGameData.chapterId,
+      saveGameData.routeName,
+    );
+    await LocalStorageService.saveChapterProgress(
+      saveGameData.chapterId,
+      saveGameData.progress,
+    );
+
+    // check if user is on current screen - if not, just close function (crash save)
+    if (!mounted) {
+      return;
+    }
+
+    setState(() {
+      _isSaving = false;
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(localizations.saveGameSuccessMessage)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     final body = kDebugMode && widget.enableDebugScrollFiller
         ? '${widget.body}$_debugNarrativeScrollFiller'
         : widget.body;
+    final canSaveGame = widget.saveGameData != null;
 
     _startAutoScrollIfNeeded();
 
@@ -214,19 +266,83 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
                       if (widget.continueText != null &&
                           widget.onContinue != null) ...[
                         const SizedBox(height: 32),
+                        Wrap(
+                          alignment: WrapAlignment.end,
+                          spacing: 12,
+                          runSpacing: 12,
+                          children: [
+                            if (canSaveGame) ...[
+                              OutlinedButton.icon(
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: Colors.orangeAccent,
+                                  side: const BorderSide(
+                                    color: Colors.orangeAccent,
+                                  ),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 18,
+                                    vertical: 14,
+                                  ),
+                                ),
+                                onPressed: _isSaving
+                                    ? null
+                                    : () => _saveGame(localizations),
+                                icon: _isSaving
+                                    ? const SizedBox(
+                                        width: 16,
+                                        height: 16,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
+                                      )
+                                    : const Icon(Icons.save),
+                                label: Text(localizations.saveGameButton),
+                              ),
+                            ],
+                            ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.orangeAccent,
+                                foregroundColor: Colors.black,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 24,
+                                  vertical: 14,
+                                ),
+                              ),
+                              onPressed: widget.onContinue,
+                              child: Text(widget.continueText!),
+                            ),
+                          ],
+                        ),
+                      ],
+                      if (canSaveGame &&
+                          (widget.continueText == null ||
+                              widget.onContinue == null)) ...[
+                        const SizedBox(height: 32),
                         Align(
                           alignment: Alignment.centerRight,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.orangeAccent,
-                              foregroundColor: Colors.black,
+                          child: OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.orangeAccent,
+                              side: const BorderSide(
+                                color: Colors.orangeAccent,
+                              ),
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 24,
+                                horizontal: 18,
                                 vertical: 14,
                               ),
                             ),
-                            onPressed: widget.onContinue,
-                            child: Text(widget.continueText!),
+                            onPressed: _isSaving
+                                ? null
+                                : () => _saveGame(localizations),
+                            icon: _isSaving
+                                ? const SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : const Icon(Icons.save),
+                            label: Text(localizations.saveGameButton),
                           ),
                         ),
                       ],

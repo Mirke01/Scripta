@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
+
+const _mpChapterOneId = 'mp_ch1';
+const _sceneOneEstimatedDecisionCount = 8;
 
 class SceneOneView extends StatefulWidget {
   const SceneOneView({
@@ -39,6 +43,9 @@ class _SceneOneViewState extends State<SceneOneView> {
 
     return '${localizations.sceneOneBody}\n\n${_eventOutputs.join('\n\n')}';
   }
+
+  double get _chapterProgress =>
+      (_eventOutputs.length / _sceneOneEstimatedDecisionCount).clamp(0.0, 1.0);
 
   List<NarrativeChoice> _choices(AppLocalizations localizations) {
     return [
@@ -203,6 +210,11 @@ class _SceneOneViewState extends State<SceneOneView> {
       title: localizations.sceneOneTitle,
       body: _sceneBody(localizations),
       choices: _choices(localizations),
+      saveGameData: SaveGameData(
+        chapterId: _mpChapterOneId,
+        routeName: sceneOneRoute,
+        progress: _chapterProgress,
+      ),
     );
   }
 }
