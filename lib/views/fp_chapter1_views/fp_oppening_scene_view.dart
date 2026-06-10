@@ -4,12 +4,12 @@ class FpOppeningSceneView extends StatefulWidget {
   const FpOppeningSceneView({super.key});
 
   @override
-  State<FpOppeningSceneView> createState() => _OppeningSceneViewState();
+  State<FpOppeningSceneView> createState() => _FpOppeningSceneViewState();
 }
 
-class _OppeningSceneViewState extends State<FpOppeningSceneView> {
+class _FpOppeningSceneViewState extends State<FpOppeningSceneView> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return const Scaffold();
   }
 }

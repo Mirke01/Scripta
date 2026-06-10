@@ -148,9 +148,7 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
               child: Card(
-                color: Colors.black.withValues(
-                  alpha: 0.55,
-                ), // miricV: Koristimo novi Flutter standard sa withValues
+                color: Colors.black.withValues(alpha: 0.55),
                 elevation: 4,
                 margin: const EdgeInsets.only(
                   top: 100,
@@ -163,7 +161,7 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // miricV: Ako se podaci ucitavaju sa flesa prikazujemo loader, u suprotnom rendersujemo grid
+                      // Ako se podaci ucitavaju sa flesa prikazujemo loader, u suprotnom rendersujemo grid
                       if (_isLoading)
                         const Padding(
                           padding: EdgeInsets.symmetric(vertical: 40),
@@ -174,7 +172,7 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
                           ),
                         )
                       else
-                        // miricV: Grid sa posterima poglavlja
+                        // Grid sa posterima poglavlja
                         Flexible(
                           child: GridView.builder(
                             shrinkWrap: true,
