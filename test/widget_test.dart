@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/views/intro_scene_view.dart';
 import 'package:scripta/views/scene_one_view.dart';
+import 'package:scripta/views/scene_two_view.dart';
 
 void main() {
   testWidgets('intro scene uses the selected locale', (
@@ -85,5 +86,61 @@ void main() {
 
     expect(find.text('Pregledaj leš kod zida'), findsOneWidget);
     expect(find.text('Pregledaj leš kod vrata'), findsOneWidget);
+  });
+  testWidgets('scene one can navigate to scene two', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(),
+      ),
+    );
+
+    final searchRoom = find.text('Search the room');
+    await tester.ensureVisible(searchRoom);
+    await tester.tap(searchRoom);
+    await tester.pump();
+
+    final inspectWallCorpse = find.text('Inspect the corpse by the wall');
+    await tester.ensureVisible(inspectWallCorpse);
+    await tester.tap(inspectWallCorpse);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Scene 2 - The corpse by the wall'), findsWidgets);
+    expect(find.text('Search the coat'), findsOneWidget);
+  });
+
+  testWidgets('scene two coat search unlocks letter reading', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneTwoView(),
+      ),
+    );
+
+    final searchCoat = find.text('Search the coat');
+    await tester.ensureVisible(searchCoat);
+    await tester.tap(searchCoat);
+    await tester.pump();
+
+    expect(find.textContaining('A letter. Opened many times.'), findsOneWidget);
+    expect(find.text('Read the letter'), findsOneWidget);
   });
 }

@@ -45,6 +45,14 @@ class GameState {
     this.hasBobbyPin = false,
     this.hasKey = false,
     this.doorOpened = false,
+    this.wallCorpseCoatSearched = false,
+    this.hasCrumpledLoveLetter = false,
+    this.wallCorpseLoveLetterRead = false,
+    this.wallCorpseBootsSearched = false,
+    this.hasKnife = false,
+    this.leftWallCorpseKnife = false,
+    this.wallCorpseCarefullySearched = false,
+    this.hasHalfThinRing = false,
     this.forceDoorAttempts = 0,
     this.callForHelpAttempts = 0,
   });
@@ -65,6 +73,14 @@ class GameState {
       hasBobbyPin = false,
       hasKey = false,
       doorOpened = false,
+      wallCorpseCoatSearched = false,
+      hasCrumpledLoveLetter = false,
+      wallCorpseLoveLetterRead = false,
+      wallCorpseBootsSearched = false,
+      hasKnife = false,
+      leftWallCorpseKnife = false,
+      wallCorpseCarefullySearched = false,
+      hasHalfThinRing = false,
       forceDoorAttempts = 0,
       callForHelpAttempts = 0;
 
@@ -83,6 +99,14 @@ class GameState {
   final bool hasBobbyPin;
   final bool hasKey;
   final bool doorOpened;
+  final bool wallCorpseCoatSearched;
+  final bool hasCrumpledLoveLetter;
+  final bool wallCorpseLoveLetterRead;
+  final bool wallCorpseBootsSearched;
+  final bool hasKnife;
+  final bool leftWallCorpseKnife;
+  final bool wallCorpseCarefullySearched;
+  final bool hasHalfThinRing;
   final int forceDoorAttempts;
   final int callForHelpAttempts;
 
@@ -94,6 +118,70 @@ class GameState {
       conviction: conviction + delta.conviction,
       influence: influence + delta.influence,
       health: (health + delta.health).clamp(0, 100),
+    );
+  }
+
+  Map<String, Object> toJson() {
+    return {
+      'empathy': empathy,
+      'ruthlessness': ruthlessness,
+      'awareness': awareness,
+      'conviction': conviction,
+      'influence': influence,
+      'health': health,
+      'lookedAtSelf': lookedAtSelf,
+      'roomSearched': roomSearched,
+      'innerDoubtUnlocked': innerDoubtUnlocked,
+      'doorSuspicionUnlocked': doorSuspicionUnlocked,
+      'potionIngested': potionIngested,
+      'thirdBodyRevealed': thirdBodyRevealed,
+      'hasBobbyPin': hasBobbyPin,
+      'hasKey': hasKey,
+      'doorOpened': doorOpened,
+      'wallCorpseCoatSearched': wallCorpseCoatSearched,
+      'hasCrumpledLoveLetter': hasCrumpledLoveLetter,
+      'wallCorpseLoveLetterRead': wallCorpseLoveLetterRead,
+      'wallCorpseBootsSearched': wallCorpseBootsSearched,
+      'hasKnife': hasKnife,
+      'leftWallCorpseKnife': leftWallCorpseKnife,
+      'wallCorpseCarefullySearched': wallCorpseCarefullySearched,
+      'hasHalfThinRing': hasHalfThinRing,
+      'forceDoorAttempts': forceDoorAttempts,
+      'callForHelpAttempts': callForHelpAttempts,
+    };
+  }
+
+  factory GameState.fromJson(Map<String, dynamic> json) {
+    int readInt(String key, int fallback) =>
+        (json[key] as num?)?.toInt() ?? fallback;
+    bool readBool(String key) => json[key] as bool? ?? false;
+
+    return GameState(
+      empathy: readInt('empathy', 0),
+      ruthlessness: readInt('ruthlessness', 0),
+      awareness: readInt('awareness', 0),
+      conviction: readInt('conviction', 0),
+      influence: readInt('influence', 0),
+      health: readInt('health', 50),
+      lookedAtSelf: readBool('lookedAtSelf'),
+      roomSearched: readBool('roomSearched'),
+      innerDoubtUnlocked: readBool('innerDoubtUnlocked'),
+      doorSuspicionUnlocked: readBool('doorSuspicionUnlocked'),
+      potionIngested: readBool('potionIngested'),
+      thirdBodyRevealed: readBool('thirdBodyRevealed'),
+      hasBobbyPin: readBool('hasBobbyPin'),
+      hasKey: readBool('hasKey'),
+      doorOpened: readBool('doorOpened'),
+      wallCorpseCoatSearched: readBool('wallCorpseCoatSearched'),
+      hasCrumpledLoveLetter: readBool('hasCrumpledLoveLetter'),
+      wallCorpseLoveLetterRead: readBool('wallCorpseLoveLetterRead'),
+      wallCorpseBootsSearched: readBool('wallCorpseBootsSearched'),
+      hasKnife: readBool('hasKnife'),
+      leftWallCorpseKnife: readBool('leftWallCorpseKnife'),
+      wallCorpseCarefullySearched: readBool('wallCorpseCarefullySearched'),
+      hasHalfThinRing: readBool('hasHalfThinRing'),
+      forceDoorAttempts: readInt('forceDoorAttempts', 0),
+      callForHelpAttempts: readInt('callForHelpAttempts', 0),
     );
   }
 
@@ -113,6 +201,14 @@ class GameState {
     bool? hasBobbyPin,
     bool? hasKey,
     bool? doorOpened,
+    bool? wallCorpseCoatSearched,
+    bool? hasCrumpledLoveLetter,
+    bool? wallCorpseLoveLetterRead,
+    bool? wallCorpseBootsSearched,
+    bool? hasKnife,
+    bool? leftWallCorpseKnife,
+    bool? wallCorpseCarefullySearched,
+    bool? hasHalfThinRing,
     int? forceDoorAttempts,
     int? callForHelpAttempts,
   }) {
@@ -133,6 +229,19 @@ class GameState {
       hasBobbyPin: hasBobbyPin ?? this.hasBobbyPin,
       hasKey: hasKey ?? this.hasKey,
       doorOpened: doorOpened ?? this.doorOpened,
+      wallCorpseCoatSearched:
+          wallCorpseCoatSearched ?? this.wallCorpseCoatSearched,
+      hasCrumpledLoveLetter:
+          hasCrumpledLoveLetter ?? this.hasCrumpledLoveLetter,
+      wallCorpseLoveLetterRead:
+          wallCorpseLoveLetterRead ?? this.wallCorpseLoveLetterRead,
+      wallCorpseBootsSearched:
+          wallCorpseBootsSearched ?? this.wallCorpseBootsSearched,
+      hasKnife: hasKnife ?? this.hasKnife,
+      leftWallCorpseKnife: leftWallCorpseKnife ?? this.leftWallCorpseKnife,
+      wallCorpseCarefullySearched:
+          wallCorpseCarefullySearched ?? this.wallCorpseCarefullySearched,
+      hasHalfThinRing: hasHalfThinRing ?? this.hasHalfThinRing,
       forceDoorAttempts: forceDoorAttempts ?? this.forceDoorAttempts,
       callForHelpAttempts: callForHelpAttempts ?? this.callForHelpAttempts,
     );

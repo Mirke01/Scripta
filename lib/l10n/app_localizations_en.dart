@@ -131,6 +131,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get load => 'Load';
 
   @override
+  String get saveGameButton => 'Save Game';
+
+  @override
+  String get saveGameSuccessMessage => 'Game saved successfully!';
+
+  @override
   String get language => 'Language';
 
   @override
@@ -256,6 +262,67 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sceneOneExitPlaceholder =>
       'You squeeze through the opening.\nThis leads to scene 5.';
+
+  @override
+  String get sceneTwoTitle => 'Scene 2 - The corpse by the wall';
+
+  @override
+  String get sceneTwoBody =>
+      'The man by the wall died young.\nOr the sickness was merciful enough to leave him his face.\nHe lies on his side, one hand beneath his coat, the other across his stomach. As if he is guarding something even death failed to take from him. Dry foam clings to his lips. There is no ring on his finger. But the skin in one place says there used to be.';
+
+  @override
+  String get sceneTwoChoiceSearchCoat => 'Search the coat';
+
+  @override
+  String get sceneTwoChoiceReadLetter => 'Read the letter';
+
+  @override
+  String get sceneTwoChoiceSearchBoots => 'Search the boots';
+
+  @override
+  String get sceneTwoChoiceTakeKnife => 'Take the knife';
+
+  @override
+  String get sceneTwoChoiceLeaveKnife => 'Leave the knife';
+
+  @override
+  String get sceneTwoChoiceSearchCorpseCarefully =>
+      'Search the corpse more carefully';
+
+  @override
+  String get sceneTwoChoiceInspectDoorCorpse =>
+      'Inspect the corpse by the door';
+
+  @override
+  String get sceneTwoChoiceLeaveBody => 'Leave the body';
+
+  @override
+  String get sceneTwoSearchCoatOutput =>
+      'You slide your hand beneath the coat. The fabric is cold and stiff with dried damp.\nYour fingers find a folded paper.\nA letter. Opened many times.';
+
+  @override
+  String get sceneTwoReadLetterOutput =>
+      'The letter says:\n\nDo not wait for me by the square. My husband locked the back door, and old Portforio watches through the window even when he sleeps.\nIf you are still alive when this passes, go to the dry creek. Where the stone splits - do not take the left path. The left leads to Ravnica.\nThe right leads where even the dead do not ask for a name.\nDo not come if you cough.\nDo not come if you stood in the line.';
+
+  @override
+  String get sceneTwoSearchBootsOutput =>
+      'One of his boots is loose.\nWhen you pull it free, a short knife falls out. It is not military. It is not a kitchen knife either. It is too well hidden to be accidental.';
+
+  @override
+  String get sceneTwoTakeKnifeOutput =>
+      'You put it away. It is cold and lighter than it looks.';
+
+  @override
+  String get sceneTwoLeaveKnifeOutput =>
+      'You put the boot back in place. The dead man still looks as if he is guarding something.';
+
+  @override
+  String get sceneTwoSearchCorpseCarefullyOutput =>
+      'You have to turn him over.\nThat sounds simple until you try. When you move him, the smell that rises from his clothes nearly knocks you down. You wait for it to pass, then continue.\nSomething slips from beneath his neck.\nYou pick it up from the stone. Half of a thin ring, broken through the middle. As if someone snapped off exactly one half and left with it. On the inner side, only one letter is carved.\nM.\nYou do not know whose it is. You do not know why it is here.\nBut as you hold it, you feel that it matters.';
+
+  @override
+  String get sceneTwoDoorCorpsePlaceholder =>
+      'You approach the corpse by the door.\nThis leads to scene 3.';
 
   @override
   String get chapterSelectTitle => 'Chapter Select';

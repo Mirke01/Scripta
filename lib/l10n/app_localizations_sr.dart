@@ -132,6 +132,12 @@ class AppLocalizationsSr extends AppLocalizations {
   String get load => 'Učitaj';
 
   @override
+  String get saveGameButton => 'Sacuvaj igru';
+
+  @override
+  String get saveGameSuccessMessage => 'Igra je sacuvana.';
+
+  @override
   String get language => 'Jezik';
 
   @override
@@ -254,6 +260,65 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get sceneOneExitPlaceholder =>
       'Provlačiš se kroz otvor.\nOvo vodi ka sceni 5.';
+
+  @override
+  String get sceneTwoTitle => 'Scena 2 - Leš kod zida';
+
+  @override
+  String get sceneTwoBody =>
+      'Čovek kod zida je umro mlad.\nIli je bolest bila dovoljno milostiva da mu ostavi lice.\nLeži na boku, jedna ruka ispod kaputa, druga preko stomaka. Kao da čuva nešto što ni smrt nije uspela da mu uzme. Na usnama mu je osušena pena. Na prstima nema prsten. Ali koža na jednom mestu kaže da ga je nekad bilo.';
+
+  @override
+  String get sceneTwoChoiceSearchCoat => 'Pretraži kaput';
+
+  @override
+  String get sceneTwoChoiceReadLetter => 'Pročitaj pismo';
+
+  @override
+  String get sceneTwoChoiceSearchBoots => 'Pretraži čizme';
+
+  @override
+  String get sceneTwoChoiceTakeKnife => 'Uzmi nož';
+
+  @override
+  String get sceneTwoChoiceLeaveKnife => 'Ostavi nož';
+
+  @override
+  String get sceneTwoChoiceSearchCorpseCarefully => 'Pretraži leš pažljivije';
+
+  @override
+  String get sceneTwoChoiceInspectDoorCorpse => 'Pregledaj leš kod vrata';
+
+  @override
+  String get sceneTwoChoiceLeaveBody => 'Ostavi telo';
+
+  @override
+  String get sceneTwoSearchCoatOutput =>
+      'Zavlačiš ruku pod kaput. Tkanina je hladna i tvrda od osušene vlage.\nPrsti ti nailaze na presavijen papir.\nPismo. Više puta otvarano.';
+
+  @override
+  String get sceneTwoReadLetterOutput =>
+      'Sadržaj pisma:\n\nNe čekaj me kod trga. Moj muž je zaključao zadnja vrata, a stari Portforio gleda kroz prozor i kad spava.\nAko si još živ kad ovo prođe, idi na suvi potok. Tamo gde se kamen račva - nemoj levim putem. Levi vodi ka Ravnici.\nDesni vodi tamo gde ni mrtvi ne pitaju za ime.\nNe dolazi ako kašlješ.\nNe dolazi ako si bio u redu.';
+
+  @override
+  String get sceneTwoSearchBootsOutput =>
+      'Jedna čizma mu je labava.\nKada je povučeš, ispadne kratak nož. Nije vojnički. Nije ni kuhinjski. Previše je dobro sakriven da bi bio slučajan.';
+
+  @override
+  String get sceneTwoTakeKnifeOutput =>
+      'Stavljaš ga kod sebe. Hladan je i lakši nego što izgleda.';
+
+  @override
+  String get sceneTwoLeaveKnifeOutput =>
+      'Vraćaš čizmu na mesto. Mrtav čovek i dalje izgleda kao da nešto čuva.';
+
+  @override
+  String get sceneTwoSearchCorpseCarefullyOutput =>
+      'Moraš da ga okreneš.\nTo zvuči jednostavno dok ne probaš. Kada ga pomeriš, miris koji izađe iz odeće skoro te obori. Čekaš dok ne prođe, pa nastaviš.\nNešto sklizne ispod njegovog vrata.\nPodigneš to sa kamena. Polovina tankog prstena, prekinuta na sredini. Kao da je neko odlomio tačno polovinu i otišao s njom. Na unutrašnjoj strani urezano je samo jedno slovo.\nM.\nNe znaš čije je. Ne znaš zašto je ovde.\nAli dok ga držiš, imaš osećaj da je važno.';
+
+  @override
+  String get sceneTwoDoorCorpsePlaceholder =>
+      'Prilaziš telu pored vrata.\nOvo vodi ka sceni 3.';
 
   @override
   String get chapterSelectTitle => 'Izbor Poglavlja';
