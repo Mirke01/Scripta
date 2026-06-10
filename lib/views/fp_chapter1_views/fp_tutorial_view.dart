@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
+import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/journal_sheet.dart';
 
 class FpTutorialView extends StatefulWidget {
@@ -69,16 +70,16 @@ class _FpTutorialViewState extends State<FpTutorialView>
               borderRadius: BorderRadius.circular(12),
               side: const BorderSide(color: Colors.orangeAccent, width: 1),
             ),
-            title: const Text(
-              'Princess Mechanics Tutorial',
-              style: TextStyle(
+            title: Text(
+              AppLocalizations.of(context)!.tutorialTitle,
+              style: const TextStyle(
                 color: Colors.orangeAccent,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            content: const Text(
-              'Would you like to see a short tutorial to understand Princess Valeria\'s radical mind and court mechanics?',
-              style: TextStyle(color: Colors.white70),
+            content: Text(
+              AppLocalizations.of(context)!.tutorialDialogContent,
+              style: const TextStyle(color: Colors.white70),
             ),
             actions: [
               TextButton(
@@ -88,9 +89,9 @@ class _FpTutorialViewState extends State<FpTutorialView>
                     this.context,
                   ).pushReplacementNamed(fpOpeningSceneRoute);
                 },
-                child: const Text(
-                  'NO',
-                  style: TextStyle(
+                child: Text(
+                  AppLocalizations.of(context)!.no,
+                  style: const TextStyle(
                     color: Colors.redAccent,
                     fontWeight: FontWeight.bold,
                   ),
@@ -104,9 +105,9 @@ class _FpTutorialViewState extends State<FpTutorialView>
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
-                child: const Text(
-                  'YES',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                child: Text(
+                  AppLocalizations.of(context)!.yes,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
             ],
@@ -119,8 +120,9 @@ class _FpTutorialViewState extends State<FpTutorialView>
   // Poziv eksterne globalne funkcije umesto starog masivnog koda
   void _wrapperOpenJournal() {
     // Kapetan garde -> Valerijin početni utisak(Primer za tutorij)
-    final String captainValeriaComment =
-        "This is the Captain of the Guard. A stern man, completely bound by duty and custom... yet, there is something about the rigid way he holds his line that I secretively admire. I must be careful not to show it.";
+    final String captainValeriaComment = AppLocalizations.of(
+      context,
+    )!.captainValeriaComment;
 
     showGameJournal(
       context: context,
@@ -143,15 +145,15 @@ class _FpTutorialViewState extends State<FpTutorialView>
 
   // Tekst tutorijala
   List<String> get _tutorialTexts => [
-    'Welcome. I am Princess Valeria. If you are to help me navigate the treacherous waters of this court and complete my campaign, you must first understand the rules I forced myself to play by.',
-    'In my world, every choice you make ripples through the shadows. Every decision bears consequences—some will be clear and visible to your eyes, while others remain completely hidden, moving pieces on the board without your knowledge.',
-    'Look at my core attributes. First is Poise (POI), my public mask and courtly composure. Guard it with your life. If my POI drops too low, my mask shatters, the court exposes my treason, and it is an absolute Game Over—forcing you to reload your last save.',
-    'Then we have Individuality (IND), the measure of my free will, and Cunning (CUN), my sharpest weapon for strategic deceit. Keeping IND and CUN high is vital, as a high score in these attributes will unlock unique choices and hidden scenes that would otherwise remain closed to you.',
-    'But remember the invisible threat: Suspicion (SIG). It is the court\'s silent metric of distrust. As SIG climbs higher, the nobility whispers, guards watch closer, and certain opportunities will vanish from your grasp. Do not let them peer behind my mask.',
-    'I cannot break these chains alone. To light the sparks of a new dawn and tear down this old, decaying regime, I must interact with multiple key characters. To gain their allegiance, their Loyalty must pass a certain threshold; otherwise, they will refuse to stand by my side when the final hour of our rebellion strikes.',
-    'However, you must be extremely careful. Whispering my radical ideas in public or reckless places will expose those who listen, directly altering the fate of these people and putting their lives in grave danger.',
-    'Take the Captain of the Guard, for instance. A stern man, bound by duty. By exposing the court\'s corruption, his loyalty just shifted from 15% to 45%. Let us examine this change together.',
-    'Look at the top right corner of your screen now. Follow the orange arrow and tap on the Journal icon to inspect my current stats and witness his progress. Click on any atribute in the journal to get more information.',
+    AppLocalizations.of(context)!.tutorialStep0,
+    AppLocalizations.of(context)!.tutorialStep1,
+    AppLocalizations.of(context)!.tutorialStep2,
+    AppLocalizations.of(context)!.tutorialStep3,
+    AppLocalizations.of(context)!.tutorialStep4,
+    AppLocalizations.of(context)!.tutorialStep5,
+    AppLocalizations.of(context)!.tutorialStep6,
+    AppLocalizations.of(context)!.tutorialStep7,
+    AppLocalizations.of(context)!.tutorialStep8,
   ];
 
   void _nextStep() {
@@ -192,9 +194,9 @@ class _FpTutorialViewState extends State<FpTutorialView>
     return Scaffold(
       backgroundColor: Colors.black, // Pozadina ekrana ostaje potpuno crna
       appBar: AppBar(
-        title: const Text(
-          'Princess Valeria',
-          style: TextStyle(
+        title: Text(
+          AppLocalizations.of(context)!.princessValeria,
+          style: const TextStyle(
             color: Colors.orangeAccent,
             fontWeight: FontWeight.bold,
             letterSpacing: 2,
@@ -215,7 +217,7 @@ class _FpTutorialViewState extends State<FpTutorialView>
                 size: 28,
               ),
               onPressed: _wrapperOpenJournal,
-              tooltip: 'Open Journal',
+              tooltip: AppLocalizations.of(context)!.openJournalTooltip,
             ),
           ),
         ],
@@ -313,9 +315,9 @@ class _FpTutorialViewState extends State<FpTutorialView>
                             ),
                           ),
                           onPressed: _nextStep,
-                          child: const Text(
-                            'CONTINUE',
-                            style: TextStyle(
+                          child: Text(
+                            AppLocalizations.of(context)!.continueButton,
+                            style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               letterSpacing: 1,
                             ),
@@ -340,18 +342,18 @@ class _FpTutorialViewState extends State<FpTutorialView>
                               context,
                             ).pushReplacementNamed(fpOpeningSceneRoute);
                           },
-                          child: const Text(
-                            'FINISH TUTORIAL',
-                            style: TextStyle(
+                          child: Text(
+                            AppLocalizations.of(context)!.finishTutorialButton,
+                            style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               letterSpacing: 1,
                             ),
                           ),
                         )
                       else
-                        const Text(
-                          'TAP THE JOURNAL TO CONTINUE',
-                          style: TextStyle(
+                        Text(
+                          AppLocalizations.of(context)!.tapJournalToContinue,
+                          style: const TextStyle(
                             color: Colors.orangeAccent,
                             fontWeight: FontWeight.bold,
                             fontSize: 12,
@@ -378,9 +380,9 @@ class _FpTutorialViewState extends State<FpTutorialView>
                               _currentStep--;
                             });
                           },
-                          child: const Text(
-                            'BACK',
-                            style: TextStyle(
+                          child: Text(
+                            AppLocalizations.of(context)!.backButton,
+                            style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               letterSpacing: 1,
                             ),
@@ -401,18 +403,18 @@ class _FpTutorialViewState extends State<FpTutorialView>
                 opacity: _arrowOpacity,
                 child: ScaleTransition(
                   scale: _arrowScale,
-                  child: const Column(
+                  child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.arrow_upward,
                         color: Colors.orangeAccent,
                         size: 60,
                       ),
-                      SizedBox(height: 4),
+                      const SizedBox(height: 4),
                       Text(
-                        'OPEN HERE',
-                        style: TextStyle(
+                        AppLocalizations.of(context)!.openHere,
+                        style: const TextStyle(
                           color: Colors.orangeAccent,
                           fontSize: 10,
                           fontWeight: FontWeight.bold,

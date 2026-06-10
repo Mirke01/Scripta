@@ -335,4 +335,128 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chapterFpCh1Title => 'Golden Cage';
+
+  @override
+  String get tutorialTitle => 'Princess Mechanics Tutorial';
+
+  @override
+  String get tutorialDialogContent =>
+      'Would you like to see a short tutorial to understand Princess Valeria\'s mind and court mechanics?';
+
+  @override
+  String get no => 'NO';
+
+  @override
+  String get yes => 'YES';
+
+  @override
+  String get captainValeriaComment =>
+      'This is the Captain of the Guard. A stern man, completely bound by duty and custom... yet, there is something about the rigid way he holds his line that I secretively admire. I must be careful not to show it.';
+
+  @override
+  String get tutorialStep0 =>
+      'Welcome. I am Princess Valeria. If you are to help me navigate the treacherous waters of this court and complete my campaign, you must first understand the rules I forced myself to play by.';
+
+  @override
+  String get tutorialStep1 =>
+      'In my world, every choice you make ripples through the shadows. Every decision bears consequences—some will be clear and visible to your eyes, while others remain completely hidden, moving pieces on the board without your knowledge.';
+
+  @override
+  String get tutorialStep2 =>
+      'Look at my core attributes. First is Poise (POI), my public mask and courtly composure. Guard it with your life. If my POI drops too low, my mask shatters, the court exposes my treason, and it is an absolute Game Over—forcing you to reload your last save.';
+
+  @override
+  String get tutorialStep3 =>
+      'Then we have Individuality (IND), the measure of my free will, and Cunning (CUN), my sharpest weapon for strategic deceit. Keeping IND and CUN high is vital, as a high score in these attributes will unlock unique choices and hidden scenes that would otherwise remain closed to you.';
+
+  @override
+  String get tutorialStep4 =>
+      'But remember the invisible threat: Suspicion (SIG). It is the court\'s silent metric of distrust. As SIG climbs higher, the nobility whispers, guards watch closer, and certain opportunities will vanish from your grasp. Do not let them peer behind my mask.';
+
+  @override
+  String get tutorialStep5 =>
+      'I cannot break these chains alone. To light the sparks of a new dawn and tear down this old, decaying regime, I must interact with multiple key characters. To gain their allegiance, their Loyalty must pass a certain threshold; otherwise, they will refuse to stand by my side when the final hour of our rebellion strikes.';
+
+  @override
+  String get tutorialStep6 =>
+      'However, you must be extremely careful. Whispering my radical ideas in public or reckless places will expose those who listen, directly altering the fate of these people and putting their lives in grave danger.';
+
+  @override
+  String get tutorialStep7 =>
+      'Take the Captain of the Guard, for instance. A stern man, bound by duty. By exposing the court\'s corruption, his loyalty just shifted from 15% to 45%. Let us examine this change together.';
+
+  @override
+  String get tutorialStep8 =>
+      'Look at the top right corner of your screen now. Follow the orange arrow and tap on the Journal icon to inspect my current stats and witness his progress. Click on any attribute in the journal to get more information.';
+
+  @override
+  String get princessValeria => 'Princess Valeria';
+
+  @override
+  String get openJournalTooltip => 'Open Journal';
+
+  @override
+  String get continueButton => 'CONTINUE';
+
+  @override
+  String get finishTutorialButton => 'FINISH TUTORIAL';
+
+  @override
+  String get tapJournalToContinue => 'TAP THE JOURNAL TO CONTINUE';
+
+  @override
+  String get backButton => 'BACK';
+
+  @override
+  String get openHere => 'OPEN HERE';
+
+  @override
+  String get closeButton => 'CLOSE';
+
+  @override
+  String get valeriasJournalTitle => 'Valeria\'s Journal';
+
+  @override
+  String get coreStatsTitle => 'Core Stats (Tap to inspect)';
+
+  @override
+  String get courtRelationshipsTitle => 'Key people';
+
+  @override
+  String get captainTitle => 'Captain of the Guard';
+
+  @override
+  String get captainFaction => 'Faction: Royalists (Doubtful)';
+
+  @override
+  String get captainLoyaltyLabel => 'Captain of the Guard (Loyalty)';
+
+  @override
+  String get attributeSubtitle => 'Attribute';
+
+  @override
+  String get statPoiName => 'Poise';
+
+  @override
+  String get statPoiDesc => 'Your public mask and courtly composure.';
+
+  @override
+  String get statIndName => 'Individuality';
+
+  @override
+  String get statIndDesc =>
+      'The measure of your free will and personal identity.';
+
+  @override
+  String get statCunName => 'Cunning';
+
+  @override
+  String get statCunDesc =>
+      'Your sharpest weapon for strategic deceit. Essential for manipulation.';
+
+  @override
+  String get statSigName => 'Suspicion';
+
+  @override
+  String get statSigDesc => 'The court\'s metric of distrust.';
 }

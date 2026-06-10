@@ -331,4 +331,127 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get chapterFpCh1Title => 'Zlatni kavez';
+
+  @override
+  String get tutorialTitle => 'Kratak Tutorijal za Valerijinu kampanju';
+
+  @override
+  String get tutorialDialogContent =>
+      'Da li biste želeli da pogledate kratak tutorijal kako biste razumeli um princeze Valerije i dvorske mehanike?';
+
+  @override
+  String get no => 'NE';
+
+  @override
+  String get yes => 'DA';
+
+  @override
+  String get captainValeriaComment =>
+      'Ovo je kapetan garde. Strog čovek, potpuno vezan dužnošću i običajima... ipak, ima nečeg u tom krutom načinu na koji drži svoju liniju čemu se potajno divim. Moram paziti da to ne pokažem.';
+
+  @override
+  String get tutorialStep0 =>
+      'Dobrodošli. Ja sam princeza Valerija. Ako želite da mi pomognete da navigiram opasnim vodama ovog dvora i završim svoju kampanju, morate prvo razumeti pravila po kojima sam primorana da igram.';
+
+  @override
+  String get tutorialStep1 =>
+      'U mom svetu, svaki izbor koji napravite odjekuje kroz senke. Svaka odluka nosi posledice, neke će biti jasne i vidljive vašim očima, dok će druge ostati potpuno skrivene, pomerajući figure na tabli bez vašeg znanja.';
+
+  @override
+  String get tutorialStep2 =>
+      'Pogledajte moje ključne atribute. Prvi je Držanje (POI), moja javna maska i dvorska smirenost. Čuvajte ga svojim životom. Ako moj POI padne prenisko, moja maska se ruši, dvor otkriva moju izdaju i to je apsolutni Game Over, što vas primorava da učitate poslednju sačuvanu poziciju.';
+
+  @override
+  String get tutorialStep3 =>
+      'Zatim imamo Individualnost (IND), meru moje slobodne volje, i Lukavost (CUN), moje najoštrije oružje za stratešku obmanu. Održavanje IND i CUN visokim je od vitalnog značaja, jer će visok rezultat u ovim atributima otključati jedinstvene izbore i skrivene scene koje bi vam inače ostale zatvorene.';
+
+  @override
+  String get tutorialStep4 =>
+      'Ali zapamtite nevidljivu pretnju: Sumnjičavost (SIG). To je tiha metrika nepoverenja na dvoru. Kako SIG raste, plemstvo šapuće, stražari pažljivije posmatraju, a određene prilike će nestati iz vašeg dometa. Ne dozvolite im da zavire iza moje maske.';
+
+  @override
+  String get tutorialStep5 =>
+      'Ne mogu sama da pokidam ove lance. Da bih zapalila iskre nove zore i srušila ovaj stari, truli režim, moram da komuniciram sa više ključnih likova. Da bih stekla njihovu naklonost, njihova Lojalnost mora preći određeni prag; u suprotnom, odbiće da stanu na moju stranu kada kucne poslednji čas naše pobune.';
+
+  @override
+  String get tutorialStep6 =>
+      'Međutim, morate biti izuzetno oprezni. Šaputanje mojih radikalnih ideja na javnim ili nebezbednim mestima izložiće one koji slušaju, direktno menjajući sudbinu ovih ljudi i dovodeći njihove živote u ozbiljnu opasnost.';
+
+  @override
+  String get tutorialStep7 =>
+      'Uzmite kapetana garde, na primer. Strog čovek, vezan dužnošću. Razotkrivanjem dvorske korupcije, njegova lojalnost se upravo pomerila sa 15% na 45%. Hajde da zajedno ispitamo ovu promenu.';
+
+  @override
+  String get tutorialStep8 =>
+      'Pogledajte sada u gornji desni ugao ekrana. Pratite narandžastu strelicu i dodirnite ikonicu Dnevnika da biste pregledali moje trenutne statove. Kliknite na bilo koji atribut u dnevniku da biste dobili više informacija.';
+
+  @override
+  String get princessValeria => 'Princeza Valerija';
+
+  @override
+  String get openJournalTooltip => 'Otvori dnevnik';
+
+  @override
+  String get continueButton => 'NASTAVI';
+
+  @override
+  String get finishTutorialButton => 'ZAVRŠI TUTORIJAL';
+
+  @override
+  String get tapJournalToContinue => 'DODIRNITE DNEVNIK ZA NASTAVAK';
+
+  @override
+  String get backButton => 'NAZAD';
+
+  @override
+  String get openHere => 'OTVORI OVDE';
+
+  @override
+  String get closeButton => 'ZATVORI';
+
+  @override
+  String get valeriasJournalTitle => 'Valerijin dnevnik';
+
+  @override
+  String get coreStatsTitle => 'Ključni statovi (Dodirnite za pregled)';
+
+  @override
+  String get courtRelationshipsTitle => 'Ključni Ljudi';
+
+  @override
+  String get captainTitle => 'Kapetan garde';
+
+  @override
+  String get captainFaction => 'Frakcija: Rojalisti (Sumnjičav)';
+
+  @override
+  String get captainLoyaltyLabel => 'Kapetan garde (Lojalnost)';
+
+  @override
+  String get attributeSubtitle => 'Atribut';
+
+  @override
+  String get statPoiName => 'Držanje';
+
+  @override
+  String get statPoiDesc => 'Vaša javna maska i dvorska smirenost.';
+
+  @override
+  String get statIndName => 'Individualnost';
+
+  @override
+  String get statIndDesc => 'Mera vaše slobodne volje i ličnog identiteta.';
+
+  @override
+  String get statCunName => 'Lukavost';
+
+  @override
+  String get statCunDesc =>
+      'Vaše najoštrije oružje za stratešku obmanu. Neophodno za manipulaciju.';
+
+  @override
+  String get statSigName => 'Sumnjičavost';
+
+  @override
+  String get statSigDesc => 'Tiha metrika nepoverenja na dvoru.';
 }

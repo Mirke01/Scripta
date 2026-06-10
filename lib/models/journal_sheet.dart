@@ -1,25 +1,5 @@
 import 'package:flutter/material.dart';
-
-// Podaci za atribute spremni za prevod (i18n)
-const Map<String, Map<String, String>> statLore = {
-  'POI': {
-    'fullName': 'Poise',
-    'description': 'Your public mask and courtly composure.',
-  },
-  'IND': {
-    'fullName': 'Individuality',
-    'description': 'The measure of your free will and personal identity.',
-  },
-  'CUN': {
-    'fullName': 'Cunning',
-    'description':
-        'Your sharpest weapon for strategic deceit. Essential for manipulation.',
-  },
-  'SIG': {
-    'fullName': 'Suspicion',
-    'description': 'The court\'s metric of distrust.',
-  },
-};
+import 'package:scripta/l10n/app_localizations.dart';
 
 /// Globalna funkcija koja se poziva iz bilo koje scene
 void showGameJournal({
@@ -118,9 +98,9 @@ class JournalBottomSheetContent extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text(
-              'CLOSE',
-              style: TextStyle(
+            child: Text(
+              AppLocalizations.of(context)!.closeButton,
+              style: const TextStyle(
                 color: Colors.orangeAccent,
                 fontWeight: FontWeight.bold,
               ),
@@ -133,6 +113,8 @@ class JournalBottomSheetContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+
     return Padding(
       padding: EdgeInsets.only(
         top: 20.0,
@@ -147,9 +129,9 @@ class JournalBottomSheetContent extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Valeria\'s Journal',
-                style: TextStyle(
+              Text(
+                localizations.valeriasJournalTitle,
+                style: const TextStyle(
                   color: Colors.orangeAccent,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -167,9 +149,9 @@ class JournalBottomSheetContent extends StatelessWidget {
           ),
           const Divider(color: Colors.white24),
           const SizedBox(height: 10),
-          const Text(
-            'Core Stats (Tap to inspect)',
-            style: TextStyle(
+          Text(
+            localizations.coreStatsTitle,
+            style: const TextStyle(
               color: Colors.white70,
               fontWeight: FontWeight.bold,
             ),
@@ -185,9 +167,9 @@ class JournalBottomSheetContent extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 25),
-          const Text(
-            'Court Relationships & Shadows',
-            style: TextStyle(
+          Text(
+            localizations.courtRelationshipsTitle,
+            style: const TextStyle(
               color: Colors.white70,
               fontWeight: FontWeight.bold,
             ),
@@ -198,8 +180,8 @@ class JournalBottomSheetContent extends StatelessWidget {
           InkWell(
             onTap: () => _showDetailsDialog(
               context,
-              'Captain of the Guard',
-              'Faction: Royalists (Doubtful)',
+              localizations.captainTitle,
+              localizations.captainFaction,
               captainDescription,
             ),
             borderRadius: BorderRadius.circular(8),
@@ -220,9 +202,12 @@ class JournalBottomSheetContent extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'Captain of the Guard (Loyalty)',
-                          style: TextStyle(color: Colors.white, fontSize: 14),
+                        Text(
+                          localizations.captainLoyaltyLabel,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                          ),
                         ),
                         const SizedBox(height: 4),
                         ClipRRect(
@@ -263,11 +248,29 @@ class JournalBottomSheetContent extends StatelessWidget {
     int value,
     Color color,
   ) {
-    final name = statLore[key]?['fullName'] ?? key;
-    final desc = statLore[key]?['description'] ?? '';
+    final localizations = AppLocalizations.of(context)!;
+
+    // Izvlačenje i18n vrednosti na osnovu ključa atributa
+    String name = key;
+    String desc = '';
+    String subtitle = localizations.attributeSubtitle;
+
+    if (key == 'POI') {
+      name = localizations.statPoiName;
+      desc = localizations.statPoiDesc;
+    } else if (key == 'IND') {
+      name = localizations.statIndName;
+      desc = localizations.statIndDesc;
+    } else if (key == 'CUN') {
+      name = localizations.statCunName;
+      desc = localizations.statCunDesc;
+    } else if (key == 'SIG') {
+      name = localizations.statSigName;
+      desc = localizations.statSigDesc;
+    }
 
     return GestureDetector(
-      onTap: () => _showDetailsDialog(context, name, 'Attribute', desc),
+      onTap: () => _showDetailsDialog(context, name, subtitle, desc),
       child: Column(
         children: [
           Text(

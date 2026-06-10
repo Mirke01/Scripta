@@ -687,6 +687,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Golden Cage'**
   String get chapterFpCh1Title;
+
+  /// No description provided for @tutorialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Princess Mechanics Tutorial'**
+  String get tutorialTitle;
+
+  /// No description provided for @tutorialDialogContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like to see a short tutorial to understand Princess Valeria\'s mind and court mechanics?'**
+  String get tutorialDialogContent;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'NO'**
+  String get no;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'YES'**
+  String get yes;
+
+  /// No description provided for @captainValeriaComment.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the Captain of the Guard. A stern man, completely bound by duty and custom... yet, there is something about the rigid way he holds his line that I secretively admire. I must be careful not to show it.'**
+  String get captainValeriaComment;
+
+  /// No description provided for @tutorialStep0.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome. I am Princess Valeria. If you are to help me navigate the treacherous waters of this court and complete my campaign, you must first understand the rules I forced myself to play by.'**
+  String get tutorialStep0;
+
+  /// No description provided for @tutorialStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'In my world, every choice you make ripples through the shadows. Every decision bears consequences—some will be clear and visible to your eyes, while others remain completely hidden, moving pieces on the board without your knowledge.'**
+  String get tutorialStep1;
+
+  /// No description provided for @tutorialStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at my core attributes. First is Poise (POI), my public mask and courtly composure. Guard it with your life. If my POI drops too low, my mask shatters, the court exposes my treason, and it is an absolute Game Over—forcing you to reload your last save.'**
+  String get tutorialStep2;
+
+  /// No description provided for @tutorialStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Then we have Individuality (IND), the measure of my free will, and Cunning (CUN), my sharpest weapon for strategic deceit. Keeping IND and CUN high is vital, as a high score in these attributes will unlock unique choices and hidden scenes that would otherwise remain closed to you.'**
+  String get tutorialStep3;
+
+  /// No description provided for @tutorialStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'But remember the invisible threat: Suspicion (SIG). It is the court\'s silent metric of distrust. As SIG climbs higher, the nobility whispers, guards watch closer, and certain opportunities will vanish from your grasp. Do not let them peer behind my mask.'**
+  String get tutorialStep4;
+
+  /// No description provided for @tutorialStep5.
+  ///
+  /// In en, this message translates to:
+  /// **'I cannot break these chains alone. To light the sparks of a new dawn and tear down this old, decaying regime, I must interact with multiple key characters. To gain their allegiance, their Loyalty must pass a certain threshold; otherwise, they will refuse to stand by my side when the final hour of our rebellion strikes.'**
+  String get tutorialStep5;
+
+  /// No description provided for @tutorialStep6.
+  ///
+  /// In en, this message translates to:
+  /// **'However, you must be extremely careful. Whispering my radical ideas in public or reckless places will expose those who listen, directly altering the fate of these people and putting their lives in grave danger.'**
+  String get tutorialStep6;
+
+  /// No description provided for @tutorialStep7.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the Captain of the Guard, for instance. A stern man, bound by duty. By exposing the court\'s corruption, his loyalty just shifted from 15% to 45%. Let us examine this change together.'**
+  String get tutorialStep7;
+
+  /// No description provided for @tutorialStep8.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the top right corner of your screen now. Follow the orange arrow and tap on the Journal icon to inspect my current stats and witness his progress. Click on any attribute in the journal to get more information.'**
+  String get tutorialStep8;
+
+  /// No description provided for @princessValeria.
+  ///
+  /// In en, this message translates to:
+  /// **'Princess Valeria'**
+  String get princessValeria;
+
+  /// No description provided for @openJournalTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Journal'**
+  String get openJournalTooltip;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTINUE'**
+  String get continueButton;
+
+  /// No description provided for @finishTutorialButton.
+  ///
+  /// In en, this message translates to:
+  /// **'FINISH TUTORIAL'**
+  String get finishTutorialButton;
+
+  /// No description provided for @tapJournalToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'TAP THE JOURNAL TO CONTINUE'**
+  String get tapJournalToContinue;
+
+  /// No description provided for @backButton.
+  ///
+  /// In en, this message translates to:
+  /// **'BACK'**
+  String get backButton;
+
+  /// No description provided for @openHere.
+  ///
+  /// In en, this message translates to:
+  /// **'OPEN HERE'**
+  String get openHere;
+
+  /// No description provided for @closeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'CLOSE'**
+  String get closeButton;
+
+  /// No description provided for @valeriasJournalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Valeria\'s Journal'**
+  String get valeriasJournalTitle;
+
+  /// No description provided for @coreStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Core Stats (Tap to inspect)'**
+  String get coreStatsTitle;
+
+  /// No description provided for @courtRelationshipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Key people'**
+  String get courtRelationshipsTitle;
+
+  /// No description provided for @captainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Captain of the Guard'**
+  String get captainTitle;
+
+  /// No description provided for @captainFaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Faction: Royalists (Doubtful)'**
+  String get captainFaction;
+
+  /// No description provided for @captainLoyaltyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Captain of the Guard (Loyalty)'**
+  String get captainLoyaltyLabel;
+
+  /// No description provided for @attributeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attribute'**
+  String get attributeSubtitle;
+
+  /// No description provided for @statPoiName.
+  ///
+  /// In en, this message translates to:
+  /// **'Poise'**
+  String get statPoiName;
+
+  /// No description provided for @statPoiDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your public mask and courtly composure.'**
+  String get statPoiDesc;
+
+  /// No description provided for @statIndName.
+  ///
+  /// In en, this message translates to:
+  /// **'Individuality'**
+  String get statIndName;
+
+  /// No description provided for @statIndDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The measure of your free will and personal identity.'**
+  String get statIndDesc;
+
+  /// No description provided for @statCunName.
+  ///
+  /// In en, this message translates to:
+  /// **'Cunning'**
+  String get statCunName;
+
+  /// No description provided for @statCunDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sharpest weapon for strategic deceit. Essential for manipulation.'**
+  String get statCunDesc;
+
+  /// No description provided for @statSigName.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspicion'**
+  String get statSigName;
+
+  /// No description provided for @statSigDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The court\'s metric of distrust.'**
+  String get statSigDesc;
 }
 
 class _AppLocalizationsDelegate

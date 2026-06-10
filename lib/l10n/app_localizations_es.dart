@@ -337,4 +337,128 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get chapterFpCh1Title => 'Jaula de oro';
+
+  @override
+  String get tutorialTitle => 'Tutorial de Mecánicas de la Princesa';
+
+  @override
+  String get tutorialDialogContent =>
+      '¿Te gustaría ver un breve tutorial para entender la mente radical de la princesa Valeria y las mecánicas de la corte?';
+
+  @override
+  String get no => 'NO';
+
+  @override
+  String get yes => 'SÍ';
+
+  @override
+  String get captainValeriaComment =>
+      'Este es el Capitán de la Guardia. Un hombre severo, completamente ligado al deber y la costumbre... sin embargo, hay algo en la forma rígida en que mantiene su postura que admiro secretamente. Debo tener cuidado de no mostrarlo.';
+
+  @override
+  String get tutorialStep0 =>
+      'Bienvenido. Soy la princesa Valeria. Si vas a ayudarme a navegar por las traicioneras aguas de esta corte y completar mi campaña, primero debes entender las reglas bajo las que me veo obligada a jugar.';
+
+  @override
+  String get tutorialStep1 =>
+      'En mi mundo, cada elección que tomas resuena en las sombras. Cada decisión trae consecuencias: algunas serán claras y visibles a tus ojos, mientras que otras permanecerán completamente ocultas, moviendo piezas en el tablero sin tu conocimiento.';
+
+  @override
+  String get tutorialStep2 =>
+      'Mira mis atributos principales. El primero es la Postura (POI), mi máscara pública y compostura cortesana. Protégela con tu vida. Si mi POI cae demasiado, mi máscara se romperá, la corte expondrá mi traición y será un Game Over absoluto, obligándote a cargar tu última partida.';
+
+  @override
+  String get tutorialStep3 =>
+      'Luego tenemos la Individualidad (IND), la medida de mi libre albedrío, y la Astucia (CUN), mi arma más afilada para el engaño estratégico. Mantener IND y CUN altos es vital, ya que una puntuación alta en estos atributos desbloqueará opciones únicas y escenas ocultas que de otro modo permanecerían cerradas para ti.';
+
+  @override
+  String get tutorialStep4 =>
+      'Pero recuerda la amenaza invisible: la Sospecha (SIG). Es la métrica silenciosa de desconfianza de la corte. A medida que la SIG aumenta, la nobleza susurra, los guardias vigilan más de cerca y ciertas oportunidades desaparecerán de tu alcance. No dejes que miren detrás de mi máscara.';
+
+  @override
+  String get tutorialStep5 =>
+      'No puedo romper estas cadenas sola. Para encender las chispas de un nuevo amanecer y derribar este régimen viejo y decadente, debo interactuar con varios personajes clave. Para obtener su alianza, su Lealtad debe superar un cierto umbral; de lo contrario, se negarán a estar a mi lado cuando llegue la hora final de nuestra rebelión.';
+
+  @override
+  String get tutorialStep6 =>
+      'Sin embargo, debes tener un cuidado extremo. Susurrar mis ideas radicales en público o en lugares imprudentes expondrá a quienes escuchen, alterando directamente el destino de estas personas y poniendo sus vidas en grave peligro.';
+
+  @override
+  String get tutorialStep7 =>
+      'Toma al Capitán de la Guardia, por ejemplo. Un hombre severo, ligado al deber. Al exponer la corrupción de la corte, su lealtad acaba de pasar del 15% al 45%. Examinemos este cambio juntos.';
+
+  @override
+  String get tutorialStep8 =>
+      'Mira ahora la esquina superior derecha de tu pantalla. Sigue la flecha naranja y toca el icono del Diario para inspeccionar mis estadísticas actuales y presenciar su progreso. Haz clic en cualquier atributo del diario para obtener más información.';
+
+  @override
+  String get princessValeria => 'Princesa Valeria';
+
+  @override
+  String get openJournalTooltip => 'Abrir diario';
+
+  @override
+  String get continueButton => 'CONTINUAR';
+
+  @override
+  String get finishTutorialButton => 'TERMINAR TUTORIAL';
+
+  @override
+  String get tapJournalToContinue => 'TOCA EL DIARIO PARA CONTINUAR';
+
+  @override
+  String get backButton => 'ATRÁS';
+
+  @override
+  String get openHere => 'ABRIR AQUÍ';
+
+  @override
+  String get closeButton => 'CERRAR';
+
+  @override
+  String get valeriasJournalTitle => 'Diario de Valeria';
+
+  @override
+  String get coreStatsTitle => 'Atributos Principales (Toca para inspeccionar)';
+
+  @override
+  String get courtRelationshipsTitle => 'Relaciones de la Corte y Sombras';
+
+  @override
+  String get captainTitle => 'Capitán de la Guardia';
+
+  @override
+  String get captainFaction => 'Facción: Realistas (Dudoso)';
+
+  @override
+  String get captainLoyaltyLabel => 'Capitán de la Guardia (Lealtad)';
+
+  @override
+  String get attributeSubtitle => 'Atributo';
+
+  @override
+  String get statPoiName => 'Postura';
+
+  @override
+  String get statPoiDesc => 'Tu máscara pública y compostura cortesana.';
+
+  @override
+  String get statIndName => 'Individualidad';
+
+  @override
+  String get statIndDesc =>
+      'La medida de tu libre albedrío e identidad personal.';
+
+  @override
+  String get statCunName => 'Astucia';
+
+  @override
+  String get statCunDesc =>
+      'Tu arma más afilada para el engaño estratégico. Esencial para la manipulación.';
+
+  @override
+  String get statSigName => 'Sospecha';
+
+  @override
+  String get statSigDesc => 'La métrica de desconfianza de la corte.';
 }
