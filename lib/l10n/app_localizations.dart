@@ -403,7 +403,7 @@ abstract class AppLocalizations {
   /// No description provided for @sceneOneBody.
   ///
   /// In en, this message translates to:
-  /// **'You wake on stone.\nAt first you think your face is in water. But it is not water. The stone is only cold and wet - from damp, breath, something you do not want to understand.\nYou try to move. Your body barely obeys.\nYou do not know who you are.\nYou do not know where you are.\nYou do not know how you got here.'**
+  /// **'You wake on stone.\nAt first you think your face is in water. But it is not water. The stone is only cold and wet - from damp, breath, something you do not want to understand.\nYou try to move. Your body barely obeys.\nNo name comes to you.\nNo place answers when you search your memory.\nOnly one question remains: how did you get here?'**
   String get sceneOneBody;
 
   /// No description provided for @sceneOneChoiceLookAtSelf.
@@ -469,13 +469,13 @@ abstract class AppLocalizations {
   /// No description provided for @sceneOneLookAtSelfOutput.
   ///
   /// In en, this message translates to:
-  /// **'You lower your gaze.\nYou are wearing a coarse peasant shirt. The sleeves are too short. The cloth scratches at your neck - as if it is not yours.\nOn your left wrist you see a paler mark around the skin. Thin, even. As if something had rested there for a long time and is now missing.\nThere is blood under your fingernails.\nYou do not know if it is yours.\n\nMaybe you are not only a victim.'**
+  /// **'You lower your gaze.\nYou are wearing a coarse peasant shirt. The sleeves are too short. The cloth scratches at your neck - as if it is not yours.\nOn your left wrist you see a paler mark around the skin. Thin, even. As if something had rested there for a long time and is now missing.\nThere is blood under your fingernails.\nYou cannot tell if it is yours.\n\nMaybe you are not only a victim.'**
   String get sceneOneLookAtSelfOutput;
 
   /// No description provided for @sceneOneSearchRoomFirstOutput.
   ///
   /// In en, this message translates to:
-  /// **'Your sight slowly clears.\nNot enough for the world to become normal. Only enough for it to stop falling apart. Walls gain edges. The floor becomes floor. The door becomes door.\nWith clarity comes something worse.\nAgainst the cold wall lies a body. Motionless. Twisted at a strange angle, as if someone had simply thrown it there. Another sits by the door, head sunk onto its chest.\nTwo bodies. Two dead.\nYou do not know who they are. You do not know who you are. Worst of all - you do not know why you are the one still alive.'**
+  /// **'Your sight slowly clears.\nNot enough for the world to become normal. Only enough for it to stop falling apart. Walls gain edges. The floor becomes floor. The door becomes door.\nWith clarity comes something worse.\nAgainst the cold wall lies a body. Motionless. Twisted at a strange angle, as if someone had simply thrown it there. Another sits by the door, head sunk onto its chest.\nTwo bodies. Two dead.\nThey do not look familiar. Your own name is still missing. Worst of all - you cannot understand why you are the one still breathing.'**
   String get sceneOneSearchRoomFirstOutput;
 
   /// No description provided for @sceneOneSearchRoomRepeatOutput.

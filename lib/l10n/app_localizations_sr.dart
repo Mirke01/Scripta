@@ -165,7 +165,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneOneBody =>
-      'Budiš se na kamenu.\nPrvo pomisliš da si licem u vodi. Ali nije voda. Kamen je samo hladan i mokar - od vlage, daha, nečega što ne želiš da saznaš.\nPokušavaš da se pomeriš. Telo te jedva sluša.\nNe znaš ko si.\nNe znaš gde si.\nNe znaš kako si dospeo ovde.';
+      'Budiš se na kamenu.\nPrvo pomisliš da si licem u vodi. Ali nije voda. Kamen je samo hladan i mokar - od vlage, daha, nečega što ne želiš da saznaš.\nPokušavaš da se pomeriš. Telo te jedva sluša.\nIme ti ne dolazi.\nNijedno mesto se ne javlja kad pretražiš pamćenje.\nOstaje samo jedno pitanje: kako si dospeo ovde?';
 
   @override
   String get sceneOneChoiceLookAtSelf => 'Pogledaj sebe';
@@ -199,11 +199,11 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneOneLookAtSelfOutput =>
-      'Spuštaš pogled.\nNa sebi imaš grubu seljačku košulju. Rukavi su prekratki. Tkanina grebe na vratu - kao da nije tvoja.\nNa levom zglobu vidiš svetliji trag oko kože. Tanak, pravilan. Kao da je dugo stajalo nešto što sada nedostaje.\nIspod noktiju imaš krv.\nNe znaš da li je tvoja.\n\nMožda nisi samo žrtva.';
+      'Spuštaš pogled.\nNa sebi imaš grubu seljačku košulju. Rukavi su prekratki. Tkanina grebe na vratu - kao da nije tvoja.\nNa levom zglobu vidiš svetliji trag oko kože. Tanak, pravilan. Kao da je dugo stajalo nešto što sada nedostaje.\nIspod noktiju imaš krv.\nNe možeš da kažeš da li je tvoja.\n\nMožda nisi samo žrtva.';
 
   @override
   String get sceneOneSearchRoomFirstOutput =>
-      'Vid ti se polako bistri.\nNe dovoljno da svet postane normalan. Samo dovoljno da prestane da se raspada. Zidovi dobijaju ivice. Pod postaje pod. Vrata postaju vrata.\nSa jasnoćom dolazi i nešto gore.\nUz hladan zid leži telo. Nepomično. Iskrivljeno pod čudnim uglom, kao da ga je neko tu samo odbacio. Drugo sedi pored vrata, glava spuštena na grudi.\nDva tela. Dvoje mrtvih.\nNe znaš ko su. Ne znaš ko si ti. I najgore od svega - ne znaš zašto si baš ti još uvek živ.';
+      'Vid ti se polako bistri.\nNe dovoljno da svet postane normalan. Samo dovoljno da prestane da se raspada. Zidovi dobijaju ivice. Pod postaje pod. Vrata postaju vrata.\nSa jasnoćom dolazi i nešto gore.\nUz hladan zid leži telo. Nepomično. Iskrivljeno pod čudnim uglom, kao da ga je neko tu samo odbacio. Drugo sedi pored vrata, glava spuštena na grudi.\nDva tela. Dvoje mrtvih.\nNe izgledaju ti poznato. Tvoje ime i dalje nedostaje. Najgore od svega - ne razumeš zašto baš ti još dišeš.';
 
   @override
   String get sceneOneSearchRoomRepeatOutput =>

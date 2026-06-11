@@ -166,7 +166,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneOneBody =>
-      'Despiertas sobre la piedra.\nAl principio piensas que tienes el rostro en el agua. Pero no es agua. La piedra solo está fría y húmeda - por la humedad, el aliento, algo que no quieres descubrir.\nIntentas moverte. El cuerpo apenas te obedece.\nNo sabes quién eres.\nNo sabes dónde estás.\nNo sabes cómo llegaste aquí.';
+      'Despiertas sobre la piedra.\nAl principio piensas que tienes el rostro en el agua. Pero no es agua. La piedra solo está fría y húmeda - por la humedad, el aliento, algo que no quieres descubrir.\nIntentas moverte. El cuerpo apenas te obedece.\nNo acude ningún nombre.\nNingún lugar responde cuando buscas en la memoria.\nSolo queda una pregunta: ¿cómo llegaste aquí?';
 
   @override
   String get sceneOneChoiceLookAtSelf => 'Mírate';
@@ -203,11 +203,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneOneLookAtSelfOutput =>
-      'Bajas la mirada.\nLlevas una camisa campesina áspera. Las mangas son demasiado cortas. La tela raspa el cuello - como si no fuera tuya.\nEn la muñeca izquierda ves una marca más clara alrededor de la piel. Fina, regular. Como si algo hubiera estado allí durante mucho tiempo y ahora faltara.\nTienes sangre bajo las uñas.\nNo sabes si es tuya.\n\nQuizá no seas solo una víctima.';
+      'Bajas la mirada.\nLlevas una camisa campesina áspera. Las mangas son demasiado cortas. La tela raspa el cuello - como si no fuera tuya.\nEn la muñeca izquierda ves una marca más clara alrededor de la piel. Fina, regular. Como si algo hubiera estado allí durante mucho tiempo y ahora faltara.\nTienes sangre bajo las uñas.\nNo puedes saber si es tuya.\n\nQuizá no seas solo una víctima.';
 
   @override
   String get sceneOneSearchRoomFirstOutput =>
-      'La vista se te aclara poco a poco.\nNo lo suficiente para que el mundo vuelva a ser normal. Solo lo suficiente para que deje de deshacerse. Las paredes recuperan sus bordes. El suelo vuelve a ser suelo. La puerta vuelve a ser puerta.\nCon la claridad llega algo peor.\nJunto al muro frío yace un cuerpo. Inmóvil. Torcido en un ángulo extraño, como si alguien lo hubiera arrojado allí. Otro está sentado junto a la puerta, con la cabeza caída sobre el pecho.\nDos cuerpos. Dos muertos.\nNo sabes quiénes son. No sabes quién eres. Y lo peor de todo - no sabes por qué tú sigues con vida.';
+      'La vista se te aclara poco a poco.\nNo lo suficiente para que el mundo vuelva a ser normal. Solo lo suficiente para que deje de deshacerse. Las paredes recuperan sus bordes. El suelo vuelve a ser suelo. La puerta vuelve a ser puerta.\nCon la claridad llega algo peor.\nJunto al muro frío yace un cuerpo. Inmóvil. Torcido en un ángulo extraño, como si alguien lo hubiera arrojado allí. Otro está sentado junto a la puerta, con la cabeza caída sobre el pecho.\nDos cuerpos. Dos muertos.\nNo te resultan familiares. Tu propio nombre sigue ausente. Y lo peor de todo - no entiendes por qué tú sigues respirando.';
 
   @override
   String get sceneOneSearchRoomRepeatOutput =>
