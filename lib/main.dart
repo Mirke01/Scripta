@@ -11,6 +11,7 @@ import 'package:scripta/views/verify_email_view.dart';
 import 'package:scripta/views/main_menu_view.dart';
 import 'package:scripta/views/intro_scene_view.dart';
 import 'package:scripta/views/scene_one_view.dart';
+import 'package:scripta/views/scene_three_view.dart';
 import 'package:scripta/views/scene_two_view.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -91,6 +92,10 @@ class _MainAppState extends State<MainApp> {
               ModalRoute.of(context)?.settings.arguments == true,
         ),
         sceneTwoRoute: (context) => SceneTwoView(
+          loadSavedGameState:
+              ModalRoute.of(context)?.settings.arguments == true,
+        ),
+        sceneThreeRoute: (context) => SceneThreeView(
           loadSavedGameState:
               ModalRoute.of(context)?.settings.arguments == true,
         ),

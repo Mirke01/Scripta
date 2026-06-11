@@ -5,6 +5,7 @@ const verifyEmailRoute = '/verifyEmail/';
 const introSceneRoute = '/introScene/';
 const sceneOneRoute = '/sceneOne/';
 const sceneTwoRoute = '/sceneTwo/';
+const sceneThreeRoute = '/sceneThree/';
 const chapterSelectRoute = '/chapter-select/';
 const fpTutorialRoute = '/fp-tutorial/';
 const fpOpeningSceneRoute = '/fp-oppening/';

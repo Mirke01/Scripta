@@ -321,6 +321,72 @@ class AppLocalizationsSr extends AppLocalizations {
       'Prilaziš telu pored vrata.\nOvo vodi ka sceni 3.';
 
   @override
+  String get sceneThreeTitle => 'Scena 3 - Leš kod vrata';
+
+  @override
+  String get sceneThreeBody =>
+      'Drugo telo sedi pored vrata.\nNa prvi pogled izgleda kao da se samo naslonio da odmori. Glava mu je pala na grudi, jedna ruka visi niz bok, druga ispružena ka bravi.\nTek kada priđeš bliže, vidiš koliko je očajnički morao da umre.\nNokti su mu polomljeni. Na drvetu ispred njega ostali su kratki, besni tragovi grebanja. U jednoj šaci nešto steže toliko jako da mu se koža oko prstiju osušila u istom položaju.\nBio je blizu vrata.\nPreviše blizu da bi to bila slučajnost.';
+
+  @override
+  String get sceneThreeChoiceOpenHand => 'Otvori mu šaku';
+
+  @override
+  String get sceneThreeChoiceSearchBelt => 'Pretraži pojas';
+
+  @override
+  String get sceneThreeChoiceInspectWire => 'Pregledaj savijenu žicu';
+
+  @override
+  String get sceneThreeChoiceInspectBottle => 'Pregledaj bočicu';
+
+  @override
+  String get sceneThreeChoiceDrinkPotion => 'Popij napitak';
+
+  @override
+  String get sceneThreeChoiceSavePotion => 'Sačuvaj napitak';
+
+  @override
+  String get sceneThreeChoiceSpillPotion => 'Prospi napitak';
+
+  @override
+  String get sceneThreeChoiceCraftBobbyPin => 'Napravi paklc';
+
+  @override
+  String get sceneThreeChoiceLeaveBody => 'Ostavi telo';
+
+  @override
+  String get sceneThreeOpenHandOutput =>
+      'Prsti su mu ukočeni oko nečega.\nPokušaš prvo lagano, ali mrtvo telo ne popušta. Moraš da mu saviješ prste jedan po jedan. Koža je hladna. Suva.\nKada mu konačno otvoriš šaku, nešto metalno sklizne na kamen.\nKljučevi.\nNekoliko je običnih, gvozdenih, potamnjenih od vlage. Jedan je manji, tanak, sa tragom voska pri vrhu. Drugi ima komadić plavog konca vezan oko glave.\nNe znaš koji otvara vrata.';
+
+  @override
+  String get sceneThreeSearchBeltOutput =>
+      'Oko pojasa ima tanku kožnu torbicu, vezanu sa unutrašnje strane. Kao da nije želeo da je neko lako nađe.\nUnutra pronalaziš nekoliko sitnih novčića, savijenu žicu, komadić tamnog voska i malu staklenu bočicu.\nBočica je zatvorena. Nema oznaku.\nTečnost unutra je gusta i skoro crna. Kada je podigneš prema slabom svetlu, ne presijava se kao voda. Pre se pomera kao nešto živo što spava.';
+
+  @override
+  String get sceneThreeInspectWireOutput =>
+      'Žica je tanka, ali čvrsta. Jedan kraj je savijen pod skoro savršenim uglom.\nNe liči na nešto što se slučajno iskrivilo u torbi.';
+
+  @override
+  String get sceneThreeInspectBottleOutput =>
+      'Bočica je mala, taman za nekoliko gutljaja. Oko čepa je vosak - previše grubo nanet. Kao da ju je neko zatvorio u žurbi.\nPribližiš je nosu. Miris je gorak. Biljni. Ispod toga osećaš nešto metalno.\nNe znaš šta je.\nAli tvoje telo kao da ga prepoznaje.';
+
+  @override
+  String get sceneThreeDrinkPotionOutput =>
+      'Skidaš vosak noktom. Miris postaje jači čim se čep pomeri.\nNa trenutak ti se stomak stegne toliko jako da pomisliš da ćeš povratiti pre nego što uopšte progutaš.\nAli ruka se ne zaustavlja.\nPiješ.\nUkus je gori nego miris. Gorak, metalan, gust - kao da si progutao zemlju natopljenu krvlju. Zatvaraš oči.\nNekoliko trenutaka ništa.\nOnda se soba promeni.\nNe ozdravljaš. Ne nestane slabost. Ne vrati ti se ime. Ali zidovi prestanu da plivaju. Senke se razdvoje. Kamen dobije ivice. Vazduh postane hladan umesto samo težak.\nI prvi put od buđenja imaš osećaj da svet stoji mirno dovoljno dugo da ga pogledaš.';
+
+  @override
+  String get sceneThreeSavePotionOutput =>
+      'Ne piješ. Još uvek ne.\nZatvaraš bočicu i stavljaš je kod sebe. Čovek pored tebe imao je ključeve i nije izašao. Možda je imao i razlog zašto ovo nije popio.\nBočica ti ostaje teška u šaci još nekoliko trenutaka nakon što je skloniš.';
+
+  @override
+  String get sceneThreeSpillPotionOutput =>
+      'Nećeš piti nepoznatu tečnost nađenu kod mrtvog čoveka.\nProsipaš je na kamen. Crna tečnost se razlije sporo, gušće nego što bi trebalo. Gorak, biljni, metalan miris odmah ispuni prostoriju.\nOsećaš kao da si upravo bacio nešto što ti je pripadalo.\nTa misao ti se ne sviđa.';
+
+  @override
+  String get sceneThreeCraftBobbyPinOutput =>
+      'Prisloniš kratak nož uz savijenu žicu i radiš pažljivo, grejući vosak među prstima dok ne uhvati tamo gde metal hoće da sklizne.\nNož ostaje kod tebe. Vosak još može da se koristi. Žica više nije žica.\nGrubo je, ali poslužiće kao paklc.';
+
+  @override
   String get chapterSelectTitle => 'Izbor Poglavlja';
 
   @override

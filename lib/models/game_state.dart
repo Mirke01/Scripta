@@ -45,6 +45,15 @@ class GameState {
     this.hasBobbyPin = false,
     this.hasKey = false,
     this.doorOpened = false,
+    this.doorCorpseHandOpened = false,
+    this.doorCorpseBeltSearched = false,
+    this.doorCorpseWireInspected = false,
+    this.doorCorpseBottleInspected = false,
+    this.hasBentWire = false,
+    this.hasDarkWax = false,
+    this.hasSmallCoins = false,
+    this.hasDarkPotion = false,
+    this.darkPotionSpilled = false,
     this.wallCorpseCoatSearched = false,
     this.hasCrumpledLoveLetter = false,
     this.wallCorpseLoveLetterRead = false,
@@ -73,6 +82,15 @@ class GameState {
       hasBobbyPin = false,
       hasKey = false,
       doorOpened = false,
+      doorCorpseHandOpened = false,
+      doorCorpseBeltSearched = false,
+      doorCorpseWireInspected = false,
+      doorCorpseBottleInspected = false,
+      hasBentWire = false,
+      hasDarkWax = false,
+      hasSmallCoins = false,
+      hasDarkPotion = false,
+      darkPotionSpilled = false,
       wallCorpseCoatSearched = false,
       hasCrumpledLoveLetter = false,
       wallCorpseLoveLetterRead = false,
@@ -99,6 +117,15 @@ class GameState {
   final bool hasBobbyPin;
   final bool hasKey;
   final bool doorOpened;
+  final bool doorCorpseHandOpened;
+  final bool doorCorpseBeltSearched;
+  final bool doorCorpseWireInspected;
+  final bool doorCorpseBottleInspected;
+  final bool hasBentWire;
+  final bool hasDarkWax;
+  final bool hasSmallCoins;
+  final bool hasDarkPotion;
+  final bool darkPotionSpilled;
   final bool wallCorpseCoatSearched;
   final bool hasCrumpledLoveLetter;
   final bool wallCorpseLoveLetterRead;
@@ -138,6 +165,15 @@ class GameState {
       'hasBobbyPin': hasBobbyPin,
       'hasKey': hasKey,
       'doorOpened': doorOpened,
+      'doorCorpseHandOpened': doorCorpseHandOpened,
+      'doorCorpseBeltSearched': doorCorpseBeltSearched,
+      'doorCorpseWireInspected': doorCorpseWireInspected,
+      'doorCorpseBottleInspected': doorCorpseBottleInspected,
+      'hasBentWire': hasBentWire,
+      'hasDarkWax': hasDarkWax,
+      'hasSmallCoins': hasSmallCoins,
+      'hasDarkPotion': hasDarkPotion,
+      'darkPotionSpilled': darkPotionSpilled,
       'wallCorpseCoatSearched': wallCorpseCoatSearched,
       'hasCrumpledLoveLetter': hasCrumpledLoveLetter,
       'wallCorpseLoveLetterRead': wallCorpseLoveLetterRead,
@@ -172,6 +208,15 @@ class GameState {
       hasBobbyPin: readBool('hasBobbyPin'),
       hasKey: readBool('hasKey'),
       doorOpened: readBool('doorOpened'),
+      doorCorpseHandOpened: readBool('doorCorpseHandOpened'),
+      doorCorpseBeltSearched: readBool('doorCorpseBeltSearched'),
+      doorCorpseWireInspected: readBool('doorCorpseWireInspected'),
+      doorCorpseBottleInspected: readBool('doorCorpseBottleInspected'),
+      hasBentWire: readBool('hasBentWire'),
+      hasDarkWax: readBool('hasDarkWax'),
+      hasSmallCoins: readBool('hasSmallCoins'),
+      hasDarkPotion: readBool('hasDarkPotion'),
+      darkPotionSpilled: readBool('darkPotionSpilled'),
       wallCorpseCoatSearched: readBool('wallCorpseCoatSearched'),
       hasCrumpledLoveLetter: readBool('hasCrumpledLoveLetter'),
       wallCorpseLoveLetterRead: readBool('wallCorpseLoveLetterRead'),
@@ -201,6 +246,15 @@ class GameState {
     bool? hasBobbyPin,
     bool? hasKey,
     bool? doorOpened,
+    bool? doorCorpseHandOpened,
+    bool? doorCorpseBeltSearched,
+    bool? doorCorpseWireInspected,
+    bool? doorCorpseBottleInspected,
+    bool? hasBentWire,
+    bool? hasDarkWax,
+    bool? hasSmallCoins,
+    bool? hasDarkPotion,
+    bool? darkPotionSpilled,
     bool? wallCorpseCoatSearched,
     bool? hasCrumpledLoveLetter,
     bool? wallCorpseLoveLetterRead,
@@ -229,6 +283,18 @@ class GameState {
       hasBobbyPin: hasBobbyPin ?? this.hasBobbyPin,
       hasKey: hasKey ?? this.hasKey,
       doorOpened: doorOpened ?? this.doorOpened,
+      doorCorpseHandOpened: doorCorpseHandOpened ?? this.doorCorpseHandOpened,
+      doorCorpseBeltSearched:
+          doorCorpseBeltSearched ?? this.doorCorpseBeltSearched,
+      doorCorpseWireInspected:
+          doorCorpseWireInspected ?? this.doorCorpseWireInspected,
+      doorCorpseBottleInspected:
+          doorCorpseBottleInspected ?? this.doorCorpseBottleInspected,
+      hasBentWire: hasBentWire ?? this.hasBentWire,
+      hasDarkWax: hasDarkWax ?? this.hasDarkWax,
+      hasSmallCoins: hasSmallCoins ?? this.hasSmallCoins,
+      hasDarkPotion: hasDarkPotion ?? this.hasDarkPotion,
+      darkPotionSpilled: darkPotionSpilled ?? this.darkPotionSpilled,
       wallCorpseCoatSearched:
           wallCorpseCoatSearched ?? this.wallCorpseCoatSearched,
       hasCrumpledLoveLetter:

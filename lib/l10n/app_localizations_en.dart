@@ -325,6 +325,72 @@ class AppLocalizationsEn extends AppLocalizations {
       'You approach the corpse by the door.\nThis leads to scene 3.';
 
   @override
+  String get sceneThreeTitle => 'Scene 3 - The corpse by the door';
+
+  @override
+  String get sceneThreeBody =>
+      'The second body sits beside the door.\nAt first glance, it looks as if he only leaned there to rest. His head has fallen onto his chest, one arm hangs at his side, the other reaches toward the lock.\nOnly when you come closer do you see how desperately he must have died.\nHis nails are broken. Short, furious scratches mark the wood in front of him. In one fist, he grips something so tightly that the skin around his fingers has dried in the same shape.\nHe was close to the door.\nToo close for that to be chance.';
+
+  @override
+  String get sceneThreeChoiceOpenHand => 'Open his hand';
+
+  @override
+  String get sceneThreeChoiceSearchBelt => 'Search the belt';
+
+  @override
+  String get sceneThreeChoiceInspectWire => 'Inspect the bent wire';
+
+  @override
+  String get sceneThreeChoiceInspectBottle => 'Inspect the bottle';
+
+  @override
+  String get sceneThreeChoiceDrinkPotion => 'Drink the potion';
+
+  @override
+  String get sceneThreeChoiceSavePotion => 'Save the potion';
+
+  @override
+  String get sceneThreeChoiceSpillPotion => 'Spill the potion';
+
+  @override
+  String get sceneThreeChoiceCraftBobbyPin => 'Craft a lockpick';
+
+  @override
+  String get sceneThreeChoiceLeaveBody => 'Leave the body';
+
+  @override
+  String get sceneThreeOpenHandOutput =>
+      'His fingers are locked around something.\nYou try gently at first, but the dead body does not yield. You have to bend his fingers open one by one. The skin is cold. Dry.\nWhen you finally open his hand, something metal slips onto the stone.\nKeys.\nSeveral are plain iron, darkened by damp. One is smaller, thin, with a smear of wax near its tip. Another has a scrap of blue thread tied around its head.\nYou do not know which one opens the door.';
+
+  @override
+  String get sceneThreeSearchBeltOutput =>
+      'At his belt is a thin leather pouch, tied on the inside. As if he did not want anyone to find it easily.\nInside you find a few small coins, a bent wire, a piece of dark wax, and a small glass bottle.\nThe bottle is sealed. It has no mark.\nThe liquid inside is thick and almost black. When you lift it toward the weak light, it does not gleam like water. It moves more like something alive that is sleeping.';
+
+  @override
+  String get sceneThreeInspectWireOutput =>
+      'The wire is thin, but firm. One end is bent at an almost perfect angle.\nIt does not look like something that accidentally twisted inside a bag.';
+
+  @override
+  String get sceneThreeInspectBottleOutput =>
+      'The bottle is small, enough for a few swallows. Wax seals the stopper, too roughly applied. As if someone closed it in a hurry.\nYou bring it near your nose. The smell is bitter. Herbal. Beneath it, you sense something metallic.\nYou do not know what it is.\nBut your body seems to recognize it.';
+
+  @override
+  String get sceneThreeDrinkPotionOutput =>
+      'You scrape the wax away with your nail. The smell grows stronger as soon as the stopper moves.\nFor a moment, your stomach clenches so hard that you think you will vomit before you even swallow.\nBut your hand does not stop.\nYou drink.\nThe taste is worse than the smell. Bitter, metallic, thick - as if you swallowed earth soaked in blood. You close your eyes.\nFor a few moments, nothing.\nThen the room changes.\nYou are not healed. The weakness does not vanish. Your name does not return. But the walls stop swimming. Shadows separate. Stone gains edges. The air becomes cold instead of only heavy.\nAnd for the first time since waking, you feel that the world is standing still long enough for you to look at it.';
+
+  @override
+  String get sceneThreeSavePotionOutput =>
+      'You do not drink. Not yet.\nYou close the bottle and put it away. The man beside you had keys and still did not get out. Maybe he also had a reason not to drink this.\nThe bottle remains heavy in your hand for several moments after you hide it.';
+
+  @override
+  String get sceneThreeSpillPotionOutput =>
+      'You will not drink an unknown liquid found on a dead man.\nYou spill it onto the stone. The black liquid spreads slowly, thicker than it should. A bitter, herbal, metallic smell immediately fills the room.\nYou feel as if you have just thrown away something that belonged to you.\nYou do not like that thought.';
+
+  @override
+  String get sceneThreeCraftBobbyPinOutput =>
+      'You set the short knife against the bent wire and work carefully, warming the wax between your fingers until it grips where the metal wants to slip.\nThe knife stays with you. The wax is still usable. The wire is not wire anymore.\nIt is crude, but it will serve as a lockpick.';
+
+  @override
   String get chapterSelectTitle => 'Chapter Select';
 
   @override

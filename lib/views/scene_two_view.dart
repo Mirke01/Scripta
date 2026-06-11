@@ -4,6 +4,7 @@ import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/scene_one_view.dart';
+import 'package:scripta/views/scene_three_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
 const _mpChapterOneId = 'mp_ch1';
@@ -108,10 +109,7 @@ class _SceneTwoViewState extends State<SceneTwoView> {
         ),
       NarrativeChoice(
         label: localizations.sceneTwoChoiceInspectDoorCorpse,
-        onSelected: () => _applyChoice(
-          localizations.sceneTwoDoorCorpsePlaceholder,
-          _gameState,
-        ),
+        onSelected: _openSceneThree,
       ),
       NarrativeChoice(
         label: localizations.sceneTwoChoiceLeaveBody,
@@ -177,6 +175,14 @@ class _SceneTwoViewState extends State<SceneTwoView> {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) => SceneOneView(initialGameState: _gameState),
+      ),
+    );
+  }
+
+  void _openSceneThree() {
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (context) => SceneThreeView(initialGameState: _gameState),
       ),
     );
   }

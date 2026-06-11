@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scripta/l10n/app_localizations.dart';
+import 'package:scripta/models/game_state.dart';
 import 'package:scripta/views/intro_scene_view.dart';
 import 'package:scripta/views/scene_one_view.dart';
+import 'package:scripta/views/scene_three_view.dart';
 import 'package:scripta/views/scene_two_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -183,5 +185,102 @@ void main() {
 
     expect(find.textContaining('A letter. Opened many times.'), findsOneWidget);
     expect(find.text('Read the letter'), findsOneWidget);
+  });
+
+  testWidgets('scene one can navigate to scene three and use found keys', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(),
+      ),
+    );
+
+    final searchRoom = find.text('Search the room');
+    await tester.ensureVisible(searchRoom);
+    await tester.tap(searchRoom);
+    await tester.pump();
+
+    final inspectDoorCorpse = find.text('Inspect the corpse by the door');
+    await tester.ensureVisible(inspectDoorCorpse);
+    await tester.tap(inspectDoorCorpse);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Scene 3 - The corpse by the door'), findsWidgets);
+
+    final openHand = find.text('Open his hand');
+    await tester.ensureVisible(openHand);
+    await tester.tap(openHand);
+    await tester.pump();
+
+    expect(find.textContaining('Keys.'), findsOneWidget);
+
+    final leaveBody = find.text('Leave the body');
+    await tester.ensureVisible(leaveBody);
+    await tester.tap(leaveBody);
+    await tester.pumpAndSettle();
+
+    final unlockDoor = find.text('Try to unlock the door');
+    await tester.ensureVisible(unlockDoor);
+    await tester.tap(unlockDoor);
+    await tester.pump();
+
+    expect(find.textContaining('The door unlocks.'), findsOneWidget);
+  });
+
+  testWidgets('scene three crafts a lockpick from knife wire and wax', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneThreeView(initialGameState: GameState(hasKnife: true)),
+      ),
+    );
+
+    expect(find.text('Craft a lockpick'), findsNothing);
+
+    final searchBelt = find.text('Search the belt');
+    await tester.ensureVisible(searchBelt);
+    await tester.tap(searchBelt);
+    await tester.pump();
+
+    final craftLockpick = find.text('Craft a lockpick');
+    expect(craftLockpick, findsOneWidget);
+    await tester.ensureVisible(craftLockpick);
+    await tester.tap(craftLockpick);
+    await tester.pump();
+
+    expect(
+      find.textContaining('It is crude, but it will serve'),
+      findsOneWidget,
+    );
+
+    final leaveBody = find.text('Leave the body');
+    await tester.ensureVisible(leaveBody);
+    await tester.tap(leaveBody);
+    await tester.pumpAndSettle();
+
+    final pickLock = find.text('Try to pick the lock');
+    await tester.ensureVisible(pickLock);
+    await tester.tap(pickLock);
+    await tester.pump();
+
+    expect(find.textContaining('The lock gives.'), findsOneWidget);
   });
 }

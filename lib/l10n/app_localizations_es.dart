@@ -327,6 +327,72 @@ class AppLocalizationsEs extends AppLocalizations {
       'Te acercas al cadáver junto a la puerta.\nEsto conduce a la escena 3.';
 
   @override
+  String get sceneThreeTitle => 'Escena 3 - El cadáver junto a la puerta';
+
+  @override
+  String get sceneThreeBody =>
+      'El segundo cuerpo está sentado junto a la puerta.\nA primera vista parece que solo se apoyó allí para descansar. La cabeza le ha caído sobre el pecho, un brazo cuelga a un lado y el otro está extendido hacia la cerradura.\nSolo cuando te acercas ves con cuánta desesperación debió morir.\nTiene las uñas rotas. En la madera frente a él quedaron marcas cortas y furiosas de arañazos. En un puño aprieta algo con tanta fuerza que la piel alrededor de los dedos se secó en la misma postura.\nEstuvo cerca de la puerta.\nDemasiado cerca para que fuera casualidad.';
+
+  @override
+  String get sceneThreeChoiceOpenHand => 'Abrirle la mano';
+
+  @override
+  String get sceneThreeChoiceSearchBelt => 'Registrar el cinturón';
+
+  @override
+  String get sceneThreeChoiceInspectWire => 'Examinar el alambre doblado';
+
+  @override
+  String get sceneThreeChoiceInspectBottle => 'Examinar la botella';
+
+  @override
+  String get sceneThreeChoiceDrinkPotion => 'Beber la poción';
+
+  @override
+  String get sceneThreeChoiceSavePotion => 'Guardar la poción';
+
+  @override
+  String get sceneThreeChoiceSpillPotion => 'Derramar la poción';
+
+  @override
+  String get sceneThreeChoiceCraftBobbyPin => 'Fabricar una ganzúa';
+
+  @override
+  String get sceneThreeChoiceLeaveBody => 'Dejar el cuerpo';
+
+  @override
+  String get sceneThreeOpenHandOutput =>
+      'Sus dedos están rígidos alrededor de algo.\nPrimero intentas hacerlo con suavidad, pero el cuerpo muerto no cede. Tienes que doblarle los dedos uno por uno. La piel está fría. Seca.\nCuando por fin le abres la mano, algo metálico cae sobre la piedra.\nLlaves.\nVarias son comunes, de hierro, oscurecidas por la humedad. Una es más pequeña, fina, con una mancha de cera cerca de la punta. Otra tiene un trozo de hilo azul atado a la cabeza.\nNo sabes cuál abre la puerta.';
+
+  @override
+  String get sceneThreeSearchBeltOutput =>
+      'En el cinturón lleva una bolsa fina de cuero, atada por dentro. Como si no quisiera que alguien la encontrara fácilmente.\nDentro encuentras unas monedas pequeñas, un alambre doblado, un trozo de cera oscura y una pequeña botella de vidrio.\nLa botella está sellada. No tiene marca.\nEl líquido dentro es espeso y casi negro. Cuando lo alzas hacia la luz débil, no brilla como el agua. Se mueve más bien como algo vivo que duerme.';
+
+  @override
+  String get sceneThreeInspectWireOutput =>
+      'El alambre es fino, pero firme. Un extremo está doblado en un ángulo casi perfecto.\nNo parece algo que se torciera por accidente dentro de una bolsa.';
+
+  @override
+  String get sceneThreeInspectBottleOutput =>
+      'La botella es pequeña, suficiente para unos tragos. Alrededor del tapón hay cera, aplicada con demasiada torpeza. Como si alguien la hubiera cerrado con prisa.\nLa acercas a la nariz. El olor es amargo. Herbal. Debajo de eso percibes algo metálico.\nNo sabes qué es.\nPero tu cuerpo parece reconocerlo.';
+
+  @override
+  String get sceneThreeDrinkPotionOutput =>
+      'Quitas la cera con la uña. El olor se vuelve más fuerte en cuanto el tapón se mueve.\nPor un momento el estómago se te contrae tanto que crees que vas a vomitar antes de tragar.\nPero tu mano no se detiene.\nBebes.\nEl sabor es peor que el olor. Amargo, metálico, espeso - como si hubieras tragado tierra empapada en sangre. Cierras los ojos.\nDurante unos instantes, nada.\nEntonces la habitación cambia.\nNo sanas. La debilidad no desaparece. Tu nombre no vuelve. Pero las paredes dejan de nadar. Las sombras se separan. La piedra gana bordes. El aire se vuelve frío en lugar de solo pesado.\nY por primera vez desde que despertaste, sientes que el mundo permanece quieto el tiempo suficiente para mirarlo.';
+
+  @override
+  String get sceneThreeSavePotionOutput =>
+      'No bebes. Todavía no.\nCierras la botella y la guardas. El hombre junto a ti tenía llaves y no salió. Quizá también tenía una razón para no beber esto.\nLa botella sigue pesada en tu mano durante varios momentos después de esconderla.';
+
+  @override
+  String get sceneThreeSpillPotionOutput =>
+      'No vas a beber un líquido desconocido encontrado en un hombre muerto.\nLo derramas sobre la piedra. El líquido negro se extiende despacio, más espeso de lo que debería. Un olor amargo, herbal y metálico llena de inmediato la habitación.\nSientes como si acabaras de tirar algo que te pertenecía.\nNo te gusta ese pensamiento.';
+
+  @override
+  String get sceneThreeCraftBobbyPinOutput =>
+      'Apoyas el cuchillo corto contra el alambre doblado y trabajas con cuidado, calentando la cera entre los dedos hasta que sujeta donde el metal quiere resbalar.\nEl cuchillo se queda contigo. La cera aún puede usarse. El alambre ya no es alambre.\nEs tosco, pero servirá como ganzúa.';
+
+  @override
   String get chapterSelectTitle => 'Selección de Capítulos';
 
   @override

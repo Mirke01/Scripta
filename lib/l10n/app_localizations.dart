@@ -664,6 +664,120 @@ abstract class AppLocalizations {
   /// **'You approach the corpse by the door.\nThis leads to scene 3.'**
   String get sceneTwoDoorCorpsePlaceholder;
 
+  /// No description provided for @sceneThreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene 3 - The corpse by the door'**
+  String get sceneThreeTitle;
+
+  /// No description provided for @sceneThreeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The second body sits beside the door.\nAt first glance, it looks as if he only leaned there to rest. His head has fallen onto his chest, one arm hangs at his side, the other reaches toward the lock.\nOnly when you come closer do you see how desperately he must have died.\nHis nails are broken. Short, furious scratches mark the wood in front of him. In one fist, he grips something so tightly that the skin around his fingers has dried in the same shape.\nHe was close to the door.\nToo close for that to be chance.'**
+  String get sceneThreeBody;
+
+  /// No description provided for @sceneThreeChoiceOpenHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Open his hand'**
+  String get sceneThreeChoiceOpenHand;
+
+  /// No description provided for @sceneThreeChoiceSearchBelt.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the belt'**
+  String get sceneThreeChoiceSearchBelt;
+
+  /// No description provided for @sceneThreeChoiceInspectWire.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the bent wire'**
+  String get sceneThreeChoiceInspectWire;
+
+  /// No description provided for @sceneThreeChoiceInspectBottle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the bottle'**
+  String get sceneThreeChoiceInspectBottle;
+
+  /// No description provided for @sceneThreeChoiceDrinkPotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink the potion'**
+  String get sceneThreeChoiceDrinkPotion;
+
+  /// No description provided for @sceneThreeChoiceSavePotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the potion'**
+  String get sceneThreeChoiceSavePotion;
+
+  /// No description provided for @sceneThreeChoiceSpillPotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Spill the potion'**
+  String get sceneThreeChoiceSpillPotion;
+
+  /// No description provided for @sceneThreeChoiceCraftBobbyPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Craft a lockpick'**
+  String get sceneThreeChoiceCraftBobbyPin;
+
+  /// No description provided for @sceneThreeChoiceLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the body'**
+  String get sceneThreeChoiceLeaveBody;
+
+  /// No description provided for @sceneThreeOpenHandOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'His fingers are locked around something.\nYou try gently at first, but the dead body does not yield. You have to bend his fingers open one by one. The skin is cold. Dry.\nWhen you finally open his hand, something metal slips onto the stone.\nKeys.\nSeveral are plain iron, darkened by damp. One is smaller, thin, with a smear of wax near its tip. Another has a scrap of blue thread tied around its head.\nYou do not know which one opens the door.'**
+  String get sceneThreeOpenHandOutput;
+
+  /// No description provided for @sceneThreeSearchBeltOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'At his belt is a thin leather pouch, tied on the inside. As if he did not want anyone to find it easily.\nInside you find a few small coins, a bent wire, a piece of dark wax, and a small glass bottle.\nThe bottle is sealed. It has no mark.\nThe liquid inside is thick and almost black. When you lift it toward the weak light, it does not gleam like water. It moves more like something alive that is sleeping.'**
+  String get sceneThreeSearchBeltOutput;
+
+  /// No description provided for @sceneThreeInspectWireOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The wire is thin, but firm. One end is bent at an almost perfect angle.\nIt does not look like something that accidentally twisted inside a bag.'**
+  String get sceneThreeInspectWireOutput;
+
+  /// No description provided for @sceneThreeInspectBottleOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The bottle is small, enough for a few swallows. Wax seals the stopper, too roughly applied. As if someone closed it in a hurry.\nYou bring it near your nose. The smell is bitter. Herbal. Beneath it, you sense something metallic.\nYou do not know what it is.\nBut your body seems to recognize it.'**
+  String get sceneThreeInspectBottleOutput;
+
+  /// No description provided for @sceneThreeDrinkPotionOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You scrape the wax away with your nail. The smell grows stronger as soon as the stopper moves.\nFor a moment, your stomach clenches so hard that you think you will vomit before you even swallow.\nBut your hand does not stop.\nYou drink.\nThe taste is worse than the smell. Bitter, metallic, thick - as if you swallowed earth soaked in blood. You close your eyes.\nFor a few moments, nothing.\nThen the room changes.\nYou are not healed. The weakness does not vanish. Your name does not return. But the walls stop swimming. Shadows separate. Stone gains edges. The air becomes cold instead of only heavy.\nAnd for the first time since waking, you feel that the world is standing still long enough for you to look at it.'**
+  String get sceneThreeDrinkPotionOutput;
+
+  /// No description provided for @sceneThreeSavePotionOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not drink. Not yet.\nYou close the bottle and put it away. The man beside you had keys and still did not get out. Maybe he also had a reason not to drink this.\nThe bottle remains heavy in your hand for several moments after you hide it.'**
+  String get sceneThreeSavePotionOutput;
+
+  /// No description provided for @sceneThreeSpillPotionOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You will not drink an unknown liquid found on a dead man.\nYou spill it onto the stone. The black liquid spreads slowly, thicker than it should. A bitter, herbal, metallic smell immediately fills the room.\nYou feel as if you have just thrown away something that belonged to you.\nYou do not like that thought.'**
+  String get sceneThreeSpillPotionOutput;
+
+  /// No description provided for @sceneThreeCraftBobbyPinOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You set the short knife against the bent wire and work carefully, warming the wax between your fingers until it grips where the metal wants to slip.\nThe knife stays with you. The wax is still usable. The wire is not wire anymore.\nIt is crude, but it will serve as a lockpick.'**
+  String get sceneThreeCraftBobbyPinOutput;
+
   /// Title for the chapter selection screen
   ///
   /// In en, this message translates to:
