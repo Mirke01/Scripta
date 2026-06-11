@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_state.dart';
+import 'package:scripta/models/mp_chapter_one_crafting.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/scene_one_view.dart';
@@ -69,12 +70,6 @@ class _SceneThreeViewState extends State<SceneThreeView> {
       _gameState.hasDarkPotion ||
       _gameState.darkPotionSpilled;
 
-  bool get _canCraftBobbyPin =>
-      _gameState.hasKnife &&
-      _gameState.hasBentWire &&
-      _gameState.hasDarkWax &&
-      !_gameState.hasBobbyPin;
-
   List<NarrativeChoice> _choices(AppLocalizations localizations) {
     return [
       if (!_gameState.doorCorpseHandOpened)
@@ -115,7 +110,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
           onSelected: () => _spillPotion(localizations),
         ),
       ],
-      if (_canCraftBobbyPin)
+      if (canCraftBobbyPin(_gameState))
         NarrativeChoice(
           label: localizations.sceneThreeChoiceCraftBobbyPin,
           onSelected: () => _craftBobbyPin(localizations),
@@ -192,9 +187,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
   void _craftBobbyPin(AppLocalizations localizations) {
     _applyChoice(
       localizations.sceneThreeCraftBobbyPinOutput,
-      _gameState
-          .applyDelta(const GameStateDelta(awareness: 1))
-          .copyWith(hasBobbyPin: true, hasBentWire: false),
+      craftBobbyPin(_gameState),
     );
   }
 

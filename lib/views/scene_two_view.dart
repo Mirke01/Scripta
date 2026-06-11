@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_state.dart';
+import 'package:scripta/models/mp_chapter_one_crafting.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/scene_one_view.dart';
@@ -107,6 +108,11 @@ class _SceneTwoViewState extends State<SceneTwoView> {
           label: localizations.sceneTwoChoiceSearchCorpseCarefully,
           onSelected: () => _searchCorpseCarefully(localizations),
         ),
+      if (canCraftBobbyPin(_gameState))
+        NarrativeChoice(
+          label: localizations.sceneThreeChoiceCraftBobbyPin,
+          onSelected: () => _craftBobbyPin(localizations),
+        ),
       NarrativeChoice(
         label: localizations.sceneTwoChoiceInspectDoorCorpse,
         onSelected: _openSceneThree,
@@ -168,6 +174,13 @@ class _SceneTwoViewState extends State<SceneTwoView> {
       _gameState
           .applyDelta(const GameStateDelta(awareness: 1))
           .copyWith(wallCorpseCarefullySearched: true, hasHalfThinRing: true),
+    );
+  }
+
+  void _craftBobbyPin(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneThreeCraftBobbyPinOutput,
+      craftBobbyPin(_gameState),
     );
   }
 

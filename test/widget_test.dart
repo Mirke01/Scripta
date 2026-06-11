@@ -311,4 +311,56 @@ void main() {
 
     expect(find.textContaining('The lock gives.'), findsOneWidget);
   });
+
+  testWidgets('lockpick crafting is available outside scene three', (
+    WidgetTester tester,
+  ) async {
+    const craftReadyState = GameState(
+      hasKnife: true,
+      hasBentWire: true,
+      hasDarkWax: true,
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(initialGameState: craftReadyState),
+      ),
+    );
+
+    final sceneOneCraft = find.text('Craft a lockpick');
+    expect(sceneOneCraft, findsOneWidget);
+    await tester.ensureVisible(sceneOneCraft);
+    await tester.tap(sceneOneCraft);
+    await tester.pump();
+
+    expect(
+      find.textContaining('It is crude, but it will serve'),
+      findsOneWidget,
+    );
+    expect(find.text('Craft a lockpick'), findsNothing);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneTwoView(initialGameState: craftReadyState),
+      ),
+    );
+
+    expect(find.text('Craft a lockpick'), findsOneWidget);
+  });
 }

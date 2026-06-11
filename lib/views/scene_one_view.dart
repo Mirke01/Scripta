@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_state.dart';
+import 'package:scripta/models/mp_chapter_one_crafting.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/scene_three_view.dart';
@@ -93,6 +94,11 @@ class _SceneOneViewState extends State<SceneOneView> {
             localizations.sceneOneThirdCorpsePlaceholder,
             _gameState,
           ),
+        ),
+      if (canCraftBobbyPin(_gameState))
+        NarrativeChoice(
+          label: localizations.sceneThreeChoiceCraftBobbyPin,
+          onSelected: () => _craftBobbyPin(localizations),
         ),
       NarrativeChoice(
         label: _doorChoiceLabel(localizations),
@@ -211,6 +217,13 @@ class _SceneOneViewState extends State<SceneOneView> {
           ? localizations.sceneOneCallForHelpFirstOutput
           : localizations.sceneOneCallForHelpRepeatOutput,
       _gameState.copyWith(callForHelpAttempts: nextAttempt),
+    );
+  }
+
+  void _craftBobbyPin(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneThreeCraftBobbyPinOutput,
+      craftBobbyPin(_gameState),
     );
   }
 
