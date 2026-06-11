@@ -138,6 +138,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get saveGameSuccessMessage => 'Partida guardada.';
 
   @override
+  String get previousChoicesButton => 'Ver elecciones anteriores';
+
+  @override
+  String get previousChoicesTitle => 'Elecciones anteriores';
+
+  @override
   String get language => 'Idioma';
 
   @override

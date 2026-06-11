@@ -28,6 +28,34 @@ class GameStateDelta {
   final int health;
 }
 
+class NarrativeHistoryEntry {
+  const NarrativeHistoryEntry({
+    required this.sceneRoute,
+    required this.choiceLabel,
+    required this.output,
+  });
+
+  final String sceneRoute;
+  final String choiceLabel;
+  final String output;
+
+  Map<String, Object> toJson() {
+    return {
+      'sceneRoute': sceneRoute,
+      'choiceLabel': choiceLabel,
+      'output': output,
+    };
+  }
+
+  factory NarrativeHistoryEntry.fromJson(Map<String, dynamic> json) {
+    return NarrativeHistoryEntry(
+      sceneRoute: json['sceneRoute'] as String? ?? '',
+      choiceLabel: json['choiceLabel'] as String? ?? '',
+      output: json['output'] as String? ?? '',
+    );
+  }
+}
+
 class GameState {
   const GameState({
     this.empathy = 0,
@@ -64,6 +92,7 @@ class GameState {
     this.hasHalfThinRing = false,
     this.forceDoorAttempts = 0,
     this.callForHelpAttempts = 0,
+    this.narrativeHistory = const [],
   });
 
   const GameState.initial()
@@ -100,7 +129,8 @@ class GameState {
       wallCorpseCarefullySearched = false,
       hasHalfThinRing = false,
       forceDoorAttempts = 0,
-      callForHelpAttempts = 0;
+      callForHelpAttempts = 0,
+      narrativeHistory = const [];
 
   final int empathy;
   final int ruthlessness;
@@ -136,6 +166,7 @@ class GameState {
   final bool hasHalfThinRing;
   final int forceDoorAttempts;
   final int callForHelpAttempts;
+  final List<NarrativeHistoryEntry> narrativeHistory;
 
   GameState applyDelta(GameStateDelta delta) {
     return copyWith(
@@ -146,6 +177,29 @@ class GameState {
       influence: influence + delta.influence,
       health: (health + delta.health).clamp(0, 100),
     );
+  }
+
+  GameState addNarrativeHistoryEntry({
+    required String sceneRoute,
+    required String choiceLabel,
+    required String output,
+  }) {
+    return copyWith(
+      narrativeHistory: [
+        ...narrativeHistory,
+        NarrativeHistoryEntry(
+          sceneRoute: sceneRoute,
+          choiceLabel: choiceLabel,
+          output: output,
+        ),
+      ],
+    );
+  }
+
+  List<NarrativeHistoryEntry> narrativeHistoryForScene(String sceneRoute) {
+    return narrativeHistory
+        .where((entry) => entry.sceneRoute == sceneRoute && entry.output != '')
+        .toList(growable: false);
   }
 
   Map<String, Object> toJson() {
@@ -184,6 +238,9 @@ class GameState {
       'hasHalfThinRing': hasHalfThinRing,
       'forceDoorAttempts': forceDoorAttempts,
       'callForHelpAttempts': callForHelpAttempts,
+      'narrativeHistory': narrativeHistory
+          .map((entry) => entry.toJson())
+          .toList(growable: false),
     };
   }
 
@@ -191,6 +248,18 @@ class GameState {
     int readInt(String key, int fallback) =>
         (json[key] as num?)?.toInt() ?? fallback;
     bool readBool(String key) => json[key] as bool? ?? false;
+    List<NarrativeHistoryEntry> readNarrativeHistory() {
+      final rawHistory = json['narrativeHistory'];
+      if (rawHistory is! List) {
+        return const [];
+      }
+
+      return rawHistory
+          .whereType<Map<String, dynamic>>()
+          .map(NarrativeHistoryEntry.fromJson)
+          .where((entry) => entry.choiceLabel != '')
+          .toList(growable: false);
+    }
 
     return GameState(
       empathy: readInt('empathy', 0),
@@ -227,6 +296,7 @@ class GameState {
       hasHalfThinRing: readBool('hasHalfThinRing'),
       forceDoorAttempts: readInt('forceDoorAttempts', 0),
       callForHelpAttempts: readInt('callForHelpAttempts', 0),
+      narrativeHistory: readNarrativeHistory(),
     );
   }
 
@@ -265,6 +335,7 @@ class GameState {
     bool? hasHalfThinRing,
     int? forceDoorAttempts,
     int? callForHelpAttempts,
+    List<NarrativeHistoryEntry>? narrativeHistory,
   }) {
     return GameState(
       empathy: empathy ?? this.empathy,
@@ -310,6 +381,7 @@ class GameState {
       hasHalfThinRing: hasHalfThinRing ?? this.hasHalfThinRing,
       forceDoorAttempts: forceDoorAttempts ?? this.forceDoorAttempts,
       callForHelpAttempts: callForHelpAttempts ?? this.callForHelpAttempts,
+      narrativeHistory: narrativeHistory ?? this.narrativeHistory,
     );
   }
 }

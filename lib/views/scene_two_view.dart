@@ -3,6 +3,7 @@ import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_crafting.dart';
+import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/scene_one_view.dart';
@@ -33,6 +34,7 @@ class _SceneTwoViewState extends State<SceneTwoView> {
   void initState() {
     super.initState();
     _gameState = widget.initialGameState;
+    _restoreSceneHistory();
     if (widget.loadSavedGameState) {
       _loadSavedGameState();
     }
@@ -48,14 +50,39 @@ class _SceneTwoViewState extends State<SceneTwoView> {
 
     setState(() {
       _gameState = savedGameState;
+      _restoreSceneHistory();
     });
   }
 
-  void _applyChoice(String output, GameState gameState) {
+  void _restoreSceneHistory() {
+    _eventOutputs
+      ..clear()
+      ..addAll(
+        _gameState
+            .narrativeHistoryForScene(sceneTwoRoute)
+            .map((entry) => entry.output),
+      );
+  }
+
+  void _applyChoice(String choiceLabel, String output, GameState gameState) {
     setState(() {
-      _eventOutputs.add(output);
-      _gameState = gameState;
+      if (output.isNotEmpty) {
+        _eventOutputs.add(output);
+      }
+      _gameState = gameState.addNarrativeHistoryEntry(
+        sceneRoute: sceneTwoRoute,
+        choiceLabel: choiceLabel,
+        output: output,
+      );
     });
+  }
+
+  void _recordChoice(String choiceLabel) {
+    _gameState = _gameState.addNarrativeHistoryEntry(
+      sceneRoute: sceneTwoRoute,
+      choiceLabel: choiceLabel,
+      output: '',
+    );
   }
 
   String _sceneBody(AppLocalizations localizations) {
@@ -115,17 +142,18 @@ class _SceneTwoViewState extends State<SceneTwoView> {
         ),
       NarrativeChoice(
         label: localizations.sceneTwoChoiceInspectDoorCorpse,
-        onSelected: _openSceneThree,
+        onSelected: () => _openSceneThree(localizations),
       ),
       NarrativeChoice(
         label: localizations.sceneTwoChoiceLeaveBody,
-        onSelected: _leaveBody,
+        onSelected: () => _leaveBody(localizations),
       ),
     ];
   }
 
   void _searchCoat(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneTwoChoiceSearchCoat,
       localizations.sceneTwoSearchCoatOutput,
       _gameState.copyWith(
         wallCorpseCoatSearched: true,
@@ -136,6 +164,7 @@ class _SceneTwoViewState extends State<SceneTwoView> {
 
   void _readLetter(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneTwoChoiceReadLetter,
       localizations.sceneTwoReadLetterOutput,
       _gameState
           .applyDelta(const GameStateDelta(awareness: 1))
@@ -145,6 +174,7 @@ class _SceneTwoViewState extends State<SceneTwoView> {
 
   void _searchBoots(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneTwoChoiceSearchBoots,
       localizations.sceneTwoSearchBootsOutput,
       _gameState.copyWith(wallCorpseBootsSearched: true),
     );
@@ -152,6 +182,7 @@ class _SceneTwoViewState extends State<SceneTwoView> {
 
   void _takeKnife(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneTwoChoiceTakeKnife,
       localizations.sceneTwoTakeKnifeOutput,
       _gameState
           .applyDelta(const GameStateDelta(ruthlessness: 1))
@@ -161,6 +192,7 @@ class _SceneTwoViewState extends State<SceneTwoView> {
 
   void _leaveKnife(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneTwoChoiceLeaveKnife,
       localizations.sceneTwoLeaveKnifeOutput,
       _gameState
           .applyDelta(const GameStateDelta(empathy: 1))
@@ -170,6 +202,7 @@ class _SceneTwoViewState extends State<SceneTwoView> {
 
   void _searchCorpseCarefully(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneTwoChoiceSearchCorpseCarefully,
       localizations.sceneTwoSearchCorpseCarefullyOutput,
       _gameState
           .applyDelta(const GameStateDelta(awareness: 1))
@@ -179,12 +212,14 @@ class _SceneTwoViewState extends State<SceneTwoView> {
 
   void _craftBobbyPin(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneThreeChoiceCraftBobbyPin,
       localizations.sceneThreeCraftBobbyPinOutput,
       craftBobbyPin(_gameState),
     );
   }
 
-  void _leaveBody() {
+  void _leaveBody(AppLocalizations localizations) {
+    _recordChoice(localizations.sceneTwoChoiceLeaveBody);
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) => SceneOneView(initialGameState: _gameState),
@@ -192,7 +227,8 @@ class _SceneTwoViewState extends State<SceneTwoView> {
     );
   }
 
-  void _openSceneThree() {
+  void _openSceneThree(AppLocalizations localizations) {
+    _recordChoice(localizations.sceneTwoChoiceInspectDoorCorpse);
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) => SceneThreeView(initialGameState: _gameState),
@@ -208,6 +244,10 @@ class _SceneTwoViewState extends State<SceneTwoView> {
       title: localizations.sceneTwoTitle,
       body: _sceneBody(localizations),
       choices: _choices(localizations),
+      previousChoiceGroups: buildMpChapterOneChoiceHistoryGroups(
+        _gameState,
+        localizations,
+      ),
       saveGameData: SaveGameData(
         chapterId: _mpChapterOneId,
         routeName: sceneTwoRoute,

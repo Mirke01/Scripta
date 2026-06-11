@@ -41,6 +41,8 @@
     "load": "Cargar",
     "saveGameButton": "Guardar partida",
     "saveGameSuccessMessage": "Partida guardada.",
+    "previousChoicesButton": "Ver elecciones anteriores",
+    "previousChoicesTitle": "Elecciones anteriores",
     "language": "Idioma",
     "todoSlotPreview": "TODO: mostrar vista previa / metadatos del espacio",
     "todoSaveTimestamp": "TODO: mostrar fecha de guardado / progreso",

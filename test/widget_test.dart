@@ -152,6 +152,40 @@ void main() {
     expect(find.text('Pregledaj leš kod zida'), findsOneWidget);
     expect(find.text('Pregledaj leš kod vrata'), findsOneWidget);
   });
+
+  testWidgets('previous choices button lists selected choices', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(),
+      ),
+    );
+
+    final lookAtSelf = find.text('Look at yourself');
+    await tester.ensureVisible(lookAtSelf);
+    await tester.tap(lookAtSelf);
+    await tester.pump();
+
+    final previousChoices = find.text('See previous choices');
+    expect(previousChoices, findsOneWidget);
+    await tester.ensureVisible(previousChoices);
+    await tester.tap(previousChoices);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Previous choices'), findsOneWidget);
+    expect(find.text('Scene 1 - Awakening in the lower room'), findsWidgets);
+    expect(find.text('Look at yourself'), findsOneWidget);
+  });
+
   testWidgets('scene one can navigate to scene two', (
     WidgetTester tester,
   ) async {
@@ -262,6 +296,65 @@ void main() {
     await tester.pump();
 
     expect(find.textContaining('The door unlocks.'), findsOneWidget);
+  });
+
+  testWidgets('scene history is restored when returning to a scene', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(),
+      ),
+    );
+
+    final searchRoom = find.text('Search the room');
+    await tester.ensureVisible(searchRoom);
+    await tester.tap(searchRoom);
+    await tester.pump();
+
+    final inspectDoorCorpse = find.text('Inspect the corpse by the door');
+    await tester.ensureVisible(inspectDoorCorpse);
+    await tester.tap(inspectDoorCorpse);
+    await tester.pumpAndSettle();
+
+    final openHand = find.text('Open his hand');
+    await tester.ensureVisible(openHand);
+    await tester.tap(openHand);
+    await tester.pump();
+
+    expect(find.textContaining('Keys.'), findsOneWidget);
+
+    final leaveBody = find.text('Leave the body');
+    await tester.ensureVisible(leaveBody);
+    await tester.tap(leaveBody);
+    await tester.pumpAndSettle();
+
+    final inspectDoorCorpseAgain = find.text('Inspect the corpse by the door');
+    await tester.ensureVisible(inspectDoorCorpseAgain);
+    await tester.tap(inspectDoorCorpseAgain);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Keys.'), findsOneWidget);
+
+    final previousChoices = find.text('See previous choices');
+    await tester.ensureVisible(previousChoices);
+    await tester.tap(previousChoices);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Scene 1 - Awakening in the lower room'), findsWidgets);
+    expect(find.text('Scene 3 - The corpse by the door'), findsWidgets);
+    expect(find.text('Search the room'), findsOneWidget);
+    expect(find.text('Inspect the corpse by the door'), findsWidgets);
+    expect(find.text('Open his hand'), findsOneWidget);
+    expect(find.text('Leave the body'), findsWidgets);
   });
 
   testWidgets('scene three crafts a lockpick from knife wire and wax', (

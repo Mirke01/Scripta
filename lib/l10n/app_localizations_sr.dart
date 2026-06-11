@@ -138,6 +138,12 @@ class AppLocalizationsSr extends AppLocalizations {
   String get saveGameSuccessMessage => 'Igra je sacuvana.';
 
   @override
+  String get previousChoicesButton => 'Vidi prethodne izbore';
+
+  @override
+  String get previousChoicesTitle => 'Prethodni izbori';
+
+  @override
   String get language => 'Jezik';
 
   @override

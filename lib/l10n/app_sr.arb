@@ -41,6 +41,8 @@
     "load": "Učitaj",
     "saveGameButton": "Sacuvaj igru",
     "saveGameSuccessMessage": "Igra je sacuvana.",
+    "previousChoicesButton": "Vidi prethodne izbore",
+    "previousChoicesTitle": "Prethodni izbori",
     "language": "Jezik",
     "todoSlotPreview": "TODO: prikaži pregled slota / metapodatke",
     "todoSaveTimestamp": "TODO: prikaži vreme čuvanja / napredak",

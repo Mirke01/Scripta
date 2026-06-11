@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_state.dart';
+import 'package:scripta/models/narrative_choice_history_group.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 
 const _narrativeScrollPixelsPerSecond = 18.0;
@@ -38,6 +39,7 @@ class NarrativeSceneView extends StatefulWidget {
     this.continueText,
     this.onContinue,
     this.saveGameData,
+    this.previousChoiceGroups = const [],
     this.enableDebugScrollFiller = false,
   });
 
@@ -47,6 +49,7 @@ class NarrativeSceneView extends StatefulWidget {
   final String? continueText;
   final VoidCallback? onContinue;
   final SaveGameData? saveGameData;
+  final List<NarrativeChoiceHistoryGroup> previousChoiceGroups;
   final bool enableDebugScrollFiller;
 
   @override
@@ -172,6 +175,64 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
     );
   }
 
+  void _showPreviousChoices(AppLocalizations localizations) {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  localizations.previousChoicesTitle,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 12),
+                Flexible(
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: widget.previousChoiceGroups.length,
+                    itemBuilder: (context, groupIndex) {
+                      final group = widget.previousChoiceGroups[groupIndex];
+                      return Padding(
+                        padding: EdgeInsets.only(top: groupIndex == 0 ? 0 : 16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              group.sceneTitle,
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.w700),
+                            ),
+                            const SizedBox(height: 6),
+                            for (
+                              var index = 0;
+                              index < group.choices.length;
+                              index++
+                            )
+                              ListTile(
+                                dense: true,
+                                contentPadding: EdgeInsets.zero,
+                                leading: Text('${index + 1}.'),
+                                title: Text(group.choices[index]),
+                              ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
@@ -179,6 +240,7 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
         ? '${widget.body}$_debugNarrativeScrollFiller'
         : widget.body;
     final canSaveGame = widget.saveGameData != null;
+    final hasPreviousChoices = widget.previousChoiceGroups.isNotEmpty;
 
     _startAutoScrollIfNeeded();
 
@@ -272,6 +334,28 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
                           ),
                           const SizedBox(height: 12),
                         ],
+                      ],
+                      if (hasPreviousChoices) ...[
+                        const SizedBox(height: 20),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.orangeAccent,
+                              side: const BorderSide(
+                                color: Colors.orangeAccent,
+                              ),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
+                                vertical: 14,
+                              ),
+                            ),
+                            onPressed: () =>
+                                _showPreviousChoices(localizations),
+                            icon: const Icon(Icons.history),
+                            label: Text(localizations.previousChoicesButton),
+                          ),
+                        ),
                       ],
                       if (widget.continueText != null &&
                           widget.onContinue != null) ...[

@@ -352,6 +352,18 @@ abstract class AppLocalizations {
   /// **'Game saved successfully!'**
   String get saveGameSuccessMessage;
 
+  /// No description provided for @previousChoicesButton.
+  ///
+  /// In en, this message translates to:
+  /// **'See previous choices'**
+  String get previousChoicesButton;
+
+  /// No description provided for @previousChoicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous choices'**
+  String get previousChoicesTitle;
+
   /// No description provided for @language.
   ///
   /// In en, this message translates to:

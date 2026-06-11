@@ -137,6 +137,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveGameSuccessMessage => 'Game saved successfully!';
 
   @override
+  String get previousChoicesButton => 'See previous choices';
+
+  @override
+  String get previousChoicesTitle => 'Previous choices';
+
+  @override
   String get language => 'Language';
 
   @override

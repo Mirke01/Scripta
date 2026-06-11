@@ -53,6 +53,8 @@
     "@saveGameSuccessMessage": {
         "description": "Snackbar message shown after the current game progress is saved"
     },
+    "previousChoicesButton": "See previous choices",
+    "previousChoicesTitle": "Previous choices",
     "language": "Language",
     "todoSlotPreview": "TODO: show slot preview / metadata",
     "todoSaveTimestamp": "TODO: show save timestamp / progress",
