@@ -69,6 +69,7 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
               savedRoute ??
               chapter.route, // Ako ima save rute uzmi nju, inače ostaje početna
           currentProgress: savedProgress,
+          hasSavedGame: savedRoute != null,
         ),
       );
     }
@@ -200,9 +201,10 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
                               return InkWell(
                                 onTap: () {
                                   // miricV: Idemo na odgovarajuci view u zavisnosti od izabranog chaptera
-                                  Navigator.of(
-                                    context,
-                                  ).pushNamed(chapter.route);
+                                  Navigator.of(context).pushNamed(
+                                    chapter.route,
+                                    arguments: chapter.hasSavedGame,
+                                  );
                                 },
                                 borderRadius: BorderRadius.circular(12),
                                 child: ClipRRect(

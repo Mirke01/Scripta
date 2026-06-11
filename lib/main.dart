@@ -86,10 +86,14 @@ class _MainAppState extends State<MainApp> {
         mainMenuRoute: (context) => const MainMenuView(),
         verifyEmailRoute: (context) => const VerifyEmailView(),
         introSceneRoute: (context) => const IntroSceneView(),
-        sceneOneRoute: (context) =>
-            const SceneOneView(loadSavedGameState: true),
-        sceneTwoRoute: (context) =>
-            const SceneTwoView(loadSavedGameState: true),
+        sceneOneRoute: (context) => SceneOneView(
+          loadSavedGameState:
+              ModalRoute.of(context)?.settings.arguments == true,
+        ),
+        sceneTwoRoute: (context) => SceneTwoView(
+          loadSavedGameState:
+              ModalRoute.of(context)?.settings.arguments == true,
+        ),
         chapterSelectRoute: (context) => const ChapterSelectView(),
         fpTutorialRoute: (context) => const FpTutorialView(),
         fpOpeningSceneRoute: (context) => const FpOppeningSceneView(),

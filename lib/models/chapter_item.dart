@@ -9,6 +9,7 @@ class ChapterItem {
     required this.imageAsset,
     required this.route,
     this.currentProgress = 0.0, // miricV: Vrednost od 0.0 do 1.0 (0% do 100%)
+    this.hasSavedGame = false,
   });
 
   final String id;
@@ -17,6 +18,7 @@ class ChapterItem {
   final String imageAsset;
   final String route;
   final double currentProgress;
+  final bool hasSavedGame;
 
   // miricV: copyWith metoda u slucaju da kasnije budemo azurirali progress kroz State Management
   ChapterItem copyWith({
@@ -26,6 +28,7 @@ class ChapterItem {
     String? imageAsset,
     String? route,
     double? currentProgress,
+    bool? hasSavedGame,
   }) {
     return ChapterItem(
       id: id ?? this.id,
@@ -34,6 +37,7 @@ class ChapterItem {
       imageAsset: imageAsset ?? this.imageAsset,
       route: route ?? this.route,
       currentProgress: currentProgress ?? this.currentProgress,
+      hasSavedGame: hasSavedGame ?? this.hasSavedGame,
     );
   }
 }
