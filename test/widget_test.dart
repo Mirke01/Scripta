@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_state.dart';
+import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/views/intro_scene_view.dart';
 import 'package:scripta/views/scene_one_view.dart';
 import 'package:scripta/views/scene_three_view.dart';
@@ -12,6 +13,33 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+  });
+
+  test('MP chapter one progress follows completed state, not scene order', () {
+    const initialState = GameState.initial();
+    final sceneThreeFirstState = initialState.copyWith(
+      roomSearched: true,
+      doorCorpseHandOpened: true,
+      hasKey: true,
+    );
+    final sceneTwoAfterSceneThreeState = sceneThreeFirstState.copyWith(
+      wallCorpseCoatSearched: true,
+    );
+
+    final initialProgress = calculateMpChapterOneProgress(initialState);
+    final sceneThreeFirstProgress = calculateMpChapterOneProgress(
+      sceneThreeFirstState,
+    );
+    final sceneTwoAfterSceneThreeProgress = calculateMpChapterOneProgress(
+      sceneTwoAfterSceneThreeState,
+    );
+
+    expect(initialProgress, 0);
+    expect(sceneThreeFirstProgress, greaterThan(initialProgress));
+    expect(
+      sceneTwoAfterSceneThreeProgress,
+      greaterThan(sceneThreeFirstProgress),
+    );
   });
 
   testWidgets('intro scene uses the selected locale', (

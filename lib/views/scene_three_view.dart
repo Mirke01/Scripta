@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_state.dart';
+import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/scene_one_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
 const _mpChapterOneId = 'mp_ch1';
-const _sceneThreeProgress = 0.35;
 
 class SceneThreeView extends StatefulWidget {
   const SceneThreeView({
@@ -217,7 +217,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
       saveGameData: SaveGameData(
         chapterId: _mpChapterOneId,
         routeName: sceneThreeRoute,
-        progress: _sceneThreeProgress,
+        progress: calculateMpChapterOneProgress(_gameState),
         gameState: _gameState,
       ),
     );

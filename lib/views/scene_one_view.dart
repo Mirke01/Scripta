@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_state.dart';
+import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/scene_three_view.dart';
 import 'package:scripta/views/scene_two_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
 const _mpChapterOneId = 'mp_ch1';
-const _sceneOneEstimatedDecisionCount = 8;
 
 class SceneOneView extends StatefulWidget {
   const SceneOneView({
@@ -63,26 +63,6 @@ class _SceneOneViewState extends State<SceneOneView> {
     }
 
     return '${localizations.sceneOneBody}\n\n${_eventOutputs.join('\n\n')}';
-  }
-
-  double get _chapterProgress =>
-      (_sceneOneProgressDecisionCount / _sceneOneEstimatedDecisionCount).clamp(
-        0.0,
-        1.0,
-      );
-
-  int get _sceneOneProgressDecisionCount {
-    var stateDecisionCount = 0;
-    if (_gameState.lookedAtSelf) stateDecisionCount++;
-    if (_gameState.roomSearched) stateDecisionCount++;
-    if (_gameState.thirdBodyRevealed) stateDecisionCount++;
-    if (_gameState.doorOpened) stateDecisionCount++;
-    if (_gameState.forceDoorAttempts > 0) stateDecisionCount++;
-    if (_gameState.callForHelpAttempts > 0) stateDecisionCount++;
-
-    return _eventOutputs.length > stateDecisionCount
-        ? _eventOutputs.length
-        : stateDecisionCount;
   }
 
   List<NarrativeChoice> _choices(AppLocalizations localizations) {
@@ -261,7 +241,7 @@ class _SceneOneViewState extends State<SceneOneView> {
       saveGameData: SaveGameData(
         chapterId: _mpChapterOneId,
         routeName: sceneOneRoute,
-        progress: _chapterProgress,
+        progress: calculateMpChapterOneProgress(_gameState),
         gameState: _gameState,
       ),
     );
