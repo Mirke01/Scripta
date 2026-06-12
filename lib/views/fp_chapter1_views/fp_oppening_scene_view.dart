@@ -14,7 +14,7 @@ class _FpOppeningSceneViewState extends State<FpOppeningSceneView> {
     // miricV: Cilj ove uvodne scene jeste da konfigurise i pokrene bazni šablon sa pocetnim stanjima kampanje
     return FpBaseView(
       // GENERIČKI PODACI SCENE (Privremeni dok ne razvijemo Zonu 2 i Zonu 3)
-      title: 'The Throne Room',
+      title: 'Prologue',
       narrativeText: 'Placeholder narrative text for testing the layout.',
       choices: const ['Choice One', 'Choice Two'],
       onChoiceSelected: (index) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:scripta/common_functions/show_language_dialog.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/journal_sheet.dart';
 
@@ -36,6 +37,32 @@ class FpBaseView extends StatefulWidget {
 }
 
 class _FpBaseViewState extends State<FpBaseView> {
+  // Kontroler koji koristimo za automatsko spuštanje ekrana kada se doda novi tekst
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant FpBaseView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Ako je roditeljski View dodao tekst na osnovu "trivijalnog" izbora, skroluj na dno
+    if (oldWidget.narrativeText != widget.narrativeText) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scrollController.hasClients) {
+          _scrollController.animateTo(
+            _scrollController.position.maxScrollExtent,
+            duration: const Duration(milliseconds: 400),
+            curve: Curves.easeOutCubic,
+          );
+        }
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -63,7 +90,7 @@ class _FpBaseViewState extends State<FpBaseView> {
             if (value == 'Save') {
               // TODO: Implementirati lokalni čuvanje stanja (SharedPreferences/Hive)
             } else if (value == 'Change Language') {
-              // TODO: Postojeća logika za promenu jezika aplikacije
+              showLanguageDialog(context);
             } else if (value == 'Quit') {
               Navigator.of(context).pop();
             }
@@ -146,6 +173,161 @@ class _FpBaseViewState extends State<FpBaseView> {
             ),
           ),
         ],
+      ),
+
+      // ZONE 2: Centralni deo i Izbori složeni u vertikalni raspored
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 8.0,
+                ),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20.0),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF121212),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: Colors.orangeAccent.withValues(alpha: 0.15),
+                      width: 1,
+                    ),
+                  ),
+                  child: SingleChildScrollView(
+                    controller:
+                        _scrollController, // Povezujemo skrol sa kontrolerom
+                    physics: const BouncingScrollPhysics(),
+                    child: Text(
+                      widget.narrativeText,
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.9),
+                        fontSize: 16,
+                        height:
+                            1.6, // Komforan razmak između redova za čitanje monologa
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            // ZONA 3: Kostur za Izbore (Prikačen uvek za dno ekrana)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16.0, 4.0, 16.0, 16.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: widget.choices.asMap().entries.map((entry) {
+                  int idx = entry.key;
+                  String choiceText = entry.value;
+
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 10.0),
+                    child: Material(
+                      color: const Color(0xFF151515),
+                      borderRadius: BorderRadius.circular(4),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () => widget.onChoiceSelected(idx),
+                        splashColor: Colors.orangeAccent.withValues(
+                          alpha: 0.12,
+                        ),
+                        highlightColor: Colors.orangeAccent.withValues(
+                          alpha: 0.05,
+                        ),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(4),
+                            border: Border.all(
+                              color: Colors.orangeAccent.withValues(alpha: 0.2),
+                              width: 1,
+                            ),
+                          ),
+                          child: IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                // Lijeva vertikalna akcentna traka
+                                Container(
+                                  width: 4,
+                                  color: Colors.orangeAccent.withValues(
+                                    alpha: 0.7,
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+
+                                // Indeks izbora (01., 02...)
+                                Container(
+                                  alignment: Alignment.center,
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 16.0,
+                                  ),
+                                  child: Text(
+                                    '0${idx + 1}.',
+                                    style: TextStyle(
+                                      color: Colors.orangeAccent.withValues(
+                                        alpha: 0.6,
+                                      ),
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13,
+                                      letterSpacing: 1.5,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+
+                                // Tekst izbora - SADA SA ISPRAVLJENIM PADDINGOM I BOJOM
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                      top: 16.0,
+                                      bottom: 16.0,
+                                      right: 8.0,
+                                    ),
+                                    child: Text(
+                                      choiceText,
+                                      style: TextStyle(
+                                        color: Colors.white.withValues(
+                                          alpha: 0.85,
+                                        ), // miricV: Popravljeno
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w400,
+                                        letterSpacing: 0.3,
+                                        height: 1.4,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+                                // Ikonica na kraju kartice
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12.0,
+                                  ),
+                                  child: Icon(
+                                    Icons.chevron_right,
+                                    color: Colors.orangeAccent.withValues(
+                                      alpha: 0.4,
+                                    ),
+                                    size: 20,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
