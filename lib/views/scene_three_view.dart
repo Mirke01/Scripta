@@ -3,6 +3,7 @@ import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_crafting.dart';
+import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/scene_one_view.dart';
@@ -32,6 +33,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
   void initState() {
     super.initState();
     _gameState = widget.initialGameState;
+    _restoreSceneHistory();
     if (widget.loadSavedGameState) {
       _loadSavedGameState();
     }
@@ -47,14 +49,39 @@ class _SceneThreeViewState extends State<SceneThreeView> {
 
     setState(() {
       _gameState = savedGameState;
+      _restoreSceneHistory();
     });
   }
 
-  void _applyChoice(String output, GameState gameState) {
+  void _restoreSceneHistory() {
+    _eventOutputs
+      ..clear()
+      ..addAll(
+        _gameState
+            .narrativeHistoryForScene(sceneThreeRoute)
+            .map((entry) => entry.output),
+      );
+  }
+
+  void _applyChoice(String choiceLabel, String output, GameState gameState) {
     setState(() {
-      _eventOutputs.add(output);
-      _gameState = gameState;
+      if (output.isNotEmpty) {
+        _eventOutputs.add(output);
+      }
+      _gameState = gameState.addNarrativeHistoryEntry(
+        sceneRoute: sceneThreeRoute,
+        choiceLabel: choiceLabel,
+        output: output,
+      );
     });
+  }
+
+  void _recordChoice(String choiceLabel) {
+    _gameState = _gameState.addNarrativeHistoryEntry(
+      sceneRoute: sceneThreeRoute,
+      choiceLabel: choiceLabel,
+      output: '',
+    );
   }
 
   String _sceneBody(AppLocalizations localizations) {
@@ -117,13 +144,14 @@ class _SceneThreeViewState extends State<SceneThreeView> {
         ),
       NarrativeChoice(
         label: localizations.sceneThreeChoiceLeaveBody,
-        onSelected: _leaveBody,
+        onSelected: () => _leaveBody(localizations),
       ),
     ];
   }
 
   void _openHand(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneThreeChoiceOpenHand,
       localizations.sceneThreeOpenHandOutput,
       _gameState
           .applyDelta(const GameStateDelta(awareness: 1))
@@ -133,6 +161,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
 
   void _searchBelt(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneThreeChoiceSearchBelt,
       localizations.sceneThreeSearchBeltOutput,
       _gameState.copyWith(
         doorCorpseBeltSearched: true,
@@ -145,6 +174,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
 
   void _inspectWire(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneThreeChoiceInspectWire,
       localizations.sceneThreeInspectWireOutput,
       _gameState
           .applyDelta(const GameStateDelta(awareness: 1))
@@ -154,6 +184,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
 
   void _inspectBottle(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneThreeChoiceInspectBottle,
       localizations.sceneThreeInspectBottleOutput,
       _gameState.copyWith(doorCorpseBottleInspected: true),
     );
@@ -161,6 +192,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
 
   void _drinkPotion(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneThreeChoiceDrinkPotion,
       localizations.sceneThreeDrinkPotionOutput,
       _gameState
           .applyDelta(const GameStateDelta(conviction: 1, health: 25))
@@ -170,6 +202,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
 
   void _savePotion(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneThreeChoiceSavePotion,
       localizations.sceneThreeSavePotionOutput,
       _gameState.copyWith(hasDarkPotion: true),
     );
@@ -177,6 +210,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
 
   void _spillPotion(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneThreeChoiceSpillPotion,
       localizations.sceneThreeSpillPotionOutput,
       _gameState
           .applyDelta(const GameStateDelta(conviction: 1))
@@ -186,12 +220,14 @@ class _SceneThreeViewState extends State<SceneThreeView> {
 
   void _craftBobbyPin(AppLocalizations localizations) {
     _applyChoice(
+      localizations.sceneThreeChoiceCraftBobbyPin,
       localizations.sceneThreeCraftBobbyPinOutput,
       craftBobbyPin(_gameState),
     );
   }
 
-  void _leaveBody() {
+  void _leaveBody(AppLocalizations localizations) {
+    _recordChoice(localizations.sceneThreeChoiceLeaveBody);
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) => SceneOneView(initialGameState: _gameState),
@@ -207,6 +243,10 @@ class _SceneThreeViewState extends State<SceneThreeView> {
       title: localizations.sceneThreeTitle,
       body: _sceneBody(localizations),
       choices: _choices(localizations),
+      previousChoiceGroups: buildMpChapterOneChoiceHistoryGroups(
+        _gameState,
+        localizations,
+      ),
       saveGameData: SaveGameData(
         chapterId: _mpChapterOneId,
         routeName: sceneThreeRoute,
