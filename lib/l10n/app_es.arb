@@ -42,6 +42,8 @@
     "saveGameButton": "Guardar partida",
     "saveGameSuccessMessage": "Partida guardada.",
     "language": "Idioma",
+    "changeLanguageOption": "Cambiar idioma",
+    "quitGameOption": "Dejar",
     "todoSlotPreview": "TODO: mostrar vista previa / metadatos del espacio",
     "todoSaveTimestamp": "TODO: mostrar fecha de guardado / progreso",
     "todoLanguageSelection": "TODO: añadir selección de idioma (ej. inglés / serbio)",
@@ -120,6 +122,7 @@
     "tutorialDialogContent": "¿Te gustaría ver un breve tutorial para entender la mente radical de la princesa Valeria y las mecánicas de la corte?",
     "no": "NO",
     "yes": "SÍ",
+    "captainOfTheGuard": "Capitán de la Guardia",
     "captainValeriaComment": "Este es el Capitán de la Guardia. Un hombre severo, completamente ligado al deber y la costumbre... sin embargo, hay algo en la forma rígida en que mantiene su postura que admiro secretamente. Debo tener cuidado de no mostrarlo.",
     "tutorialStep0": "Bienvenido. Soy la princesa Valeria. Si vas a ayudarme a navegar por las traicioneras aguas de esta corte y completar mi campaña, primero debes entender las reglas bajo las que me veo obligada a jugar.",
     "tutorialStep1": "En mi mundo, cada elección que tomas resuena en las sombras. Cada decisión trae consecuencias: algunas serán claras y visibles a tus ojos, mientras que otras permanecerán completamente ocultas, moviendo piezas en el tablero sin tu conocimiento.",
@@ -152,5 +155,6 @@
     "statCunName": "Astucia",
     "statCunDesc": "Tu arma más afilada para el engaño estratégico. Esencial para la manipulación.",
     "statSigName": "Sospecha",
-    "statSigDesc": "La métrica de desconfianza de la corte."
+    "statSigDesc": "La métrica de desconfianza de la corte.",
+    "unknownCharacterDesc": "Aún no he contactado a esta persona."
 }

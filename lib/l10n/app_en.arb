@@ -54,6 +54,8 @@
         "description": "Snackbar message shown after the current game progress is saved"
     },
     "language": "Language",
+    "changeLanguageOption": "Change Language",
+    "quitGameOption": "Quit",
     "todoSlotPreview": "TODO: show slot preview / metadata",
     "todoSaveTimestamp": "TODO: show save timestamp / progress",
     "todoLanguageSelection": "TODO: add language selection (e.g., English / Serbian)",
@@ -144,6 +146,7 @@
     "tutorialDialogContent": "Would you like to see a short tutorial to understand Princess Valeria's mind and court mechanics?",
     "no": "NO",
     "yes": "YES",
+    "captainOfTheGuard": "Captain of the guard",
     "captainValeriaComment": "This is the Captain of the Guard. A stern man, completely bound by duty and custom... yet, there is something about the rigid way he holds his line that I secretively admire. I must be careful not to show it.",
     "tutorialStep0": "Welcome. I am Princess Valeria. If you are to help me navigate the treacherous waters of this court and complete my campaign, you must first understand the rules I forced myself to play by.",
     "tutorialStep1": "In my world, every choice you make ripples through the shadows. Every decision bears consequences—some will be clear and visible to your eyes, while others remain completely hidden, moving pieces on the board without your knowledge.",
@@ -176,5 +179,6 @@
     "statCunName": "Cunning",
     "statCunDesc": "Your sharpest weapon for strategic deceit. Essential for manipulation.",
     "statSigName": "Suspicion",
-    "statSigDesc": "The court's metric of distrust."
+    "statSigDesc": "The court's metric of distrust.",
+    "unknownCharacterDesc": "I still haven't contacted this person."
 }

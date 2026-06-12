@@ -141,6 +141,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get language => 'Idioma';
 
   @override
+  String get changeLanguageOption => 'Cambiar idioma';
+
+  @override
+  String get quitGameOption => 'Dejar';
+
+  @override
   String get todoSlotPreview =>
       'TODO: mostrar vista previa / metadatos del espacio';
 
@@ -418,6 +424,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get yes => 'SÍ';
 
   @override
+  String get captainOfTheGuard => 'Capitán de la Guardia';
+
+  @override
   String get captainValeriaComment =>
       'Este es el Capitán de la Guardia. Un hombre severo, completamente ligado al deber y la costumbre... sin embargo, hay algo en la forma rígida en que mantiene su postura que admiro secretamente. Debo tener cuidado de no mostrarlo.';
 
@@ -527,4 +536,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get statSigDesc => 'La métrica de desconfianza de la corte.';
+
+  @override
+  String get unknownCharacterDesc => 'Aún no he contactado a esta persona.';
 }

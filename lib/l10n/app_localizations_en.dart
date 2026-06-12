@@ -140,6 +140,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Language';
 
   @override
+  String get changeLanguageOption => 'Change Language';
+
+  @override
+  String get quitGameOption => 'Quit';
+
+  @override
   String get todoSlotPreview => 'TODO: show slot preview / metadata';
 
   @override
@@ -416,6 +422,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yes => 'YES';
 
   @override
+  String get captainOfTheGuard => 'Captain of the guard';
+
+  @override
   String get captainValeriaComment =>
       'This is the Captain of the Guard. A stern man, completely bound by duty and custom... yet, there is something about the rigid way he holds his line that I secretively admire. I must be careful not to show it.';
 
@@ -525,4 +534,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statSigDesc => 'The court\'s metric of distrust.';
+
+  @override
+  String get unknownCharacterDesc => 'I still haven\'t contacted this person.';
 }

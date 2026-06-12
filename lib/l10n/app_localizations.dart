@@ -358,6 +358,18 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get language;
 
+  /// No description provided for @changeLanguageOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Language'**
+  String get changeLanguageOption;
+
+  /// No description provided for @quitGameOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit'**
+  String get quitGameOption;
+
   /// No description provided for @todoSlotPreview.
   ///
   /// In en, this message translates to:
@@ -826,6 +838,12 @@ abstract class AppLocalizations {
   /// **'YES'**
   String get yes;
 
+  /// No description provided for @captainOfTheGuard.
+  ///
+  /// In en, this message translates to:
+  /// **'Captain of the guard'**
+  String get captainOfTheGuard;
+
   /// No description provided for @captainValeriaComment.
   ///
   /// In en, this message translates to:
@@ -1023,6 +1041,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The court\'s metric of distrust.'**
   String get statSigDesc;
+
+  /// No description provided for @unknownCharacterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'I still haven\'t contacted this person.'**
+  String get unknownCharacterDesc;
 }
 
 class _AppLocalizationsDelegate

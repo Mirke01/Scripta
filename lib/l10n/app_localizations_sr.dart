@@ -141,6 +141,12 @@ class AppLocalizationsSr extends AppLocalizations {
   String get language => 'Jezik';
 
   @override
+  String get changeLanguageOption => 'Promeni jezik';
+
+  @override
+  String get quitGameOption => 'Izađi';
+
+  @override
   String get todoSlotPreview => 'TODO: prikaži pregled slota / metapodatke';
 
   @override
@@ -412,6 +418,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get yes => 'DA';
 
   @override
+  String get captainOfTheGuard => 'Kapetan Dvorske Straže';
+
+  @override
   String get captainValeriaComment =>
       'Ovo je kapetan garde. Strog čovek, potpuno vezan dužnošću i običajima... ipak, ima nečeg u tom krutom načinu na koji drži svoju liniju čemu se potajno divim. Moram paziti da to ne pokažem.';
 
@@ -437,7 +446,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get tutorialStep5 =>
-      'Ne mogu sama da pokidam ove lance. Da bih zapalila iskre nove zore i srušila ovaj stari, truli režim, moram da komuniciram sa više ključnih likova. Da bih stekla njihovu naklonost, njihova Lojalnost mora preći određeni prag; u suprotnom, odbiće da stanu na moju stranu kada kucne poslednji čas naše pobune.';
+      'Ne mogu sama da pokidam ove lance. Da bih zapalila iskre nove zore i srušila ovaj stari, truli režim, moram da komuniciram sa više ključnih likova. Da bih stekla njihovu naklonost, njihova lojalnost mora preći određeni prag; u suprotnom, odbiće da stanu na moju stranu kada kucne poslednji čas naše pobune.';
 
   @override
   String get tutorialStep6 =>
@@ -520,4 +529,8 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get statSigDesc => 'Tiha metrika nepoverenja na dvoru.';
+
+  @override
+  String get unknownCharacterDesc =>
+      'Još uvek nisam stupila u kontakt sa ovom osobom.';
 }

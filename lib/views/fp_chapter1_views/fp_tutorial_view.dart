@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/journal_sheet.dart';
+import 'package:scripta/views/fp_chapter1_views/fp_base_view.dart';
 
 class FpTutorialView extends StatefulWidget {
   const FpTutorialView({super.key});
@@ -117,12 +118,25 @@ class _FpTutorialViewState extends State<FpTutorialView>
     );
   }
 
-  // Poziv eksterne globalne funkcije umesto starog masivnog koda
+  // Poziv eksterne globalne funkcije prilagođen novom modelu sa listama likova
   void _wrapperOpenJournal() {
-    // Kapetan garde -> Valerijin početni utisak(Primer za tutorij)
+    // Kapetan garde -> Valerijin početni utisak (Primer za tutorijal)
     final String captainValeriaComment = AppLocalizations.of(
       context,
     )!.captainValeriaComment;
+
+    // miricV: Pakujemo podatke iz stanja tutorijala u novu strukturu koju dnevnik očekuje
+    final List<FpCharacter> mockTutorialCharacters = [
+      FpCharacter(
+        id: 'Captain',
+        defaultName: AppLocalizations.of(context)!.captainOfTheGuard,
+        dynamicDesc: captainValeriaComment,
+        loyalty:
+            _captainLoyalty, // Pratiće dinamičku promenu (sa 0.15 skočiće na 0.45 u koraku 7)
+        isDiscovered: true,
+        icon: Icons.shield,
+      ),
+    ];
 
     showGameJournal(
       context: context,
@@ -130,8 +144,7 @@ class _FpTutorialViewState extends State<FpTutorialView>
       ind: _ind,
       cun: _cun,
       sig: _sig,
-      captainLoyalty: _captainLoyalty,
-      captainDescription: captainValeriaComment,
+      campaignCharacters: mockTutorialCharacters,
       onClose: () {
         // Ako smo na poslednjem koraku, beležimo da je uslov ispunjen i osvežavamo UI
         if (_currentStep == _tutorialTexts.length - 1) {
