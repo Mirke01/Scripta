@@ -545,4 +545,35 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get unknownCharacterDesc => 'Aún no he contactado a esta persona.';
+
+  @override
+  String get prologueTitle => 'Prólogo';
+
+  @override
+  String get prologueNarrative =>
+      'Veintidós años. Ese je el tiempo que he vivido dentro de la rígida estructura que construyeron mis antepasados, un sistema ahora gobernado por mi padre, el rey Roderick.\nPara mi hermano, Baldric, este reino es un derecho de nacimiento que debe heredar y proteger. Para mi padre, es un tablero de ajedrez. Y hoy, descubrí exactamente qué casilla debo ocupar.\nUn matrimonio táctico. Una alianza sellada con mi sangre y delimitada por un anillo, diseñada para pacificar a los señores del norte.\n\nPiensan que mi educación fue una herramienta para convertirme en un adorno ingenioso para la mesa de algún señor. No se dan cuenta de que saber cómo funciona el mecanismo solo te hace comprender con qué facilidad se može aplastar.\nTodavía recuerdo las palabras de Lord Theron, el hermano de mi abuelo, antes de que las sombras se lo llevaran cuando yo tenía dieciséis años. A diferencia del resto de mi familia, él creía que las personas debían elegir sus propios caminos, no dejar que los eligieran reyes, sacerdotes y tradiciones ancestrales.\n\n\"Nada es verdaderamente real, Valeria. Quieren que llevemos nuestras cadenas con orgullo. Que no cuestionemos. Que no pensemos. Solo que obedezcamos, vivamos y muramos por su visión de la paz.\nNo te inclines ante nadie, Valeria. Forja tu propio camino y deja que los demás forjen el suyo\".\n\nLa corte lo llamaba loco. Mi padre lo llamaba una amenaza. Yo lo llamaba el único hombre que se atrevía a decir la verdad.';
+
+  @override
+  String get prologueChoiceBegin => 'Comenzar el viaje';
+
+  @override
+  String get charCaptainName => 'Capitán de la Guardia';
+
+  @override
+  String get charCaptainDesc =>
+      'Un joven capitán de origen humilde que se ganó su puesto por mérito propio y no por sangre. Honesto, capaz y frustrantemente difícil de comprender, es una de las pocas personas en la corte que nunca parece impresionada por la realeza.';
+
+  @override
+  String get charBlacksmithName => 'Hijo del Herrero';
+
+  @override
+  String get charBlacksmithDesc =>
+      'Un revolucionario escondido a la vista de todos en las forjas de la ciudad. Su martillo golpea por un tipo diferente de justicia.';
+
+  @override
+  String get charDoctorName => 'Médico Real';
+
+  @override
+  String get charDoctorDesc =>
+      'El médico personal del Emperador. Bajo sus elixires curativos se esconde un laboratorio alquímico dedicado a una causa mayor.';
 }

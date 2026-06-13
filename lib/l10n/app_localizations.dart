@@ -1059,6 +1059,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I still haven\'t contacted this person.'**
   String get unknownCharacterDesc;
+
+  /// No description provided for @prologueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prologue'**
+  String get prologueTitle;
+
+  /// No description provided for @prologueNarrative.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty-two years. That is how long I have lived within the rigid structure my ancestors built, a system now ruled by my father, King Roderick.\nTo my brother, Baldric, this kingdom is a birthright to be inherited and guarded. To my father, it is a chessboard. And today, I found out exactly which square I am supposed to occupy.\nA tactical marriage. An alliance sealed with my blood and bounded by a ring, designed to pacify the northern lords.\n\nThey think my education was a tool to make me a witty ornament for some lord\'s table. They do not realize that knowing how the clockwork functions only makes you realize how easily it can be crushed.\nI still remember the words of Lord Theron, my grandfather\'s brother, before the shadows claimed him when I was sixteen. Unlike the rest of my family, he believed that people were meant to choose their own paths, not have them chosen by kings, priests, and ancient traditions.\n\n\"Nothing is truly true, Valeria. They want us to wear our chains with pride. Not to question. Not to think. Only to obey, to live, and to die for their vision of peace.\nBow to no one, Valeria. Forge your own path, and let others forge theirs.\"\n\nThe court called him a madman. My father called him a threat. I called him the only man who dared to speak the truth.'**
+  String get prologueNarrative;
+
+  /// No description provided for @prologueChoiceBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin the Journey'**
+  String get prologueChoiceBegin;
+
+  /// No description provided for @charCaptainName.
+  ///
+  /// In en, this message translates to:
+  /// **'Captain of the Guard'**
+  String get charCaptainName;
+
+  /// No description provided for @charCaptainDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A young captain of humble origins who earned his place through merit rather than blood. Honest, capable, and frustratingly difficult to understand, he is one of the few people at court who never seems impressed by royalty.'**
+  String get charCaptainDesc;
+
+  /// No description provided for @charBlacksmithName.
+  ///
+  /// In en, this message translates to:
+  /// **'Blacksmith\'s Son'**
+  String get charBlacksmithName;
+
+  /// No description provided for @charBlacksmithDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A revolutionary hiding in plain sight at the city furnaces. His hammer strikes for a different kind of justice.'**
+  String get charBlacksmithDesc;
+
+  /// No description provided for @charDoctorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Royal Doctor'**
+  String get charDoctorName;
+
+  /// No description provided for @charDoctorDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The Emperor\'s personal physician. Beneath his healing elixirs lies an alchemical laboratory dedicated to a higher cause.'**
+  String get charDoctorDesc;
 }
 
 class _AppLocalizationsDelegate

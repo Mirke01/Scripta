@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:scripta/sevices/auth/auth_service.dart';
 import 'package:scripta/sevices/local_storage_service.dart'; // Uvezen lokalni keš servis
 import 'package:scripta/views/chapter_select_view.dart';
+import 'package:scripta/views/fp_chapter1_views/fp_scene1_view.dart';
 import 'package:scripta/views/fp_chapter1_views/fp_tutorial_view.dart';
 import 'package:scripta/views/fp_chapter1_views/fp_oppening_scene_view.dart';
 import 'package:scripta/views/login_view.dart';
@@ -102,6 +103,7 @@ class _MainAppState extends State<MainApp> {
         chapterSelectRoute: (context) => const ChapterSelectView(),
         fpTutorialRoute: (context) => const FpTutorialView(),
         fpOpeningSceneRoute: (context) => const FpOppeningSceneView(),
+        fpScene1View: (context) => const FpScene1View(),
       },
       home: const Scripta(),
     );

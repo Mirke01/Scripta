@@ -9,3 +9,4 @@ const sceneThreeRoute = '/sceneThree/';
 const chapterSelectRoute = '/chapter-select/';
 const fpTutorialRoute = '/fp-tutorial/';
 const fpOpeningSceneRoute = '/fp-oppening/';
+const fpScene1View = '/fp-scene1/';

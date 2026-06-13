@@ -158,5 +158,14 @@
     "statCunDesc": "Vaše najoštrije oružje za stratešku obmanu. Neophodno za manipulaciju.",
     "statSigName": "Sumnjičavost",
     "statSigDesc": "Tiha metrika nepoverenja na dvoru.",
-    "unknownCharacterDesc": "Još uvek nisam stupila u kontakt sa ovom osobom."
+    "unknownCharacterDesc": "Još uvek nisam stupila u kontakt sa ovom osobom.",
+    "prologueTitle": "Prolog",
+    "prologueNarrative": "Dvadeset i dve godine. Toliko dugo živim unutar krute strukture koju su izgradili moji preci, sistema kojim sada vlada moj otac, kralj Roderik.\nZa mog brata, Baldrika, ovo kraljevstvo je pravo stečeno rođenjem, koje treba naslediti i čuvati. Za mog oca, ono je šahovska tabla. A danas sam saznala tačno koje polje treba da zauzmem.\nTaktički brak. Savez zapečaćen mojom krvlju i omeđen prstenom, dizajniran da umiri severne lordove.\n\nOni misle da je moje obrazovanje bilo oruđe koje će me učiniti duhovitim ukrasom za stolom nekog lorda. Ne shvataju da poznavanje rada mehanizma samo čini da shvatiš koliko ga je lako smrviti.\nI dalje se sećam reči lorda Terona, brata mog dede, pre nego što su ga senke odvele kada mi je bilo šesnaest godina. Za razliku od ostatka moje porodice, on je verovao da su ljudi stvoreni da sami biraju svoje puteve, a ne da im ih biraju kraljevi, sveštenici i drevne tradicije.\n\n\"Ništa nije istinski istinito, Valerija. Oni žele da svoje lance nosimo s ponosom. Da ne propitujemo. Da ne razmišljamo. Samo da slušamo, živimo i umremo za njihovu viziju mira.\nNe klanjaj se nikome, Valerija. Kuj svoj sopstveni put, i pusti druge da kuju svoj.\"\n\nDvor ga je nazivao ludakom. Moj otac ga je nazvao pretnjom. Ja sam ga nazvala jedinim čovekom koji je imao hrabrosti da kaže istinu.",
+    "prologueChoiceBegin": "Započni putovanje",
+    "charCaptainName": "Kapetan straže",
+    "charCaptainDesc": "Mladi kapetan skromnog porekla koji je svoje mesto zaslužio zaslugama, a ne krvlju. Iskren, sposoban i frustrirajuće težak za pročitati, on je jedan od retkih ljudi na dvoru koji nikada ne deluje impresionirano plemstvom.",
+    "charBlacksmithName": "Kovačev sin",
+    "charBlacksmithDesc": "Revolucionar koji se krije naočigled svih u gradskim kovačnicama. Njegov čekić udara za drugačiju vrstu pravde.",
+    "charDoctorName": "Kraljevski lekar",
+    "charDoctorDesc": "Carski lični lekar. Ispod njegovih lekovitih eliksira krije se alhemijska laboratorija posvećena višem cilju."
 }

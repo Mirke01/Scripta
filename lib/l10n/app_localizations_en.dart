@@ -543,4 +543,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unknownCharacterDesc => 'I still haven\'t contacted this person.';
+
+  @override
+  String get prologueTitle => 'Prologue';
+
+  @override
+  String get prologueNarrative =>
+      'Twenty-two years. That is how long I have lived within the rigid structure my ancestors built, a system now ruled by my father, King Roderick.\nTo my brother, Baldric, this kingdom is a birthright to be inherited and guarded. To my father, it is a chessboard. And today, I found out exactly which square I am supposed to occupy.\nA tactical marriage. An alliance sealed with my blood and bounded by a ring, designed to pacify the northern lords.\n\nThey think my education was a tool to make me a witty ornament for some lord\'s table. They do not realize that knowing how the clockwork functions only makes you realize how easily it can be crushed.\nI still remember the words of Lord Theron, my grandfather\'s brother, before the shadows claimed him when I was sixteen. Unlike the rest of my family, he believed that people were meant to choose their own paths, not have them chosen by kings, priests, and ancient traditions.\n\n\"Nothing is truly true, Valeria. They want us to wear our chains with pride. Not to question. Not to think. Only to obey, to live, and to die for their vision of peace.\nBow to no one, Valeria. Forge your own path, and let others forge theirs.\"\n\nThe court called him a madman. My father called him a threat. I called him the only man who dared to speak the truth.';
+
+  @override
+  String get prologueChoiceBegin => 'Begin the Journey';
+
+  @override
+  String get charCaptainName => 'Captain of the Guard';
+
+  @override
+  String get charCaptainDesc =>
+      'A young captain of humble origins who earned his place through merit rather than blood. Honest, capable, and frustratingly difficult to understand, he is one of the few people at court who never seems impressed by royalty.';
+
+  @override
+  String get charBlacksmithName => 'Blacksmith\'s Son';
+
+  @override
+  String get charBlacksmithDesc =>
+      'A revolutionary hiding in plain sight at the city furnaces. His hammer strikes for a different kind of justice.';
+
+  @override
+  String get charDoctorName => 'Royal Doctor';
+
+  @override
+  String get charDoctorDesc =>
+      'The Emperor\'s personal physician. Beneath his healing elixirs lies an alchemical laboratory dedicated to a higher cause.';
 }
