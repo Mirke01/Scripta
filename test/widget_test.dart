@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scripta/l10n/app_localizations.dart';
+import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
+import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/intro_scene_view.dart';
 import 'package:scripta/views/scene_one_view.dart';
 import 'package:scripta/views/scene_three_view.dart';
@@ -41,6 +43,49 @@ void main() {
       greaterThan(sceneThreeFirstProgress),
     );
   });
+
+  test(
+    'local storage keeps autosave separate from manual save slots',
+    () async {
+      await LocalStorageService.startNewGameSlot(2);
+
+      final autosave = GameSaveSnapshot(
+        gameSlot: 2,
+        chapterId: 'mp_ch1',
+        routeName: '/sceneOne/',
+        progress: 0.25,
+        gameState: const GameState(lookedAtSelf: true),
+        savedAt: DateTime(2026, 6, 13, 12),
+        isAutosave: true,
+      );
+
+      await LocalStorageService.saveChapterAutosave(autosave);
+      final manualPreviewBeforeSave =
+          await LocalStorageService.getLatestManualSaveSnapshotForGameSlot(2);
+
+      await LocalStorageService.saveManualGame(3, autosave);
+
+      final activeSlot = await LocalStorageService.getActiveGameSlot();
+      final restoredAutosave =
+          await LocalStorageService.getChapterAutosaveSnapshot(2, 'mp_ch1');
+      final manualSaves = await LocalStorageService.getManualSaveSnapshots(2);
+      final latestSnapshot =
+          await LocalStorageService.getLatestSnapshotForGameSlot(2);
+      final manualPreviewAfterSave =
+          await LocalStorageService.getLatestManualSaveSnapshotForGameSlot(2);
+
+      expect(activeSlot, 2);
+      expect(restoredAutosave?.isAutosave, isTrue);
+      expect(restoredAutosave?.manualSaveSlot, isNull);
+      expect(manualPreviewBeforeSave, isNull);
+      expect(manualSaves, hasLength(LocalStorageService.manualSaveSlotCount));
+      expect(manualSaves[2]?.isAutosave, isFalse);
+      expect(manualSaves[2]?.manualSaveSlot, 3);
+      expect(latestSnapshot, isNotNull);
+      expect(manualPreviewAfterSave, isNotNull);
+      expect(manualPreviewAfterSave?.isAutosave, isFalse);
+    },
+  );
 
   testWidgets('intro scene uses the selected locale', (
     WidgetTester tester,

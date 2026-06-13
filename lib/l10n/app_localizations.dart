@@ -340,6 +340,18 @@ abstract class AppLocalizations {
   /// **'Load'**
   String get load;
 
+  /// No description provided for @emptySlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty slot'**
+  String get emptySlot;
+
+  /// No description provided for @startOrLoadGameSlotFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Start or load a game slot first.'**
+  String get startOrLoadGameSlotFirst;
+
   /// Label for the button that saves the current chapter route and progress locally
   ///
   /// In en, this message translates to:
@@ -381,24 +393,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quit'**
   String get quitGameOption;
-
-  /// No description provided for @todoSlotPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'TODO: show slot preview / metadata'**
-  String get todoSlotPreview;
-
-  /// No description provided for @todoSaveTimestamp.
-  ///
-  /// In en, this message translates to:
-  /// **'TODO: show save timestamp / progress'**
-  String get todoSaveTimestamp;
-
-  /// No description provided for @todoLanguageSelection.
-  ///
-  /// In en, this message translates to:
-  /// **'TODO: add language selection (e.g., English / Serbian)'**
-  String get todoLanguageSelection;
 
   /// No description provided for @introSceneTitle.
   ///

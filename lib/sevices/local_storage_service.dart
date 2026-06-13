@@ -1,15 +1,17 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:scripta/models/game_state.dart';
+import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalStorageService {
+  static const int gameSlotCount = 5;
+  static const int manualSaveSlotCount = 5;
+
   // --- Ključevi za SharedPreferences ---
   static const String _localeKey = 'selected_language_code';
-  static const String _routeKeyPrefix = 'saved_route_';
-  static const String _progressKeyPrefix = 'chapter_progress_';
-  static const String _gameStateKeyPrefix = 'chapter_game_state_';
+  static const String _activeGameSlotKey = 'active_game_slot';
+  static const String _gameSlotKeyPrefix = 'game_slot_';
 
   // miricV: Pomoćna metoda za dobijanje SharedPreferences instance kako ne bismo ponavljali kod
   static Future<SharedPreferences> _getPrefs() async =>
@@ -32,73 +34,229 @@ class LocalStorageService {
   }
 
   // ==========================================
-  // 2. NAVIGACIJA / SAVE GAME RUTE
+  // 2. GAME SLOTOVI
   // ==========================================
 
-  // miricV: Čuva poslednju rutu na kojoj je igrač stao u specifičnom poglavlju (npr. 'mp_ch1' -> '/scene-three/')
-  static Future<void> saveChapterRoute(
-    String chapterId,
-    String routeName,
-  ) async {
+  static Future<int?> getActiveGameSlot() async {
     final prefs = await _getPrefs();
-    await prefs.setString('$_routeKeyPrefix$chapterId', routeName);
+    final slot = prefs.getInt(_activeGameSlotKey);
+    if (slot == null || slot < 1 || slot > gameSlotCount) {
+      return null;
+    }
+    return slot;
   }
 
-  // miricV: Čita sačuvanu rutu za poglavlje. Ako nema ništa, vratiće null (što znači da se kreće ispočetka)
-  static Future<String?> getChapterRoute(String chapterId) async {
+  static Future<void> setActiveGameSlot(int gameSlot) async {
+    if (!_isValidGameSlot(gameSlot)) return;
+
     final prefs = await _getPrefs();
-    return prefs.getString('$_routeKeyPrefix$chapterId');
+    await prefs.setInt(_activeGameSlotKey, gameSlot);
+    await prefs.setString(_gameSlotUpdatedAtKey(gameSlot), _nowString());
   }
 
-  // ==========================================
-  // 3. PROGRES POGLAVLJA (Progress Bar)
-  // ==========================================
+  static Future<void> startNewGameSlot(int gameSlot) async {
+    if (!_isValidGameSlot(gameSlot)) return;
 
-  // miricV: Čuva procenat prelaska poglavlja (double vrednost od 0.0 do 1.0)
-  static Future<void> saveChapterProgress(
-    String chapterId,
-    double progress,
-  ) async {
     final prefs = await _getPrefs();
-    await prefs.setDouble(
-      '$_progressKeyPrefix$chapterId',
-      progress.clamp(0.0, 1.0),
+    final slotPrefix = _gameSlotPrefix(gameSlot);
+    for (final key in prefs.getKeys().where(
+      (key) => key.startsWith(slotPrefix),
+    )) {
+      await prefs.remove(key);
+    }
+
+    final now = _nowString();
+    await prefs.setInt(_activeGameSlotKey, gameSlot);
+    await prefs.setString(_gameSlotCreatedAtKey(gameSlot), now);
+    await prefs.setString(_gameSlotUpdatedAtKey(gameSlot), now);
+  }
+
+  static Future<DateTime?> getGameSlotUpdatedAt(int gameSlot) async {
+    if (!_isValidGameSlot(gameSlot)) return null;
+
+    final prefs = await _getPrefs();
+    return DateTime.tryParse(
+      prefs.getString(_gameSlotUpdatedAtKey(gameSlot)) ?? '',
     );
   }
 
-  // miricV: Čita trenutni progres. Ako igrač nikada nije pokrenuo poglavlje, podrazumevano vraća 0.0 (0%)
-  static Future<double> getChapterProgress(String chapterId) async {
+  static Future<GameSaveSnapshot?> getLatestSnapshotForGameSlot(
+    int gameSlot,
+  ) async {
+    if (!_isValidGameSlot(gameSlot)) return null;
+
     final prefs = await _getPrefs();
-    return prefs.getDouble('$_progressKeyPrefix$chapterId') ?? 0.0;
+    final snapshots = prefs
+        .getKeys()
+        .where((key) => key.startsWith(_gameSlotPrefix(gameSlot)))
+        .map((key) => _readSnapshotFromPrefs(prefs, key))
+        .whereType<GameSaveSnapshot>()
+        .toList(growable: false);
+
+    if (snapshots.isEmpty) return null;
+
+    snapshots.sort((a, b) => b.savedAt.compareTo(a.savedAt));
+    return snapshots.first;
+  }
+
+  static Future<GameSaveSnapshot?> getLatestManualSaveSnapshotForGameSlot(
+    int gameSlot,
+  ) async {
+    final snapshots = (await getManualSaveSnapshots(
+      gameSlot,
+    )).whereType<GameSaveSnapshot>().toList(growable: false);
+
+    if (snapshots.isEmpty) return null;
+
+    snapshots.sort((a, b) => b.savedAt.compareTo(a.savedAt));
+    return snapshots.first;
   }
 
   // ==========================================
-  // 4. GAME STATE SNAPSHOT
+  // 3. AUTOSAVE ZA CHAPTER SELECT / CONTINUE
   // ==========================================
 
-  static Future<void> saveChapterGameState(
-    String chapterId,
-    GameState gameState,
-  ) async {
+  static Future<void> saveChapterAutosave(GameSaveSnapshot snapshot) async {
+    if (!_isValidGameSlot(snapshot.gameSlot)) return;
+
     final prefs = await _getPrefs();
     await prefs.setString(
-      '$_gameStateKeyPrefix$chapterId',
-      jsonEncode(gameState.toJson()),
+      _chapterAutosaveKey(snapshot.gameSlot, snapshot.chapterId),
+      jsonEncode(
+        snapshot
+            .copyWith(
+              isAutosave: true,
+              manualSaveSlot: null,
+              progress: snapshot.progress.clamp(0.0, 1.0),
+              savedAt: DateTime.now(),
+            )
+            .toJson(),
+      ),
+    );
+    await prefs.setString(
+      _gameSlotUpdatedAtKey(snapshot.gameSlot),
+      _nowString(),
     );
   }
 
-  static Future<GameState?> getChapterGameState(String chapterId) async {
+  static Future<GameSaveSnapshot?> getChapterAutosaveSnapshot(
+    int gameSlot,
+    String chapterId,
+  ) async {
+    if (!_isValidGameSlot(gameSlot)) return null;
+
     final prefs = await _getPrefs();
-    final rawGameState = prefs.getString('$_gameStateKeyPrefix$chapterId');
-    if (rawGameState == null) {
-      return null;
-    }
-
-    final decodedGameState = jsonDecode(rawGameState);
-    if (decodedGameState is! Map<String, dynamic>) {
-      return null;
-    }
-
-    return GameState.fromJson(decodedGameState);
+    return _readSnapshotFromPrefs(
+      prefs,
+      _chapterAutosaveKey(gameSlot, chapterId),
+    );
   }
+
+  // ==========================================
+  // 4. RUČNI SAVE SLOTOVI
+  // ==========================================
+
+  static Future<void> saveManualGame(
+    int manualSaveSlot,
+    GameSaveSnapshot snapshot,
+  ) async {
+    if (!_isValidGameSlot(snapshot.gameSlot) ||
+        !_isValidManualSaveSlot(manualSaveSlot)) {
+      return;
+    }
+
+    final prefs = await _getPrefs();
+    await prefs.setString(
+      _manualSaveKey(snapshot.gameSlot, manualSaveSlot),
+      jsonEncode(
+        snapshot
+            .copyWith(
+              isAutosave: false,
+              manualSaveSlot: manualSaveSlot,
+              progress: snapshot.progress.clamp(0.0, 1.0),
+              savedAt: DateTime.now(),
+            )
+            .toJson(),
+      ),
+    );
+    await prefs.setString(
+      _gameSlotUpdatedAtKey(snapshot.gameSlot),
+      _nowString(),
+    );
+  }
+
+  static Future<GameSaveSnapshot?> getManualSaveSnapshot(
+    int gameSlot,
+    int manualSaveSlot,
+  ) async {
+    if (!_isValidGameSlot(gameSlot) ||
+        !_isValidManualSaveSlot(manualSaveSlot)) {
+      return null;
+    }
+
+    final prefs = await _getPrefs();
+    return _readSnapshotFromPrefs(
+      prefs,
+      _manualSaveKey(gameSlot, manualSaveSlot),
+    );
+  }
+
+  static Future<List<GameSaveSnapshot?>> getManualSaveSnapshots(
+    int gameSlot,
+  ) async {
+    final snapshots = <GameSaveSnapshot?>[];
+    for (var slot = 1; slot <= manualSaveSlotCount; slot++) {
+      snapshots.add(await getManualSaveSnapshot(gameSlot, slot));
+    }
+    return snapshots;
+  }
+
+  static GameSaveSnapshot? _readSnapshotFromPrefs(
+    SharedPreferences prefs,
+    String key,
+  ) {
+    final rawSnapshot = prefs.getString(key);
+    if (rawSnapshot == null) return null;
+
+    final Object? decodedSnapshot;
+    try {
+      decodedSnapshot = jsonDecode(rawSnapshot);
+    } on FormatException {
+      return null;
+    }
+
+    if (decodedSnapshot is! Map<String, dynamic>) {
+      return null;
+    }
+
+    return GameSaveSnapshot.fromJson(decodedSnapshot);
+  }
+
+  static bool _isValidGameSlot(int gameSlot) {
+    return gameSlot >= 1 && gameSlot <= gameSlotCount;
+  }
+
+  static bool _isValidManualSaveSlot(int manualSaveSlot) {
+    return manualSaveSlot >= 1 && manualSaveSlot <= manualSaveSlotCount;
+  }
+
+  static String _gameSlotPrefix(int gameSlot) => '$_gameSlotKeyPrefix$gameSlot';
+
+  static String _gameSlotCreatedAtKey(int gameSlot) {
+    return '${_gameSlotPrefix(gameSlot)}_created_at';
+  }
+
+  static String _gameSlotUpdatedAtKey(int gameSlot) {
+    return '${_gameSlotPrefix(gameSlot)}_updated_at';
+  }
+
+  static String _chapterAutosaveKey(int gameSlot, String chapterId) {
+    return '${_gameSlotPrefix(gameSlot)}_autosave_$chapterId';
+  }
+
+  static String _manualSaveKey(int gameSlot, int manualSaveSlot) {
+    return '${_gameSlotPrefix(gameSlot)}_manual_$manualSaveSlot';
+  }
+
+  static String _nowString() => DateTime.now().toIso8601String();
 }

@@ -132,6 +132,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get load => 'Cargar';
 
   @override
+  String get emptySlot => 'Espacio vacío';
+
+  @override
+  String get startOrLoadGameSlotFirst =>
+      'Inicia o carga un espacio de partida primero.';
+
+  @override
   String get saveGameButton => 'Guardar partida';
 
   @override
@@ -151,17 +158,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quitGameOption => 'Dejar';
-
-  @override
-  String get todoSlotPreview =>
-      'TODO: mostrar vista previa / metadatos del espacio';
-
-  @override
-  String get todoSaveTimestamp => 'TODO: mostrar fecha de guardado / progreso';
-
-  @override
-  String get todoLanguageSelection =>
-      'TODO: añadir selección de idioma (ej. inglés / serbio)';
 
   @override
   String get introSceneTitle => 'Prólogo';

@@ -1,3 +1,5 @@
+import 'package:scripta/models/game_save_snapshot.dart';
+
 // miricV: Enum koji jasno definise o kom protagonisti se radi unutar kampanje
 enum ProtagonistType { male, female }
 
@@ -10,6 +12,7 @@ class ChapterItem {
     required this.route,
     this.currentProgress = 0.0, // miricV: Vrednost od 0.0 do 1.0 (0% do 100%)
     this.hasSavedGame = false,
+    this.autosaveSnapshot,
   });
 
   final String id;
@@ -19,6 +22,7 @@ class ChapterItem {
   final String route;
   final double currentProgress;
   final bool hasSavedGame;
+  final GameSaveSnapshot? autosaveSnapshot;
 
   // miricV: copyWith metoda u slucaju da kasnije budemo azurirali progress kroz State Management
   ChapterItem copyWith({
@@ -29,6 +33,7 @@ class ChapterItem {
     String? route,
     double? currentProgress,
     bool? hasSavedGame,
+    GameSaveSnapshot? autosaveSnapshot,
   }) {
     return ChapterItem(
       id: id ?? this.id,
@@ -38,6 +43,7 @@ class ChapterItem {
       route: route ?? this.route,
       currentProgress: currentProgress ?? this.currentProgress,
       hasSavedGame: hasSavedGame ?? this.hasSavedGame,
+      autosaveSnapshot: autosaveSnapshot ?? this.autosaveSnapshot,
     );
   }
 }

@@ -131,6 +131,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get load => 'Load';
 
   @override
+  String get emptySlot => 'Empty slot';
+
+  @override
+  String get startOrLoadGameSlotFirst => 'Start or load a game slot first.';
+
+  @override
   String get saveGameButton => 'Save Game';
 
   @override
@@ -150,16 +156,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quitGameOption => 'Quit';
-
-  @override
-  String get todoSlotPreview => 'TODO: show slot preview / metadata';
-
-  @override
-  String get todoSaveTimestamp => 'TODO: show save timestamp / progress';
-
-  @override
-  String get todoLanguageSelection =>
-      'TODO: add language selection (e.g., English / Serbian)';
 
   @override
   String get introSceneTitle => 'Prologue';

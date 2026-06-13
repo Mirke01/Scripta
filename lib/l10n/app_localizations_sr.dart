@@ -132,6 +132,12 @@ class AppLocalizationsSr extends AppLocalizations {
   String get load => 'Učitaj';
 
   @override
+  String get emptySlot => 'Prazan slot';
+
+  @override
+  String get startOrLoadGameSlotFirst => 'Prvo pokreni ili učitaj game slot.';
+
+  @override
   String get saveGameButton => 'Sacuvaj igru';
 
   @override
@@ -151,16 +157,6 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get quitGameOption => 'Izađi';
-
-  @override
-  String get todoSlotPreview => 'TODO: prikaži pregled slota / metapodatke';
-
-  @override
-  String get todoSaveTimestamp => 'TODO: prikaži vreme čuvanja / napredak';
-
-  @override
-  String get todoLanguageSelection =>
-      'TODO: dodaj izbor jezika (npr. engleski / srpski)';
 
   @override
   String get introSceneTitle => 'Prolog';
