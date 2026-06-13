@@ -116,7 +116,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createNewGameTitle => 'Create New Game - Choose a slot (up to 5)';
 
   @override
-  String get loadGameTitle => 'Load Game - Select a save slot (up to 10)';
+  String get loadGameTitle => 'Load Game - Select a save slot (up to 5)';
 
   @override
   String get newSlot => 'New Slot';

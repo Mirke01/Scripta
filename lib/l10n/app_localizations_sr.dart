@@ -117,7 +117,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get createNewGameTitle => 'Nova igra - Izaberite slot (do 5)';
 
   @override
-  String get loadGameTitle => 'Učitaj igru - Izaberite slot (do 10)';
+  String get loadGameTitle => 'Učitaj igru - Izaberite slot (do 5)';
 
   @override
   String get newSlot => 'Novi slot';

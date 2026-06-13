@@ -40,7 +40,7 @@
     "chapterSelect": "Chapter Select",
     "settings": "Settings",
     "createNewGameTitle": "Create New Game - Choose a slot (up to 5)",
-    "loadGameTitle": "Load Game - Select a save slot (up to 10)",
+    "loadGameTitle": "Load Game - Select a save slot (up to 5)",
     "newSlot": "New Slot",
     "saveSlot": "Save Slot",
     "start": "Start",

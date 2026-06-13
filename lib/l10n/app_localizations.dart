@@ -313,7 +313,7 @@ abstract class AppLocalizations {
   /// No description provided for @loadGameTitle.
   ///
   /// In en, this message translates to:
-  /// **'Load Game - Select a save slot (up to 10)'**
+  /// **'Load Game - Select a save slot (up to 5)'**
   String get loadGameTitle;
 
   /// No description provided for @newSlot.

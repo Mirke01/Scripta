@@ -117,7 +117,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get createNewGameTitle => 'Nueva partida - Elige un espacio (hasta 5)';
 
   @override
-  String get loadGameTitle => 'Cargar partida - Elige un espacio (hasta 10)';
+  String get loadGameTitle => 'Cargar partida - Elige un espacio (hasta 5)';
 
   @override
   String get newSlot => 'Espacio nuevo';
