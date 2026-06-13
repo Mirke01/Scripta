@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:scripta/common_functions/show_language_dialog.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_save_snapshot.dart';
@@ -11,6 +12,10 @@ import 'package:scripta/sevices/local_storage_service.dart';
 
 const _narrativeScrollPixelsPerSecond = 18.0;
 const _narrativeScrollStartDelay = Duration(seconds: 4);
+const _mpSceneBackgroundColor = Color(0xFF070504);
+const _mpScenePanelColor = Color(0xFF0E0C0A);
+const _mpSceneChoiceColor = Color(0xFF12100D);
+const _mpSceneBorderColor = Color(0x33FFAB40);
 const _debugNarrativeScrollFiller = '''
 
 DEBUG SCROLL TEST
@@ -208,19 +213,25 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
 
     await showModalBottomSheet<void>(
       context: context,
+      backgroundColor: _mpSceneBackgroundColor,
+      barrierColor: Colors.black87,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
+      ),
       builder: (sheetContext) {
-        return SafeArea(
+        return _MpSheetSurface(
           child: ListView.builder(
             shrinkWrap: true,
             itemCount: LocalStorageService.manualSaveSlotCount,
             itemBuilder: (context, index) {
               final manualSaveSlot = index + 1;
               final snapshot = snapshots[index];
-              return ListTile(
-                leading: const Icon(Icons.save),
-                title: Text('${localizations.saveSlot} $manualSaveSlot'),
-                subtitle: Text(_saveSlotSubtitle(localizations, snapshot)),
+              return _MpSheetTile(
+                leading: Icons.save,
+                title: '${localizations.saveSlot} $manualSaveSlot',
+                subtitle: _saveSlotSubtitle(localizations, snapshot),
                 trailing: ElevatedButton(
+                  style: _mpSheetButtonStyle(),
                   onPressed: _isSaving
                       ? null
                       : () async {
@@ -256,8 +267,13 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
   void _showPreviousChoices(AppLocalizations localizations) {
     showModalBottomSheet<void>(
       context: context,
+      backgroundColor: _mpSceneBackgroundColor,
+      barrierColor: Colors.black87,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
+      ),
       builder: (context) {
-        return SafeArea(
+        return _MpSheetSurface(
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
@@ -266,7 +282,10 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
               children: [
                 Text(
                   localizations.previousChoicesTitle,
-                  style: Theme.of(context).textTheme.titleLarge,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: Colors.orangeAccent,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Flexible(
@@ -283,7 +302,10 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
                             Text(
                               group.sceneTitle,
                               style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.w700),
+                                  ?.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                             ),
                             const SizedBox(height: 6),
                             for (
@@ -294,8 +316,16 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
                               ListTile(
                                 dense: true,
                                 contentPadding: EdgeInsets.zero,
-                                leading: Text('${index + 1}.'),
-                                title: Text(group.choices[index]),
+                                leading: Text(
+                                  '${index + 1}.',
+                                  style: const TextStyle(
+                                    color: Colors.orangeAccent,
+                                  ),
+                                ),
+                                title: Text(
+                                  group.choices[index],
+                                  style: const TextStyle(color: Colors.white70),
+                                ),
                               ),
                           ],
                         ),
@@ -311,6 +341,122 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
     );
   }
 
+  void _handleMenuAction(String value, AppLocalizations localizations) {
+    if (value == 'save') {
+      _showManualSaveSlots(localizations);
+      return;
+    }
+    if (value == 'language') {
+      showLanguageDialog(context);
+      return;
+    }
+    if (value == 'quit') {
+      Navigator.of(
+        context,
+      ).pushNamedAndRemoveUntil(mainMenuRoute, (_) => false);
+    }
+  }
+
+  PopupMenuItem<String> _menuItem({
+    required String value,
+    required IconData icon,
+    required String label,
+    Color color = Colors.white,
+  }) {
+    return PopupMenuItem<String>(
+      value: value,
+      child: Row(
+        children: [
+          Icon(
+            icon,
+            color: color == Colors.white ? Colors.orangeAccent : color,
+          ),
+          const SizedBox(width: 10),
+          Text(label, style: TextStyle(color: color)),
+        ],
+      ),
+    );
+  }
+
+  Widget _choiceTile({
+    required int index,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: _mpSceneChoiceColor,
+        borderRadius: BorderRadius.circular(4),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          splashColor: Colors.orangeAccent.withValues(alpha: 0.12),
+          highlightColor: Colors.orangeAccent.withValues(alpha: 0.05),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(4),
+              border: Border.all(color: _mpSceneBorderColor),
+            ),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    width: 4,
+                    color: Colors.orangeAccent.withValues(alpha: 0.7),
+                  ),
+                  const SizedBox(width: 16),
+                  Container(
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: Text(
+                      '${index + 1}'.padLeft(2, '0'),
+                      style: TextStyle(
+                        color: Colors.orangeAccent.withValues(alpha: 0.65),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                        top: 16,
+                        bottom: 16,
+                        right: 8,
+                      ),
+                      child: Text(
+                        label,
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.88),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w400,
+                          letterSpacing: 0.3,
+                          height: 1.4,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Icon(
+                      Icons.chevron_right,
+                      color: Colors.orangeAccent.withValues(alpha: 0.4),
+                      size: 20,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
@@ -323,170 +469,188 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
     _startAutoScrollIfNeeded();
 
     return Scaffold(
-      extendBodyBehindAppBar: true,
+      backgroundColor: _mpSceneBackgroundColor,
       appBar: AppBar(
+        title: Text(
+          widget.title,
+          style: const TextStyle(
+            color: Colors.orangeAccent,
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+            letterSpacing: 2,
+          ),
+        ),
+        centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: Colors.orangeAccent,
-        title: Text(widget.title),
-        actions: [
-          if (canSaveGame) ...[
-            IconButton(
-              tooltip: localizations.saveGameButton,
-              icon: const Icon(Icons.save),
-              onPressed: () => _showManualSaveSlots(localizations),
-            ),
-            PopupMenuButton<String>(
-              onSelected: (value) {
-                if (value == 'quit') {
-                  Navigator.of(
-                    context,
-                  ).pushNamedAndRemoveUntil(mainMenuRoute, (_) => false);
-                }
-              },
-              itemBuilder: (context) {
-                return [
-                  PopupMenuItem<String>(
-                    value: 'quit',
-                    child: Text(localizations.quitGameOption),
-                  ),
-                ];
-              },
-            ),
-          ],
-        ],
-      ),
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: const BoxDecoration(color: Color(0xFF0D0A08)),
-              child: Opacity(
-                opacity: 0.18,
-                child: Image.asset(
-                  'assets/images/scripta_logo.png',
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) =>
-                      const SizedBox.shrink(),
+        leading: PopupMenuButton<String>(
+          color: _mpSceneChoiceColor,
+          icon: const Icon(Icons.tune, color: Colors.orangeAccent, size: 26),
+          onSelected: (value) => _handleMenuAction(value, localizations),
+          itemBuilder: (context) {
+            return [
+              if (canSaveGame)
+                _menuItem(
+                  value: 'save',
+                  icon: Icons.save,
+                  label: localizations.saveGameButton,
                 ),
+              _menuItem(
+                value: 'language',
+                icon: Icons.language,
+                label: localizations.changeLanguageOption,
               ),
-            ),
-          ),
-          SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 720),
-                child: SingleChildScrollView(
-                  controller: _scrollController,
-                  padding: const EdgeInsets.fromLTRB(24, 32, 24, 32),
+              const PopupMenuDivider(color: Colors.white24),
+              _menuItem(
+                value: 'quit',
+                icon: Icons.logout,
+                label: localizations.quitGameOption,
+                color: Colors.redAccent,
+              ),
+            ];
+          },
+        ),
+        actions: const [],
+      ),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: Column(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: _mpScenePanelColor,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: _mpSceneBorderColor),
+                      ),
+                      child: SingleChildScrollView(
+                        controller: _scrollController,
+                        physics: const BouncingScrollPhysics(),
+                        child: Text(
+                          body,
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.9),
+                            fontSize: 16,
+                            height: 1.6,
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        widget.title,
-                        style: Theme.of(context).textTheme.headlineMedium
-                            ?.copyWith(
-                              color: Colors.orangeAccent,
-                              fontWeight: FontWeight.w700,
-                              shadows: const [
-                                Shadow(
-                                  blurRadius: 8,
-                                  color: Colors.black87,
-                                  offset: Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                      ),
-                      const SizedBox(height: 24),
-                      Text(
-                        body,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              color: Colors.white,
-                              height: 1.55,
-                              shadows: const [
-                                Shadow(
-                                  blurRadius: 6,
-                                  color: Colors.black87,
-                                  offset: Offset(0, 1),
-                                ),
-                              ],
-                            ),
-                      ),
-                      if (widget.choices.isNotEmpty) ...[
-                        const SizedBox(height: 32),
-                        for (final choice in widget.choices) ...[
-                          SizedBox(
-                            width: double.infinity,
-                            child: OutlinedButton(
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: Colors.orangeAccent,
-                                side: const BorderSide(
-                                  color: Colors.orangeAccent,
-                                ),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 18,
-                                  vertical: 14,
-                                ),
-                              ),
-                              onPressed: choice.onSelected,
-                              child: Text(
-                                choice.label,
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                        ],
-                      ],
-                      if (hasPreviousChoices) ...[
-                        const SizedBox(height: 20),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: OutlinedButton.icon(
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: Colors.orangeAccent,
-                              side: const BorderSide(
-                                color: Colors.orangeAccent,
-                              ),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 14,
-                              ),
-                            ),
-                            onPressed: () =>
-                                _showPreviousChoices(localizations),
-                            icon: const Icon(Icons.history),
-                            label: Text(localizations.previousChoicesButton),
-                          ),
+                      for (
+                        var index = 0;
+                        index < widget.choices.length;
+                        index++
+                      )
+                        _choiceTile(
+                          index: index,
+                          label: widget.choices[index].label,
+                          onTap: widget.choices[index].onSelected,
                         ),
-                      ],
+                      if (hasPreviousChoices)
+                        _choiceTile(
+                          index: widget.choices.length,
+                          label: localizations.previousChoicesButton,
+                          onTap: () => _showPreviousChoices(localizations),
+                        ),
                       if (widget.continueText != null &&
-                          widget.onContinue != null) ...[
-                        const SizedBox(height: 32),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.orangeAccent,
-                              foregroundColor: Colors.black,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 24,
-                                vertical: 14,
-                              ),
-                            ),
-                            onPressed: widget.onContinue,
-                            child: Text(widget.continueText!),
-                          ),
+                          widget.onContinue != null)
+                        _choiceTile(
+                          index:
+                              widget.choices.length +
+                              (hasPreviousChoices ? 1 : 0),
+                          label: widget.continueText!,
+                          onTap: widget.onContinue!,
                         ),
-                      ],
                     ],
                   ),
                 ),
-              ),
+              ],
             ),
           ),
-        ],
+        ),
+      ),
+    );
+  }
+}
+
+ButtonStyle _mpSheetButtonStyle() {
+  return ElevatedButton.styleFrom(
+    backgroundColor: Colors.orangeAccent,
+    disabledBackgroundColor: Colors.orangeAccent.withValues(alpha: 0.25),
+    foregroundColor: Colors.black,
+    disabledForegroundColor: Colors.white54,
+  );
+}
+
+class _MpSheetSurface extends StatelessWidget {
+  const _MpSheetSurface({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Container(
+        color: _mpSceneBackgroundColor,
+        padding: const EdgeInsets.only(top: 8, bottom: 12),
+        child: child,
+      ),
+    );
+  }
+}
+
+class _MpSheetTile extends StatelessWidget {
+  const _MpSheetTile({
+    required this.leading,
+    required this.title,
+    required this.subtitle,
+    this.trailing,
+  });
+
+  final IconData leading;
+  final String title;
+  final String subtitle;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: _mpSceneChoiceColor,
+        border: Border.all(color: _mpSceneBorderColor),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: ListTile(
+        iconColor: Colors.orangeAccent,
+        leading: Icon(leading),
+        title: Text(
+          title,
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        subtitle: Text(subtitle, style: const TextStyle(color: Colors.white70)),
+        trailing: trailing,
       ),
     );
   }
