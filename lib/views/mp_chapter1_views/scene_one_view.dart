@@ -9,8 +9,8 @@ import 'package:scripta/models/mp_chapter_one_crafting.dart';
 import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
-import 'package:scripta/views/scene_three_view.dart';
-import 'package:scripta/views/scene_two_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
 const _mpChapterOneId = 'mp_ch1';

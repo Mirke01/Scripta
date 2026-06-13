@@ -6,10 +6,10 @@ import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
-import 'package:scripta/views/intro_scene_view.dart';
-import 'package:scripta/views/scene_one_view.dart';
-import 'package:scripta/views/scene_three_view.dart';
-import 'package:scripta/views/scene_two_view.dart';
+import 'package:scripta/views/mp_chapter1_views/intro_scene_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

@@ -9,13 +9,14 @@ import 'package:scripta/models/mp_chapter_one_crafting.dart';
 import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
-import 'package:scripta/views/scene_one_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
 const _mpChapterOneId = 'mp_ch1';
 
-class SceneThreeView extends StatefulWidget {
-  const SceneThreeView({
+class SceneTwoView extends StatefulWidget {
+  const SceneTwoView({
     super.key,
     this.initialGameState = const GameState.initial(),
   });
@@ -23,10 +24,10 @@ class SceneThreeView extends StatefulWidget {
   final GameState initialGameState;
 
   @override
-  State<SceneThreeView> createState() => _SceneThreeViewState();
+  State<SceneTwoView> createState() => _SceneTwoViewState();
 }
 
-class _SceneThreeViewState extends State<SceneThreeView> {
+class _SceneTwoViewState extends State<SceneTwoView> {
   late GameState _gameState;
   final List<String> _eventOutputs = [];
 
@@ -35,7 +36,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
     super.initState();
     _gameState = widget.initialGameState;
     _restoreSceneHistory();
-    unawaited(_saveAutosave(_gameState, sceneThreeRoute));
+    unawaited(_saveAutosave(_gameState, sceneTwoRoute));
   }
 
   void _restoreSceneHistory() {
@@ -43,7 +44,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
       ..clear()
       ..addAll(
         _gameState
-            .narrativeHistoryForScene(sceneThreeRoute)
+            .narrativeHistoryForScene(sceneTwoRoute)
             .map((entry) => entry.output),
       );
   }
@@ -55,18 +56,18 @@ class _SceneThreeViewState extends State<SceneThreeView> {
         _eventOutputs.add(output);
       }
       nextGameState = gameState.addNarrativeHistoryEntry(
-        sceneRoute: sceneThreeRoute,
+        sceneRoute: sceneTwoRoute,
         choiceLabel: choiceLabel,
         output: output,
       );
       _gameState = nextGameState;
     });
-    unawaited(_saveAutosave(nextGameState, sceneThreeRoute));
+    unawaited(_saveAutosave(nextGameState, sceneTwoRoute));
   }
 
   GameState _recordChoice(String choiceLabel) {
     final nextGameState = _gameState.addNarrativeHistoryEntry(
-      sceneRoute: sceneThreeRoute,
+      sceneRoute: sceneTwoRoute,
       choiceLabel: choiceLabel,
       output: '',
     );
@@ -95,135 +96,126 @@ class _SceneThreeViewState extends State<SceneThreeView> {
 
   String _sceneBody(AppLocalizations localizations) {
     if (_eventOutputs.isEmpty) {
-      return localizations.sceneThreeBody;
+      return localizations.sceneTwoBody;
     }
 
-    return '${localizations.sceneThreeBody}\n\n${_eventOutputs.join('\n\n')}';
+    return '${localizations.sceneTwoBody}\n\n${_eventOutputs.join('\n\n')}';
   }
 
-  bool get _potionDecisionMade =>
-      _gameState.potionIngested ||
-      _gameState.hasDarkPotion ||
-      _gameState.darkPotionSpilled;
+  bool get _knifeDecisionMade =>
+      _gameState.hasKnife || _gameState.leftWallCorpseKnife;
+
+  bool get _canSearchCorpseCarefully =>
+      _gameState.wallCorpseCoatSearched &&
+      _gameState.wallCorpseBootsSearched &&
+      _knifeDecisionMade &&
+      !_gameState.wallCorpseCarefullySearched;
 
   List<NarrativeChoice> _choices(AppLocalizations localizations) {
     return [
-      if (!_gameState.doorCorpseHandOpened)
+      if (!_gameState.wallCorpseCoatSearched)
         NarrativeChoice(
-          label: localizations.sceneThreeChoiceOpenHand,
-          onSelected: () => _openHand(localizations),
+          label: localizations.sceneTwoChoiceSearchCoat,
+          onSelected: () => _searchCoat(localizations),
         ),
-      if (!_gameState.doorCorpseBeltSearched)
+      if (_gameState.hasCrumpledLoveLetter &&
+          !_gameState.wallCorpseLoveLetterRead)
         NarrativeChoice(
-          label: localizations.sceneThreeChoiceSearchBelt,
-          onSelected: () => _searchBelt(localizations),
+          label: localizations.sceneTwoChoiceReadLetter,
+          onSelected: () => _readLetter(localizations),
         ),
-      if (_gameState.doorCorpseBeltSearched &&
-          _gameState.hasBentWire &&
-          !_gameState.doorCorpseWireInspected)
+      if (!_gameState.wallCorpseBootsSearched)
         NarrativeChoice(
-          label: localizations.sceneThreeChoiceInspectWire,
-          onSelected: () => _inspectWire(localizations),
+          label: localizations.sceneTwoChoiceSearchBoots,
+          onSelected: () => _searchBoots(localizations),
         ),
-      if (_gameState.doorCorpseBeltSearched &&
-          !_gameState.doorCorpseBottleInspected &&
-          !_potionDecisionMade)
+      if (_gameState.wallCorpseBootsSearched && !_knifeDecisionMade) ...[
         NarrativeChoice(
-          label: localizations.sceneThreeChoiceInspectBottle,
-          onSelected: () => _inspectBottle(localizations),
-        ),
-      if (_gameState.doorCorpseBottleInspected && !_potionDecisionMade) ...[
-        NarrativeChoice(
-          label: localizations.sceneThreeChoiceDrinkPotion,
-          onSelected: () => _drinkPotion(localizations),
+          label: localizations.sceneTwoChoiceTakeKnife,
+          onSelected: () => _takeKnife(localizations),
         ),
         NarrativeChoice(
-          label: localizations.sceneThreeChoiceSavePotion,
-          onSelected: () => _savePotion(localizations),
-        ),
-        NarrativeChoice(
-          label: localizations.sceneThreeChoiceSpillPotion,
-          onSelected: () => _spillPotion(localizations),
+          label: localizations.sceneTwoChoiceLeaveKnife,
+          onSelected: () => _leaveKnife(localizations),
         ),
       ],
+      if (_canSearchCorpseCarefully)
+        NarrativeChoice(
+          label: localizations.sceneTwoChoiceSearchCorpseCarefully,
+          onSelected: () => _searchCorpseCarefully(localizations),
+        ),
       if (canCraftBobbyPin(_gameState))
         NarrativeChoice(
           label: localizations.sceneThreeChoiceCraftBobbyPin,
           onSelected: () => _craftBobbyPin(localizations),
         ),
       NarrativeChoice(
-        label: localizations.sceneThreeChoiceLeaveBody,
+        label: localizations.sceneTwoChoiceInspectDoorCorpse,
+        onSelected: () => _openSceneThree(localizations),
+      ),
+      NarrativeChoice(
+        label: localizations.sceneTwoChoiceLeaveBody,
         onSelected: () => _leaveBody(localizations),
       ),
     ];
   }
 
-  void _openHand(AppLocalizations localizations) {
+  void _searchCoat(AppLocalizations localizations) {
     _applyChoice(
-      localizations.sceneThreeChoiceOpenHand,
-      localizations.sceneThreeOpenHandOutput,
-      _gameState
-          .applyDelta(const GameStateDelta(awareness: 1))
-          .copyWith(doorCorpseHandOpened: true, hasKey: true),
-    );
-  }
-
-  void _searchBelt(AppLocalizations localizations) {
-    _applyChoice(
-      localizations.sceneThreeChoiceSearchBelt,
-      localizations.sceneThreeSearchBeltOutput,
+      localizations.sceneTwoChoiceSearchCoat,
+      localizations.sceneTwoSearchCoatOutput,
       _gameState.copyWith(
-        doorCorpseBeltSearched: true,
-        hasBentWire: true,
-        hasDarkWax: true,
-        hasSmallCoins: true,
+        wallCorpseCoatSearched: true,
+        hasCrumpledLoveLetter: true,
       ),
     );
   }
 
-  void _inspectWire(AppLocalizations localizations) {
+  void _readLetter(AppLocalizations localizations) {
     _applyChoice(
-      localizations.sceneThreeChoiceInspectWire,
-      localizations.sceneThreeInspectWireOutput,
+      localizations.sceneTwoChoiceReadLetter,
+      localizations.sceneTwoReadLetterOutput,
       _gameState
           .applyDelta(const GameStateDelta(awareness: 1))
-          .copyWith(doorCorpseWireInspected: true),
+          .copyWith(wallCorpseLoveLetterRead: true),
     );
   }
 
-  void _inspectBottle(AppLocalizations localizations) {
+  void _searchBoots(AppLocalizations localizations) {
     _applyChoice(
-      localizations.sceneThreeChoiceInspectBottle,
-      localizations.sceneThreeInspectBottleOutput,
-      _gameState.copyWith(doorCorpseBottleInspected: true),
+      localizations.sceneTwoChoiceSearchBoots,
+      localizations.sceneTwoSearchBootsOutput,
+      _gameState.copyWith(wallCorpseBootsSearched: true),
     );
   }
 
-  void _drinkPotion(AppLocalizations localizations) {
+  void _takeKnife(AppLocalizations localizations) {
     _applyChoice(
-      localizations.sceneThreeChoiceDrinkPotion,
-      localizations.sceneThreeDrinkPotionOutput,
+      localizations.sceneTwoChoiceTakeKnife,
+      localizations.sceneTwoTakeKnifeOutput,
       _gameState
-          .applyDelta(const GameStateDelta(conviction: 1, health: 25))
-          .copyWith(potionIngested: true, hasDarkPotion: false),
+          .applyDelta(const GameStateDelta(ruthlessness: 1))
+          .copyWith(hasKnife: true),
     );
   }
 
-  void _savePotion(AppLocalizations localizations) {
+  void _leaveKnife(AppLocalizations localizations) {
     _applyChoice(
-      localizations.sceneThreeChoiceSavePotion,
-      localizations.sceneThreeSavePotionOutput,
-      _gameState.copyWith(hasDarkPotion: true),
-    );
-  }
-
-  void _spillPotion(AppLocalizations localizations) {
-    _applyChoice(
-      localizations.sceneThreeChoiceSpillPotion,
-      localizations.sceneThreeSpillPotionOutput,
+      localizations.sceneTwoChoiceLeaveKnife,
+      localizations.sceneTwoLeaveKnifeOutput,
       _gameState
-          .applyDelta(const GameStateDelta(conviction: 1))
-          .copyWith(darkPotionSpilled: true, hasDarkPotion: false),
+          .applyDelta(const GameStateDelta(empathy: 1))
+          .copyWith(leftWallCorpseKnife: true),
+    );
+  }
+
+  void _searchCorpseCarefully(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneTwoChoiceSearchCorpseCarefully,
+      localizations.sceneTwoSearchCorpseCarefullyOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(wallCorpseCarefullySearched: true, hasHalfThinRing: true),
     );
   }
 
@@ -236,13 +228,23 @@ class _SceneThreeViewState extends State<SceneThreeView> {
   }
 
   void _leaveBody(AppLocalizations localizations) {
-    final nextGameState = _recordChoice(
-      localizations.sceneThreeChoiceLeaveBody,
-    );
+    final nextGameState = _recordChoice(localizations.sceneTwoChoiceLeaveBody);
     unawaited(_saveAutosave(nextGameState, sceneOneRoute));
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) => SceneOneView(initialGameState: nextGameState),
+      ),
+    );
+  }
+
+  void _openSceneThree(AppLocalizations localizations) {
+    final nextGameState = _recordChoice(
+      localizations.sceneTwoChoiceInspectDoorCorpse,
+    );
+    unawaited(_saveAutosave(nextGameState, sceneThreeRoute));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (context) => SceneThreeView(initialGameState: nextGameState),
       ),
     );
   }
@@ -252,7 +254,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
     final localizations = AppLocalizations.of(context)!;
 
     return NarrativeSceneView(
-      title: localizations.sceneThreeTitle,
+      title: localizations.sceneTwoTitle,
       body: _sceneBody(localizations),
       choices: _choices(localizations),
       previousChoiceGroups: buildMpChapterOneChoiceHistoryGroups(
@@ -261,7 +263,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
       ),
       saveGameData: SaveGameData(
         chapterId: _mpChapterOneId,
-        routeName: sceneThreeRoute,
+        routeName: sceneTwoRoute,
         progress: calculateMpChapterOneProgress(_gameState),
         gameState: _gameState,
       ),
