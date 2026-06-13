@@ -282,68 +282,103 @@ class _MainMenuViewState extends State<MainMenuView> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
       ),
       builder: (sheetContext) {
-        return _MenuSheetSurface(
-          child: FutureBuilder<List<GameSaveSnapshot?>>(
-            future: _anyGameSlotPreviews(),
-            builder: (context, snapshot) {
-              final previews = snapshot.data;
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Text(
-                      AppLocalizations.of(context)!.createNewGameTitle,
-                      style: _sheetTitleStyle(context),
-                    ),
-                  ),
-                  if (!snapshot.hasData)
-                    const Padding(
-                      padding: EdgeInsets.all(24),
-                      child: CircularProgressIndicator(
-                        color: Colors.orangeAccent,
+        var previewsFuture = _newGameSlotPreviews();
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            return _MenuSheetSurface(
+              child: FutureBuilder<List<_NewGameSlotPreview>>(
+                future: previewsFuture,
+                builder: (context, snapshot) {
+                  final previews = snapshot.data;
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Text(
+                          AppLocalizations.of(context)!.createNewGameTitle,
+                          style: _sheetTitleStyle(context),
+                        ),
                       ),
-                    )
-                  else
-                    ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: LocalStorageService.gameSlotCount,
-                      itemBuilder: (context, index) {
-                        final gameSlot = index + 1;
-                        return _sheetTile(
-                          leading: Icons.save_outlined,
-                          title: Text(
-                            '${AppLocalizations.of(context)!.newSlot} $gameSlot',
-                            style: _sheetPrimaryTextStyle(context),
+                      if (!snapshot.hasData)
+                        const Padding(
+                          padding: EdgeInsets.all(24),
+                          child: CircularProgressIndicator(
+                            color: Colors.orangeAccent,
                           ),
-                          subtitle: Text(
-                            _slotPreview(previews![index]),
-                            style: _sheetSecondaryTextStyle(context),
-                          ),
-                          trailing: _sheetActionButton(
-                            context,
-                            label: AppLocalizations.of(context)!.start,
-                            onPressed: () async {
-                              await LocalStorageService.startNewGameSlot(
-                                gameSlot,
-                              );
-                              if (sheetContext.mounted) {
-                                Navigator.of(sheetContext).pop();
-                              }
-                              if (parentContext.mounted) {
-                                Navigator.of(
-                                  parentContext,
-                                ).pushNamed(introSceneRoute);
-                              }
-                            },
-                          ),
-                        );
-                      },
-                    ),
-                ],
-              );
-            },
-          ),
+                        )
+                      else
+                        ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: LocalStorageService.gameSlotCount,
+                          itemBuilder: (context, index) {
+                            final gameSlot = index + 1;
+                            final preview = previews![index];
+                            return _sheetTile(
+                              leading: Icons.save_outlined,
+                              title: Text(
+                                '${AppLocalizations.of(context)!.newSlot} $gameSlot',
+                                style: _sheetPrimaryTextStyle(context),
+                              ),
+                              subtitle: Text(
+                                preview.isAllocated
+                                    ? AppLocalizations.of(
+                                        context,
+                                      )!.allocatedSlot
+                                    : _slotPreview(preview.snapshot),
+                                style: _sheetSecondaryTextStyle(context),
+                              ),
+                              trailing: preview.isAllocated
+                                  ? _sheetActionButton(
+                                      context,
+                                      label: AppLocalizations.of(
+                                        context,
+                                      )!.deleteSlot,
+                                      isDestructive: true,
+                                      onPressed: () async {
+                                        final shouldDelete =
+                                            await _confirmDeleteGameSlot(
+                                              parentContext,
+                                            );
+                                        if (!shouldDelete) return;
+
+                                        await LocalStorageService.deleteGameSlot(
+                                          gameSlot,
+                                        );
+                                        setSheetState(() {
+                                          previewsFuture =
+                                              _newGameSlotPreviews();
+                                        });
+                                      },
+                                    )
+                                  : _sheetActionButton(
+                                      context,
+                                      label: AppLocalizations.of(
+                                        context,
+                                      )!.start,
+                                      onPressed: () async {
+                                        await LocalStorageService.startNewGameSlot(
+                                          gameSlot,
+                                        );
+                                        if (sheetContext.mounted) {
+                                          Navigator.of(sheetContext).pop();
+                                        }
+                                        if (parentContext.mounted) {
+                                          Navigator.of(
+                                            parentContext,
+                                          ).pushNamed(introSceneRoute);
+                                        }
+                                      },
+                                    ),
+                            );
+                          },
+                        ),
+                    ],
+                  );
+                },
+              ),
+            );
+          },
         );
       },
     );
@@ -421,6 +456,52 @@ class _MainMenuViewState extends State<MainMenuView> {
         );
       },
     );
+  }
+
+  Future<bool> _confirmDeleteGameSlot(BuildContext context) async {
+    final localizations = AppLocalizations.of(context)!;
+    return await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) {
+            return AlertDialog(
+              backgroundColor: _sheetBackgroundColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              title: Text(
+                localizations.deleteSlotConfirmationTitle,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              content: Text(
+                localizations.deleteSlotConfirmationMessage,
+                style: const TextStyle(color: Colors.white70),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(false),
+                  child: Text(
+                    localizations.cancel,
+                    style: const TextStyle(color: Colors.orangeAccent),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(true),
+                  child: Text(
+                    localizations.deleteSlot,
+                    style: const TextStyle(
+                      color: Colors.redAccent,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ) ??
+        false;
   }
 
   void _showManualLoadSlots(BuildContext context, int gameSlot) {
@@ -568,11 +649,16 @@ class _MainMenuViewState extends State<MainMenuView> {
     Navigator.of(context).pushNamed(chapterSelectRoute);
   }
 
-  Future<List<GameSaveSnapshot?>> _anyGameSlotPreviews() async {
-    final previews = <GameSaveSnapshot?>[];
+  Future<List<_NewGameSlotPreview>> _newGameSlotPreviews() async {
+    final previews = <_NewGameSlotPreview>[];
     for (var slot = 1; slot <= LocalStorageService.gameSlotCount; slot++) {
       previews.add(
-        await LocalStorageService.getLatestSnapshotForGameSlot(slot),
+        _NewGameSlotPreview(
+          isAllocated: await LocalStorageService.hasGameSlotData(slot),
+          snapshot: await LocalStorageService.getLatestSnapshotForGameSlot(
+            slot,
+          ),
+        ),
       );
     }
     return previews;
@@ -648,18 +734,34 @@ class _MainMenuViewState extends State<MainMenuView> {
     BuildContext context, {
     required String label,
     required VoidCallback? onPressed,
+    bool isDestructive = false,
   }) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.orangeAccent,
+        backgroundColor: isDestructive
+            ? Colors.transparent
+            : Colors.orangeAccent,
+        side: isDestructive
+            ? const BorderSide(color: Colors.redAccent)
+            : BorderSide.none,
         disabledBackgroundColor: Colors.orangeAccent.withValues(alpha: 0.25),
-        foregroundColor: Colors.black,
+        foregroundColor: isDestructive ? Colors.redAccent : Colors.black,
         disabledForegroundColor: Colors.white54,
       ),
       onPressed: onPressed,
       child: Text(label),
     );
   }
+}
+
+class _NewGameSlotPreview {
+  const _NewGameSlotPreview({
+    required this.isAllocated,
+    required this.snapshot,
+  });
+
+  final bool isAllocated;
+  final GameSaveSnapshot? snapshot;
 }
 
 class _MenuSheetSurface extends StatelessWidget {

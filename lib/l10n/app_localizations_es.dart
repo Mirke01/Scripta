@@ -135,6 +135,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get emptySlot => 'Espacio vacío';
 
   @override
+  String get allocatedSlot => 'Asignado';
+
+  @override
+  String get deleteSlot => 'Eliminar';
+
+  @override
+  String get deleteSlotConfirmationTitle => '¿Eliminar espacio de partida?';
+
+  @override
+  String get deleteSlotConfirmationMessage =>
+      '¿Seguro que quieres eliminar este espacio? Se borrarán su autoguardado y todas las partidas guardadas manualmente.';
+
+  @override
   String get startOrLoadGameSlotFirst =>
       'Inicia o carga un espacio de partida primero.';
 

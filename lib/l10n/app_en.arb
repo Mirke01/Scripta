@@ -46,6 +46,10 @@
     "start": "Start",
     "load": "Load",
     "emptySlot": "Empty slot",
+    "allocatedSlot": "Allocated",
+    "deleteSlot": "Delete",
+    "deleteSlotConfirmationTitle": "Delete game slot?",
+    "deleteSlotConfirmationMessage": "Are you sure you want to delete this slot? This will remove its autosave and all manual saves.",
     "startOrLoadGameSlotFirst": "Start or load a game slot first.",
     "saveGameButton": "Save Game",
     "@saveGameButton": {

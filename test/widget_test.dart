@@ -87,6 +87,39 @@ void main() {
     },
   );
 
+  test(
+    'local storage requires deleting a game slot before reusing it',
+    () async {
+      await LocalStorageService.startNewGameSlot(1);
+
+      final firstSnapshot = GameSaveSnapshot(
+        gameSlot: 1,
+        chapterId: 'mp_ch1',
+        routeName: '/sceneOne/',
+        progress: 0.4,
+        gameState: const GameState(roomSearched: true),
+        savedAt: DateTime(2026, 6, 13, 12),
+        isAutosave: true,
+      );
+      await LocalStorageService.saveChapterAutosave(firstSnapshot);
+
+      await LocalStorageService.startNewGameSlot(1);
+      final snapshotAfterBlockedReuse =
+          await LocalStorageService.getChapterAutosaveSnapshot(1, 'mp_ch1');
+
+      await LocalStorageService.deleteGameSlot(1);
+      final snapshotAfterDelete =
+          await LocalStorageService.getChapterAutosaveSnapshot(1, 'mp_ch1');
+
+      await LocalStorageService.startNewGameSlot(1);
+      final activeSlot = await LocalStorageService.getActiveGameSlot();
+
+      expect(snapshotAfterBlockedReuse?.progress, 0.4);
+      expect(snapshotAfterDelete, isNull);
+      expect(activeSlot, 1);
+    },
+  );
+
   testWidgets('intro scene uses the selected locale', (
     WidgetTester tester,
   ) async {

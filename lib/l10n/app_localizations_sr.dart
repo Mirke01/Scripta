@@ -135,6 +135,19 @@ class AppLocalizationsSr extends AppLocalizations {
   String get emptySlot => 'Prazan slot';
 
   @override
+  String get allocatedSlot => 'Alociran';
+
+  @override
+  String get deleteSlot => 'Obriši';
+
+  @override
+  String get deleteSlotConfirmationTitle => 'Obrisati game slot?';
+
+  @override
+  String get deleteSlotConfirmationMessage =>
+      'Da li si siguran da želiš da obrišeš ovaj slot? Biće obrisan autosave i svi ručni save-ovi.';
+
+  @override
   String get startOrLoadGameSlotFirst => 'Prvo pokreni ili učitaj game slot.';
 
   @override

@@ -58,6 +58,18 @@ class LocalStorageService {
     if (!_isValidGameSlot(gameSlot)) return;
 
     final prefs = await _getPrefs();
+    if (await _hasGameSlotData(prefs, gameSlot)) return;
+
+    final now = _nowString();
+    await prefs.setInt(_activeGameSlotKey, gameSlot);
+    await prefs.setString(_gameSlotCreatedAtKey(gameSlot), now);
+    await prefs.setString(_gameSlotUpdatedAtKey(gameSlot), now);
+  }
+
+  static Future<void> deleteGameSlot(int gameSlot) async {
+    if (!_isValidGameSlot(gameSlot)) return;
+
+    final prefs = await _getPrefs();
     final slotPrefix = _gameSlotPrefix(gameSlot);
     for (final key in prefs.getKeys().where(
       (key) => key.startsWith(slotPrefix),
@@ -65,10 +77,16 @@ class LocalStorageService {
       await prefs.remove(key);
     }
 
-    final now = _nowString();
-    await prefs.setInt(_activeGameSlotKey, gameSlot);
-    await prefs.setString(_gameSlotCreatedAtKey(gameSlot), now);
-    await prefs.setString(_gameSlotUpdatedAtKey(gameSlot), now);
+    if (prefs.getInt(_activeGameSlotKey) == gameSlot) {
+      await prefs.remove(_activeGameSlotKey);
+    }
+  }
+
+  static Future<bool> hasGameSlotData(int gameSlot) async {
+    if (!_isValidGameSlot(gameSlot)) return false;
+
+    final prefs = await _getPrefs();
+    return _hasGameSlotData(prefs, gameSlot);
   }
 
   static Future<DateTime?> getGameSlotUpdatedAt(int gameSlot) async {
@@ -238,6 +256,14 @@ class LocalStorageService {
 
   static bool _isValidManualSaveSlot(int manualSaveSlot) {
     return manualSaveSlot >= 1 && manualSaveSlot <= manualSaveSlotCount;
+  }
+
+  static Future<bool> _hasGameSlotData(
+    SharedPreferences prefs,
+    int gameSlot,
+  ) async {
+    final slotPrefix = _gameSlotPrefix(gameSlot);
+    return prefs.getKeys().any((key) => key.startsWith(slotPrefix));
   }
 
   static String _gameSlotPrefix(int gameSlot) => '$_gameSlotKeyPrefix$gameSlot';

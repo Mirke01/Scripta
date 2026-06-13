@@ -134,6 +134,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptySlot => 'Empty slot';
 
   @override
+  String get allocatedSlot => 'Allocated';
+
+  @override
+  String get deleteSlot => 'Delete';
+
+  @override
+  String get deleteSlotConfirmationTitle => 'Delete game slot?';
+
+  @override
+  String get deleteSlotConfirmationMessage =>
+      'Are you sure you want to delete this slot? This will remove its autosave and all manual saves.';
+
+  @override
   String get startOrLoadGameSlotFirst => 'Start or load a game slot first.';
 
   @override

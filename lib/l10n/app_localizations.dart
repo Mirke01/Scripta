@@ -346,6 +346,30 @@ abstract class AppLocalizations {
   /// **'Empty slot'**
   String get emptySlot;
 
+  /// No description provided for @allocatedSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocated'**
+  String get allocatedSlot;
+
+  /// No description provided for @deleteSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteSlot;
+
+  /// No description provided for @deleteSlotConfirmationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete game slot?'**
+  String get deleteSlotConfirmationTitle;
+
+  /// No description provided for @deleteSlotConfirmationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this slot? This will remove its autosave and all manual saves.'**
+  String get deleteSlotConfirmationMessage;
+
   /// No description provided for @startOrLoadGameSlotFirst.
   ///
   /// In en, this message translates to:
