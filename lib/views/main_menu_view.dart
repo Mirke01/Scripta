@@ -47,6 +47,10 @@ class MainMenuView extends StatefulWidget {
 }
 
 class _MainMenuViewState extends State<MainMenuView> {
+  static const _sheetBackgroundColor = Color(0xFF0D0A08);
+  static const _sheetTileColor = Color(0xFF15110E);
+  static const _sheetBorderColor = Color(0x44FFAB40);
+
   @override
   Widget build(BuildContext context) {
     // miricV: Cilj ovog Scaffold-a jeste da vrati izgled Glavnog menija i da korisniku omoguci pocetak/load igre, izbor kampanje ili chaptera, kao i da mu omoguci
@@ -272,8 +276,13 @@ class _MainMenuViewState extends State<MainMenuView> {
     final parentContext = context;
     showModalBottomSheet<void>(
       context: parentContext,
+      backgroundColor: _sheetBackgroundColor,
+      barrierColor: Colors.black87,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
+      ),
       builder: (sheetContext) {
-        return SafeArea(
+        return _MenuSheetSurface(
           child: FutureBuilder<List<GameSaveSnapshot?>>(
             future: _anyGameSlotPreviews(),
             builder: (context, snapshot) {
@@ -285,13 +294,15 @@ class _MainMenuViewState extends State<MainMenuView> {
                     padding: const EdgeInsets.all(12),
                     child: Text(
                       AppLocalizations.of(context)!.createNewGameTitle,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      style: _sheetTitleStyle(context),
                     ),
                   ),
                   if (!snapshot.hasData)
                     const Padding(
                       padding: EdgeInsets.all(24),
-                      child: CircularProgressIndicator(),
+                      child: CircularProgressIndicator(
+                        color: Colors.orangeAccent,
+                      ),
                     )
                   else
                     ListView.builder(
@@ -299,13 +310,19 @@ class _MainMenuViewState extends State<MainMenuView> {
                       itemCount: LocalStorageService.gameSlotCount,
                       itemBuilder: (context, index) {
                         final gameSlot = index + 1;
-                        return ListTile(
-                          leading: const Icon(Icons.save_outlined),
+                        return _sheetTile(
+                          leading: Icons.save_outlined,
                           title: Text(
                             '${AppLocalizations.of(context)!.newSlot} $gameSlot',
+                            style: _sheetPrimaryTextStyle(context),
                           ),
-                          subtitle: Text(_slotPreview(previews![index])),
-                          trailing: ElevatedButton(
+                          subtitle: Text(
+                            _slotPreview(previews![index]),
+                            style: _sheetSecondaryTextStyle(context),
+                          ),
+                          trailing: _sheetActionButton(
+                            context,
+                            label: AppLocalizations.of(context)!.start,
                             onPressed: () async {
                               await LocalStorageService.startNewGameSlot(
                                 gameSlot,
@@ -319,7 +336,6 @@ class _MainMenuViewState extends State<MainMenuView> {
                                 ).pushNamed(introSceneRoute);
                               }
                             },
-                            child: Text(AppLocalizations.of(context)!.start),
                           ),
                         );
                       },
@@ -337,8 +353,13 @@ class _MainMenuViewState extends State<MainMenuView> {
     final parentContext = context;
     showModalBottomSheet<void>(
       context: parentContext,
+      backgroundColor: _sheetBackgroundColor,
+      barrierColor: Colors.black87,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
+      ),
       builder: (sheetContext) {
-        return SafeArea(
+        return _MenuSheetSurface(
           child: FutureBuilder<List<GameSaveSnapshot?>>(
             future: _manualGameSlotPreviews(),
             builder: (context, snapshot) {
@@ -350,13 +371,15 @@ class _MainMenuViewState extends State<MainMenuView> {
                     padding: const EdgeInsets.all(12),
                     child: Text(
                       AppLocalizations.of(context)!.loadGameTitle,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      style: _sheetTitleStyle(context),
                     ),
                   ),
                   if (!snapshot.hasData)
                     const Padding(
                       padding: EdgeInsets.all(24),
-                      child: CircularProgressIndicator(),
+                      child: CircularProgressIndicator(
+                        color: Colors.orangeAccent,
+                      ),
                     )
                   else
                     ListView.builder(
@@ -365,11 +388,19 @@ class _MainMenuViewState extends State<MainMenuView> {
                       itemBuilder: (context, index) {
                         final gameSlot = index + 1;
                         final preview = previews![index];
-                        return ListTile(
-                          leading: const Icon(Icons.folder_open),
-                          title: Text('Slot $gameSlot'),
-                          subtitle: Text(_slotPreview(preview)),
-                          trailing: ElevatedButton(
+                        return _sheetTile(
+                          leading: Icons.folder_open,
+                          title: Text(
+                            'Slot $gameSlot',
+                            style: _sheetPrimaryTextStyle(context),
+                          ),
+                          subtitle: Text(
+                            _slotPreview(preview),
+                            style: _sheetSecondaryTextStyle(context),
+                          ),
+                          trailing: _sheetActionButton(
+                            context,
+                            label: AppLocalizations.of(context)!.load,
                             onPressed: preview == null
                                 ? null
                                 : () {
@@ -379,7 +410,6 @@ class _MainMenuViewState extends State<MainMenuView> {
                                       gameSlot,
                                     );
                                   },
-                            child: Text(AppLocalizations.of(context)!.load),
                           ),
                         );
                       },
@@ -397,8 +427,13 @@ class _MainMenuViewState extends State<MainMenuView> {
     final parentContext = context;
     showModalBottomSheet<void>(
       context: parentContext,
+      backgroundColor: _sheetBackgroundColor,
+      barrierColor: Colors.black87,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
+      ),
       builder: (sheetContext) {
-        return SafeArea(
+        return _MenuSheetSurface(
           child: FutureBuilder<List<GameSaveSnapshot?>>(
             future: LocalStorageService.getManualSaveSnapshots(gameSlot),
             builder: (context, snapshot) {
@@ -410,13 +445,15 @@ class _MainMenuViewState extends State<MainMenuView> {
                     padding: const EdgeInsets.all(12),
                     child: Text(
                       '${AppLocalizations.of(context)!.loadGameTitle} - Slot $gameSlot',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      style: _sheetTitleStyle(context),
                     ),
                   ),
                   if (!snapshot.hasData)
                     const Padding(
                       padding: EdgeInsets.all(24),
-                      child: CircularProgressIndicator(),
+                      child: CircularProgressIndicator(
+                        color: Colors.orangeAccent,
+                      ),
                     )
                   else
                     ListView.builder(
@@ -425,13 +462,19 @@ class _MainMenuViewState extends State<MainMenuView> {
                       itemBuilder: (context, index) {
                         final manualSaveSlot = index + 1;
                         final manualSave = manualSaves![index];
-                        return ListTile(
-                          leading: const Icon(Icons.save),
+                        return _sheetTile(
+                          leading: Icons.save,
                           title: Text(
                             '${AppLocalizations.of(context)!.saveSlot} $manualSaveSlot',
+                            style: _sheetPrimaryTextStyle(context),
                           ),
-                          subtitle: Text(_slotPreview(manualSave)),
-                          trailing: ElevatedButton(
+                          subtitle: Text(
+                            _slotPreview(manualSave),
+                            style: _sheetSecondaryTextStyle(context),
+                          ),
+                          trailing: _sheetActionButton(
+                            context,
+                            label: AppLocalizations.of(context)!.load,
                             onPressed: manualSave == null
                                 ? null
                                 : () async {
@@ -448,7 +491,6 @@ class _MainMenuViewState extends State<MainMenuView> {
                                       );
                                     }
                                   },
-                            child: Text(AppLocalizations.of(context)!.load),
                           ),
                         );
                       },
@@ -465,8 +507,13 @@ class _MainMenuViewState extends State<MainMenuView> {
   void _showSettings(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
+      backgroundColor: _sheetBackgroundColor,
+      barrierColor: Colors.black87,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
+      ),
       builder: (context) {
-        return SafeArea(
+        return _MenuSheetSurface(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -474,12 +521,15 @@ class _MainMenuViewState extends State<MainMenuView> {
                 padding: const EdgeInsets.all(12),
                 child: Text(
                   AppLocalizations.of(context)!.settings,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  style: _sheetTitleStyle(context),
                 ),
               ),
-              ListTile(
-                leading: const Icon(Icons.language),
-                title: Text(AppLocalizations.of(context)!.language),
+              _sheetTile(
+                leading: Icons.language,
+                title: Text(
+                  AppLocalizations.of(context)!.language,
+                  style: _sheetPrimaryTextStyle(context),
+                ),
                 subtitle: Text(
                   // miricV: Dohvatamo kod trenutnog jezika (sr, en, es) i prikazujemo lep tekst korisniku
                   Localizations.localeOf(context).languageCode == 'sr'
@@ -487,6 +537,7 @@ class _MainMenuViewState extends State<MainMenuView> {
                       : Localizations.localeOf(context).languageCode == 'es'
                       ? 'Español'
                       : 'English',
+                  style: _sheetSecondaryTextStyle(context),
                 ),
                 onTap: () {
                   Navigator.of(context).pop();
@@ -546,5 +597,84 @@ class _MainMenuViewState extends State<MainMenuView> {
     final timestamp = savedAt.length >= 16 ? savedAt.substring(0, 16) : savedAt;
     final progress = (snapshot.progress * 100).round();
     return '$timestamp - $progress%';
+  }
+
+  TextStyle _sheetTitleStyle(BuildContext context) {
+    return Theme.of(context).textTheme.titleMedium!.copyWith(
+      color: Colors.orangeAccent,
+      fontWeight: FontWeight.w700,
+    );
+  }
+
+  TextStyle _sheetPrimaryTextStyle(BuildContext context) {
+    return Theme.of(context).textTheme.bodyLarge!.copyWith(
+      color: Colors.white,
+      fontWeight: FontWeight.w600,
+    );
+  }
+
+  TextStyle _sheetSecondaryTextStyle(BuildContext context) {
+    return Theme.of(
+      context,
+    ).textTheme.bodyMedium!.copyWith(color: Colors.white70);
+  }
+
+  Widget _sheetTile({
+    required IconData leading,
+    required Widget title,
+    required Widget subtitle,
+    Widget? trailing,
+    VoidCallback? onTap,
+  }) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: _sheetTileColor,
+        border: Border.all(color: _sheetBorderColor),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: ListTile(
+        iconColor: Colors.orangeAccent,
+        leading: Icon(leading),
+        title: title,
+        subtitle: subtitle,
+        trailing: trailing,
+        onTap: onTap,
+      ),
+    );
+  }
+
+  Widget _sheetActionButton(
+    BuildContext context, {
+    required String label,
+    required VoidCallback? onPressed,
+  }) {
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.orangeAccent,
+        disabledBackgroundColor: Colors.orangeAccent.withValues(alpha: 0.25),
+        foregroundColor: Colors.black,
+        disabledForegroundColor: Colors.white54,
+      ),
+      onPressed: onPressed,
+      child: Text(label),
+    );
+  }
+}
+
+class _MenuSheetSurface extends StatelessWidget {
+  const _MenuSheetSurface({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Container(
+        color: _MainMenuViewState._sheetBackgroundColor,
+        padding: const EdgeInsets.only(top: 8, bottom: 12),
+        child: child,
+      ),
+    );
   }
 }
