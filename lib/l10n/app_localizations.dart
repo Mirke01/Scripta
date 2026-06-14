@@ -370,6 +370,18 @@ abstract class AppLocalizations {
   /// **'Are you sure you want to delete this slot? This will remove its autosave and all manual saves.'**
   String get deleteSlotConfirmationMessage;
 
+  /// No description provided for @deleteSaveConfirmationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete save game?'**
+  String get deleteSaveConfirmationTitle;
+
+  /// No description provided for @deleteSaveConfirmationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this saved game? This only removes this manual save slot.'**
+  String get deleteSaveConfirmationMessage;
+
   /// No description provided for @startOrLoadGameSlotFirst.
   ///
   /// In en, this message translates to:

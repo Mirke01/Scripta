@@ -219,6 +219,17 @@ class LocalStorageService {
     );
   }
 
+  static Future<void> deleteManualSave(int gameSlot, int manualSaveSlot) async {
+    if (!_isValidGameSlot(gameSlot) ||
+        !_isValidManualSaveSlot(manualSaveSlot)) {
+      return;
+    }
+
+    final prefs = await _getPrefs();
+    await prefs.remove(_manualSaveKey(gameSlot, manualSaveSlot));
+    await prefs.setString(_gameSlotUpdatedAtKey(gameSlot), _nowString());
+  }
+
   static Future<List<GameSaveSnapshot?>> getManualSaveSnapshots(
     int gameSlot,
   ) async {

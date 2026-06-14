@@ -44,6 +44,8 @@
     "deleteSlot": "Obriši",
     "deleteSlotConfirmationTitle": "Obrisati game slot?",
     "deleteSlotConfirmationMessage": "Da li si siguran da želiš da obrišeš ovaj slot? Biće obrisan autosave i svi ručni save-ovi.",
+    "deleteSaveConfirmationTitle": "Obrisati save game?",
+    "deleteSaveConfirmationMessage": "Da li si siguran da želiš da obrišeš ovaj save game? Biće obrisan samo ovaj ručni save slot.",
     "startOrLoadGameSlotFirst": "Prvo pokreni ili učitaj game slot.",
     "saveGameButton": "Sacuvaj igru",
     "saveGameSuccessMessage": "Igra je sacuvana.",

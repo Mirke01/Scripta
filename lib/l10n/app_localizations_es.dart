@@ -148,6 +148,13 @@ class AppLocalizationsEs extends AppLocalizations {
       '¿Seguro que quieres eliminar este espacio? Se borrarán su autoguardado y todas las partidas guardadas manualmente.';
 
   @override
+  String get deleteSaveConfirmationTitle => '¿Eliminar partida guardada?';
+
+  @override
+  String get deleteSaveConfirmationMessage =>
+      '¿Seguro que quieres eliminar esta partida guardada? Solo se borrará este espacio de guardado manual.';
+
+  @override
   String get startOrLoadGameSlotFirst =>
       'Inicia o carga un espacio de partida primero.';
 

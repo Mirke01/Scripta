@@ -90,6 +90,48 @@ void main() {
   );
 
   test(
+    'local storage deletes one manual save without touching others',
+    () async {
+      await LocalStorageService.startNewGameSlot(2);
+
+      final autosave = GameSaveSnapshot(
+        gameSlot: 2,
+        chapterId: 'mp_ch1',
+        routeName: '/sceneOne/',
+        progress: 0.25,
+        gameState: const GameState(roomSearched: true),
+        savedAt: DateTime(2026, 6, 13, 12),
+        isAutosave: true,
+      );
+      final laterSave = autosave.copyWith(
+        progress: 0.5,
+        savedAt: DateTime(2026, 6, 13, 13),
+      );
+
+      await LocalStorageService.saveChapterAutosave(autosave);
+      await LocalStorageService.saveManualGame(1, autosave);
+      await LocalStorageService.saveManualGame(2, laterSave);
+
+      await LocalStorageService.deleteManualSave(2, 1);
+
+      final deletedManualSave = await LocalStorageService.getManualSaveSnapshot(
+        2,
+        1,
+      );
+      final remainingManualSave =
+          await LocalStorageService.getManualSaveSnapshot(2, 2);
+      final remainingAutosave =
+          await LocalStorageService.getChapterAutosaveSnapshot(2, 'mp_ch1');
+
+      expect(deletedManualSave, isNull);
+      expect(remainingManualSave?.manualSaveSlot, 2);
+      expect(remainingManualSave?.progress, 0.5);
+      expect(remainingAutosave?.isAutosave, isTrue);
+      expect(remainingAutosave?.progress, 0.25);
+    },
+  );
+
+  test(
     'local storage requires deleting a game slot before reusing it',
     () async {
       await LocalStorageService.startNewGameSlot(1);

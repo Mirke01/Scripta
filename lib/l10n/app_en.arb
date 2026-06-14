@@ -50,6 +50,8 @@
     "deleteSlot": "Delete",
     "deleteSlotConfirmationTitle": "Delete game slot?",
     "deleteSlotConfirmationMessage": "Are you sure you want to delete this slot? This will remove its autosave and all manual saves.",
+    "deleteSaveConfirmationTitle": "Delete save game?",
+    "deleteSaveConfirmationMessage": "Are you sure you want to delete this saved game? This only removes this manual save slot.",
     "startOrLoadGameSlotFirst": "Start or load a game slot first.",
     "saveGameButton": "Save Game",
     "@saveGameButton": {

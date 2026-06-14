@@ -147,6 +147,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Are you sure you want to delete this slot? This will remove its autosave and all manual saves.';
 
   @override
+  String get deleteSaveConfirmationTitle => 'Delete save game?';
+
+  @override
+  String get deleteSaveConfirmationMessage =>
+      'Are you sure you want to delete this saved game? This only removes this manual save slot.';
+
+  @override
   String get startOrLoadGameSlotFirst => 'Start or load a game slot first.';
 
   @override

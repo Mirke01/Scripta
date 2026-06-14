@@ -504,6 +504,52 @@ class _MainMenuViewState extends State<MainMenuView> {
         false;
   }
 
+  Future<bool> _confirmDeleteManualSave(BuildContext context) async {
+    final localizations = AppLocalizations.of(context)!;
+    return await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) {
+            return AlertDialog(
+              backgroundColor: _sheetBackgroundColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              title: Text(
+                localizations.deleteSaveConfirmationTitle,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              content: Text(
+                localizations.deleteSaveConfirmationMessage,
+                style: const TextStyle(color: Colors.white70),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(false),
+                  child: Text(
+                    localizations.cancel,
+                    style: const TextStyle(color: Colors.orangeAccent),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(true),
+                  child: Text(
+                    localizations.deleteSlot,
+                    style: const TextStyle(
+                      color: Colors.redAccent,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ) ??
+        false;
+  }
+
   void _showManualLoadSlots(BuildContext context, int gameSlot) {
     final parentContext = context;
     showModalBottomSheet<void>(
@@ -514,72 +560,118 @@ class _MainMenuViewState extends State<MainMenuView> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
       ),
       builder: (sheetContext) {
-        return _MenuSheetSurface(
-          child: FutureBuilder<List<GameSaveSnapshot?>>(
-            future: LocalStorageService.getManualSaveSnapshots(gameSlot),
-            builder: (context, snapshot) {
-              final manualSaves = snapshot.data;
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Text(
-                      '${AppLocalizations.of(context)!.loadGameTitle} - Slot $gameSlot',
-                      style: _sheetTitleStyle(context),
-                    ),
-                  ),
-                  if (!snapshot.hasData)
-                    const Padding(
-                      padding: EdgeInsets.all(24),
-                      child: CircularProgressIndicator(
-                        color: Colors.orangeAccent,
+        var manualSavesFuture = LocalStorageService.getManualSaveSnapshots(
+          gameSlot,
+        );
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            return _MenuSheetSurface(
+              child: FutureBuilder<List<GameSaveSnapshot?>>(
+                future: manualSavesFuture,
+                builder: (context, snapshot) {
+                  final manualSaves = snapshot.data;
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Text(
+                          '${AppLocalizations.of(context)!.loadGameTitle} - Slot $gameSlot',
+                          style: _sheetTitleStyle(context),
+                        ),
                       ),
-                    )
-                  else
-                    ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: LocalStorageService.manualSaveSlotCount,
-                      itemBuilder: (context, index) {
-                        final manualSaveSlot = index + 1;
-                        final manualSave = manualSaves![index];
-                        return _sheetTile(
-                          leading: Icons.save,
-                          title: Text(
-                            '${AppLocalizations.of(context)!.saveSlot} $manualSaveSlot',
-                            style: _sheetPrimaryTextStyle(context),
+                      if (!snapshot.hasData)
+                        const Padding(
+                          padding: EdgeInsets.all(24),
+                          child: CircularProgressIndicator(
+                            color: Colors.orangeAccent,
                           ),
-                          subtitle: Text(
-                            _slotPreview(manualSave),
-                            style: _sheetSecondaryTextStyle(context),
-                          ),
-                          trailing: _sheetActionButton(
-                            context,
-                            label: AppLocalizations.of(context)!.load,
-                            onPressed: manualSave == null
-                                ? null
-                                : () async {
-                                    await LocalStorageService.setActiveGameSlot(
-                                      gameSlot,
-                                    );
-                                    if (sheetContext.mounted) {
-                                      Navigator.of(sheetContext).pop();
-                                    }
-                                    if (parentContext.mounted) {
-                                      Navigator.of(parentContext).pushNamed(
-                                        manualSave.routeName,
-                                        arguments: manualSave,
-                                      );
-                                    }
-                                  },
-                          ),
-                        );
-                      },
-                    ),
-                ],
-              );
-            },
-          ),
+                        )
+                      else
+                        ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: LocalStorageService.manualSaveSlotCount,
+                          itemBuilder: (context, index) {
+                            final manualSaveSlot = index + 1;
+                            final manualSave = manualSaves![index];
+                            return _sheetTile(
+                              leading: Icons.save,
+                              title: Text(
+                                '${AppLocalizations.of(context)!.saveSlot} $manualSaveSlot',
+                                style: _sheetPrimaryTextStyle(context),
+                              ),
+                              subtitle: Text(
+                                _slotPreview(manualSave),
+                                style: _sheetSecondaryTextStyle(context),
+                              ),
+                              trailing: manualSave == null
+                                  ? _sheetActionButton(
+                                      context,
+                                      label: AppLocalizations.of(context)!.load,
+                                      onPressed: null,
+                                    )
+                                  : Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        _sheetActionButton(
+                                          context,
+                                          label: AppLocalizations.of(
+                                            context,
+                                          )!.deleteSlot,
+                                          isDestructive: true,
+                                          onPressed: () async {
+                                            final shouldDelete =
+                                                await _confirmDeleteManualSave(
+                                                  parentContext,
+                                                );
+                                            if (!shouldDelete) return;
+
+                                            await LocalStorageService.deleteManualSave(
+                                              gameSlot,
+                                              manualSaveSlot,
+                                            );
+                                            setSheetState(() {
+                                              manualSavesFuture =
+                                                  LocalStorageService.getManualSaveSnapshots(
+                                                    gameSlot,
+                                                  );
+                                            });
+                                          },
+                                        ),
+                                        const SizedBox(width: 8),
+                                        _sheetActionButton(
+                                          context,
+                                          label: AppLocalizations.of(
+                                            context,
+                                          )!.load,
+                                          onPressed: () async {
+                                            await LocalStorageService.setActiveGameSlot(
+                                              gameSlot,
+                                            );
+                                            if (sheetContext.mounted) {
+                                              Navigator.of(sheetContext).pop();
+                                            }
+                                            if (parentContext.mounted) {
+                                              Navigator.of(
+                                                parentContext,
+                                              ).pushNamed(
+                                                manualSave.routeName,
+                                                arguments: manualSave,
+                                              );
+                                            }
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                            );
+                          },
+                        ),
+                    ],
+                  );
+                },
+              ),
+            );
+          },
         );
       },
     );

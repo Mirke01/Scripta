@@ -148,6 +148,13 @@ class AppLocalizationsSr extends AppLocalizations {
       'Da li si siguran da želiš da obrišeš ovaj slot? Biće obrisan autosave i svi ručni save-ovi.';
 
   @override
+  String get deleteSaveConfirmationTitle => 'Obrisati save game?';
+
+  @override
+  String get deleteSaveConfirmationMessage =>
+      'Da li si siguran da želiš da obrišeš ovaj save game? Biće obrisan samo ovaj ručni save slot.';
+
+  @override
   String get startOrLoadGameSlotFirst => 'Prvo pokreni ili učitaj game slot.';
 
   @override
