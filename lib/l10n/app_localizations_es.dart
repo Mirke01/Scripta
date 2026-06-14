@@ -306,9 +306,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sceneTwoChoiceTakeKnife => 'Tomar el cuchillo';
 
   @override
-  String get sceneTwoChoiceLeaveKnife => 'Dejar el cuchillo';
-
-  @override
   String get sceneTwoChoiceSearchCorpseCarefully =>
       'Registrar el cadáver con más cuidado';
 
@@ -334,10 +331,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sceneTwoTakeKnifeOutput =>
       'Lo guardas contigo. Está frío y es más ligero de lo que parece.';
-
-  @override
-  String get sceneTwoLeaveKnifeOutput =>
-      'Vuelves a colocar la bota en su sitio. El hombre muerto sigue pareciendo que protege algo.';
 
   @override
   String get sceneTwoSearchCorpseCarefullyOutput =>

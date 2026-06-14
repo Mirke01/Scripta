@@ -102,13 +102,10 @@ class _SceneTwoViewState extends State<SceneTwoView> {
     return '${localizations.sceneTwoBody}\n\n${_eventOutputs.join('\n\n')}';
   }
 
-  bool get _knifeDecisionMade =>
-      _gameState.hasKnife || _gameState.leftWallCorpseKnife;
-
   bool get _canSearchCorpseCarefully =>
       _gameState.wallCorpseCoatSearched &&
       _gameState.wallCorpseBootsSearched &&
-      _knifeDecisionMade &&
+      _gameState.hasKnife &&
       !_gameState.wallCorpseCarefullySearched;
 
   List<NarrativeChoice> _choices(AppLocalizations localizations) {
@@ -129,16 +126,11 @@ class _SceneTwoViewState extends State<SceneTwoView> {
           label: localizations.sceneTwoChoiceSearchBoots,
           onSelected: () => _searchBoots(localizations),
         ),
-      if (_gameState.wallCorpseBootsSearched && !_knifeDecisionMade) ...[
+      if (_gameState.wallCorpseBootsSearched && !_gameState.hasKnife)
         NarrativeChoice(
           label: localizations.sceneTwoChoiceTakeKnife,
           onSelected: () => _takeKnife(localizations),
         ),
-        NarrativeChoice(
-          label: localizations.sceneTwoChoiceLeaveKnife,
-          onSelected: () => _leaveKnife(localizations),
-        ),
-      ],
       if (_canSearchCorpseCarefully)
         NarrativeChoice(
           label: localizations.sceneTwoChoiceSearchCorpseCarefully,
@@ -196,16 +188,6 @@ class _SceneTwoViewState extends State<SceneTwoView> {
       _gameState
           .applyDelta(const GameStateDelta(ruthlessness: 1))
           .copyWith(hasKnife: true),
-    );
-  }
-
-  void _leaveKnife(AppLocalizations localizations) {
-    _applyChoice(
-      localizations.sceneTwoChoiceLeaveKnife,
-      localizations.sceneTwoLeaveKnifeOutput,
-      _gameState
-          .applyDelta(const GameStateDelta(empathy: 1))
-          .copyWith(leftWallCorpseKnife: true),
     );
   }
 

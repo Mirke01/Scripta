@@ -327,6 +327,40 @@ void main() {
     expect(find.text('Read the letter'), findsOneWidget);
   });
 
+  testWidgets('scene two does not offer a separate leave knife choice', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneTwoView(),
+      ),
+    );
+
+    final searchBoots = find.text('Search the boots');
+    await tester.ensureVisible(searchBoots);
+    await tester.tap(searchBoots);
+    await tester.pump();
+
+    expect(find.text('Take the knife'), findsOneWidget);
+    expect(find.text('Leave the knife'), findsNothing);
+    expect(find.text('Leave the body'), findsOneWidget);
+
+    final takeKnife = find.text('Take the knife');
+    await tester.ensureVisible(takeKnife);
+    await tester.tap(takeKnife);
+    await tester.pump();
+
+    expect(find.text('Take the knife'), findsNothing);
+  });
+
   testWidgets('scene one can navigate to scene three and use found keys', (
     WidgetTester tester,
   ) async {

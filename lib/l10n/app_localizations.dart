@@ -640,12 +640,6 @@ abstract class AppLocalizations {
   /// **'Take the knife'**
   String get sceneTwoChoiceTakeKnife;
 
-  /// No description provided for @sceneTwoChoiceLeaveKnife.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave the knife'**
-  String get sceneTwoChoiceLeaveKnife;
-
   /// No description provided for @sceneTwoChoiceSearchCorpseCarefully.
   ///
   /// In en, this message translates to:
@@ -687,12 +681,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You put it away. It is cold and lighter than it looks.'**
   String get sceneTwoTakeKnifeOutput;
-
-  /// No description provided for @sceneTwoLeaveKnifeOutput.
-  ///
-  /// In en, this message translates to:
-  /// **'You put the boot back in place. The dead man still looks as if he is guarding something.'**
-  String get sceneTwoLeaveKnifeOutput;
 
   /// No description provided for @sceneTwoSearchCorpseCarefullyOutput.
   ///

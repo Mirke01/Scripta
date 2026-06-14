@@ -13,7 +13,7 @@ double calculateMpChapterOneProgress(GameState gameState) {
   if (gameState.wallCorpseCoatSearched) completedSteps++;
   if (gameState.wallCorpseLoveLetterRead) completedSteps++;
   if (gameState.wallCorpseBootsSearched) completedSteps++;
-  if (gameState.hasKnife || gameState.leftWallCorpseKnife) completedSteps++;
+  if (gameState.hasKnife) completedSteps++;
   if (gameState.wallCorpseCarefullySearched) completedSteps++;
 
   if (gameState.doorCorpseHandOpened) completedSteps++;

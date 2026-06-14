@@ -87,7 +87,6 @@ class GameState {
     this.wallCorpseLoveLetterRead = false,
     this.wallCorpseBootsSearched = false,
     this.hasKnife = false,
-    this.leftWallCorpseKnife = false,
     this.wallCorpseCarefullySearched = false,
     this.hasHalfThinRing = false,
     this.forceDoorAttempts = 0,
@@ -125,7 +124,6 @@ class GameState {
       wallCorpseLoveLetterRead = false,
       wallCorpseBootsSearched = false,
       hasKnife = false,
-      leftWallCorpseKnife = false,
       wallCorpseCarefullySearched = false,
       hasHalfThinRing = false,
       forceDoorAttempts = 0,
@@ -161,7 +159,6 @@ class GameState {
   final bool wallCorpseLoveLetterRead;
   final bool wallCorpseBootsSearched;
   final bool hasKnife;
-  final bool leftWallCorpseKnife;
   final bool wallCorpseCarefullySearched;
   final bool hasHalfThinRing;
   final int forceDoorAttempts;
@@ -233,7 +230,6 @@ class GameState {
       'wallCorpseLoveLetterRead': wallCorpseLoveLetterRead,
       'wallCorpseBootsSearched': wallCorpseBootsSearched,
       'hasKnife': hasKnife,
-      'leftWallCorpseKnife': leftWallCorpseKnife,
       'wallCorpseCarefullySearched': wallCorpseCarefullySearched,
       'hasHalfThinRing': hasHalfThinRing,
       'forceDoorAttempts': forceDoorAttempts,
@@ -291,7 +287,6 @@ class GameState {
       wallCorpseLoveLetterRead: readBool('wallCorpseLoveLetterRead'),
       wallCorpseBootsSearched: readBool('wallCorpseBootsSearched'),
       hasKnife: readBool('hasKnife'),
-      leftWallCorpseKnife: readBool('leftWallCorpseKnife'),
       wallCorpseCarefullySearched: readBool('wallCorpseCarefullySearched'),
       hasHalfThinRing: readBool('hasHalfThinRing'),
       forceDoorAttempts: readInt('forceDoorAttempts', 0),
@@ -330,7 +325,6 @@ class GameState {
     bool? wallCorpseLoveLetterRead,
     bool? wallCorpseBootsSearched,
     bool? hasKnife,
-    bool? leftWallCorpseKnife,
     bool? wallCorpseCarefullySearched,
     bool? hasHalfThinRing,
     int? forceDoorAttempts,
@@ -375,7 +369,6 @@ class GameState {
       wallCorpseBootsSearched:
           wallCorpseBootsSearched ?? this.wallCorpseBootsSearched,
       hasKnife: hasKnife ?? this.hasKnife,
-      leftWallCorpseKnife: leftWallCorpseKnife ?? this.leftWallCorpseKnife,
       wallCorpseCarefullySearched:
           wallCorpseCarefullySearched ?? this.wallCorpseCarefullySearched,
       hasHalfThinRing: hasHalfThinRing ?? this.hasHalfThinRing,
