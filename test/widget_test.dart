@@ -5,11 +5,13 @@ import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
+import 'package:scripta/models/narrative_choice_history_group.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/mp_chapter1_views/intro_scene_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
+import 'package:scripta/widgets/narrative_scene_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -262,6 +264,66 @@ void main() {
     expect(find.text('Previous choices'), findsOneWidget);
     expect(find.text('Scene 1 - Awakening in the lower room'), findsWidgets);
     expect(find.text('Look at yourself'), findsOneWidget);
+  });
+
+  testWidgets('previous choices pauses and resets narrative auto scroll', (
+    WidgetTester tester,
+  ) async {
+    final longBody = List.generate(
+      80,
+      (index) => 'Narrative line $index',
+    ).join('\n');
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: NarrativeSceneView(
+          title: 'Long scene',
+          body: longBody,
+          previousChoiceGroups: const [
+            NarrativeChoiceHistoryGroup(
+              sceneTitle: 'Scene 1',
+              choices: ['Look at yourself'],
+            ),
+          ],
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final scrollView = tester.widget<SingleChildScrollView>(
+      find.byType(SingleChildScrollView).first,
+    );
+    final scrollController = scrollView.controller!;
+    expect(scrollController.position.maxScrollExtent, greaterThan(0));
+
+    final previousChoices = find.text('See previous choices');
+    await tester.ensureVisible(previousChoices);
+    await tester.tap(previousChoices);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+
+    expect(find.text('Previous choices'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 5));
+    expect(scrollController.offset, 0);
+
+    Navigator.of(tester.element(find.byType(NarrativeSceneView))).pop();
+    await tester.pumpAndSettle();
+
+    await tester.pump(const Duration(seconds: 3));
+    expect(scrollController.offset, 0);
+
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(scrollController.offset, greaterThan(0));
   });
 
   testWidgets('scene one can navigate to scene two', (

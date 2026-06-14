@@ -88,6 +88,7 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
   final _scrollController = ScrollController();
   Timer? _autoScrollStartTimer;
   bool _autoScrollStarted = false;
+  bool _isPreviousChoicesVisible = false;
   bool _isSaving = false;
 
   @override
@@ -108,7 +109,10 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
 
   void _startAutoScrollIfNeeded() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _autoScrollStarted || !_scrollController.hasClients) {
+      if (!mounted ||
+          _isPreviousChoicesVisible ||
+          _autoScrollStarted ||
+          !_scrollController.hasClients) {
         return;
       }
 
@@ -119,7 +123,9 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
 
       _autoScrollStarted = true;
       _autoScrollStartTimer = Timer(_narrativeScrollStartDelay, () {
-        if (!mounted || !_scrollController.hasClients) {
+        if (!mounted ||
+            _isPreviousChoicesVisible ||
+            !_scrollController.hasClients) {
           return;
         }
 
@@ -140,6 +146,24 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
         );
       });
     });
+  }
+
+  void _resetAutoScrollDelay() {
+    _autoScrollStartTimer?.cancel();
+    _autoScrollStartTimer = null;
+    _autoScrollStarted = false;
+  }
+
+  void _pauseAutoScroll() {
+    _resetAutoScrollDelay();
+    if (!_scrollController.hasClients) {
+      return;
+    }
+
+    final position = _scrollController.position;
+    _scrollController.jumpTo(
+      position.pixels.clamp(position.minScrollExtent, position.maxScrollExtent),
+    );
   }
 
   Future<void> _saveManualGame(
@@ -264,8 +288,13 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
     return '$timestamp - $progress%';
   }
 
-  void _showPreviousChoices(AppLocalizations localizations) {
-    showModalBottomSheet<void>(
+  Future<void> _showPreviousChoices(AppLocalizations localizations) async {
+    setState(() {
+      _isPreviousChoicesVisible = true;
+    });
+    _pauseAutoScroll();
+
+    await showModalBottomSheet<void>(
       context: context,
       backgroundColor: _mpSceneBackgroundColor,
       barrierColor: Colors.black87,
@@ -339,6 +368,16 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
         );
       },
     );
+
+    if (!mounted) {
+      return;
+    }
+
+    setState(() {
+      _isPreviousChoicesVisible = false;
+    });
+    _resetAutoScrollDelay();
+    _startAutoScrollIfNeeded();
   }
 
   void _handleMenuAction(String value, AppLocalizations localizations) {
