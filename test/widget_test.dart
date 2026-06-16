@@ -8,6 +8,7 @@ import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/models/narrative_choice_history_group.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/mp_chapter1_views/intro_scene_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_five_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
@@ -737,5 +738,103 @@ void main() {
     await tester.pump();
 
     expect(find.textContaining('It is not the well.'), findsOneWidget);
+  });
+
+  testWidgets('scene five quiet entry allows observation', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneFiveView(),
+      ),
+    );
+
+    expect(find.text('Scene 5 - The guard and the child'), findsWidgets);
+    expect(find.text('Stay silent and observe'), findsOneWidget);
+
+    final observe = find.text('Stay silent and observe');
+    await tester.ensureVisible(observe);
+    await tester.tap(observe);
+    await tester.pump();
+
+    expect(find.text('Look at the child\'s hand'), findsOneWidget);
+  });
+
+  testWidgets('scene five forced entry removes observation', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneFiveView(
+          initialGameState: GameState(doorOpenedByForce: true),
+        ),
+      ),
+    );
+
+    expect(find.textContaining('You made too much noise.'), findsOneWidget);
+    expect(find.text('Stay silent and observe'), findsNothing);
+  });
+
+  testWidgets('scene five ointment clue can save Una nonviolently', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneFiveView(
+          initialGameState: GameState(hasElanorOintment: true),
+        ),
+      ),
+    );
+
+    final askChild = find.text('“What did the child do?”');
+    await tester.ensureVisible(askChild);
+    await tester.tap(askChild);
+    await tester.pump();
+
+    final inspectHand = find.text('Look at the child\'s hand');
+    await tester.ensureVisible(inspectHand);
+    await tester.tap(inspectHand);
+    await tester.pump();
+
+    final proveOintment = find.text('“That is not sickness. It is salve.”');
+    await tester.ensureVisible(proveOintment);
+    await tester.tap(proveOintment);
+    await tester.pump();
+
+    expect(find.text('Try to calm him'), findsOneWidget);
+
+    final calmGuard = find.text('Try to calm him');
+    await tester.ensureVisible(calmGuard);
+    await tester.tap(calmGuard);
+    await tester.pump();
+
+    expect(
+      find.textContaining('The guard slowly lowers the knife.'),
+      findsOneWidget,
+    );
   });
 }

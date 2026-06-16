@@ -147,6 +147,11 @@ class _SceneFourViewState extends State<SceneFourView> {
           label: localizations.sceneFourChoiceInspectClayBox,
           onSelected: () => _inspectClayBox(localizations),
         ),
+      if (!_gameState.hasThreeKnotThread)
+        NarrativeChoice(
+          label: localizations.sceneFourChoiceTakeThreeKnotThread,
+          onSelected: () => _takeThreeKnotThread(localizations),
+        ),
       if (canCraftBobbyPin(_gameState))
         NarrativeChoice(
           label: localizations.sceneThreeChoiceCraftBobbyPin,
@@ -242,6 +247,14 @@ class _SceneFourViewState extends State<SceneFourView> {
         hasElanorOintment: true,
         ointmentClueUnlocked: true,
       ),
+    );
+  }
+
+  void _takeThreeKnotThread(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneFourChoiceTakeThreeKnotThread,
+      localizations.sceneFourTakeThreeKnotThreadOutput,
+      _gameState.copyWith(hasThreeKnotThread: true),
     );
   }
 

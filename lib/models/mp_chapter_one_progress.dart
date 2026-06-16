@@ -1,6 +1,6 @@
 import 'package:scripta/models/game_state.dart';
 
-const _mpChapterOneProgressStepCount = 26;
+const _mpChapterOneProgressStepCount = 38;
 
 double calculateMpChapterOneProgress(GameState gameState) {
   var completedSteps = 0;
@@ -32,8 +32,28 @@ double calculateMpChapterOneProgress(GameState gameState) {
   if (gameState.thirdCorpseStrangeKeyInspected) completedSteps++;
   if (gameState.thirdCorpseOintmentInspected) completedSteps++;
   if (gameState.bandageApplied) completedSteps++;
+  if (gameState.hasThreeKnotThread) completedSteps++;
   if (gameState.hasKey || gameState.hasBobbyPin) completedSteps++;
   if (gameState.doorOpened) completedSteps++;
+
+  if (_hasSceneFiveContact(gameState)) completedSteps++;
+  if (gameState.sceneFiveChildHandInspected) completedSteps++;
+  if (gameState.sceneFiveOintmentProved) completedSteps++;
+  if (gameState.sceneFiveHealerMessageShown) completedSteps++;
+  if (gameState.sceneFiveAskedLine) completedSteps++;
+  if (gameState.sceneFiveAskedLineContents) completedSteps++;
+  if (gameState.sceneFiveMentionedEleanor) completedSteps++;
+  if (gameState.sceneFiveThreadShown) completedSteps++;
+  if (gameState.sceneFiveKnifeDrawn) completedSteps++;
+  if (gameState.sceneFivePotionGivenToChild) completedSteps++;
+  if (gameState.sceneFivePeacefulResolution ||
+      gameState.sceneFiveTookChildAndRan ||
+      gameState.sceneFiveChildDead ||
+      gameState.sceneFiveGuardSpared ||
+      gameState.sceneFiveGuardKilled ||
+      gameState.sceneFiveGuardWeaponTaken) {
+    completedSteps++;
+  }
 
   return (completedSteps / _mpChapterOneProgressStepCount).clamp(0.0, 1.0);
 }
@@ -42,4 +62,12 @@ bool _hasDarkPotionDecision(GameState gameState) {
   return gameState.potionIngested ||
       gameState.hasDarkPotion ||
       gameState.darkPotionSpilled;
+}
+
+bool _hasSceneFiveContact(GameState gameState) {
+  return gameState.sceneFiveSaidDontKnow ||
+      gameState.sceneFiveSaidWokeBelow ||
+      gameState.sceneFiveAskedChildAction ||
+      gameState.sceneFiveObservedSituation ||
+      gameState.sceneFiveOrderedDropKnife;
 }

@@ -73,6 +73,7 @@ class GameState {
     this.hasBobbyPin = false,
     this.hasKey = false,
     this.doorOpened = false,
+    this.doorOpenedByForce = false,
     this.doorCorpseHandOpened = false,
     this.doorCorpseBeltSearched = false,
     this.doorCorpseWireInspected = false,
@@ -104,6 +105,37 @@ class GameState {
     this.thirdCorpseOintmentInspected = false,
     this.hasElanorOintment = false,
     this.ointmentClueUnlocked = false,
+    this.hasThreeKnotThread = false,
+    this.knowsEleanorName = false,
+    this.sceneFiveSaidDontKnow = false,
+    this.sceneFiveSaidWokeBelow = false,
+    this.sceneFiveAskedChildAction = false,
+    this.sceneFiveOrderedDropKnife = false,
+    this.sceneFiveObservedSituation = false,
+    this.sceneFiveAskedWhatHappened = false,
+    this.sceneFiveChildHandInspected = false,
+    this.sceneFiveOintmentProved = false,
+    this.sceneFiveUncertainDiseaseClaim = false,
+    this.sceneFiveHealerMessageShown = false,
+    this.sceneFiveAskedLine = false,
+    this.sceneFiveAskedLineContents = false,
+    this.sceneFiveMentionedEleanor = false,
+    this.sceneFiveThreadShown = false,
+    this.sceneFiveKnifeDrawn = false,
+    this.sceneFiveGuardThreatened = false,
+    this.sceneFiveGuardDisarmed = false,
+    this.sceneFiveGuardSpared = false,
+    this.sceneFiveGuardKilled = false,
+    this.sceneFiveGuardWeaponTaken = false,
+    this.sceneFivePotionGivenToChild = false,
+    this.sceneFivePotionHelpedChild = false,
+    this.sceneFiveChildDead = false,
+    this.sceneFiveHelpedGuard = false,
+    this.sceneFiveTookChildAndRan = false,
+    this.sceneFivePeacefulResolution = false,
+    this.sceneFiveGuardDoubtCreated = false,
+    this.hasGuardToken = false,
+    this.oldMillRouteKnown = false,
     this.forceDoorAttempts = 0,
     this.callForHelpAttempts = 0,
     this.narrativeHistory = const [],
@@ -125,6 +157,7 @@ class GameState {
       hasBobbyPin = false,
       hasKey = false,
       doorOpened = false,
+      doorOpenedByForce = false,
       doorCorpseHandOpened = false,
       doorCorpseBeltSearched = false,
       doorCorpseWireInspected = false,
@@ -156,6 +189,37 @@ class GameState {
       thirdCorpseOintmentInspected = false,
       hasElanorOintment = false,
       ointmentClueUnlocked = false,
+      hasThreeKnotThread = false,
+      knowsEleanorName = false,
+      sceneFiveSaidDontKnow = false,
+      sceneFiveSaidWokeBelow = false,
+      sceneFiveAskedChildAction = false,
+      sceneFiveOrderedDropKnife = false,
+      sceneFiveObservedSituation = false,
+      sceneFiveAskedWhatHappened = false,
+      sceneFiveChildHandInspected = false,
+      sceneFiveOintmentProved = false,
+      sceneFiveUncertainDiseaseClaim = false,
+      sceneFiveHealerMessageShown = false,
+      sceneFiveAskedLine = false,
+      sceneFiveAskedLineContents = false,
+      sceneFiveMentionedEleanor = false,
+      sceneFiveThreadShown = false,
+      sceneFiveKnifeDrawn = false,
+      sceneFiveGuardThreatened = false,
+      sceneFiveGuardDisarmed = false,
+      sceneFiveGuardSpared = false,
+      sceneFiveGuardKilled = false,
+      sceneFiveGuardWeaponTaken = false,
+      sceneFivePotionGivenToChild = false,
+      sceneFivePotionHelpedChild = false,
+      sceneFiveChildDead = false,
+      sceneFiveHelpedGuard = false,
+      sceneFiveTookChildAndRan = false,
+      sceneFivePeacefulResolution = false,
+      sceneFiveGuardDoubtCreated = false,
+      hasGuardToken = false,
+      oldMillRouteKnown = false,
       forceDoorAttempts = 0,
       callForHelpAttempts = 0,
       narrativeHistory = const [];
@@ -175,6 +239,7 @@ class GameState {
   final bool hasBobbyPin;
   final bool hasKey;
   final bool doorOpened;
+  final bool doorOpenedByForce;
   final bool doorCorpseHandOpened;
   final bool doorCorpseBeltSearched;
   final bool doorCorpseWireInspected;
@@ -206,6 +271,37 @@ class GameState {
   final bool thirdCorpseOintmentInspected;
   final bool hasElanorOintment;
   final bool ointmentClueUnlocked;
+  final bool hasThreeKnotThread;
+  final bool knowsEleanorName;
+  final bool sceneFiveSaidDontKnow;
+  final bool sceneFiveSaidWokeBelow;
+  final bool sceneFiveAskedChildAction;
+  final bool sceneFiveOrderedDropKnife;
+  final bool sceneFiveObservedSituation;
+  final bool sceneFiveAskedWhatHappened;
+  final bool sceneFiveChildHandInspected;
+  final bool sceneFiveOintmentProved;
+  final bool sceneFiveUncertainDiseaseClaim;
+  final bool sceneFiveHealerMessageShown;
+  final bool sceneFiveAskedLine;
+  final bool sceneFiveAskedLineContents;
+  final bool sceneFiveMentionedEleanor;
+  final bool sceneFiveThreadShown;
+  final bool sceneFiveKnifeDrawn;
+  final bool sceneFiveGuardThreatened;
+  final bool sceneFiveGuardDisarmed;
+  final bool sceneFiveGuardSpared;
+  final bool sceneFiveGuardKilled;
+  final bool sceneFiveGuardWeaponTaken;
+  final bool sceneFivePotionGivenToChild;
+  final bool sceneFivePotionHelpedChild;
+  final bool sceneFiveChildDead;
+  final bool sceneFiveHelpedGuard;
+  final bool sceneFiveTookChildAndRan;
+  final bool sceneFivePeacefulResolution;
+  final bool sceneFiveGuardDoubtCreated;
+  final bool hasGuardToken;
+  final bool oldMillRouteKnown;
   final int forceDoorAttempts;
   final int callForHelpAttempts;
   final List<NarrativeHistoryEntry> narrativeHistory;
@@ -261,6 +357,7 @@ class GameState {
       'hasBobbyPin': hasBobbyPin,
       'hasKey': hasKey,
       'doorOpened': doorOpened,
+      'doorOpenedByForce': doorOpenedByForce,
       'doorCorpseHandOpened': doorCorpseHandOpened,
       'doorCorpseBeltSearched': doorCorpseBeltSearched,
       'doorCorpseWireInspected': doorCorpseWireInspected,
@@ -292,6 +389,37 @@ class GameState {
       'thirdCorpseOintmentInspected': thirdCorpseOintmentInspected,
       'hasElanorOintment': hasElanorOintment,
       'ointmentClueUnlocked': ointmentClueUnlocked,
+      'hasThreeKnotThread': hasThreeKnotThread,
+      'knowsEleanorName': knowsEleanorName,
+      'sceneFiveSaidDontKnow': sceneFiveSaidDontKnow,
+      'sceneFiveSaidWokeBelow': sceneFiveSaidWokeBelow,
+      'sceneFiveAskedChildAction': sceneFiveAskedChildAction,
+      'sceneFiveOrderedDropKnife': sceneFiveOrderedDropKnife,
+      'sceneFiveObservedSituation': sceneFiveObservedSituation,
+      'sceneFiveAskedWhatHappened': sceneFiveAskedWhatHappened,
+      'sceneFiveChildHandInspected': sceneFiveChildHandInspected,
+      'sceneFiveOintmentProved': sceneFiveOintmentProved,
+      'sceneFiveUncertainDiseaseClaim': sceneFiveUncertainDiseaseClaim,
+      'sceneFiveHealerMessageShown': sceneFiveHealerMessageShown,
+      'sceneFiveAskedLine': sceneFiveAskedLine,
+      'sceneFiveAskedLineContents': sceneFiveAskedLineContents,
+      'sceneFiveMentionedEleanor': sceneFiveMentionedEleanor,
+      'sceneFiveThreadShown': sceneFiveThreadShown,
+      'sceneFiveKnifeDrawn': sceneFiveKnifeDrawn,
+      'sceneFiveGuardThreatened': sceneFiveGuardThreatened,
+      'sceneFiveGuardDisarmed': sceneFiveGuardDisarmed,
+      'sceneFiveGuardSpared': sceneFiveGuardSpared,
+      'sceneFiveGuardKilled': sceneFiveGuardKilled,
+      'sceneFiveGuardWeaponTaken': sceneFiveGuardWeaponTaken,
+      'sceneFivePotionGivenToChild': sceneFivePotionGivenToChild,
+      'sceneFivePotionHelpedChild': sceneFivePotionHelpedChild,
+      'sceneFiveChildDead': sceneFiveChildDead,
+      'sceneFiveHelpedGuard': sceneFiveHelpedGuard,
+      'sceneFiveTookChildAndRan': sceneFiveTookChildAndRan,
+      'sceneFivePeacefulResolution': sceneFivePeacefulResolution,
+      'sceneFiveGuardDoubtCreated': sceneFiveGuardDoubtCreated,
+      'hasGuardToken': hasGuardToken,
+      'oldMillRouteKnown': oldMillRouteKnown,
       'forceDoorAttempts': forceDoorAttempts,
       'callForHelpAttempts': callForHelpAttempts,
       'narrativeHistory': narrativeHistory
@@ -333,6 +461,7 @@ class GameState {
       hasBobbyPin: readBool('hasBobbyPin'),
       hasKey: readBool('hasKey'),
       doorOpened: readBool('doorOpened'),
+      doorOpenedByForce: readBool('doorOpenedByForce'),
       doorCorpseHandOpened: readBool('doorCorpseHandOpened'),
       doorCorpseBeltSearched: readBool('doorCorpseBeltSearched'),
       doorCorpseWireInspected: readBool('doorCorpseWireInspected'),
@@ -366,6 +495,39 @@ class GameState {
       thirdCorpseOintmentInspected: readBool('thirdCorpseOintmentInspected'),
       hasElanorOintment: readBool('hasElanorOintment'),
       ointmentClueUnlocked: readBool('ointmentClueUnlocked'),
+      hasThreeKnotThread: readBool('hasThreeKnotThread'),
+      knowsEleanorName: readBool('knowsEleanorName'),
+      sceneFiveSaidDontKnow: readBool('sceneFiveSaidDontKnow'),
+      sceneFiveSaidWokeBelow: readBool('sceneFiveSaidWokeBelow'),
+      sceneFiveAskedChildAction: readBool('sceneFiveAskedChildAction'),
+      sceneFiveOrderedDropKnife: readBool('sceneFiveOrderedDropKnife'),
+      sceneFiveObservedSituation: readBool('sceneFiveObservedSituation'),
+      sceneFiveAskedWhatHappened: readBool('sceneFiveAskedWhatHappened'),
+      sceneFiveChildHandInspected: readBool('sceneFiveChildHandInspected'),
+      sceneFiveOintmentProved: readBool('sceneFiveOintmentProved'),
+      sceneFiveUncertainDiseaseClaim: readBool(
+        'sceneFiveUncertainDiseaseClaim',
+      ),
+      sceneFiveHealerMessageShown: readBool('sceneFiveHealerMessageShown'),
+      sceneFiveAskedLine: readBool('sceneFiveAskedLine'),
+      sceneFiveAskedLineContents: readBool('sceneFiveAskedLineContents'),
+      sceneFiveMentionedEleanor: readBool('sceneFiveMentionedEleanor'),
+      sceneFiveThreadShown: readBool('sceneFiveThreadShown'),
+      sceneFiveKnifeDrawn: readBool('sceneFiveKnifeDrawn'),
+      sceneFiveGuardThreatened: readBool('sceneFiveGuardThreatened'),
+      sceneFiveGuardDisarmed: readBool('sceneFiveGuardDisarmed'),
+      sceneFiveGuardSpared: readBool('sceneFiveGuardSpared'),
+      sceneFiveGuardKilled: readBool('sceneFiveGuardKilled'),
+      sceneFiveGuardWeaponTaken: readBool('sceneFiveGuardWeaponTaken'),
+      sceneFivePotionGivenToChild: readBool('sceneFivePotionGivenToChild'),
+      sceneFivePotionHelpedChild: readBool('sceneFivePotionHelpedChild'),
+      sceneFiveChildDead: readBool('sceneFiveChildDead'),
+      sceneFiveHelpedGuard: readBool('sceneFiveHelpedGuard'),
+      sceneFiveTookChildAndRan: readBool('sceneFiveTookChildAndRan'),
+      sceneFivePeacefulResolution: readBool('sceneFivePeacefulResolution'),
+      sceneFiveGuardDoubtCreated: readBool('sceneFiveGuardDoubtCreated'),
+      hasGuardToken: readBool('hasGuardToken'),
+      oldMillRouteKnown: readBool('oldMillRouteKnown'),
       forceDoorAttempts: readInt('forceDoorAttempts', 0),
       callForHelpAttempts: readInt('callForHelpAttempts', 0),
       narrativeHistory: readNarrativeHistory(),
@@ -388,6 +550,7 @@ class GameState {
     bool? hasBobbyPin,
     bool? hasKey,
     bool? doorOpened,
+    bool? doorOpenedByForce,
     bool? doorCorpseHandOpened,
     bool? doorCorpseBeltSearched,
     bool? doorCorpseWireInspected,
@@ -419,6 +582,37 @@ class GameState {
     bool? thirdCorpseOintmentInspected,
     bool? hasElanorOintment,
     bool? ointmentClueUnlocked,
+    bool? hasThreeKnotThread,
+    bool? knowsEleanorName,
+    bool? sceneFiveSaidDontKnow,
+    bool? sceneFiveSaidWokeBelow,
+    bool? sceneFiveAskedChildAction,
+    bool? sceneFiveOrderedDropKnife,
+    bool? sceneFiveObservedSituation,
+    bool? sceneFiveAskedWhatHappened,
+    bool? sceneFiveChildHandInspected,
+    bool? sceneFiveOintmentProved,
+    bool? sceneFiveUncertainDiseaseClaim,
+    bool? sceneFiveHealerMessageShown,
+    bool? sceneFiveAskedLine,
+    bool? sceneFiveAskedLineContents,
+    bool? sceneFiveMentionedEleanor,
+    bool? sceneFiveThreadShown,
+    bool? sceneFiveKnifeDrawn,
+    bool? sceneFiveGuardThreatened,
+    bool? sceneFiveGuardDisarmed,
+    bool? sceneFiveGuardSpared,
+    bool? sceneFiveGuardKilled,
+    bool? sceneFiveGuardWeaponTaken,
+    bool? sceneFivePotionGivenToChild,
+    bool? sceneFivePotionHelpedChild,
+    bool? sceneFiveChildDead,
+    bool? sceneFiveHelpedGuard,
+    bool? sceneFiveTookChildAndRan,
+    bool? sceneFivePeacefulResolution,
+    bool? sceneFiveGuardDoubtCreated,
+    bool? hasGuardToken,
+    bool? oldMillRouteKnown,
     int? forceDoorAttempts,
     int? callForHelpAttempts,
     List<NarrativeHistoryEntry>? narrativeHistory,
@@ -440,6 +634,7 @@ class GameState {
       hasBobbyPin: hasBobbyPin ?? this.hasBobbyPin,
       hasKey: hasKey ?? this.hasKey,
       doorOpened: doorOpened ?? this.doorOpened,
+      doorOpenedByForce: doorOpenedByForce ?? this.doorOpenedByForce,
       doorCorpseHandOpened: doorCorpseHandOpened ?? this.doorCorpseHandOpened,
       doorCorpseBeltSearched:
           doorCorpseBeltSearched ?? this.doorCorpseBeltSearched,
@@ -488,6 +683,57 @@ class GameState {
           thirdCorpseOintmentInspected ?? this.thirdCorpseOintmentInspected,
       hasElanorOintment: hasElanorOintment ?? this.hasElanorOintment,
       ointmentClueUnlocked: ointmentClueUnlocked ?? this.ointmentClueUnlocked,
+      hasThreeKnotThread: hasThreeKnotThread ?? this.hasThreeKnotThread,
+      knowsEleanorName: knowsEleanorName ?? this.knowsEleanorName,
+      sceneFiveSaidDontKnow:
+          sceneFiveSaidDontKnow ?? this.sceneFiveSaidDontKnow,
+      sceneFiveSaidWokeBelow:
+          sceneFiveSaidWokeBelow ?? this.sceneFiveSaidWokeBelow,
+      sceneFiveAskedChildAction:
+          sceneFiveAskedChildAction ?? this.sceneFiveAskedChildAction,
+      sceneFiveOrderedDropKnife:
+          sceneFiveOrderedDropKnife ?? this.sceneFiveOrderedDropKnife,
+      sceneFiveObservedSituation:
+          sceneFiveObservedSituation ?? this.sceneFiveObservedSituation,
+      sceneFiveAskedWhatHappened:
+          sceneFiveAskedWhatHappened ?? this.sceneFiveAskedWhatHappened,
+      sceneFiveChildHandInspected:
+          sceneFiveChildHandInspected ?? this.sceneFiveChildHandInspected,
+      sceneFiveOintmentProved:
+          sceneFiveOintmentProved ?? this.sceneFiveOintmentProved,
+      sceneFiveUncertainDiseaseClaim:
+          sceneFiveUncertainDiseaseClaim ?? this.sceneFiveUncertainDiseaseClaim,
+      sceneFiveHealerMessageShown:
+          sceneFiveHealerMessageShown ?? this.sceneFiveHealerMessageShown,
+      sceneFiveAskedLine: sceneFiveAskedLine ?? this.sceneFiveAskedLine,
+      sceneFiveAskedLineContents:
+          sceneFiveAskedLineContents ?? this.sceneFiveAskedLineContents,
+      sceneFiveMentionedEleanor:
+          sceneFiveMentionedEleanor ?? this.sceneFiveMentionedEleanor,
+      sceneFiveThreadShown: sceneFiveThreadShown ?? this.sceneFiveThreadShown,
+      sceneFiveKnifeDrawn: sceneFiveKnifeDrawn ?? this.sceneFiveKnifeDrawn,
+      sceneFiveGuardThreatened:
+          sceneFiveGuardThreatened ?? this.sceneFiveGuardThreatened,
+      sceneFiveGuardDisarmed:
+          sceneFiveGuardDisarmed ?? this.sceneFiveGuardDisarmed,
+      sceneFiveGuardSpared: sceneFiveGuardSpared ?? this.sceneFiveGuardSpared,
+      sceneFiveGuardKilled: sceneFiveGuardKilled ?? this.sceneFiveGuardKilled,
+      sceneFiveGuardWeaponTaken:
+          sceneFiveGuardWeaponTaken ?? this.sceneFiveGuardWeaponTaken,
+      sceneFivePotionGivenToChild:
+          sceneFivePotionGivenToChild ?? this.sceneFivePotionGivenToChild,
+      sceneFivePotionHelpedChild:
+          sceneFivePotionHelpedChild ?? this.sceneFivePotionHelpedChild,
+      sceneFiveChildDead: sceneFiveChildDead ?? this.sceneFiveChildDead,
+      sceneFiveHelpedGuard: sceneFiveHelpedGuard ?? this.sceneFiveHelpedGuard,
+      sceneFiveTookChildAndRan:
+          sceneFiveTookChildAndRan ?? this.sceneFiveTookChildAndRan,
+      sceneFivePeacefulResolution:
+          sceneFivePeacefulResolution ?? this.sceneFivePeacefulResolution,
+      sceneFiveGuardDoubtCreated:
+          sceneFiveGuardDoubtCreated ?? this.sceneFiveGuardDoubtCreated,
+      hasGuardToken: hasGuardToken ?? this.hasGuardToken,
+      oldMillRouteKnown: oldMillRouteKnown ?? this.oldMillRouteKnown,
       forceDoorAttempts: forceDoorAttempts ?? this.forceDoorAttempts,
       callForHelpAttempts: callForHelpAttempts ?? this.callForHelpAttempts,
       narrativeHistory: narrativeHistory ?? this.narrativeHistory,

@@ -589,36 +589,44 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (
-                        var index = 0;
-                        index < widget.choices.length;
-                        index++
-                      )
-                        _choiceTile(
-                          index: index,
-                          label: widget.choices[index].label,
-                          onTap: widget.choices[index].onSelected,
-                        ),
-                      if (hasPreviousChoices)
-                        _choiceTile(
-                          index: widget.choices.length,
-                          label: localizations.previousChoicesButton,
-                          onTap: () => _showPreviousChoices(localizations),
-                        ),
-                      if (widget.continueText != null &&
-                          widget.onContinue != null)
-                        _choiceTile(
-                          index:
-                              widget.choices.length +
-                              (hasPreviousChoices ? 1 : 0),
-                          label: widget.continueText!,
-                          onTap: widget.onContinue!,
-                        ),
-                    ],
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: MediaQuery.sizeOf(context).height * 0.38,
+                    ),
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (
+                            var index = 0;
+                            index < widget.choices.length;
+                            index++
+                          )
+                            _choiceTile(
+                              index: index,
+                              label: widget.choices[index].label,
+                              onTap: widget.choices[index].onSelected,
+                            ),
+                          if (hasPreviousChoices)
+                            _choiceTile(
+                              index: widget.choices.length,
+                              label: localizations.previousChoicesButton,
+                              onTap: () => _showPreviousChoices(localizations),
+                            ),
+                          if (widget.continueText != null &&
+                              widget.onContinue != null)
+                            _choiceTile(
+                              index:
+                                  widget.choices.length +
+                                  (hasPreviousChoices ? 1 : 0),
+                              label: widget.continueText!,
+                              onTap: widget.onContinue!,
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ],

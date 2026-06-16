@@ -9,6 +9,7 @@ import 'package:scripta/models/mp_chapter_one_crafting.dart';
 import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_five_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
@@ -197,10 +198,17 @@ class _SceneOneViewState extends State<SceneOneView> {
   void _interactWithDoor(AppLocalizations localizations) {
     final choiceLabel = _doorChoiceLabel(localizations);
     if (_gameState.doorOpened) {
-      _applyChoice(
-        choiceLabel,
-        localizations.sceneOneExitPlaceholder,
-        _gameState,
+      final nextGameState = _gameState.addNarrativeHistoryEntry(
+        sceneRoute: sceneOneRoute,
+        choiceLabel: choiceLabel,
+        output: '',
+      );
+      _gameState = nextGameState;
+      unawaited(_saveAutosave(nextGameState, sceneFiveRoute));
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => SceneFiveView(initialGameState: nextGameState),
+        ),
       );
       return;
     }
@@ -211,7 +219,7 @@ class _SceneOneViewState extends State<SceneOneView> {
         localizations.sceneOneUnlockDoorOutput,
         _gameState
             .applyDelta(const GameStateDelta(awareness: 1))
-            .copyWith(doorOpened: true),
+            .copyWith(doorOpened: true, doorOpenedByForce: false),
       );
       return;
     }
@@ -222,7 +230,7 @@ class _SceneOneViewState extends State<SceneOneView> {
         localizations.sceneOnePickLockOutput,
         _gameState
             .applyDelta(const GameStateDelta(awareness: 2, conviction: 1))
-            .copyWith(doorOpened: true),
+            .copyWith(doorOpened: true, doorOpenedByForce: false),
       );
       return;
     }
@@ -233,7 +241,7 @@ class _SceneOneViewState extends State<SceneOneView> {
         localizations.sceneOneForceDoorSuccessOutput,
         _gameState
             .applyDelta(const GameStateDelta(health: -10))
-            .copyWith(doorOpened: true),
+            .copyWith(doorOpened: true, doorOpenedByForce: true),
       );
       return;
     }

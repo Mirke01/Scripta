@@ -38,6 +38,7 @@ String _sceneTitle(String sceneRoute, AppLocalizations localizations) {
     sceneTwoRoute => localizations.sceneTwoTitle,
     sceneThreeRoute => localizations.sceneThreeTitle,
     sceneFourRoute => localizations.sceneFourTitle,
+    sceneFiveRoute => localizations.sceneFiveTitle,
     _ => sceneRoute,
   };
 }

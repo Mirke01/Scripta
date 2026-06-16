@@ -475,6 +475,218 @@ class AppLocalizationsSr extends AppLocalizations {
       'Kutijica je mala, gruba, napravljena od pečene gline. Poklopac nije pravi poklopac, već komad platna stegnut koncem. Kada ga skineš, unutra vidiš tamnu mast. Nije crna. Ne potpuno. Više zeleno-smeđa, sa žutim tragovima pri ivici, kao zemlja pomešana sa izgnječenim biljem. Miris je jak. Gorak. Oštar. Nije isti kao napitak kod čoveka pored vrata.';
 
   @override
+  String get sceneFourChoiceTakeThreeKnotThread => 'Uzmi konac sa tri čvora';
+
+  @override
+  String get sceneFourTakeThreeKnotThreadOutput =>
+      'Pažljivo skidaš grubi konac sa njenog zgloba. Tri čvora su zategnuta neravnomerno, kao da ih je neko vezao rukama koje su znale šta obećavaju. Ne znaš kome je pripadao taj znak, ali ga ne ostavljaš u sobi mrtvih.';
+
+  @override
+  String get sceneFiveTitle => 'Scena 5 - Stražar i dete';
+
+  @override
+  String get sceneFiveForcedBody =>
+      'Cika drveta koje puca pod tvojim ramenom još uvek odzvanja u hodniku. Napravio si previše buke.\nHladniji vazduh te dočeka van donje sobe, ali ne donosi olakšanje. Miriše na vlažan kamen, staru slamu i onaj oštri, kiseli znoj čoveka koji danima nije spavao. Penješ se stepenik više.\n„Ne prilazi.”\nGlas je hrapav, muški, napet kao struna pred pucanje. Ne govori tebi. Pomeraš se u senku i vidiš ih. Devojčica sedi uz zid, kolena privučenih na grudi. Ima jedva deset godina, sitna, smanjena od užasa. Ispred nje stoji čovek u kožnom prsluku sa izbledelim znakom seoske straže. U ruci drži nož. Sečivo je mirno. Ali čovek drhti.\nNa devojčicinim prstima vidiš mrlje. Žute, zelene, tamne kod noktiju. Stražar te primećuje. Oči mu se rašire, a nož se trzne prema tebi.\n„Ko si ti?”';
+
+  @override
+  String get sceneFiveQuietBody =>
+      'Vrata ostaju iza tebe tiša nego što bi trebalo. Hladniji vazduh te dočeka van donje sobe, ali ne donosi olakšanje. Miriše na vlažan kamen, staru slamu i onaj oštri, kiseli znoj čoveka koji danima nije spavao. Penješ se stepenik više.\n„Ne prilazi.”\nGlas je hrapav, muški, napet kao struna pred pucanje. Ne govori tebi. Iz senke vidiš devojčicu uz zid, kolena privučenih na grudi. Ispred nje stoji čovek u kožnom prsluku sa izbledelim znakom seoske straže. U ruci drži nož. Sečivo je mirno. Ali čovek drhti.\nNa devojčicinim prstima vidiš mrlje. Žute, zelene, tamne kod noktiju. Još te nije sasvim razumeo u mraku. Imaš jedan trenutak pre nego što postaneš deo prizora.';
+
+  @override
+  String get sceneFiveChoiceDontKnow => '„Ne znam.”';
+
+  @override
+  String get sceneFiveChoiceWokeBelow => '„Probudio sam se dole.”';
+
+  @override
+  String get sceneFiveChoiceAskChildAction => '„Šta je dete uradilo?”';
+
+  @override
+  String get sceneFiveChoiceDropKnife => '„Spusti nož.”';
+
+  @override
+  String get sceneFiveChoiceObserve => 'Ćuti i osmotri situaciju';
+
+  @override
+  String get sceneFiveChoiceAskWhatHappened => '„Šta se desilo?”';
+
+  @override
+  String get sceneFiveChoiceInspectChildHand => 'Pogledaj detetovu ruku';
+
+  @override
+  String get sceneFiveChoiceProveOintment => '„To nije bolest. To je mast.”';
+
+  @override
+  String get sceneFiveChoiceUncertainDisease => '„Nije sigurno da je bolest.”';
+
+  @override
+  String get sceneFiveChoiceShowHealerMessage => 'Pokaži poruku vidarice';
+
+  @override
+  String get sceneFiveChoiceAskLine => '„Jesi li bila u redu?”';
+
+  @override
+  String get sceneFiveChoiceAskLineContents => 'Pitaj šta se delilo u redu';
+
+  @override
+  String get sceneFiveChoiceMentionEleanor => 'Pomeni Eleanor';
+
+  @override
+  String get sceneFiveChoiceShowThread => 'Pokaži konac sa tri čvora';
+
+  @override
+  String get sceneFiveChoiceDrawKnife => 'Izvuci nož';
+
+  @override
+  String get sceneFiveChoiceLowerKnife => 'Spusti nož i nastavi razgovor';
+
+  @override
+  String get sceneFiveChoiceThreatenGuard => 'Zapreti stražaru';
+
+  @override
+  String get sceneFiveChoiceAttackGuard => 'Napadni stražara';
+
+  @override
+  String get sceneFiveChoiceSpareGuard => 'Poštedi stražara';
+
+  @override
+  String get sceneFiveChoiceKillGuard => 'Ubij stražara';
+
+  @override
+  String get sceneFiveChoiceTakeWeapon => 'Uzmi mu oružje i ostavi ga';
+
+  @override
+  String get sceneFiveChoiceGivePotion => 'Daj Uni tamni napitak';
+
+  @override
+  String get sceneFiveChoiceLetGuardKillChild => 'Pusti stražara da ubije dete';
+
+  @override
+  String get sceneFiveChoiceHelpGuard => 'Pomogni stražaru';
+
+  @override
+  String get sceneFiveChoiceTakeChildAndRun => 'Uzmi dete i beži';
+
+  @override
+  String get sceneFiveChoiceCalmGuard => 'Pokušaj da ga smiriš';
+
+  @override
+  String get sceneFiveDontKnowOutput =>
+      'Reči zvuče gluplje kada ih izgovoriš naglas. Stražar te gleda nekoliko trenutaka. Onda se nasmeje kroz nos, kratko i mrtvo.\n„Ne znaš?”\nNož se ne pomera od deteta.\n„Blago tebi.”\nDevojčica te pogleda prvi put. Ne kao spas. Više kao poslednju stvar koja se pojavila pre kraja.';
+
+  @override
+  String get sceneFiveWokeBelowOutput =>
+      'Stražarovo lice se promeni pre nego što uspe da ga zadrži mirnim.\n„U donjoj sobi?”\nOn pogleda tvoju odeću. Tvoje ruke. Krv ispod noktiju, ako je još vidi.\n„Dole nisu ostavljali žive.”\nDevojčica šapne:\n„Eleanor je išla dole.”\nStražar joj dobaci pogled:\n„Ćuti.”';
+
+  @override
+  String get sceneFiveAskChildActionOutput =>
+      '„Šta je dete uradilo?”\nStražar pogleda devojčicu.\n„Još ništa.”\nNa trenutak ti se učini da će tu stati.\nOnda kaže:\n„To je problem.”\nDevojčica odmahne glavom.\n„Nisam bolesna.”\nOn: „Pokazala si ruku.”\nOna: „To je od masti.”\nOn: „Od bolesti.”\nOna: „Eleanor je stavila-”\nOn: „Eleanor je mrtva.”\nDete zaćuti kao da ju je udario.\n„Jedno dete ovde, ili celo selo tamo. Tako se bira kad više nema dobrih ljudi.”';
+
+  @override
+  String get sceneFiveDropKnifeOutput =>
+      '„Spusti nož.”\nStražar se nasmeje. Ne zato što mu je smešno.\n„Naredbe bolje zvuče iz usta čoveka koji ne izgleda kao da se upravo izvukao iz groba.”\nNož se malo podigne.\nNe prema tebi.\nPrema detetu.\n„Stani! Ni korak dalje.”';
+
+  @override
+  String get sceneFiveObserveOutput =>
+      'Ne kažeš ništa.\nGledaš.\nStražar je bliže detetu nego tebi. Ako potrčiš, stići ćeš kasno - osim ako on okleva.\nA okleva.\nVidi se po ramenu. Po tome što nož drži spremno, ali ga još nije upotrebio.\nDevojčica drži levu ruku uz stomak. Tamne mrlje nisu svuda. Najviše ih ima oko ogrebotine na zglobu.\nTo nije način na koji su izgledali mrtvi dole. Ili se bar nadaš da nije.';
+
+  @override
+  String get sceneFiveAskWhatHappenedOutput =>
+      '„Šta se desilo?”\nStražar kratko pogleda prema stepenicama, kao da iza njih još uvek stoji celo selo.\n„Isto što se dešava svuda kad ljudi shvate da im niko neće doći.”\nGlas mu je ravan, ali ruka mu ne miruje.\n„Prvo su kašljali. Onda su lagali da nije ništa. Onda su počeli da padaju.”';
+
+  @override
+  String get sceneFiveInspectChildHandOutput =>
+      'Gledaš joj ruku.\nUna pokušava da je sakrije, ali nema gde.\nNa zglobu ima ogrebotinu. Plitku, ali ružnu. Oko nje su tamne mrlje. Žućkaste pri ivicama, zeleno-smeđe kod prstiju.\nStražar vidi bolest.\nTi vidiš mogućnost.\nAko si video Eleanorinu mast, mogućnost postaje nešto oštrije. Sećanje na glinenu kutijicu. Gorak miris. Mrlja na tvojoj jagodici. Eleanorine ruke.\nIste boje.';
+
+  @override
+  String get sceneFiveProveOintmentHealerOutput =>
+      '„To nije bolest.”\nStražar te pogleda kao da si ga uvredio.\n„Ne pravi se pametan. Video sam šta bolest radi.”\n„Znam kako izgleda.”\nPokazuješ na devojčicinu ruku.\n„Video sam iste mrlje na ženi dole. Na vidarici. Na njenim prstima. U njenoj torbici ima glinena kutijica sa gorkom, zeleno-smeđom mašću. Mast se stavlja na rane. Zato su joj prsti takvi.”\nStražar ne spušta nož. Ali prvi put ne gleda dete. Gleda ruku.\nUna polako okrene zglob. Ispod tamne mrlje vidi se ogrebotina.\nNe osip.\nRana.\n„Rekla sam ti...”, šapne ona.\nStražar zatvori oči. Nije olakšanje ono što mu pređe preko lica. Više liči na čoveka kome je neko upravo oduzeo opravdanje.';
+
+  @override
+  String get sceneFiveProveOintmentEleanorOutput =>
+      '„To nije bolest.”\nStražar te pogleda kao da si ga uvredio.\n„Ne pravi se pametan. Video sam šta bolest radi.”\n„Znam kako izgleda.”\nPokazuješ na devojčicinu ruku.\n„Video sam iste mrlje na Eleanor. Na njenim prstima. U njenoj torbici ima glinena kutijica sa gorkom, zeleno-smeđom mašću. Mast se stavlja na rane. Zato su joj prsti takvi.”\nStražar ne spušta nož. Ali prvi put ne gleda dete. Gleda ruku.\nUna polako okrene zglob. Ispod tamne mrlje vidi se ogrebotina.\nNe osip.\nRana.\n„Rekla sam ti...”, šapne ona.\nStražar zatvori oči. Nije olakšanje ono što mu pređe preko lica. Više liči na čoveka kome je neko upravo oduzeo opravdanje.';
+
+  @override
+  String get sceneFiveUncertainDiseaseOutput =>
+      'Stražar se okrene ka tebi.\n„Nije sigurno?”\nGlas mu pukne.\n„Ništa nije sigurno. Bunar nije bio siguran. Crkva nije bila sigurna. Ljudi koji su juče jeli za mojim stolom jutros su imali crna usta.”\nUna se skuplja još više.\nStražar nastavi tiše:\n„Ja ne mogu čekati sigurnost.”';
+
+  @override
+  String get sceneFiveShowHealerMessageOutput =>
+      'Vadiš komad platna iz torbe.\n„Ovo je bilo kod žene dole. Kod vidarice.”\nStražar se trgne, ali ne prilazi.\nČitaš naglas:\n„Nije bunar. Nije vazduh. Počinje tamo gde ljudi dolaze čisti.”\nReči ostanu u hodniku duže nego što bi trebalo.\nStražar proguta knedlu.\n„Pisala je svašta pred kraj.”\nAli nož se spusti za prst. Samo za prst. Dovoljno da znaš da je čuo.';
+
+  @override
+  String get sceneFiveShowHealerMessageEleanorOutput =>
+      'Vadiš komad platna iz torbe.\n„Ovo je bilo kod Eleanor.”\nStražar se trgne, ali ne prilazi.\nČitaš naglas:\n„Nije bunar. Nije vazduh. Počinje tamo gde ljudi dolaze čisti.”\nReči ostanu u hodniku duže nego što bi trebalo.\nStražar proguta knedlu.\n„Pisala je svašta pred kraj.”\nAli nož se spusti za prst. Samo za prst. Dovoljno da znaš da je čuo.';
+
+  @override
+  String get sceneFiveAskLineOutput =>
+      '„Jesi li bila u redu?”\nUna te pogleda.\n„Kom redu?”\nNe znaš zašto ti je ta rečenica poznata.\nNe dolazi ako si bio u redu.\n„U crkvi. Na trgu. Gde su ljudi čekali.”\nStražar se ukoči.\nUna odmahne glavom.\n„Eleanor me nije pustila. Rekla je da deca ne treba da stoje tamo.”\nStražar šapne:\n„Laže.”\nAli ne zvuči sigurno.';
+
+  @override
+  String get sceneFiveAskLineContentsOutput =>
+      '„Šta se delilo u redu?”\nStražar te gleda predugo.\n„Voda. Hleb. Blagoslov. Laži. Šta god ti je lakše da progutaš.”\n„Ko je bio tamo?”\n„Svi.”\nZatim pogleda dete.\n„Skoro svi.”\nUna tiho kaže:\n„Eleanor je rekla da ne idem.”\nStražarovo lice se iskrivi.\nNe od besa.\nOd sećanja.';
+
+  @override
+  String get sceneFiveMentionEleanorOutput =>
+      '„Eleanor je bila dole.”\nStražar ne odgovori odmah.\nAli Una podigne glavu.\n„Videli ste je?”\nNe znaš da li je bolje reći istinu.\n„Jesam.”\nUna proguta suze koje nisu stigle da izađu.\n„Da li je...”\nNe završi pitanje.\nStražar završi umesto nje.\n„Mrtva je.”\nUna se skupi kao da je udarac stigao kasno.\nStražar ne gleda u nju dok govori.\n„Rekao sam joj da ne silazi. Rekao sam joj da više nema koga da leči dole.”\nZastane.\n„Nije slušala.”\nPrvi put, dok to kaže, ne zvuči besno. Zvuči kao čovek koji je već izgubio tu raspravu.\nUna šapne:\n„Pomagala mi je.”\nStražar pogleda njenu ruku, pa nož u svojoj.\n„Pomagala je svima.”\nOnda tiše:\n„I zato je i završila dole.”';
+
+  @override
+  String get sceneFiveShowThreadOutput =>
+      'Vadiš konac sa tri čvora.\nUna ga odmah vidi.\n„Gde si to našao?”\nNe pita kao neko ko želi predmet. Pita kao neko ko se boji odgovora.\n„Bio je kod vidarice.”\nStražar pogleda konac i prvi put u njegovim očima vidiš nešto što nije strah.\nKrivicu.\n„Nosila ga je kad bi nekome obećala da neće odustati.”';
+
+  @override
+  String get sceneFiveShowThreadEleanorOutput =>
+      'Vadiš konac sa tri čvora.\nUna ga odmah vidi.\n„Gde si to našao?”\nNe pita kao neko ko želi predmet. Pita kao neko ko se boji odgovora.\n„Bio je kod Eleanor.”\nStražar pogleda konac i prvi put u njegovim očima vidiš nešto što nije strah.\nKrivicu.\n„Nosila ga je kad bi nekome obećala da neće odustati.”';
+
+  @override
+  String get sceneFiveDrawKnifeOutput =>
+      'Ruka ti ode ka nožu.\nNe potpuno tvoja odluka.\nStražar to vidi.\nNaravno da vidi. Ljudi koji su preživeli dovoljno dugo da nose oružje uvek vide ruke.\n„Nemoj”, kaže.\nNije molba.\nUpozorenje.\nUna prestaje da plače.';
+
+  @override
+  String get sceneFiveLowerKnifeOutput =>
+      'Polako spuštaš nož. Ne dovoljno da ga zaboravi. Dovoljno da dete ponovo udahne.\nStražar ne spušta svoje sečivo, ali oči mu se pomere sa tvoje ruke na tvoje lice.\nRazgovor još nije mrtav.';
+
+  @override
+  String get sceneFiveThreatenGuardOutput =>
+      '„Pomeri se od nje.”\nStražar pogleda tvoj nož.\nZatim tvoje lice.\nMožda u njemu vidi bolest. Možda vidi čoveka koji ne zna ko je.\nMožda vidi nešto gore - čoveka kome nedostaje razlog da stane.\n„Ubićeš me zbog deteta koje može ubiti selo?”\n„Možda.”\nReč izađe lakše nego što bi trebalo.\nStražar se pomeri pola koraka.\nNe zato što si ga ubedio. Zato što veruje da si dovoljno prazan da to uradiš.';
+
+  @override
+  String get sceneFiveAttackGuardOutput =>
+      'Ne čekaš više.\nKreneš na njega.\nStražar reaguje brzo, ali umorno. Njegov prvi pokret je vojnički. Drugi je bolesnički.\nTu je razlika.\nHvataš ga za ruku sa nožem. Obojica udarate o zid. Bol ti preseče rame. On je slabiji nego što izgleda, ali ti nisi jak koliko želiš.\nUna vrišti.\nNa kraju stražar leži na podu, razoružan.\nŽiv.\nZa sada.';
+
+  @override
+  String get sceneFiveSpareGuardOutput =>
+      'Mogao bi da ga dokrajčiš.\nOn to zna.\nUna to zna.\nUmesto toga, odgurneš nož dalje od njegove ruke.\n„Ne ustaj.”\nStražar ostaje na podu, dišući kroz zube.\nNe zahvaljuje ti.\nMožda zato što ne zna da li si ga poštedeo iz milosti ili zato što ti više nije bio potreban.';
+
+  @override
+  String get sceneFiveKillGuardOutput =>
+      'Ne trošiš reči na raspravu. Kreneš napred.\nSečivo ulazi glatko, uz onaj mučni, topli otpor koji podseća koliko je ljudsko telo zapravo mekano. Stražar ispusti kratak, prekinut uzdah, kao da je hteo nešto da te pita, a onda se sruši u slamu. Tvoja ruka je topla od njegove krvi.\nDok brišeš nož o košulju, shvataš da Una ne vrišti. Ne plače. To je ono što ti ledi krv. Sedi u uglu i gleda te sa potpunom prazninom u očima. Upravo je shvatila najgoru lekciju ovog mesta: spasitelj i dželat ovde imaju potpuno isto lice.';
+
+  @override
+  String get sceneFiveTakeWeaponOutput =>
+      'Udarom noge odgurneš njegovo oružje od njega, zatim ga podigneš. Stražar ostaje na podu, savijen oko sopstvenog daha.\nNe ubijaš ga.\nNe pomažeš mu.\nOstavljaš ga sa dovoljno života da pamti da si mogao drugačije.';
+
+  @override
+  String get sceneFiveGivePotionOutput =>
+      'Izvlačiš tamnu bočicu. Tečnost unutra je teška, neprozirna. Stražar istog momenta podiže sečivo, spreman na skok.\n„Šta je to? Šta joj to daješ?!”\n„Ne znam”, odgovaraš iskreno, dok ti prsti stežu hladno staklo.\nTo je najiskreniji odgovor koji imaš.\n„Možda lek. Možda otrov.”\nUna gleda u bočicu. U njenim očima nema straha od smrti, samo onaj bolesni, grozničavi sjaj dece koja su prerano videla kraj sveta. Nada. Naginje se napred i guta nekoliko kapi.\nPrve sekunde su tišina. Ništa. Onda dete počne hitno, duboko da kašlje. Stražar opsuje, zakorači da te probode, ali Una podiže ruku, boreći se za vazduh.\n„Čekaj... čekaj...”, kaže ona.\nKašalj se lomi, menja ton. Postaje plići. Manje oštar. Devojčica udahne jednom, pa drugi put, čistije nego ranije. Drhtavica koja joj je tresla ramena polako prestaje.\nGledaš u bočicu u svojoj ruci. Ono što je unutra očigledno ima moć nad ovim telom. Ali ta spoznaja ti ne donosi mir.';
+
+  @override
+  String get sceneFiveLetGuardKillChildOutput =>
+      'Ne pomeraš se.\nTo je takođe izbor.\nSamo ne pravi zvuk dok se dešava.\nStražar čeka još jedan trenutak. Možda ti daje poslednju šansu da ga zaustaviš. Možda sebi daje poslednju šansu da odustane.\nOnda se nagne ka detetu.\nNe gledaš.\nAli čuješ dovoljno.\nKada se ispravi, lice mu je prazno.\n„Jedno dete”, kaže.\nNe znaš da li govori tebi, sebi ili Bogu.\n„Jedno dete ili celo selo tamo.”';
+
+  @override
+  String get sceneFiveHelpGuardOutput =>
+      '„U pravu si.”\nReči izađu mirnije nego što si očekivao.\nStražar te pogleda kao da si mu upravo skinuo deo tereta sa ramena.\nUna odmah počne da odmahuje glavom.\n„Nisam bolesna.”\nNe gledaš je dugo.\nAko je pogledaš dovoljno dugo, možda će postati teže.\nStražar kaže:\n„Drži je.”\nI tada saznaš nešto o sebi: možeš.';
+
+  @override
+  String get sceneFiveTakeChildAndRunOutput =>
+      'Ne pokušavaš da ga ubediš.\nNe pokušavaš da pobediš.\nSamo biraš trenutak kada pogleda njenu ruku umesto tvoje.\nKreneš.\nHvataš Unu za rame i povlačiš je ka sebi. Stražar zamahne, ali kasni za pola daha.\nTo je sve što imaš.\nPola daha.\nDovoljno da prođeš pored njega.\nDovoljno da Una vrisne.\nDovoljno da oboje potrčite u hodnik bez plana.\nIza tebe stražar viče:\n„Vrati je! Ako pređe put, mrtvi će ići za njom!”';
+
+  @override
+  String get sceneFiveCalmGuardOutput =>
+      'Stražar polako spušta nož.\nNe potpuno.\nAli dovoljno da Una prvi put udahne do kraja.\n„Ne mogu da je pustim”, kaže.\n„Možeš da je ne ubiješ”, odgovaraš.\nTo nije isto.\nAli trenutno je dovoljno.\nOn gleda Eleanorinu mast u tvojoj ruci. Zatim Uninu ogrebotinu. Zatim vrata donje sobe iz kojih si došao.\n„Ti si bio dole”, kaže.\n„Jesam.”\n„I izašao si.”\nNe znaš da li to čuje kao čudo, prokletstvo ili dokaz da svet više ne poštuje pravila.\nUna šapne:\n„Eleanor je rekla da idem ka suvom potoku.”\nStražar zatvori oči.\n„Kao i svi pametni.”\nZatim ti dobaci mali kožni privezak sa urezanim znakom sela.\n„Ako je vodiš, pokaži ovo kod stare vodenice. Možda te ne ubiju odmah.”\nTo je najbliže zahvalnosti što ume da izgovori.';
+
+  @override
   String get chapterSelectTitle => 'Izbor Poglavlja';
 
   @override
