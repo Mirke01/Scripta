@@ -229,7 +229,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneOneLookAtSelfOutput =>
-      'You lower your gaze.\nYou are wearing a coarse peasant shirt. The sleeves are too short. The cloth scratches at your neck - as if it is not yours.\nOn your left wrist you see a paler mark around the skin. Thin, even. As if something had rested there for a long time and is now missing.\nThere is blood under your fingernails.\nYou cannot tell if it is yours.\n\nMaybe you are not only a victim.';
+      'You lower your gaze.\nYou are wearing a coarse peasant shirt. The sleeves are too short. The cloth scratches at your neck – as if it is not yours. On your left wrist you see a paler mark around the skin. Thin, even. As if something had rested there for a long time and is now missing. There is blood under your fingernails. You do not know if it is yours.\nThen you feel a dull, smoldering pain in your side. When you lift the hem of that borrowed shirt, you find a cut. It is not deep, your guts are safe, but it bleeds slowly and stubbornly. You try to make a quick jerk to the side, just to test your reflexes, but sharp pain cuts through you at once and forces you to hunch over.';
 
   @override
   String get sceneOneSearchRoomFirstOutput =>

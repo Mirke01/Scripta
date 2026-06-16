@@ -231,7 +231,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneOneLookAtSelfOutput =>
-      'Bajas la mirada.\nLlevas una camisa campesina áspera. Las mangas son demasiado cortas. La tela raspa el cuello - como si no fuera tuya.\nEn la muñeca izquierda ves una marca más clara alrededor de la piel. Fina, regular. Como si algo hubiera estado allí durante mucho tiempo y ahora faltara.\nTienes sangre bajo las uñas.\nNo puedes saber si es tuya.\n\nQuizá no seas solo una víctima.';
+      'Bajas la mirada.\nLlevas una camisa campesina áspera. Las mangas son demasiado cortas. La tela te raspa el cuello – como si no fuera tuya. En la muñeca izquierda ves una marca más clara alrededor de la piel. Fina, regular. Como si algo hubiera estado allí durante mucho tiempo y ahora faltara. Tienes sangre bajo las uñas. No sabes si es tuya.\nEntonces sientes un dolor sordo y latente en el costado. Cuando levantas el borde de esa camisa ajena, encuentras un corte. No es profundo, las entrañas están a salvo, pero sangra lenta y obstinadamente. Intentas hacer un movimiento rápido hacia un lado, solo para comprobar tus reflejos, pero un dolor agudo te atraviesa de inmediato y te obliga a encorvarte.';
 
   @override
   String get sceneOneSearchRoomFirstOutput =>

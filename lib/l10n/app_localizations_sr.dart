@@ -227,7 +227,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneOneLookAtSelfOutput =>
-      'Spuštaš pogled.\nNa sebi imaš grubu seljačku košulju. Rukavi su prekratki. Tkanina grebe na vratu - kao da nije tvoja.\nNa levom zglobu vidiš svetliji trag oko kože. Tanak, pravilan. Kao da je dugo stajalo nešto što sada nedostaje.\nIspod noktiju imaš krv.\nNe možeš da kažeš da li je tvoja.\n\nMožda nisi samo žrtva.';
+      'Spuštaš pogled.\nNa sebi imaš grubu seljačku košulju. Rukavi su prekratki. Tkanina grebe na vratu – kao da nije tvoja. Na levom zglobu vidiš svetliji trag oko kože. Tanak, pravilan. Kao da je dugo stajalo nešto što sada nedostaje. Ispod noktiju imaš krv. Ne znaš da li je tvoja.\nA onda osetiš tup, tinjajući bol u boku. Kada podigneš rub te tuđe košulje, nailaziš na rasekotinu. Nije duboka, utroba je bezbedna, ali polako i uporno krvari. Pokušavaš da napraviš brzi trzaj u stranu, čisto da proveriš reflekse, ali te oštar bol odmah preseče i natera da se poguriš.';
 
   @override
   String get sceneOneSearchRoomFirstOutput =>
