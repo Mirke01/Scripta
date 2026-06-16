@@ -89,6 +89,21 @@ class GameState {
     this.hasKnife = false,
     this.wallCorpseCarefullySearched = false,
     this.hasHalfThinRing = false,
+    this.thirdCorpseFaceInspected = false,
+    this.thirdCorpseHandsInspected = false,
+    this.hasCharcoalMarkedCloth = false,
+    this.diseaseSourceClueUnlocked = false,
+    this.thirdCorpsePouchSearched = false,
+    this.hasPlainIronKey = false,
+    this.hasStrangeThinKey = false,
+    this.thirdCorpsePlainKeyInspected = false,
+    this.thirdCorpseStrangeKeyInspected = false,
+    this.strangeKeyMemoryUnlocked = false,
+    this.hasCleanBandage = false,
+    this.bandageApplied = false,
+    this.thirdCorpseOintmentInspected = false,
+    this.hasElanorOintment = false,
+    this.ointmentClueUnlocked = false,
     this.forceDoorAttempts = 0,
     this.callForHelpAttempts = 0,
     this.narrativeHistory = const [],
@@ -126,6 +141,21 @@ class GameState {
       hasKnife = false,
       wallCorpseCarefullySearched = false,
       hasHalfThinRing = false,
+      thirdCorpseFaceInspected = false,
+      thirdCorpseHandsInspected = false,
+      hasCharcoalMarkedCloth = false,
+      diseaseSourceClueUnlocked = false,
+      thirdCorpsePouchSearched = false,
+      hasPlainIronKey = false,
+      hasStrangeThinKey = false,
+      thirdCorpsePlainKeyInspected = false,
+      thirdCorpseStrangeKeyInspected = false,
+      strangeKeyMemoryUnlocked = false,
+      hasCleanBandage = false,
+      bandageApplied = false,
+      thirdCorpseOintmentInspected = false,
+      hasElanorOintment = false,
+      ointmentClueUnlocked = false,
       forceDoorAttempts = 0,
       callForHelpAttempts = 0,
       narrativeHistory = const [];
@@ -161,6 +191,21 @@ class GameState {
   final bool hasKnife;
   final bool wallCorpseCarefullySearched;
   final bool hasHalfThinRing;
+  final bool thirdCorpseFaceInspected;
+  final bool thirdCorpseHandsInspected;
+  final bool hasCharcoalMarkedCloth;
+  final bool diseaseSourceClueUnlocked;
+  final bool thirdCorpsePouchSearched;
+  final bool hasPlainIronKey;
+  final bool hasStrangeThinKey;
+  final bool thirdCorpsePlainKeyInspected;
+  final bool thirdCorpseStrangeKeyInspected;
+  final bool strangeKeyMemoryUnlocked;
+  final bool hasCleanBandage;
+  final bool bandageApplied;
+  final bool thirdCorpseOintmentInspected;
+  final bool hasElanorOintment;
+  final bool ointmentClueUnlocked;
   final int forceDoorAttempts;
   final int callForHelpAttempts;
   final List<NarrativeHistoryEntry> narrativeHistory;
@@ -232,6 +277,21 @@ class GameState {
       'hasKnife': hasKnife,
       'wallCorpseCarefullySearched': wallCorpseCarefullySearched,
       'hasHalfThinRing': hasHalfThinRing,
+      'thirdCorpseFaceInspected': thirdCorpseFaceInspected,
+      'thirdCorpseHandsInspected': thirdCorpseHandsInspected,
+      'hasCharcoalMarkedCloth': hasCharcoalMarkedCloth,
+      'diseaseSourceClueUnlocked': diseaseSourceClueUnlocked,
+      'thirdCorpsePouchSearched': thirdCorpsePouchSearched,
+      'hasPlainIronKey': hasPlainIronKey,
+      'hasStrangeThinKey': hasStrangeThinKey,
+      'thirdCorpsePlainKeyInspected': thirdCorpsePlainKeyInspected,
+      'thirdCorpseStrangeKeyInspected': thirdCorpseStrangeKeyInspected,
+      'strangeKeyMemoryUnlocked': strangeKeyMemoryUnlocked,
+      'hasCleanBandage': hasCleanBandage,
+      'bandageApplied': bandageApplied,
+      'thirdCorpseOintmentInspected': thirdCorpseOintmentInspected,
+      'hasElanorOintment': hasElanorOintment,
+      'ointmentClueUnlocked': ointmentClueUnlocked,
       'forceDoorAttempts': forceDoorAttempts,
       'callForHelpAttempts': callForHelpAttempts,
       'narrativeHistory': narrativeHistory
@@ -289,6 +349,23 @@ class GameState {
       hasKnife: readBool('hasKnife'),
       wallCorpseCarefullySearched: readBool('wallCorpseCarefullySearched'),
       hasHalfThinRing: readBool('hasHalfThinRing'),
+      thirdCorpseFaceInspected: readBool('thirdCorpseFaceInspected'),
+      thirdCorpseHandsInspected: readBool('thirdCorpseHandsInspected'),
+      hasCharcoalMarkedCloth: readBool('hasCharcoalMarkedCloth'),
+      diseaseSourceClueUnlocked: readBool('diseaseSourceClueUnlocked'),
+      thirdCorpsePouchSearched: readBool('thirdCorpsePouchSearched'),
+      hasPlainIronKey: readBool('hasPlainIronKey'),
+      hasStrangeThinKey: readBool('hasStrangeThinKey'),
+      thirdCorpsePlainKeyInspected: readBool('thirdCorpsePlainKeyInspected'),
+      thirdCorpseStrangeKeyInspected: readBool(
+        'thirdCorpseStrangeKeyInspected',
+      ),
+      strangeKeyMemoryUnlocked: readBool('strangeKeyMemoryUnlocked'),
+      hasCleanBandage: readBool('hasCleanBandage'),
+      bandageApplied: readBool('bandageApplied'),
+      thirdCorpseOintmentInspected: readBool('thirdCorpseOintmentInspected'),
+      hasElanorOintment: readBool('hasElanorOintment'),
+      ointmentClueUnlocked: readBool('ointmentClueUnlocked'),
       forceDoorAttempts: readInt('forceDoorAttempts', 0),
       callForHelpAttempts: readInt('callForHelpAttempts', 0),
       narrativeHistory: readNarrativeHistory(),
@@ -327,6 +404,21 @@ class GameState {
     bool? hasKnife,
     bool? wallCorpseCarefullySearched,
     bool? hasHalfThinRing,
+    bool? thirdCorpseFaceInspected,
+    bool? thirdCorpseHandsInspected,
+    bool? hasCharcoalMarkedCloth,
+    bool? diseaseSourceClueUnlocked,
+    bool? thirdCorpsePouchSearched,
+    bool? hasPlainIronKey,
+    bool? hasStrangeThinKey,
+    bool? thirdCorpsePlainKeyInspected,
+    bool? thirdCorpseStrangeKeyInspected,
+    bool? strangeKeyMemoryUnlocked,
+    bool? hasCleanBandage,
+    bool? bandageApplied,
+    bool? thirdCorpseOintmentInspected,
+    bool? hasElanorOintment,
+    bool? ointmentClueUnlocked,
     int? forceDoorAttempts,
     int? callForHelpAttempts,
     List<NarrativeHistoryEntry>? narrativeHistory,
@@ -372,6 +464,30 @@ class GameState {
       wallCorpseCarefullySearched:
           wallCorpseCarefullySearched ?? this.wallCorpseCarefullySearched,
       hasHalfThinRing: hasHalfThinRing ?? this.hasHalfThinRing,
+      thirdCorpseFaceInspected:
+          thirdCorpseFaceInspected ?? this.thirdCorpseFaceInspected,
+      thirdCorpseHandsInspected:
+          thirdCorpseHandsInspected ?? this.thirdCorpseHandsInspected,
+      hasCharcoalMarkedCloth:
+          hasCharcoalMarkedCloth ?? this.hasCharcoalMarkedCloth,
+      diseaseSourceClueUnlocked:
+          diseaseSourceClueUnlocked ?? this.diseaseSourceClueUnlocked,
+      thirdCorpsePouchSearched:
+          thirdCorpsePouchSearched ?? this.thirdCorpsePouchSearched,
+      hasPlainIronKey: hasPlainIronKey ?? this.hasPlainIronKey,
+      hasStrangeThinKey: hasStrangeThinKey ?? this.hasStrangeThinKey,
+      thirdCorpsePlainKeyInspected:
+          thirdCorpsePlainKeyInspected ?? this.thirdCorpsePlainKeyInspected,
+      thirdCorpseStrangeKeyInspected:
+          thirdCorpseStrangeKeyInspected ?? this.thirdCorpseStrangeKeyInspected,
+      strangeKeyMemoryUnlocked:
+          strangeKeyMemoryUnlocked ?? this.strangeKeyMemoryUnlocked,
+      hasCleanBandage: hasCleanBandage ?? this.hasCleanBandage,
+      bandageApplied: bandageApplied ?? this.bandageApplied,
+      thirdCorpseOintmentInspected:
+          thirdCorpseOintmentInspected ?? this.thirdCorpseOintmentInspected,
+      hasElanorOintment: hasElanorOintment ?? this.hasElanorOintment,
+      ointmentClueUnlocked: ointmentClueUnlocked ?? this.ointmentClueUnlocked,
       forceDoorAttempts: forceDoorAttempts ?? this.forceDoorAttempts,
       callForHelpAttempts: callForHelpAttempts ?? this.callForHelpAttempts,
       narrativeHistory: narrativeHistory ?? this.narrativeHistory,

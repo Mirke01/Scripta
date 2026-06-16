@@ -412,6 +412,73 @@ class AppLocalizationsEn extends AppLocalizations {
       'You set the short knife against the bent wire and work carefully, warming the wax between your fingers until it grips where the metal wants to slip.\nThe knife stays with you. The wax is still usable. The wire is not wire anymore.\nIt is crude, but it will serve as a lockpick.';
 
   @override
+  String get sceneFourTitle => 'Scene 4 - The body under the table';
+
+  @override
+  String get sceneFourBody =>
+      'You approach the overturned table. It did not fall by itself. The wood is scratched, and the angle at which it stands tells you someone dragged it desperately - trying to make a barricade, or a shield. The coarse cloth thrown over the body beneath the table was not arranged out of piety. It was tossed there in haste. In panic.\nWhen you pull it away, you uncover a woman. Her full breasts and curves are in a sharp, almost sickening contrast with the death that fills the room. A cynical thought crosses your mind - you cannot believe it took potion-sharpened senses for you to notice her. She is older than the other two, in her late thirties or early forties, though this sickness has a brutal habit of stealing years before it steals breath.\nShe wears neither a nun\'s habit nor the rags of an ordinary peasant woman. A cloth pouch is tied tightly around her waist. Her hands are stained with yellow and green juices - the last thing she touched was life from plants, not hands folded in prayer. There is no religious chain around her neck, but on her wrist she wears a rough thread with three specific knots. Something tells you it is not a simple ornament. It is a mark.';
+
+  @override
+  String get sceneFourChoiceInspectFace => 'Inspect her face';
+
+  @override
+  String get sceneFourChoiceInspectHands => 'Inspect her hands';
+
+  @override
+  String get sceneFourChoiceTakeCloth =>
+      'Take the piece of cloth from her hand';
+
+  @override
+  String get sceneFourChoiceSearchPouch => 'Inspect the belt and pouch';
+
+  @override
+  String get sceneFourChoiceInspectPlainKey => 'Inspect the plain iron key';
+
+  @override
+  String get sceneFourChoiceInspectStrangeKey => 'Inspect the strange thin key';
+
+  @override
+  String get sceneFourChoiceApplyBandage => 'Apply the bandage';
+
+  @override
+  String get sceneFourChoiceInspectClayBox => 'Inspect the clay box';
+
+  @override
+  String get sceneFourChoiceLeaveBody => 'Leave the body';
+
+  @override
+  String get sceneFourInspectFaceOutput =>
+      'Her eyes are half-open, dried and glassy. They do not look toward the door. They do not look at you either. Her dead, fixed stare is buried in the underside of the overturned table, as if until her last breath she was trying to hide from something already in the room.\nHer lips are pale, but clean. There is no bloody foam like on the poor soul by the wall. There is none of the black, corpse-blue staining around the nails like on the one by the door. Her death was different. Maybe slower. Maybe she simply fought longer before her heart gave out.';
+
+  @override
+  String get sceneFourInspectHandsOutput =>
+      'You touch her hands. The flesh is horribly cold and stiff, but her hands tell a story. Beneath her nails there is no ordinary dirt. You see crumbled tree bark, dried leaves, and something dark and resinous that gives off a sharp herbal smell when you bring your fingers near your face.\nOn her fingertips you notice small, precise cuts. They were not made in a fight. They came from long, careful work with a small blade - cutting herbs and roots. Then you notice it: the index finger and thumb of her right hand are locked in a death spasm around a small piece of cloth.';
+
+  @override
+  String get sceneFourTakeClothOutput =>
+      'The death grip is merciless. You have to force her fingers open, one by one, with the quiet cracking of joints. Unlike the man by the door, who clutched something only for himself, her grip feels different. As if with the last atoms of strength she wanted to leave a trace for someone who would come after her. Someone who would be too late.\nYou pull free a crumpled piece of cloth. Words are written on it with a burnt piece of charcoal. Trembling, broken, but crystal clear:\n\n“It is not the well. It is not the air. It begins where people come clean. -E.”\n\nA shiver runs down your spine. The sickness... perhaps it is not spreading by itself.';
+
+  @override
+  String get sceneFourSearchPouchOutput =>
+      'The rough cloth pouch is tied around her waist. The knot is pulled so tight the cloth has bitten into itself. You draw the blade and cut the cord.\nYou shake the contents into your palm. Dry herbs. Pieces of unknown bark. A rusted needle and thread. A small wooden spoon. A heavy clay box bound with string.\nThen something soft falls under your fingers. A neatly rolled strip of boiled white cloth. A bandage. Your gaze immediately shifts to your bleeding side. This is long and clean enough to bind the cut savagely tight, stop the bleeding, and return movement to your body before the muscles fully cool and stiffen.\nAt the very bottom of the pouch, clinking with a muted sound, lie two keys. One is rough and scratched. The other is thin, dull black, and unnaturally light for its size.';
+
+  @override
+  String get sceneFourInspectPlainKeyOutput =>
+      'You take the plain iron. The key is heavy, crudely forged, with traces of rust and mold in its grooves. This is a working key. Used a thousand times, probably for a cellar, a storeroom, or the church\'s auxiliary chambers.\nWhen you close your fist around it, you feel only cold, dead metal. Nothing more. In a room filled with madness and unknown poisons, the plainness of cold iron feels almost comforting.';
+
+  @override
+  String get sceneFourInspectStrangeKeyOutput =>
+      'You touch the dark key. It does not feel like steel. No rust. No damp. Its surface is dull black and matte, as if the metal itself was born in darkness.\nOn the head of the key, a carved symbol is barely visible. So shallow you would have missed it if your thumb had not slid over it just right. Three short lines around an empty space. Or broken links. Or an unfinished eye. You do not know what it is.\nBut as your finger passes over the sign, your jaw tightens unconsciously until it hurts. Blood pounds in your ears. For one terrible, unreal moment, you think you hear a voice. Not words. A rhythm. The pulsing of an ancient oath, something your body instinctively remembers from some long-ago place, though your mind must not remember it.\nThen the pressure breaks. Vanishes. You are alone. You hold only a key in your hand and breathe too fast.';
+
+  @override
+  String get sceneFourApplyBandageOutput =>
+      'You unroll the clean cloth and press it over the cut. For a moment the pain punches the air from your lungs, but you do not let go. You tighten the bandage as much as you can, roughly, almost savagely, until the blood stops sliding down your side.\nIt is not healing. Not even close. But your body falls apart less with every movement. You can breathe deeper. You can stand a little straighter.';
+
+  @override
+  String get sceneFourInspectClayBoxOutput =>
+      'The box is small and rough, made of fired clay. The lid is not a true lid, but a piece of cloth tightened with string. When you remove it, you see a dark salve inside. Not black. Not completely. More green-brown, with yellow traces at the edge, like soil mixed with crushed herbs. The smell is strong. Bitter. Sharp. It is not the same as the potion by the man near the door.';
+
+  @override
   String get chapterSelectTitle => 'Chapter Select';
 
   @override

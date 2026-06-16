@@ -1,6 +1,6 @@
 import 'package:scripta/models/game_state.dart';
 
-const _mpChapterOneProgressStepCount = 18;
+const _mpChapterOneProgressStepCount = 26;
 
 double calculateMpChapterOneProgress(GameState gameState) {
   var completedSteps = 0;
@@ -24,6 +24,14 @@ double calculateMpChapterOneProgress(GameState gameState) {
   if (gameState.hasBobbyPin) completedSteps++;
 
   if (gameState.thirdBodyRevealed) completedSteps++;
+  if (gameState.thirdCorpseFaceInspected) completedSteps++;
+  if (gameState.thirdCorpseHandsInspected) completedSteps++;
+  if (gameState.hasCharcoalMarkedCloth) completedSteps++;
+  if (gameState.thirdCorpsePouchSearched) completedSteps++;
+  if (gameState.thirdCorpsePlainKeyInspected) completedSteps++;
+  if (gameState.thirdCorpseStrangeKeyInspected) completedSteps++;
+  if (gameState.thirdCorpseOintmentInspected) completedSteps++;
+  if (gameState.bandageApplied) completedSteps++;
   if (gameState.hasKey || gameState.hasBobbyPin) completedSteps++;
   if (gameState.doorOpened) completedSteps++;
 

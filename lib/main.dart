@@ -13,6 +13,7 @@ import 'package:scripta/views/register_view.dart';
 import 'package:scripta/views/verify_email_view.dart';
 import 'package:scripta/views/main_menu_view.dart';
 import 'package:scripta/views/mp_chapter1_views/intro_scene_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
@@ -105,6 +106,12 @@ class _MainAppState extends State<MainApp> {
         sceneThreeRoute: (context) {
           final snapshot = _snapshotFromRoute(context);
           return SceneThreeView(
+            initialGameState: snapshot?.gameState ?? const GameState.initial(),
+          );
+        },
+        sceneFourRoute: (context) {
+          final snapshot = _snapshotFromRoute(context);
+          return SceneFourView(
             initialGameState: snapshot?.gameState ?? const GameState.initial(),
           );
         },

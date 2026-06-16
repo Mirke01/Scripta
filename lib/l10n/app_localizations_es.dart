@@ -414,6 +414,74 @@ class AppLocalizationsEs extends AppLocalizations {
       'Apoyas el cuchillo corto contra el alambre doblado y trabajas con cuidado, calentando la cera entre los dedos hasta que sujeta donde el metal quiere resbalar.\nEl cuchillo se queda contigo. La cera aún puede usarse. El alambre ya no es alambre.\nEs tosco, pero servirá como ganzúa.';
 
   @override
+  String get sceneFourTitle => 'Escena 4 - El cuerpo bajo la mesa';
+
+  @override
+  String get sceneFourBody =>
+      'Te acercas a la mesa volcada. No cayó por sí sola. La madera está arañada, y el ángulo en que quedó te dice que alguien la arrastró desesperadamente, intentando hacer una barricada, o un escudo. La tela áspera echada sobre el cuerpo bajo la mesa no fue colocada por piedad. Fue arrojada con prisa. Con pánico.\nCuando la apartas, descubres a una mujer. Sus pechos abundantes y sus curvas contrastan de forma aguda, casi dolorosa, con la muerte que llena la habitación. Una idea cínica te cruza la mente: no puedes creer que hicieran falta los sentidos aguzados por la poción para que la notaras. Es mayor que los otros dos, de finales de los treinta o principios de los cuarenta, aunque esta enfermedad tiene la brutal costumbre de robar años antes de robar el aliento.\nNo lleva hábito de monja, pero tampoco los harapos de una campesina común. Alrededor de la cintura tiene una bolsa de tela atada con fuerza. Sus manos están manchadas de jugos amarillos y verdes: lo último que tocó fue vida de las plantas, no manos juntas en oración. No lleva cadena religiosa al cuello, pero en la muñeca tiene un hilo tosco con tres nudos específicos. Algo te dice que no es un simple adorno. Es una marca.';
+
+  @override
+  String get sceneFourChoiceInspectFace => 'Examinarle el rostro';
+
+  @override
+  String get sceneFourChoiceInspectHands => 'Examinarle las manos';
+
+  @override
+  String get sceneFourChoiceTakeCloth => 'Tomar el trozo de tela de su mano';
+
+  @override
+  String get sceneFourChoiceSearchPouch => 'Examinar el cinturón y la bolsa';
+
+  @override
+  String get sceneFourChoiceInspectPlainKey =>
+      'Examinar la llave de hierro común';
+
+  @override
+  String get sceneFourChoiceInspectStrangeKey =>
+      'Examinar la extraña llave fina';
+
+  @override
+  String get sceneFourChoiceApplyBandage => 'Ponerte el vendaje';
+
+  @override
+  String get sceneFourChoiceInspectClayBox => 'Examinar la caja de arcilla';
+
+  @override
+  String get sceneFourChoiceLeaveBody => 'Dejar el cuerpo';
+
+  @override
+  String get sceneFourInspectFaceOutput =>
+      'Tiene los ojos entreabiertos, secos y vidriosos. No miran hacia la puerta. Tampoco te miran a ti. Su mirada muerta y fija está clavada en la parte inferior de la mesa volcada, como si hasta el último aliento hubiera intentado esconderse de algo que ya estaba en la habitación.\nSus labios están pálidos, pero limpios. No hay espuma sangrienta como en el desgraciado junto a la pared. Tampoco hay ese negro azulado de muerte alrededor de las uñas como en el de la puerta. Su muerte fue distinta. Quizá más lenta. Quizá simplemente luchó más tiempo antes de que el corazón cediera.';
+
+  @override
+  String get sceneFourInspectHandsOutput =>
+      'Le tocas las manos. La carne está horriblemente fría y rígida, pero sus manos cuentan una historia. Bajo las uñas no hay suciedad común. Ves corteza de árbol desmenuzada, hojas secas y algo oscuro, resinoso, que desprende un olor acre y herbal cuando acercas los dedos al rostro.\nEn las yemas notas cortes pequeños y precisos. No surgieron en una pelea. Surgieron de un trabajo largo y cuidadoso con una hoja pequeña: cortar hierbas y raíces. Entonces lo notas: el índice y el pulgar de la mano derecha están rígidos en un espasmo mortal alrededor de un pequeño trozo de tela.';
+
+  @override
+  String get sceneFourTakeClothOutput =>
+      'El espasmo de la muerte es implacable. Tienes que abrirle los dedos por la fuerza, uno a uno, con un leve crujido de articulaciones. A diferencia del hombre junto a la puerta, que aferraba algo solo para sí, su agarre parece distinto. Como si con los últimos restos de fuerza hubiera querido dejar una pista para alguien que vendría después. Alguien que llegaría tarde.\nExtraes un trozo de tela arrugado. Tiene palabras escritas con un pedazo de carbón quemado. Temblorosas, entrecortadas, pero perfectamente claras:\n\n“No es el pozo. No es el aire. Empieza donde la gente llega limpia. -E.”\n\nUn escalofrío te baja por la espalda. La enfermedad... quizá no se propaga por sí sola.';
+
+  @override
+  String get sceneFourSearchPouchOutput =>
+      'La bolsa de tela áspera está atada alrededor de su cintura. El nudo está tan apretado que la tela se ha hundido en sí misma. Sacas la hoja y cortas el cordón.\nVuelcas el contenido en la palma. Hierbas secas. Trozos de corteza desconocida. Una aguja oxidada e hilo. Una pequeña cuchara de madera. Una caja pesada de arcilla atada con cordel.\nEntonces algo blando cae bajo tus dedos. Un rollo ordenado de tela blanca hervida. Un vendaje. La mirada se te va de inmediato al costado ensangrentado. Es lo bastante largo y limpio para apretar salvajemente la herida, detener el sangrado y devolver movilidad al cuerpo antes de que los músculos se enfríen y se pongan rígidos por completo.\nEn el fondo de la bolsa, tintineando con un sonido sordo, yacen también dos llaves. Una es tosca y arañada. La otra es fina, de un negro apagado e innaturalmente ligera para su tamaño.';
+
+  @override
+  String get sceneFourInspectPlainKeyOutput =>
+      'Tomas el hierro común. La llave es pesada, forjada de forma basta, con rastros de óxido y moho en las ranuras. Es una llave de trabajo. Usada mil veces, probablemente para un sótano, un almacén o dependencias auxiliares de la iglesia.\nCuando la aprietas en la mano, solo sientes metal frío y muerto. Nada más. En una habitación llena de locura y venenos desconocidos, la simpleza del hierro frío resulta casi consoladora.';
+
+  @override
+  String get sceneFourInspectStrangeKeyOutput =>
+      'Tocas la llave oscura. No parece acero. No tiene óxido. No tiene humedad. Su superficie es de un negro apagado, mate, como si el propio metal hubiera nacido en la oscuridad.\nEn la cabeza de la llave apenas se distingue un símbolo grabado. Tan superficial que lo habrías pasado por alto si el pulgar no hubiera resbalado justo sobre él. Tres líneas cortas alrededor de un espacio vacío. O eslabones rotos. O un ojo incompleto. No sabes qué es.\nPero mientras pasas el dedo sobre la señal, la mandíbula se te tensa inconscientemente hasta doler. La sangre te golpea los oídos. Durante un instante terrible e irreal, crees oír una voz. No son palabras. Es un ritmo. El pulso de un juramento antiguo, algo que tu cuerpo recuerda instintivamente de algún lugar remoto, aunque tu mente no debe recordarlo.\nEntonces la presión se rompe. Desaparece. Te quedas solo. En la mano sostienes solo una llave y respiras aceleradamente.';
+
+  @override
+  String get sceneFourApplyBandageOutput =>
+      'Desenrollas la tela limpia y la presionas sobre el corte. Por un instante el dolor te arranca el aire de los pulmones, pero no la sueltas. Aprietas el vendaje todo lo que puedes, de forma brusca, casi salvaje, hasta que la sangre deja de deslizarse por el costado.\nNo es una curación. Ni de cerca. Pero el cuerpo se deshace menos con cada movimiento. Puedes respirar más hondo. Puedes enderezarte un poco más.';
+
+  @override
+  String get sceneFourInspectClayBoxOutput =>
+      'La caja es pequeña y tosca, hecha de arcilla cocida. La tapa no es una tapa verdadera, sino un trozo de tela sujeto con cordel. Cuando lo quitas, ves dentro una pomada oscura. No es negra. No del todo. Más bien verde parda, con rastros amarillos en el borde, como tierra mezclada con hierbas machacadas. El olor es fuerte. Amargo. Agudo. No es igual que la poción del hombre junto a la puerta.';
+
+  @override
   String get chapterSelectTitle => 'Selección de Capítulos';
 
   @override

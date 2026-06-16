@@ -9,6 +9,7 @@ import 'package:scripta/models/mp_chapter_one_crafting.dart';
 import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
@@ -126,11 +127,7 @@ class _SceneOneViewState extends State<SceneOneView> {
       if (_gameState.thirdBodyRevealed)
         NarrativeChoice(
           label: localizations.sceneOneChoiceInspectThirdCorpse,
-          onSelected: () => _applyChoice(
-            localizations.sceneOneChoiceInspectThirdCorpse,
-            localizations.sceneOneThirdCorpsePlaceholder,
-            _gameState,
-          ),
+          onSelected: () => _openSceneFour(localizations),
         ),
       if (canCraftBobbyPin(_gameState))
         NarrativeChoice(
@@ -302,6 +299,18 @@ class _SceneOneViewState extends State<SceneOneView> {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) => SceneThreeView(initialGameState: nextGameState),
+      ),
+    );
+  }
+
+  void _openSceneFour(AppLocalizations localizations) {
+    final nextGameState = _recordChoice(
+      localizations.sceneOneChoiceInspectThirdCorpse,
+    );
+    unawaited(_saveAutosave(nextGameState, sceneFourRoute));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (context) => SceneFourView(initialGameState: nextGameState),
       ),
     );
   }

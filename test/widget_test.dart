@@ -8,6 +8,7 @@ import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/models/narrative_choice_history_group.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/mp_chapter1_views/intro_scene_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
@@ -264,7 +265,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('Pogledaj sebe'), findsNothing);
-    expect(find.textContaining('Možda nisi samo žrtva.'), findsOneWidget);
+    expect(find.textContaining('tup, tinjajući bol u boku'), findsOneWidget);
 
     final searchRoom = find.text('Pretraži prostoriju');
     await tester.ensureVisible(searchRoom);
@@ -671,5 +672,70 @@ void main() {
     );
 
     expect(find.text('Craft a lockpick'), findsOneWidget);
+  });
+
+  testWidgets('scene one can navigate to scene four after potion reveal', (
+    WidgetTester tester,
+  ) async {
+    const thirdBodyReadyState = GameState(
+      roomSearched: true,
+      potionIngested: true,
+      thirdBodyRevealed: true,
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(initialGameState: thirdBodyReadyState),
+      ),
+    );
+
+    final inspectThirdCorpse = find.text('Inspect the corpse under the table');
+    await tester.ensureVisible(inspectThirdCorpse);
+    await tester.tap(inspectThirdCorpse);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Scene 4 - The body under the table'), findsWidgets);
+    expect(find.text('Inspect her hands'), findsOneWidget);
+    expect(find.text('Inspect the belt and pouch'), findsOneWidget);
+  });
+
+  testWidgets('scene four hand search unlocks the cloth clue', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneFourView(),
+      ),
+    );
+
+    final inspectHands = find.text('Inspect her hands');
+    await tester.ensureVisible(inspectHands);
+    await tester.tap(inspectHands);
+    await tester.pump();
+
+    expect(find.text('Take the piece of cloth from her hand'), findsOneWidget);
+
+    final takeCloth = find.text('Take the piece of cloth from her hand');
+    await tester.ensureVisible(takeCloth);
+    await tester.tap(takeCloth);
+    await tester.pump();
+
+    expect(find.textContaining('It is not the well.'), findsOneWidget);
   });
 }
