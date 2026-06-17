@@ -1,6 +1,6 @@
 import 'package:scripta/models/game_state.dart';
 
-const _mpChapterOneProgressStepCount = 38;
+const _mpChapterOneProgressStepCount = 39;
 
 double calculateMpChapterOneProgress(GameState gameState) {
   var completedSteps = 0;
@@ -56,6 +56,7 @@ double calculateMpChapterOneProgress(GameState gameState) {
       gameState.sceneFiveGuardWeaponTaken) {
     completedSteps++;
   }
+  if (gameState.mpTravelDestinationChosen) completedSteps++;
 
   return (completedSteps / _mpChapterOneProgressStepCount).clamp(0.0, 1.0);
 }

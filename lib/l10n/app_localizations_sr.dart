@@ -596,7 +596,10 @@ class AppLocalizationsSr extends AppLocalizations {
   String get sceneFiveChoiceLeaveUnaWithGuard => 'Ostavi Unu sa stražarom';
 
   @override
-  String get sceneFiveChoiceLeaveAlone => 'Otiđi sam';
+  String get sceneFiveChoiceLeaveAlone => 'Otiđi';
+
+  @override
+  String get sceneFiveChoiceLeave => 'Otiđi';
 
   @override
   String get sceneFiveDontKnowOutput =>
@@ -684,7 +687,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneFiveSpareGuardOutput =>
-      'Mogao bi da ga dokrajčiš.\nOn to zna.\nUna to zna.\nUmesto toga, odgurneš nož dalje od njegove ruke.\n„Ne ustaj.”\nStražar ostaje na podu, dišući kroz zube.\nNe zahvaljuje ti.\nMožda zato što ne zna da li si ga poštedeo iz milosti ili zato što ti više nije bio potreban.';
+      'Mogao bi da ga dokrajčiš.\nOn to zna.\nUna to zna.\nUmesto toga, odgurneš nož dalje od njegove ruke.\n„Ne ustaj.”\nStražar ostaje na podu, dišući kroz zube.\nNa trenutak pomisliš da će se raspravljati. Onda pogleda Unu, nož, krv na svom rukavu, i nešto u njemu najzad izabere sramotu umesto dužnosti.\nOdvuče se unazad, podigne na noge i pobegne u hodnik bez oružja.\nOnda ostajete samo ti i Una.';
 
   @override
   String get sceneFiveKillGuardOutput =>
@@ -692,7 +695,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneFiveTakeWeaponOutput =>
-      'Udarom noge odgurneš njegovo oružje od njega, zatim ga podigneš. Stražar ostaje na podu, savijen oko sopstvenog daha.\nNe ubijaš ga.\nNe pomažeš mu.\nOstavljaš ga sa dovoljno života da pamti da si mogao drugačije.';
+      'Udarom noge odgurneš njegovo oružje od njega, zatim ga podigneš. Stražar ostaje na podu, savijen oko sopstvenog daha.\nNe ubijaš ga.\nNe pomažeš mu.\nOstavljaš ga sa dovoljno života da pamti da si mogao drugačije.\nRazume oblik tvoje milosti. Bez noža, bez vlasti, bez deteta kome može da preti.\nPodigne se nespretno i pobegne pre nego što se predomisliš.\nOnda ostajete samo ti i Una.';
 
   @override
   String get sceneFiveGivePotionOutput =>
@@ -717,6 +720,10 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get sceneFiveGuardKillsYouOutput =>
       'Kreneš prerano.\nStražar je danima u strahu. Strah je brži od milosti.\nNjegov nož pronalazi slabo mesto ispod tvojih rebara pre nego što tvoja ruka dovrši obećanje. Hodnik se savija prema unutra. Una vrisne jednom, veoma daleko.\nOnda je opet kamen pod tvojim obrazom. Hladan vazduh. Miris slame. Trenutak pre nego što si izabrao pogrešno.';
+
+  @override
+  String get sceneFiveTakeChildAndRunFailedOutput =>
+      'Zgrabiš Unu i potrčiš.\nTri koraka gotovo uspeva.\nOnda ti se ranjeni bok otvori vrelinom, a noga izda pod tobom. Stražar te stiže pre nego što hodnik postane bekstvo. Njegovo sečivo pada jednom, tvrdo i sigurno.\nKada se mrak vrati, vrati se na početak trenutka: hladan vazduh, slama i izbor koji još nije napravljen.';
 
   @override
   String get sceneFiveDuelGuardOutput =>
@@ -761,6 +768,41 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get sceneFiveLeaveAloneOutput =>
       'Ovde više nema ničega što se može popraviti stajanjem u mestu.\nKrećeš putem koji su živi pomenuli, a mrtvi nisu mogli. Iza tebe donja soba, stražar i dete postaju jedna ista težina u mraku.\nNapred čeka suvi potok.';
+
+  @override
+  String get mpTravelTitle => 'Putovanje - Odlazak iz sela';
+
+  @override
+  String get mpTravelBody =>
+      'Selo se iza tebe raspada u delovima: linija krovova, mrtav fenjer, poslednji kiseli miris dima i bolesne slame.\nPrvi put otkad si se probudio, nijedna vrata te ne drže u mestu.\nTo ne znači da je svet otvoren. Samo je veći.\nStaješ tamo gde se put lomi u izbore i odlučuješ koja opasnost zaslužuje tvoje korake.';
+
+  @override
+  String get mpTravelChoiceMainRoad => 'Kreni glavnim putem';
+
+  @override
+  String get mpTravelChoiceDryCreek => 'Kreni suvim potokom';
+
+  @override
+  String get mpTravelChoiceOldMill => 'Idi ka staroj vodenici';
+
+  @override
+  String get mpTravelChoiceRavnica => 'Idi ka Ravnici';
+
+  @override
+  String get mpTravelMainRoadOutput =>
+      'Biraš put jer putevi obećavaju smisao: tragove točkova, stare međaše, ideju da su ljudi nekada očekivali da negde stignu.\nTo je i najlakše mesto za nadgledanje.\nSvaki korak deluje vidljivo.';
+
+  @override
+  String get mpTravelDryCreekOutput =>
+      'Silaziš sa puta i pratiš korito suvog potoka. Kamenje se pomera pod čizmama. Koreni trnja grebu ti članke.\nNijedna kola ne bi prošla ovuda. Nijedna gomila ne bi izabrala ovaj pravac.\nTo je prva milost koju ti je ovo mesto ponudilo.';
+
+  @override
+  String get mpTravelOldMillOutput =>
+      'Skrećeš ka staroj vodenici. Ako su stražar ili Una rekli istinu, tamo još ima ljudi koji postavljaju pitanja pre nego što ubiju strance.\nNije mnogo.\nVečeras je skoro civilizacija.';
+
+  @override
+  String get mpTravelRavnicaOutput =>
+      'Biraš levi put ka Ravnici uprkos svakom upozorenju zakačenom za to ime.\nMožda je opasnost sa imenom bolja od opasnosti bez njega.\nA možda si samo umoran od slušanja ljudi koji su preživeli tako što su se plašili svega.';
 
   @override
   String get chapterSelectTitle => 'Izbor Poglavlja';

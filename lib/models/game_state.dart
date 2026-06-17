@@ -140,11 +140,15 @@ class GameState {
     this.sceneFiveGuardManipulated = false,
     this.sceneFiveGuardBribed = false,
     this.sceneFiveAskedNearbyPlaces = false,
+    this.sceneFiveAloneWithUna = false,
     this.sceneFiveChildTravelsWithPlayer = false,
     this.sceneFiveChildLeftBehind = false,
     this.sceneFivePlayerLeftAlone = false,
     this.hasGuardToken = false,
     this.oldMillRouteKnown = false,
+    this.dryCreekRouteKnown = false,
+    this.ravnicaRouteKnown = false,
+    this.mpTravelDestinationChosen = false,
     this.forceDoorAttempts = 0,
     this.callForHelpAttempts = 0,
     this.narrativeHistory = const [],
@@ -233,11 +237,15 @@ class GameState {
       sceneFiveGuardManipulated = false,
       sceneFiveGuardBribed = false,
       sceneFiveAskedNearbyPlaces = false,
+      sceneFiveAloneWithUna = false,
       sceneFiveChildTravelsWithPlayer = false,
       sceneFiveChildLeftBehind = false,
       sceneFivePlayerLeftAlone = false,
       hasGuardToken = false,
       oldMillRouteKnown = false,
+      dryCreekRouteKnown = false,
+      ravnicaRouteKnown = false,
+      mpTravelDestinationChosen = false,
       forceDoorAttempts = 0,
       callForHelpAttempts = 0,
       narrativeHistory = const [];
@@ -324,11 +332,15 @@ class GameState {
   final bool sceneFiveGuardManipulated;
   final bool sceneFiveGuardBribed;
   final bool sceneFiveAskedNearbyPlaces;
+  final bool sceneFiveAloneWithUna;
   final bool sceneFiveChildTravelsWithPlayer;
   final bool sceneFiveChildLeftBehind;
   final bool sceneFivePlayerLeftAlone;
   final bool hasGuardToken;
   final bool oldMillRouteKnown;
+  final bool dryCreekRouteKnown;
+  final bool ravnicaRouteKnown;
+  final bool mpTravelDestinationChosen;
   final int forceDoorAttempts;
   final int callForHelpAttempts;
   final List<NarrativeHistoryEntry> narrativeHistory;
@@ -451,11 +463,15 @@ class GameState {
       'sceneFiveGuardManipulated': sceneFiveGuardManipulated,
       'sceneFiveGuardBribed': sceneFiveGuardBribed,
       'sceneFiveAskedNearbyPlaces': sceneFiveAskedNearbyPlaces,
+      'sceneFiveAloneWithUna': sceneFiveAloneWithUna,
       'sceneFiveChildTravelsWithPlayer': sceneFiveChildTravelsWithPlayer,
       'sceneFiveChildLeftBehind': sceneFiveChildLeftBehind,
       'sceneFivePlayerLeftAlone': sceneFivePlayerLeftAlone,
       'hasGuardToken': hasGuardToken,
       'oldMillRouteKnown': oldMillRouteKnown,
+      'dryCreekRouteKnown': dryCreekRouteKnown,
+      'ravnicaRouteKnown': ravnicaRouteKnown,
+      'mpTravelDestinationChosen': mpTravelDestinationChosen,
       'forceDoorAttempts': forceDoorAttempts,
       'callForHelpAttempts': callForHelpAttempts,
       'narrativeHistory': narrativeHistory
@@ -568,6 +584,7 @@ class GameState {
       sceneFiveGuardManipulated: readBool('sceneFiveGuardManipulated'),
       sceneFiveGuardBribed: readBool('sceneFiveGuardBribed'),
       sceneFiveAskedNearbyPlaces: readBool('sceneFiveAskedNearbyPlaces'),
+      sceneFiveAloneWithUna: readBool('sceneFiveAloneWithUna'),
       sceneFiveChildTravelsWithPlayer: readBool(
         'sceneFiveChildTravelsWithPlayer',
       ),
@@ -575,6 +592,9 @@ class GameState {
       sceneFivePlayerLeftAlone: readBool('sceneFivePlayerLeftAlone'),
       hasGuardToken: readBool('hasGuardToken'),
       oldMillRouteKnown: readBool('oldMillRouteKnown'),
+      dryCreekRouteKnown: readBool('dryCreekRouteKnown'),
+      ravnicaRouteKnown: readBool('ravnicaRouteKnown'),
+      mpTravelDestinationChosen: readBool('mpTravelDestinationChosen'),
       forceDoorAttempts: readInt('forceDoorAttempts', 0),
       callForHelpAttempts: readInt('callForHelpAttempts', 0),
       narrativeHistory: readNarrativeHistory(),
@@ -664,11 +684,15 @@ class GameState {
     bool? sceneFiveGuardManipulated,
     bool? sceneFiveGuardBribed,
     bool? sceneFiveAskedNearbyPlaces,
+    bool? sceneFiveAloneWithUna,
     bool? sceneFiveChildTravelsWithPlayer,
     bool? sceneFiveChildLeftBehind,
     bool? sceneFivePlayerLeftAlone,
     bool? hasGuardToken,
     bool? oldMillRouteKnown,
+    bool? dryCreekRouteKnown,
+    bool? ravnicaRouteKnown,
+    bool? mpTravelDestinationChosen,
     int? forceDoorAttempts,
     int? callForHelpAttempts,
     List<NarrativeHistoryEntry>? narrativeHistory,
@@ -799,6 +823,8 @@ class GameState {
       sceneFiveGuardBribed: sceneFiveGuardBribed ?? this.sceneFiveGuardBribed,
       sceneFiveAskedNearbyPlaces:
           sceneFiveAskedNearbyPlaces ?? this.sceneFiveAskedNearbyPlaces,
+      sceneFiveAloneWithUna:
+          sceneFiveAloneWithUna ?? this.sceneFiveAloneWithUna,
       sceneFiveChildTravelsWithPlayer:
           sceneFiveChildTravelsWithPlayer ??
           this.sceneFiveChildTravelsWithPlayer,
@@ -808,6 +834,10 @@ class GameState {
           sceneFivePlayerLeftAlone ?? this.sceneFivePlayerLeftAlone,
       hasGuardToken: hasGuardToken ?? this.hasGuardToken,
       oldMillRouteKnown: oldMillRouteKnown ?? this.oldMillRouteKnown,
+      dryCreekRouteKnown: dryCreekRouteKnown ?? this.dryCreekRouteKnown,
+      ravnicaRouteKnown: ravnicaRouteKnown ?? this.ravnicaRouteKnown,
+      mpTravelDestinationChosen:
+          mpTravelDestinationChosen ?? this.mpTravelDestinationChosen,
       forceDoorAttempts: forceDoorAttempts ?? this.forceDoorAttempts,
       callForHelpAttempts: callForHelpAttempts ?? this.callForHelpAttempts,
       narrativeHistory: narrativeHistory ?? this.narrativeHistory,

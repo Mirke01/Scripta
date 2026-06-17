@@ -8,6 +8,7 @@ import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/models/narrative_choice_history_group.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/mp_chapter1_views/intro_scene_view.dart';
+import 'package:scripta/views/mp_chapter1_views/mp_travel_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_five_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
@@ -847,5 +848,80 @@ void main() {
       find.textContaining('The guard slowly lowers the knife.'),
       findsOneWidget,
     );
+  });
+
+  testWidgets(
+    'scene five successful attack leaves only guard outcome choices',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SceneFiveView(
+            initialGameState: GameState(
+              hasKnife: true,
+              potionIngested: true,
+              bandageApplied: true,
+              sceneFiveKnifeDrawn: true,
+              sceneFiveKnifeDrawnOnce: true,
+            ),
+          ),
+        ),
+      );
+
+      final attackGuard = find.text('Attack the guard');
+      await tester.ensureVisible(attackGuard);
+      await tester.tap(attackGuard);
+      await tester.pump();
+
+      expect(find.text('Spare the guard'), findsOneWidget);
+      expect(find.text('Kill the guard'), findsOneWidget);
+      expect(find.text('Take his weapon and leave him'), findsOneWidget);
+      expect(find.text('Help the guard'), findsNothing);
+
+      final spareGuard = find.text('Spare the guard');
+      await tester.ensureVisible(spareGuard);
+      await tester.tap(spareGuard);
+      await tester.pump();
+
+      expect(find.text('Ask Una about the nearby roads'), findsOneWidget);
+      expect(find.text('Take Una with you'), findsNothing);
+    },
+  );
+
+  testWidgets('travel scene offers destinations unlocked by scene five clues', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MpTravelView(
+          initialGameState: GameState(
+            dryCreekRouteKnown: true,
+            oldMillRouteKnown: true,
+            ravnicaRouteKnown: true,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Travelling - Leaving the village'), findsWidgets);
+    expect(find.text('Follow the main road'), findsOneWidget);
+    expect(find.text('Take the dry creek'), findsOneWidget);
+    expect(find.text('Go to the old mill'), findsOneWidget);
+    expect(find.text('Go toward Ravnica'), findsOneWidget);
   });
 }

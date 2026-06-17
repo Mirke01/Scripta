@@ -604,7 +604,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sceneFiveChoiceLeaveUnaWithGuard => 'Leave Una with the guard';
 
   @override
-  String get sceneFiveChoiceLeaveAlone => 'Leave alone';
+  String get sceneFiveChoiceLeaveAlone => 'Leave';
+
+  @override
+  String get sceneFiveChoiceLeave => 'Leave';
 
   @override
   String get sceneFiveDontKnowOutput =>
@@ -692,7 +695,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneFiveSpareGuardOutput =>
-      'You could finish him.\nHe knows it.\nUna knows it.\nInstead you shove the knife away from his hand.\n“Do not get up.”\nThe guard stays on the floor, breathing through his teeth.\nHe does not thank you.\nMaybe because he does not know whether you spared him out of mercy or because he was no longer useful.';
+      'You could finish him.\nHe knows it.\nUna knows it.\nInstead you shove the knife away from his hand.\n\"Do not get up.\"\nThe guard stays on the floor, breathing through his teeth.\nFor a moment you think he will argue. Then he looks at Una, at the knife, at the blood on his own sleeve, and something in him finally chooses shame over duty.\nHe crawls backward, gets his feet under him, and runs into the corridor without his weapon.\nThen there is only you and Una.';
 
   @override
   String get sceneFiveKillGuardOutput =>
@@ -700,7 +703,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneFiveTakeWeaponOutput =>
-      'You kick his weapon away, then pick it up. The guard stays on the floor, folded around his own breath.\nYou do not kill him.\nYou do not help him.\nYou leave him with enough life to remember you could have chosen differently.';
+      'You kick his weapon away, then pick it up. The guard stays on the floor, folded around his own breath.\nYou do not kill him.\nYou do not help him.\nYou leave him with enough life to remember you could have chosen differently.\nHe understands the shape of the mercy. No knife, no authority, no child to threaten.\nHe scrambles up and runs before you can change your mind.\nThen there is only you and Una.';
 
   @override
   String get sceneFiveGivePotionOutput =>
@@ -725,6 +728,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sceneFiveGuardKillsYouOutput =>
       'You move too soon.\nThe guard has been afraid for days. Fear is faster than mercy.\nHis knife finds the weak place under your ribs before your hand can finish its promise. The corridor folds inward. Una screams once, very far away.\nThen there is stone under your cheek again. Cold air. The smell of straw. The moment before you chose badly.';
+
+  @override
+  String get sceneFiveTakeChildAndRunFailedOutput =>
+      'You grab Una and run.\nFor three steps it almost works.\nThen your wounded side opens with heat and your leg folds under you. The guard catches you before the corridor can become escape. His blade comes down once, hard and certain.\nWhen the dark returns, it returns to the beginning of the moment: cold air, straw, and the choice not yet made.';
 
   @override
   String get sceneFiveDuelGuardOutput =>
@@ -769,6 +776,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sceneFiveLeaveAloneOutput =>
       'There is nothing more here that can be repaired by standing still.\nYou take the road the living mentioned and the dead could not. Behind you, the lower room, the guard, and the child become a single weight in the dark.\nAhead, the dry creek waits.';
+
+  @override
+  String get mpTravelTitle => 'Travelling - Leaving the village';
+
+  @override
+  String get mpTravelBody =>
+      'The village loosens behind you in pieces: a roofline, a dead lantern, the last sour smell of smoke and sick straw.\nFor the first time since waking, no door holds you in place.\nThat does not make the world open. Only larger.\nYou stop where the road breaks into choices and decide which danger deserves your feet.';
+
+  @override
+  String get mpTravelChoiceMainRoad => 'Follow the main road';
+
+  @override
+  String get mpTravelChoiceDryCreek => 'Take the dry creek';
+
+  @override
+  String get mpTravelChoiceOldMill => 'Go to the old mill';
+
+  @override
+  String get mpTravelChoiceRavnica => 'Go toward Ravnica';
+
+  @override
+  String get mpTravelMainRoadOutput =>
+      'You choose the road because roads promise sense: wheel marks, old milestones, the idea that people once expected to arrive somewhere.\nIt is also the easiest path to watch.\nEvery step feels visible.';
+
+  @override
+  String get mpTravelDryCreekOutput =>
+      'You leave the road and follow the dry creek bed. Stones shift under your boots. Thorn roots scratch at your ankles.\nNo cart could pass here. No crowd would choose it.\nThat is the first mercy the place has offered you.';
+
+  @override
+  String get mpTravelOldMillOutput =>
+      'You turn toward the old mill. If the guard or Una told the truth, someone there still asks questions before killing strangers.\nIt is not much.\nTonight, it is almost civilization.';
+
+  @override
+  String get mpTravelRavnicaOutput =>
+      'You take the leftward way toward Ravnica despite every warning tied to its name.\nMaybe danger with a name is better than danger without one.\nOr maybe you are only tired of obeying people who survived by fearing everything.';
 
   @override
   String get chapterSelectTitle => 'Chapter Select';

@@ -8,6 +8,7 @@ import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
+import 'package:scripta/views/mp_chapter1_views/mp_travel_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
 const _mpChapterOneId = 'mp_ch1';
@@ -83,11 +84,15 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       sceneFiveGuardManipulated: false,
       sceneFiveGuardBribed: false,
       sceneFiveAskedNearbyPlaces: false,
+      sceneFiveAloneWithUna: false,
       sceneFiveChildTravelsWithPlayer: false,
       sceneFiveChildLeftBehind: false,
       sceneFivePlayerLeftAlone: false,
       hasGuardToken: false,
       oldMillRouteKnown: false,
+      dryCreekRouteKnown: false,
+      ravnicaRouteKnown: false,
+      mpTravelDestinationChosen: false,
       narrativeHistory: gameState.narrativeHistory
           .where((entry) => entry.sceneRoute != sceneFiveRoute)
           .toList(growable: false),
@@ -110,7 +115,10 @@ class _SceneFiveViewState extends State<SceneFiveView> {
     unawaited(_saveAutosave(nextGameState));
   }
 
-  Future<void> _saveAutosave(GameState gameState) async {
+  Future<void> _saveAutosave(
+    GameState gameState, [
+    String routeName = sceneFiveRoute,
+  ]) async {
     final activeGameSlot = await LocalStorageService.getActiveGameSlot();
     if (activeGameSlot == null) {
       return;
@@ -120,7 +128,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       GameSaveSnapshot(
         gameSlot: activeGameSlot,
         chapterId: _mpChapterOneId,
-        routeName: sceneFiveRoute,
+        routeName: routeName,
         progress: calculateMpChapterOneProgress(gameState),
         gameState: gameState,
         savedAt: DateTime.now(),
@@ -153,9 +161,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
   bool get _resolved {
     return _gameState.sceneFiveChildTravelsWithPlayer ||
         _gameState.sceneFiveChildLeftBehind ||
-        _gameState.sceneFivePlayerLeftAlone ||
-        _gameState.sceneFiveGuardSpared ||
-        _gameState.sceneFiveGuardWeaponTaken;
+        _gameState.sceneFivePlayerLeftAlone;
   }
 
   bool get _canBeatGuard {
@@ -195,7 +201,8 @@ class _SceneFiveViewState extends State<SceneFiveView> {
 
   bool get _childCanStillTravel {
     return !_gameState.sceneFiveChildDead &&
-        (_gameState.sceneFiveTookChildAndRan ||
+        (_gameState.sceneFiveAloneWithUna ||
+            _gameState.sceneFiveTookChildAndRan ||
             _gameState.sceneFiveGuardKilled);
   }
 
@@ -209,9 +216,32 @@ class _SceneFiveViewState extends State<SceneFiveView> {
     return _gameState.sceneFiveChildDead && !_gameState.sceneFiveFailedToCalm;
   }
 
+  bool get _readyToTravel {
+    return _gameState.sceneFiveChildTravelsWithPlayer ||
+        _gameState.sceneFiveChildLeftBehind ||
+        _gameState.sceneFivePlayerLeftAlone;
+  }
+
   List<NarrativeChoice> _choices(AppLocalizations localizations) {
     if (_resolved) {
       return const [];
+    }
+
+    if (_gameState.sceneFiveGuardDisarmed) {
+      return [
+        NarrativeChoice(
+          label: localizations.sceneFiveChoiceSpareGuard,
+          onSelected: () => _spareGuard(localizations),
+        ),
+        NarrativeChoice(
+          label: localizations.sceneFiveChoiceKillGuard,
+          onSelected: () => _killGuard(localizations),
+        ),
+        NarrativeChoice(
+          label: localizations.sceneFiveChoiceTakeWeapon,
+          onSelected: () => _takeWeapon(localizations),
+        ),
+      ];
     }
 
     if (_childCanStillTravel) {
@@ -221,14 +251,16 @@ class _SceneFiveViewState extends State<SceneFiveView> {
             label: localizations.sceneFiveChoiceAskUnaWhereToGo,
             onSelected: () => _askUnaWhereToGo(localizations),
           ),
-        NarrativeChoice(
-          label: localizations.sceneFiveChoiceTravelWithUna,
-          onSelected: () => _travelWithUna(localizations),
-        ),
-        NarrativeChoice(
-          label: localizations.sceneFiveChoiceLeaveUnaBehind,
-          onSelected: () => _leaveUnaBehind(localizations),
-        ),
+        if (_gameState.sceneFiveAskedNearbyPlaces) ...[
+          NarrativeChoice(
+            label: localizations.sceneFiveChoiceTravelWithUna,
+            onSelected: () => _travelWithUna(localizations),
+          ),
+          NarrativeChoice(
+            label: localizations.sceneFiveChoiceLeaveUnaBehind,
+            onSelected: () => _leaveUnaBehind(localizations),
+          ),
+        ],
       ];
     }
 
@@ -254,7 +286,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
             onSelected: () => _askGuardWhereToGo(localizations),
           ),
         NarrativeChoice(
-          label: localizations.sceneFiveChoiceLeaveAlone,
+          label: localizations.sceneFiveChoiceLeave,
           onSelected: () => _leaveAlone(localizations),
         ),
       ];
@@ -389,20 +421,6 @@ class _SceneFiveViewState extends State<SceneFiveView> {
           label: localizations.sceneFiveChoiceTakeChildAndRun,
           onSelected: () => _takeChildAndRun(localizations),
         ),
-      if (_gameState.sceneFiveGuardDisarmed) ...[
-        NarrativeChoice(
-          label: localizations.sceneFiveChoiceSpareGuard,
-          onSelected: () => _spareGuard(localizations),
-        ),
-        NarrativeChoice(
-          label: localizations.sceneFiveChoiceKillGuard,
-          onSelected: () => _killGuard(localizations),
-        ),
-        NarrativeChoice(
-          label: localizations.sceneFiveChoiceTakeWeapon,
-          onSelected: () => _takeWeapon(localizations),
-        ),
-      ],
       if (_gameState.hasDarkPotion && !_gameState.sceneFivePotionGivenToChild)
         NarrativeChoice(
           label: localizations.sceneFiveChoiceGivePotion,
@@ -627,7 +645,11 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveSpareGuardOutput,
       _gameState
           .applyDelta(const GameStateDelta(empathy: 2))
-          .copyWith(sceneFiveGuardSpared: true),
+          .copyWith(
+            sceneFiveGuardDisarmed: false,
+            sceneFiveGuardSpared: true,
+            sceneFiveAloneWithUna: true,
+          ),
     );
   }
 
@@ -637,7 +659,11 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveKillGuardOutput,
       _gameState
           .applyDelta(const GameStateDelta(ruthlessness: 3, empathy: -2))
-          .copyWith(sceneFiveGuardKilled: true, sceneFiveKnifeDrawn: false),
+          .copyWith(
+            sceneFiveGuardDisarmed: false,
+            sceneFiveGuardKilled: true,
+            sceneFiveKnifeDrawn: false,
+          ),
     );
   }
 
@@ -647,7 +673,12 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveTakeWeaponOutput,
       _gameState
           .applyDelta(const GameStateDelta(conviction: 1))
-          .copyWith(sceneFiveGuardWeaponTaken: true, hasKnife: true),
+          .copyWith(
+            sceneFiveGuardDisarmed: false,
+            sceneFiveGuardWeaponTaken: true,
+            sceneFiveAloneWithUna: true,
+            hasKnife: true,
+          ),
     );
   }
 
@@ -676,6 +707,11 @@ class _SceneFiveViewState extends State<SceneFiveView> {
   }
 
   void _takeChildAndRun(AppLocalizations localizations) {
+    if (_gameState.health < 55) {
+      _resetAfterDeath(localizations.sceneFiveTakeChildAndRunFailedOutput);
+      return;
+    }
+
     _applyChoice(
       localizations.sceneFiveChoiceTakeChildAndRun,
       localizations.sceneFiveTakeChildAndRunOutput,
@@ -683,7 +719,10 @@ class _SceneFiveViewState extends State<SceneFiveView> {
           .applyDelta(
             const GameStateDelta(empathy: 2, conviction: 2, health: -10),
           )
-          .copyWith(sceneFiveTookChildAndRan: true),
+          .copyWith(
+            sceneFiveTookChildAndRan: true,
+            sceneFiveAloneWithUna: true,
+          ),
     );
   }
 
@@ -713,8 +752,6 @@ class _SceneFiveViewState extends State<SceneFiveView> {
           .copyWith(
             sceneFivePeacefulResolution: true,
             sceneFiveGuardDoubtCreated: true,
-            hasGuardToken: true,
-            oldMillRouteKnown: true,
           ),
     );
   }
@@ -733,7 +770,6 @@ class _SceneFiveViewState extends State<SceneFiveView> {
             sceneFiveFailedToCalm: false,
             sceneFiveGuardManipulated: true,
             sceneFiveKnifeDrawn: false,
-            oldMillRouteKnown: true,
           ),
     );
   }
@@ -769,7 +805,12 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveAskUnaWhereToGoOutput,
       _gameState
           .applyDelta(const GameStateDelta(empathy: 1, awareness: 1))
-          .copyWith(sceneFiveAskedNearbyPlaces: true, oldMillRouteKnown: true),
+          .copyWith(
+            sceneFiveAskedNearbyPlaces: true,
+            dryCreekRouteKnown: true,
+            oldMillRouteKnown: true,
+            ravnicaRouteKnown: true,
+          ),
     );
   }
 
@@ -779,10 +820,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveTravelWithUnaOutput,
       _gameState
           .applyDelta(const GameStateDelta(empathy: 2, conviction: 1))
-          .copyWith(
-            sceneFiveChildTravelsWithPlayer: true,
-            oldMillRouteKnown: true,
-          ),
+          .copyWith(sceneFiveChildTravelsWithPlayer: true),
     );
   }
 
@@ -792,7 +830,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveLeaveUnaBehindOutput,
       _gameState
           .applyDelta(const GameStateDelta(empathy: -1, conviction: 1))
-          .copyWith(sceneFiveChildLeftBehind: true, oldMillRouteKnown: true),
+          .copyWith(sceneFiveChildLeftBehind: true),
     );
   }
 
@@ -808,6 +846,8 @@ class _SceneFiveViewState extends State<SceneFiveView> {
             sceneFiveAskedNearbyPlaces: true,
             hasGuardToken: true,
             oldMillRouteKnown: true,
+            dryCreekRouteKnown: true,
+            ravnicaRouteKnown: true,
           ),
     );
   }
@@ -818,7 +858,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveLeaveUnaWithGuardOutput,
       _gameState
           .applyDelta(const GameStateDelta(empathy: 1))
-          .copyWith(sceneFivePlayerLeftAlone: true, oldMillRouteKnown: true),
+          .copyWith(sceneFivePlayerLeftAlone: true),
     );
   }
 
@@ -827,6 +867,15 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveChoiceLeaveAlone,
       localizations.sceneFiveLeaveAloneOutput,
       _gameState.copyWith(sceneFivePlayerLeftAlone: true),
+    );
+  }
+
+  void _goToTravel() {
+    unawaited(_saveAutosave(_gameState, mpTravelRoute));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (context) => MpTravelView(initialGameState: _gameState),
+      ),
     );
   }
 
@@ -848,6 +897,8 @@ class _SceneFiveViewState extends State<SceneFiveView> {
         progress: calculateMpChapterOneProgress(_gameState),
         gameState: _gameState,
       ),
+      continueText: _readyToTravel ? localizations.sceneFiveChoiceLeave : null,
+      onContinue: _readyToTravel ? _goToTravel : null,
     );
   }
 }

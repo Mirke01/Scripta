@@ -8,6 +8,7 @@ const sceneTwoRoute = '/sceneTwo/';
 const sceneThreeRoute = '/sceneThree/';
 const sceneFourRoute = '/sceneFour/';
 const sceneFiveRoute = '/sceneFive/';
+const mpTravelRoute = '/mp-travel/';
 const chapterSelectRoute = '/chapter-select/';
 const fpTutorialRoute = '/fp-tutorial/';
 const fpOpeningSceneRoute = '/fp-oppening/';
