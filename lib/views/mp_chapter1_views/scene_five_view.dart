@@ -26,12 +26,14 @@ class SceneFiveView extends StatefulWidget {
 
 class _SceneFiveViewState extends State<SceneFiveView> {
   late GameState _gameState;
+  late final GameState _sceneEntryGameState;
   final List<String> _eventOutputs = [];
 
   @override
   void initState() {
     super.initState();
     _gameState = widget.initialGameState;
+    _sceneEntryGameState = _resetSceneFiveState(widget.initialGameState);
     _restoreSceneHistory();
     unawaited(_saveAutosave(_gameState));
   }
@@ -44,6 +46,52 @@ class _SceneFiveViewState extends State<SceneFiveView> {
             .narrativeHistoryForScene(sceneFiveRoute)
             .map((entry) => entry.output),
       );
+  }
+
+  GameState _resetSceneFiveState(GameState gameState) {
+    return gameState.copyWith(
+      sceneFiveSaidDontKnow: false,
+      sceneFiveSaidWokeBelow: false,
+      sceneFiveAskedChildAction: false,
+      sceneFiveOrderedDropKnife: false,
+      sceneFiveObservedSituation: false,
+      sceneFiveAskedWhatHappened: false,
+      sceneFiveChildHandInspected: false,
+      sceneFiveOintmentProved: false,
+      sceneFiveUncertainDiseaseClaim: false,
+      sceneFiveHealerMessageShown: false,
+      sceneFiveAskedLine: false,
+      sceneFiveAskedLineContents: false,
+      sceneFiveMentionedEleanor: false,
+      sceneFiveThreadShown: false,
+      sceneFiveKnifeDrawn: false,
+      sceneFiveKnifeDrawnOnce: false,
+      sceneFiveKnifeLowered: false,
+      sceneFiveGuardThreatened: false,
+      sceneFiveGuardDisarmed: false,
+      sceneFiveGuardSpared: false,
+      sceneFiveGuardKilled: false,
+      sceneFiveGuardWeaponTaken: false,
+      sceneFivePotionGivenToChild: false,
+      sceneFivePotionHelpedChild: false,
+      sceneFiveChildDead: false,
+      sceneFiveHelpedGuard: false,
+      sceneFiveTookChildAndRan: false,
+      sceneFivePeacefulResolution: false,
+      sceneFiveGuardDoubtCreated: false,
+      sceneFiveFailedToCalm: false,
+      sceneFiveGuardManipulated: false,
+      sceneFiveGuardBribed: false,
+      sceneFiveAskedNearbyPlaces: false,
+      sceneFiveChildTravelsWithPlayer: false,
+      sceneFiveChildLeftBehind: false,
+      sceneFivePlayerLeftAlone: false,
+      hasGuardToken: false,
+      oldMillRouteKnown: false,
+      narrativeHistory: gameState.narrativeHistory
+          .where((entry) => entry.sceneRoute != sceneFiveRoute)
+          .toList(growable: false),
+    );
   }
 
   void _applyChoice(String choiceLabel, String output, GameState gameState) {
@@ -81,6 +129,16 @@ class _SceneFiveViewState extends State<SceneFiveView> {
     );
   }
 
+  void _resetAfterDeath(String output) {
+    setState(() {
+      _eventOutputs
+        ..clear()
+        ..add(output);
+      _gameState = _sceneEntryGameState;
+    });
+    unawaited(_saveAutosave(_sceneEntryGameState));
+  }
+
   String _sceneBody(AppLocalizations localizations) {
     final opening = _gameState.doorOpenedByForce
         ? localizations.sceneFiveForcedBody
@@ -93,11 +151,10 @@ class _SceneFiveViewState extends State<SceneFiveView> {
   }
 
   bool get _resolved {
-    return _gameState.sceneFiveChildDead ||
-        _gameState.sceneFiveTookChildAndRan ||
-        _gameState.sceneFivePeacefulResolution ||
+    return _gameState.sceneFiveChildTravelsWithPlayer ||
+        _gameState.sceneFiveChildLeftBehind ||
+        _gameState.sceneFivePlayerLeftAlone ||
         _gameState.sceneFiveGuardSpared ||
-        _gameState.sceneFiveGuardKilled ||
         _gameState.sceneFiveGuardWeaponTaken;
   }
 
@@ -113,9 +170,43 @@ class _SceneFiveViewState extends State<SceneFiveView> {
   }
 
   bool get _canTryPeacefulResolution {
-    return _gameState.sceneFiveOintmentProved &&
+    return _gameState.sceneFiveChildHandInspected &&
         !_gameState.sceneFiveKnifeDrawn &&
-        !_gameState.sceneFivePeacefulResolution;
+        !_gameState.sceneFivePeacefulResolution &&
+        !_gameState.sceneFiveFailedToCalm;
+  }
+
+  bool get _identityChoiceAvailable {
+    return !_gameState.sceneFiveSaidDontKnow &&
+        !_gameState.sceneFiveSaidWokeBelow &&
+        !_gameState.sceneFiveAskedChildAction &&
+        !_gameState.sceneFiveOrderedDropKnife &&
+        !_gameState.sceneFiveAskedWhatHappened &&
+        !_gameState.sceneFiveChildHandInspected &&
+        !_gameState.sceneFiveKnifeDrawnOnce &&
+        !_gameState.sceneFivePotionGivenToChild;
+  }
+
+  bool get _hasLootForBargain {
+    return _gameState.hasSmallCoins ||
+        _gameState.hasHalfThinRing ||
+        _gameState.hasThreeKnotThread;
+  }
+
+  bool get _childCanStillTravel {
+    return !_gameState.sceneFiveChildDead &&
+        (_gameState.sceneFiveTookChildAndRan ||
+            _gameState.sceneFiveGuardKilled);
+  }
+
+  bool get _guardCanGiveDirections {
+    return _gameState.sceneFivePeacefulResolution ||
+        _gameState.sceneFiveHelpedGuard ||
+        _gameState.sceneFiveGuardBribed;
+  }
+
+  bool get _deadChildAftermath {
+    return _gameState.sceneFiveChildDead && !_gameState.sceneFiveFailedToCalm;
   }
 
   List<NarrativeChoice> _choices(AppLocalizations localizations) {
@@ -123,13 +214,78 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       return const [];
     }
 
+    if (_childCanStillTravel) {
+      return [
+        if (!_gameState.sceneFiveAskedNearbyPlaces)
+          NarrativeChoice(
+            label: localizations.sceneFiveChoiceAskUnaWhereToGo,
+            onSelected: () => _askUnaWhereToGo(localizations),
+          ),
+        NarrativeChoice(
+          label: localizations.sceneFiveChoiceTravelWithUna,
+          onSelected: () => _travelWithUna(localizations),
+        ),
+        NarrativeChoice(
+          label: localizations.sceneFiveChoiceLeaveUnaBehind,
+          onSelected: () => _leaveUnaBehind(localizations),
+        ),
+      ];
+    }
+
+    if (_gameState.sceneFivePeacefulResolution) {
+      return [
+        if (!_gameState.sceneFiveAskedNearbyPlaces)
+          NarrativeChoice(
+            label: localizations.sceneFiveChoiceAskGuardWhereToGo,
+            onSelected: () => _askGuardWhereToGo(localizations),
+          ),
+        NarrativeChoice(
+          label: localizations.sceneFiveChoiceLeaveUnaWithGuard,
+          onSelected: () => _leaveUnaWithGuard(localizations),
+        ),
+      ];
+    }
+
+    if (_deadChildAftermath && !_gameState.sceneFiveFailedToCalm) {
+      return [
+        if (_guardCanGiveDirections && !_gameState.sceneFiveAskedNearbyPlaces)
+          NarrativeChoice(
+            label: localizations.sceneFiveChoiceAskGuardWhereToGo,
+            onSelected: () => _askGuardWhereToGo(localizations),
+          ),
+        NarrativeChoice(
+          label: localizations.sceneFiveChoiceLeaveAlone,
+          onSelected: () => _leaveAlone(localizations),
+        ),
+      ];
+    }
+
+    if (_gameState.sceneFiveFailedToCalm) {
+      return [
+        if (_gameState.hasKnife)
+          NarrativeChoice(
+            label: localizations.sceneFiveChoiceDuelGuard,
+            onSelected: () => _duelGuard(localizations),
+          ),
+        NarrativeChoice(
+          label: localizations.sceneFiveChoiceManipulateGuard,
+          onSelected: () => _manipulateGuard(localizations),
+        ),
+        if (_hasLootForBargain)
+          NarrativeChoice(
+            label: localizations.sceneFiveChoiceTradeLoot,
+            onSelected: () => _tradeLoot(localizations),
+          ),
+      ];
+    }
+
     return [
-      if (!_gameState.sceneFiveSaidDontKnow)
+      if (_identityChoiceAvailable)
         NarrativeChoice(
           label: localizations.sceneFiveChoiceDontKnow,
           onSelected: () => _sayDontKnow(localizations),
         ),
-      if (!_gameState.sceneFiveSaidWokeBelow)
+      if (_identityChoiceAvailable)
         NarrativeChoice(
           label: localizations.sceneFiveChoiceWokeBelow,
           onSelected: () => _sayWokeBelow(localizations),
@@ -144,12 +300,6 @@ class _SceneFiveViewState extends State<SceneFiveView> {
           label: localizations.sceneFiveChoiceDropKnife,
           onSelected: () => _orderDropKnife(localizations),
         ),
-      if (!_gameState.doorOpenedByForce &&
-          !_gameState.sceneFiveObservedSituation)
-        NarrativeChoice(
-          label: localizations.sceneFiveChoiceObserve,
-          onSelected: () => _observe(localizations),
-        ),
       if (_gameState.sceneFiveSaidDontKnow &&
           !_gameState.sceneFiveAskedWhatHappened)
         NarrativeChoice(
@@ -157,7 +307,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
           onSelected: () => _askWhatHappened(localizations),
         ),
       if ((_gameState.sceneFiveAskedChildAction ||
-              _gameState.sceneFiveObservedSituation) &&
+              _gameState.sceneFiveAskedWhatHappened) &&
           !_gameState.sceneFiveChildHandInspected)
         NarrativeChoice(
           label: localizations.sceneFiveChoiceInspectChildHand,
@@ -210,24 +360,25 @@ class _SceneFiveViewState extends State<SceneFiveView> {
           onSelected: () => _showThread(localizations),
         ),
       if ((_gameState.sceneFiveOrderedDropKnife ||
-              _gameState.sceneFiveObservedSituation) &&
+              _gameState.sceneFiveUncertainDiseaseClaim) &&
           _gameState.hasKnife &&
-          !_gameState.sceneFiveKnifeDrawn)
+          !_gameState.sceneFiveKnifeDrawnOnce)
         NarrativeChoice(
           label: localizations.sceneFiveChoiceDrawKnife,
           onSelected: () => _drawKnife(localizations),
         ),
       if (_gameState.sceneFiveKnifeDrawn) ...[
-        NarrativeChoice(
-          label: localizations.sceneFiveChoiceLowerKnife,
-          onSelected: () => _lowerKnife(localizations),
-        ),
+        if (!_gameState.sceneFiveKnifeLowered)
+          NarrativeChoice(
+            label: localizations.sceneFiveChoiceLowerKnife,
+            onSelected: () => _lowerKnife(localizations),
+          ),
         if (!_gameState.sceneFiveGuardThreatened)
           NarrativeChoice(
             label: localizations.sceneFiveChoiceThreatenGuard,
             onSelected: () => _threatenGuard(localizations),
           ),
-        if (_canBeatGuard && !_gameState.sceneFiveGuardDisarmed)
+        if (!_gameState.sceneFiveGuardDisarmed)
           NarrativeChoice(
             label: localizations.sceneFiveChoiceAttackGuard,
             onSelected: () => _attackGuard(localizations),
@@ -262,10 +413,6 @@ class _SceneFiveViewState extends State<SceneFiveView> {
           label: localizations.sceneFiveChoiceCalmGuard,
           onSelected: () => _calmGuard(localizations),
         ),
-      NarrativeChoice(
-        label: localizations.sceneFiveChoiceLetGuardKillChild,
-        onSelected: () => _letGuardKillChild(localizations),
-      ),
       NarrativeChoice(
         label: localizations.sceneFiveChoiceHelpGuard,
         onSelected: () => _helpGuard(localizations),
@@ -306,16 +453,6 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       _gameState
           .applyDelta(const GameStateDelta(conviction: 1))
           .copyWith(sceneFiveOrderedDropKnife: true),
-    );
-  }
-
-  void _observe(AppLocalizations localizations) {
-    _applyChoice(
-      localizations.sceneFiveChoiceObserve,
-      localizations.sceneFiveObserveOutput,
-      _gameState
-          .applyDelta(const GameStateDelta(awareness: 1))
-          .copyWith(sceneFiveObservedSituation: true),
     );
   }
 
@@ -430,7 +567,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveDrawKnifeOutput,
       _gameState
           .applyDelta(const GameStateDelta(ruthlessness: 1, conviction: 1))
-          .copyWith(sceneFiveKnifeDrawn: true),
+          .copyWith(sceneFiveKnifeDrawn: true, sceneFiveKnifeDrawnOnce: true),
     );
   }
 
@@ -440,7 +577,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveLowerKnifeOutput,
       _gameState
           .applyDelta(const GameStateDelta(empathy: 1))
-          .copyWith(sceneFiveKnifeDrawn: false),
+          .copyWith(sceneFiveKnifeDrawn: false, sceneFiveKnifeLowered: true),
     );
   }
 
@@ -455,6 +592,26 @@ class _SceneFiveViewState extends State<SceneFiveView> {
   }
 
   void _attackGuard(AppLocalizations localizations) {
+    if (!_canBeatGuard) {
+      _resetAfterDeath(localizations.sceneFiveGuardKillsYouOutput);
+      return;
+    }
+
+    if (_gameState.sceneFiveFailedToCalm) {
+      _applyChoice(
+        localizations.sceneFiveChoiceDuelGuard,
+        localizations.sceneFiveDuelGuardOutput,
+        _gameState
+            .applyDelta(const GameStateDelta(conviction: 2, health: -20))
+            .copyWith(
+              sceneFiveFailedToCalm: false,
+              sceneFiveGuardKilled: true,
+              sceneFiveKnifeDrawn: false,
+            ),
+      );
+      return;
+    }
+
     _applyChoice(
       localizations.sceneFiveChoiceAttackGuard,
       localizations.sceneFiveAttackGuardOutput,
@@ -480,7 +637,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveKillGuardOutput,
       _gameState
           .applyDelta(const GameStateDelta(ruthlessness: 3, empathy: -2))
-          .copyWith(sceneFiveGuardKilled: true),
+          .copyWith(sceneFiveGuardKilled: true, sceneFiveKnifeDrawn: false),
     );
   }
 
@@ -508,16 +665,6 @@ class _SceneFiveViewState extends State<SceneFiveView> {
     );
   }
 
-  void _letGuardKillChild(AppLocalizations localizations) {
-    _applyChoice(
-      localizations.sceneFiveChoiceLetGuardKillChild,
-      localizations.sceneFiveLetGuardKillChildOutput,
-      _gameState
-          .applyDelta(const GameStateDelta(empathy: -3, ruthlessness: 2))
-          .copyWith(sceneFiveChildDead: true),
-    );
-  }
-
   void _helpGuard(AppLocalizations localizations) {
     _applyChoice(
       localizations.sceneFiveChoiceHelpGuard,
@@ -541,6 +688,21 @@ class _SceneFiveViewState extends State<SceneFiveView> {
   }
 
   void _calmGuard(AppLocalizations localizations) {
+    if (!_gameState.sceneFiveOintmentProved) {
+      _applyChoice(
+        localizations.sceneFiveChoiceCalmGuard,
+        localizations.sceneFiveCalmGuardFailedOutput,
+        _gameState
+            .applyDelta(const GameStateDelta(empathy: -1, conviction: -1))
+            .copyWith(
+              sceneFiveChildDead: true,
+              sceneFiveFailedToCalm: true,
+              sceneFiveKnifeDrawn: false,
+            ),
+      );
+      return;
+    }
+
     _applyChoice(
       localizations.sceneFiveChoiceCalmGuard,
       localizations.sceneFiveCalmGuardOutput,
@@ -554,6 +716,117 @@ class _SceneFiveViewState extends State<SceneFiveView> {
             hasGuardToken: true,
             oldMillRouteKnown: true,
           ),
+    );
+  }
+
+  void _duelGuard(AppLocalizations localizations) {
+    _attackGuard(localizations);
+  }
+
+  void _manipulateGuard(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneFiveChoiceManipulateGuard,
+      localizations.sceneFiveManipulateGuardOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(ruthlessness: 2, influence: 2))
+          .copyWith(
+            sceneFiveFailedToCalm: false,
+            sceneFiveGuardManipulated: true,
+            sceneFiveKnifeDrawn: false,
+            oldMillRouteKnown: true,
+          ),
+    );
+  }
+
+  GameState _removeBargainLoot(GameState gameState) {
+    if (gameState.hasSmallCoins) {
+      return gameState.copyWith(hasSmallCoins: false);
+    }
+    if (gameState.hasHalfThinRing) {
+      return gameState.copyWith(hasHalfThinRing: false);
+    }
+    return gameState.copyWith(hasThreeKnotThread: false);
+  }
+
+  void _tradeLoot(AppLocalizations localizations) {
+    final gameStateWithoutPayment = _removeBargainLoot(_gameState);
+    _applyChoice(
+      localizations.sceneFiveChoiceTradeLoot,
+      localizations.sceneFiveTradeLootOutput,
+      gameStateWithoutPayment
+          .applyDelta(const GameStateDelta(influence: 1, conviction: -1))
+          .copyWith(
+            sceneFiveFailedToCalm: false,
+            sceneFiveGuardBribed: true,
+            sceneFiveKnifeDrawn: false,
+          ),
+    );
+  }
+
+  void _askUnaWhereToGo(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneFiveChoiceAskUnaWhereToGo,
+      localizations.sceneFiveAskUnaWhereToGoOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(empathy: 1, awareness: 1))
+          .copyWith(sceneFiveAskedNearbyPlaces: true, oldMillRouteKnown: true),
+    );
+  }
+
+  void _travelWithUna(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneFiveChoiceTravelWithUna,
+      localizations.sceneFiveTravelWithUnaOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(empathy: 2, conviction: 1))
+          .copyWith(
+            sceneFiveChildTravelsWithPlayer: true,
+            oldMillRouteKnown: true,
+          ),
+    );
+  }
+
+  void _leaveUnaBehind(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneFiveChoiceLeaveUnaBehind,
+      localizations.sceneFiveLeaveUnaBehindOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(empathy: -1, conviction: 1))
+          .copyWith(sceneFiveChildLeftBehind: true, oldMillRouteKnown: true),
+    );
+  }
+
+  void _askGuardWhereToGo(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneFiveChoiceAskGuardWhereToGo,
+      _gameState.sceneFiveChildDead
+          ? localizations.sceneFiveAskGuardWhereToGoChildDeadOutput
+          : localizations.sceneFiveAskGuardWhereToGoOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(
+            sceneFiveAskedNearbyPlaces: true,
+            hasGuardToken: true,
+            oldMillRouteKnown: true,
+          ),
+    );
+  }
+
+  void _leaveUnaWithGuard(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneFiveChoiceLeaveUnaWithGuard,
+      localizations.sceneFiveLeaveUnaWithGuardOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(empathy: 1))
+          .copyWith(sceneFivePlayerLeftAlone: true, oldMillRouteKnown: true),
+    );
+  }
+
+  void _leaveAlone(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneFiveChoiceLeaveAlone,
+      localizations.sceneFiveLeaveAloneOutput,
+      _gameState.copyWith(sceneFivePlayerLeftAlone: true),
     );
   }
 

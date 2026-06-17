@@ -122,6 +122,8 @@ class GameState {
     this.sceneFiveMentionedEleanor = false,
     this.sceneFiveThreadShown = false,
     this.sceneFiveKnifeDrawn = false,
+    this.sceneFiveKnifeDrawnOnce = false,
+    this.sceneFiveKnifeLowered = false,
     this.sceneFiveGuardThreatened = false,
     this.sceneFiveGuardDisarmed = false,
     this.sceneFiveGuardSpared = false,
@@ -134,6 +136,13 @@ class GameState {
     this.sceneFiveTookChildAndRan = false,
     this.sceneFivePeacefulResolution = false,
     this.sceneFiveGuardDoubtCreated = false,
+    this.sceneFiveFailedToCalm = false,
+    this.sceneFiveGuardManipulated = false,
+    this.sceneFiveGuardBribed = false,
+    this.sceneFiveAskedNearbyPlaces = false,
+    this.sceneFiveChildTravelsWithPlayer = false,
+    this.sceneFiveChildLeftBehind = false,
+    this.sceneFivePlayerLeftAlone = false,
     this.hasGuardToken = false,
     this.oldMillRouteKnown = false,
     this.forceDoorAttempts = 0,
@@ -206,6 +215,8 @@ class GameState {
       sceneFiveMentionedEleanor = false,
       sceneFiveThreadShown = false,
       sceneFiveKnifeDrawn = false,
+      sceneFiveKnifeDrawnOnce = false,
+      sceneFiveKnifeLowered = false,
       sceneFiveGuardThreatened = false,
       sceneFiveGuardDisarmed = false,
       sceneFiveGuardSpared = false,
@@ -218,6 +229,13 @@ class GameState {
       sceneFiveTookChildAndRan = false,
       sceneFivePeacefulResolution = false,
       sceneFiveGuardDoubtCreated = false,
+      sceneFiveFailedToCalm = false,
+      sceneFiveGuardManipulated = false,
+      sceneFiveGuardBribed = false,
+      sceneFiveAskedNearbyPlaces = false,
+      sceneFiveChildTravelsWithPlayer = false,
+      sceneFiveChildLeftBehind = false,
+      sceneFivePlayerLeftAlone = false,
       hasGuardToken = false,
       oldMillRouteKnown = false,
       forceDoorAttempts = 0,
@@ -288,6 +306,8 @@ class GameState {
   final bool sceneFiveMentionedEleanor;
   final bool sceneFiveThreadShown;
   final bool sceneFiveKnifeDrawn;
+  final bool sceneFiveKnifeDrawnOnce;
+  final bool sceneFiveKnifeLowered;
   final bool sceneFiveGuardThreatened;
   final bool sceneFiveGuardDisarmed;
   final bool sceneFiveGuardSpared;
@@ -300,6 +320,13 @@ class GameState {
   final bool sceneFiveTookChildAndRan;
   final bool sceneFivePeacefulResolution;
   final bool sceneFiveGuardDoubtCreated;
+  final bool sceneFiveFailedToCalm;
+  final bool sceneFiveGuardManipulated;
+  final bool sceneFiveGuardBribed;
+  final bool sceneFiveAskedNearbyPlaces;
+  final bool sceneFiveChildTravelsWithPlayer;
+  final bool sceneFiveChildLeftBehind;
+  final bool sceneFivePlayerLeftAlone;
   final bool hasGuardToken;
   final bool oldMillRouteKnown;
   final int forceDoorAttempts;
@@ -406,6 +433,8 @@ class GameState {
       'sceneFiveMentionedEleanor': sceneFiveMentionedEleanor,
       'sceneFiveThreadShown': sceneFiveThreadShown,
       'sceneFiveKnifeDrawn': sceneFiveKnifeDrawn,
+      'sceneFiveKnifeDrawnOnce': sceneFiveKnifeDrawnOnce,
+      'sceneFiveKnifeLowered': sceneFiveKnifeLowered,
       'sceneFiveGuardThreatened': sceneFiveGuardThreatened,
       'sceneFiveGuardDisarmed': sceneFiveGuardDisarmed,
       'sceneFiveGuardSpared': sceneFiveGuardSpared,
@@ -418,6 +447,13 @@ class GameState {
       'sceneFiveTookChildAndRan': sceneFiveTookChildAndRan,
       'sceneFivePeacefulResolution': sceneFivePeacefulResolution,
       'sceneFiveGuardDoubtCreated': sceneFiveGuardDoubtCreated,
+      'sceneFiveFailedToCalm': sceneFiveFailedToCalm,
+      'sceneFiveGuardManipulated': sceneFiveGuardManipulated,
+      'sceneFiveGuardBribed': sceneFiveGuardBribed,
+      'sceneFiveAskedNearbyPlaces': sceneFiveAskedNearbyPlaces,
+      'sceneFiveChildTravelsWithPlayer': sceneFiveChildTravelsWithPlayer,
+      'sceneFiveChildLeftBehind': sceneFiveChildLeftBehind,
+      'sceneFivePlayerLeftAlone': sceneFivePlayerLeftAlone,
       'hasGuardToken': hasGuardToken,
       'oldMillRouteKnown': oldMillRouteKnown,
       'forceDoorAttempts': forceDoorAttempts,
@@ -514,6 +550,8 @@ class GameState {
       sceneFiveMentionedEleanor: readBool('sceneFiveMentionedEleanor'),
       sceneFiveThreadShown: readBool('sceneFiveThreadShown'),
       sceneFiveKnifeDrawn: readBool('sceneFiveKnifeDrawn'),
+      sceneFiveKnifeDrawnOnce: readBool('sceneFiveKnifeDrawnOnce'),
+      sceneFiveKnifeLowered: readBool('sceneFiveKnifeLowered'),
       sceneFiveGuardThreatened: readBool('sceneFiveGuardThreatened'),
       sceneFiveGuardDisarmed: readBool('sceneFiveGuardDisarmed'),
       sceneFiveGuardSpared: readBool('sceneFiveGuardSpared'),
@@ -526,6 +564,15 @@ class GameState {
       sceneFiveTookChildAndRan: readBool('sceneFiveTookChildAndRan'),
       sceneFivePeacefulResolution: readBool('sceneFivePeacefulResolution'),
       sceneFiveGuardDoubtCreated: readBool('sceneFiveGuardDoubtCreated'),
+      sceneFiveFailedToCalm: readBool('sceneFiveFailedToCalm'),
+      sceneFiveGuardManipulated: readBool('sceneFiveGuardManipulated'),
+      sceneFiveGuardBribed: readBool('sceneFiveGuardBribed'),
+      sceneFiveAskedNearbyPlaces: readBool('sceneFiveAskedNearbyPlaces'),
+      sceneFiveChildTravelsWithPlayer: readBool(
+        'sceneFiveChildTravelsWithPlayer',
+      ),
+      sceneFiveChildLeftBehind: readBool('sceneFiveChildLeftBehind'),
+      sceneFivePlayerLeftAlone: readBool('sceneFivePlayerLeftAlone'),
       hasGuardToken: readBool('hasGuardToken'),
       oldMillRouteKnown: readBool('oldMillRouteKnown'),
       forceDoorAttempts: readInt('forceDoorAttempts', 0),
@@ -599,6 +646,8 @@ class GameState {
     bool? sceneFiveMentionedEleanor,
     bool? sceneFiveThreadShown,
     bool? sceneFiveKnifeDrawn,
+    bool? sceneFiveKnifeDrawnOnce,
+    bool? sceneFiveKnifeLowered,
     bool? sceneFiveGuardThreatened,
     bool? sceneFiveGuardDisarmed,
     bool? sceneFiveGuardSpared,
@@ -611,6 +660,13 @@ class GameState {
     bool? sceneFiveTookChildAndRan,
     bool? sceneFivePeacefulResolution,
     bool? sceneFiveGuardDoubtCreated,
+    bool? sceneFiveFailedToCalm,
+    bool? sceneFiveGuardManipulated,
+    bool? sceneFiveGuardBribed,
+    bool? sceneFiveAskedNearbyPlaces,
+    bool? sceneFiveChildTravelsWithPlayer,
+    bool? sceneFiveChildLeftBehind,
+    bool? sceneFivePlayerLeftAlone,
     bool? hasGuardToken,
     bool? oldMillRouteKnown,
     int? forceDoorAttempts,
@@ -712,6 +768,10 @@ class GameState {
           sceneFiveMentionedEleanor ?? this.sceneFiveMentionedEleanor,
       sceneFiveThreadShown: sceneFiveThreadShown ?? this.sceneFiveThreadShown,
       sceneFiveKnifeDrawn: sceneFiveKnifeDrawn ?? this.sceneFiveKnifeDrawn,
+      sceneFiveKnifeDrawnOnce:
+          sceneFiveKnifeDrawnOnce ?? this.sceneFiveKnifeDrawnOnce,
+      sceneFiveKnifeLowered:
+          sceneFiveKnifeLowered ?? this.sceneFiveKnifeLowered,
       sceneFiveGuardThreatened:
           sceneFiveGuardThreatened ?? this.sceneFiveGuardThreatened,
       sceneFiveGuardDisarmed:
@@ -732,6 +792,20 @@ class GameState {
           sceneFivePeacefulResolution ?? this.sceneFivePeacefulResolution,
       sceneFiveGuardDoubtCreated:
           sceneFiveGuardDoubtCreated ?? this.sceneFiveGuardDoubtCreated,
+      sceneFiveFailedToCalm:
+          sceneFiveFailedToCalm ?? this.sceneFiveFailedToCalm,
+      sceneFiveGuardManipulated:
+          sceneFiveGuardManipulated ?? this.sceneFiveGuardManipulated,
+      sceneFiveGuardBribed: sceneFiveGuardBribed ?? this.sceneFiveGuardBribed,
+      sceneFiveAskedNearbyPlaces:
+          sceneFiveAskedNearbyPlaces ?? this.sceneFiveAskedNearbyPlaces,
+      sceneFiveChildTravelsWithPlayer:
+          sceneFiveChildTravelsWithPlayer ??
+          this.sceneFiveChildTravelsWithPlayer,
+      sceneFiveChildLeftBehind:
+          sceneFiveChildLeftBehind ?? this.sceneFiveChildLeftBehind,
+      sceneFivePlayerLeftAlone:
+          sceneFivePlayerLeftAlone ?? this.sceneFivePlayerLeftAlone,
       hasGuardToken: hasGuardToken ?? this.hasGuardToken,
       oldMillRouteKnown: oldMillRouteKnown ?? this.oldMillRouteKnown,
       forceDoorAttempts: forceDoorAttempts ?? this.forceDoorAttempts,

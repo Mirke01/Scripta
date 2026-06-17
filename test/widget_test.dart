@@ -740,33 +740,44 @@ void main() {
     expect(find.textContaining('It is not the well.'), findsOneWidget);
   });
 
-  testWidgets('scene five quiet entry allows observation', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        locale: Locale('en'),
-        localizationsDelegates: [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: SceneFiveView(),
-      ),
-    );
+  testWidgets(
+    'scene five entry asks identity once and uses dialogue to inspect',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SceneFiveView(),
+        ),
+      );
 
-    expect(find.text('Scene 5 - The guard and the child'), findsWidgets);
-    expect(find.text('Stay silent and observe'), findsOneWidget);
+      expect(find.text('Scene 5 - The guard and the child'), findsWidgets);
+      expect(find.textContaining('Who are you?'), findsOneWidget);
+      expect(find.text('“I do not know.”'), findsOneWidget);
+      expect(find.text('“I woke up below.”'), findsOneWidget);
 
-    final observe = find.text('Stay silent and observe');
-    await tester.ensureVisible(observe);
-    await tester.tap(observe);
-    await tester.pump();
+      final dontKnow = find.text('“I do not know.”');
+      await tester.ensureVisible(dontKnow);
+      await tester.tap(dontKnow);
+      await tester.pump();
 
-    expect(find.text('Look at the child\'s hand'), findsOneWidget);
-  });
+      expect(find.text('“I do not know.”'), findsNothing);
+      expect(find.text('“I woke up below.”'), findsNothing);
+
+      final askChild = find.text('“What did the child do?”');
+      await tester.ensureVisible(askChild);
+      await tester.tap(askChild);
+      await tester.pump();
+
+      expect(find.text('Look at the child\'s hand'), findsOneWidget);
+    },
+  );
 
   testWidgets('scene five forced entry removes observation', (
     WidgetTester tester,

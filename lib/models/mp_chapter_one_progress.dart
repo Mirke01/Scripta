@@ -44,11 +44,13 @@ double calculateMpChapterOneProgress(GameState gameState) {
   if (gameState.sceneFiveAskedLineContents) completedSteps++;
   if (gameState.sceneFiveMentionedEleanor) completedSteps++;
   if (gameState.sceneFiveThreadShown) completedSteps++;
-  if (gameState.sceneFiveKnifeDrawn) completedSteps++;
+  if (gameState.sceneFiveKnifeDrawnOnce) completedSteps++;
   if (gameState.sceneFivePotionGivenToChild) completedSteps++;
   if (gameState.sceneFivePeacefulResolution ||
       gameState.sceneFiveTookChildAndRan ||
-      gameState.sceneFiveChildDead ||
+      gameState.sceneFiveChildTravelsWithPlayer ||
+      gameState.sceneFiveChildLeftBehind ||
+      gameState.sceneFivePlayerLeftAlone ||
       gameState.sceneFiveGuardSpared ||
       gameState.sceneFiveGuardKilled ||
       gameState.sceneFiveGuardWeaponTaken) {

@@ -490,7 +490,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneFiveQuietBody =>
-      'Vrata ostaju iza tebe tiša nego što bi trebalo. Hladniji vazduh te dočeka van donje sobe, ali ne donosi olakšanje. Miriše na vlažan kamen, staru slamu i onaj oštri, kiseli znoj čoveka koji danima nije spavao. Penješ se stepenik više.\n„Ne prilazi.”\nGlas je hrapav, muški, napet kao struna pred pucanje. Ne govori tebi. Iz senke vidiš devojčicu uz zid, kolena privučenih na grudi. Ispred nje stoji čovek u kožnom prsluku sa izbledelim znakom seoske straže. U ruci drži nož. Sečivo je mirno. Ali čovek drhti.\nNa devojčicinim prstima vidiš mrlje. Žute, zelene, tamne kod noktiju. Još te nije sasvim razumeo u mraku. Imaš jedan trenutak pre nego što postaneš deo prizora.';
+      'Vrata ostaju iza tebe tiša nego što bi trebalo. Hladniji vazduh te dočeka van donje sobe, ali ne donosi olakšanje. Miriše na vlažan kamen, staru slamu i onaj oštri, kiseli znoj čoveka koji danima nije spavao. Penješ se stepenik više.\n„Ne prilazi.”\nGlas je hrapav, muški, napet kao struna pred pucanje. Ne govori tebi. Iz senke vidiš devojčicu uz zid, kolena privučenih na grudi. Ispred nje stoji čovek u kožnom prsluku sa izbledelim znakom seoske straže. U ruci drži nož. Sečivo je mirno. Ali čovek drhti.\nNa devojčicinim prstima vidiš mrlje. Žute, zelene, tamne kod noktiju. Još te nije sasvim razumeo u mraku. Imaš jedan trenutak pre nego što postaneš deo prizora.\nStražar te najzad vidi. Nož se trzne ka tvojim grudima.\n„Ko si ti?”';
 
   @override
   String get sceneFiveChoiceDontKnow => '„Ne znam.”';
@@ -569,6 +569,34 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneFiveChoiceCalmGuard => 'Pokušaj da ga smiriš';
+
+  @override
+  String get sceneFiveChoiceDuelGuard => 'Uđi u duel sa stražarom';
+
+  @override
+  String get sceneFiveChoiceManipulateGuard =>
+      'Ubedi ga da je bolest već u njemu';
+
+  @override
+  String get sceneFiveChoiceTradeLoot => 'Trampi plen za život';
+
+  @override
+  String get sceneFiveChoiceAskUnaWhereToGo => 'Pitaj Unu za okolne puteve';
+
+  @override
+  String get sceneFiveChoiceTravelWithUna => 'Povedi Unu sa sobom';
+
+  @override
+  String get sceneFiveChoiceLeaveUnaBehind => 'Ostavi Unu';
+
+  @override
+  String get sceneFiveChoiceAskGuardWhereToGo => 'Pitaj šta je izvan sela';
+
+  @override
+  String get sceneFiveChoiceLeaveUnaWithGuard => 'Ostavi Unu sa stražarom';
+
+  @override
+  String get sceneFiveChoiceLeaveAlone => 'Otiđi sam';
 
   @override
   String get sceneFiveDontKnowOutput =>
@@ -676,7 +704,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneFiveHelpGuardOutput =>
-      '„U pravu si.”\nReči izađu mirnije nego što si očekivao.\nStražar te pogleda kao da si mu upravo skinuo deo tereta sa ramena.\nUna odmah počne da odmahuje glavom.\n„Nisam bolesna.”\nNe gledaš je dugo.\nAko je pogledaš dovoljno dugo, možda će postati teže.\nStražar kaže:\n„Drži je.”\nI tada saznaš nešto o sebi: možeš.';
+      '„U pravu si.”\nReči izađu mirnije nego što si očekivao.\nStražar te pogleda kao da si mu upravo skinuo deo tereta sa ramena.\nUna odmah počne da odmahuje glavom.\n„Nisam bolesna.”\nNe gledaš je dugo.\nAko je pogledaš dovoljno dugo, možda će postati teže.\nStražar kaže:\n„Drži je.”\nI tada saznaš nešto o sebi: možeš.\nPosle toga stojite u tišini koja deluje skoro svečano.\n„To je bila milost”, kaže on.\nObojica znate da mu treba da se složiš.\n„To je bilo preživljavanje”, odgovaraš umesto toga.\nTo mu pomaže više. Milost traži čistu dušu. Preživljavanje traži samo da neko drugi još diše.\nKlimne jednom, i između vas prođe neko užasno bratstvo.';
 
   @override
   String get sceneFiveTakeChildAndRunOutput =>
@@ -684,7 +712,55 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneFiveCalmGuardOutput =>
-      'Stražar polako spušta nož.\nNe potpuno.\nAli dovoljno da Una prvi put udahne do kraja.\n„Ne mogu da je pustim”, kaže.\n„Možeš da je ne ubiješ”, odgovaraš.\nTo nije isto.\nAli trenutno je dovoljno.\nOn gleda Eleanorinu mast u tvojoj ruci. Zatim Uninu ogrebotinu. Zatim vrata donje sobe iz kojih si došao.\n„Ti si bio dole”, kaže.\n„Jesam.”\n„I izašao si.”\nNe znaš da li to čuje kao čudo, prokletstvo ili dokaz da svet više ne poštuje pravila.\nUna šapne:\n„Eleanor je rekla da idem ka suvom potoku.”\nStražar zatvori oči.\n„Kao i svi pametni.”\nZatim ti dobaci mali kožni privezak sa urezanim znakom sela.\n„Ako je vodiš, pokaži ovo kod stare vodenice. Možda te ne ubiju odmah.”\nTo je najbliže zahvalnosti što ume da izgovori.';
+      'Stražar polako spušta nož.\nNe potpuno.\nAli dovoljno da Una prvi put udahne do kraja.\n„Ne mogu da je pustim”, kaže.\n„Možeš da je održiš živom”, odgovaraš.\nTo nije isto što i sloboda. Večeras je dovoljno.\nOn gleda Eleanorinu mast u tvojoj ruci. Zatim Uninu ogrebotinu. Zatim vrata donje sobe iz kojih si došao.\n„Ti si bio dole”, kaže.\n„Jesam.”\n„I izašao si.”\nDugo gleda Unu, kao da ponovo vidi dete, a ne presudu.\n„Odvešću je u zadnje skladište”, kaže. „Bez gomile. Bez reda. Bez sveštenika sa čistim rukama. Ako joj bude gore, znaću. Ako ne bude... pamtiću ovaj minut do kraja života.”\nUna mu ne oprašta. Ne još. Ali prestaje da se skuplja od noža.';
+
+  @override
+  String get sceneFiveGuardKillsYouOutput =>
+      'Kreneš prerano.\nStražar je danima u strahu. Strah je brži od milosti.\nNjegov nož pronalazi slabo mesto ispod tvojih rebara pre nego što tvoja ruka dovrši obećanje. Hodnik se savija prema unutra. Una vrisne jednom, veoma daleko.\nOnda je opet kamen pod tvojim obrazom. Hladan vazduh. Miris slame. Trenutak pre nego što si izabrao pogrešno.';
+
+  @override
+  String get sceneFiveDuelGuardOutput =>
+      'Ovog puta telo te sluša.\nNapitak drži zidove mirnim. Zavoj drži bok zatvorenim. Nož u tvojoj ruci je ružan, kratak, dovoljan.\nStražar napada kao čovek koji je već uradio neoprostivo i ne može da podnese svedoka. Srećete se u uskom prolazu. Čelik hvata čelik. Rame udara u kamen. Bol se otvara belo i vrelo, ali ostaješ na nogama.\nKada se završi, on je na podu i ne ustaje. Dete je već mrtvo. Pobeda nema čisto mesto na koje bi stala.';
+
+  @override
+  String get sceneFiveCalmGuardFailedOutput =>
+      'Pokušavaš rečima da usporiš sobu.\n„Slušaj me. Razmisli. Ona je dete.”\nJedan otkucaj srca stražar zaista sluša. Zato je gore. Vidiš čoveka u njemu kako pruža ruku ka svetu kakav je nekada bio.\nOnda Una zakašlje.\nSamo jednom.\nStražar puca.\nDok ti kreneš, odluka je već prešla prostor između njih. Kada se okrene ka tebi, nož je crven, a lice mu je uništeno.\n„Trebalo je da me zaustaviš”, kaže.\nOnda mu se oči izoštre.\n„Sada moram i tebe.”';
+
+  @override
+  String get sceneFiveManipulateGuardOutput =>
+      'Pogledaš krv na njegovom rukavu, zatim drhtaj u vilici.\n„Već je u tebi”, kažeš.\nStražar se ukoči.\n„Dodirnuo si je. Disao si pored nje. Stajao si u redu sa ostalima, zar ne?”\nNe kaže ništa. To je dovoljno.\nSpuštaš glas dok skoro ne zvuči blago.\n„Ako izađeš napolje, nosiš je sa sobom. Ako živiš, postaješ ono zbog čega si je ubio.”\nStražar gleda sopstvene ruke. Ono što ga je držalo uspravno popušta. Okreće nož ka sebi pre nego što ga hrabrost napusti.\nPreživljavaš jer si razumeo koji je strah veći.';
+
+  @override
+  String get sceneFiveTradeLootOutput =>
+      'Otvoriš šaku i ponudiš ono malo što su mrtvi ostavili.\n„Uzmi. Pusti me da izađem. Reci sebi da nikada nisam bio ovde.”\nStražar gleda u platu sa gađenjem, pa glađu, pa umorom.\n„Idi”, kaže. „Pre nego što se setim kakav čovek treba da budem.”\nIza njega hodnik je previše tih. Neke trampe te ostave živim, ali ipak koštaju previše.';
+
+  @override
+  String get sceneFiveAskUnaWhereToGoOutput =>
+      '„Gde ti je Eleanor rekla da ideš?”\nUna obriše lice nadlanicom. Primeti mrlje i opet sakrije ruku.\n„Ka suvom potoku”, kaže. „Gde se kamen deli. Ne levo. Levo vodi u Ravnicu. Rekla je da kod stare vodenice ima ljudi koji još pitaju pre nego što ubiju.”\nTo nije uteha. To je pravac.';
+
+  @override
+  String get sceneFiveTravelWithUnaOutput =>
+      '„Pođi sa mnom.”\nUna te proučava kao vrata koja se mogu zaključati sa obe strane.\n„Ti ne znaš gde ideš”, kaže.\n„Ne.”\nPosle trenutka ipak ustaje.\nSitni prsti hvataju ivicu tvog rukava, ne tvoju ruku. Poverenje, ali još ne toplina. Zajedno napuštate donji hodnik.';
+
+  @override
+  String get sceneFiveLeaveUnaBehindOutput =>
+      'Čučneš da ne mora da gleda gore u još jednu naoružanu odraslu osobu.\n„Idi ka suvom potoku. Ne izlazi na put. Ako te neko pita, Eleanor te poslala.”\nUna čeka nastavak. Nastavka nema.\n„Ostavljaš me?”\nOdgovor je pretežak da bi se obukao u dobrotu.\n„Da.”\nKlimne jednom, sa užasnom dečijom vežbom prihvatanja onoga što ne bi smelo da se prihvati, i sklizne u mrak sama.';
+
+  @override
+  String get sceneFiveAskGuardWhereToGoOutput =>
+      '„Šta je napolju?”\nStražar pređe drhtavom rukom preko usta.\n„Put se nadgleda. Trg je gori. Ako ti je ostalo pameti, idi suvim potokom iza kožare. Kad se kamen razdvoji, ne levo, osim ako hoćeš u Ravnicu. Stara vodenica je sigurnija. Ne sigurna. Sigurnija.”\nIzvuče mali kožni znak sa pojasa.\n„Pokaži ovo pre nego što progovoriš. Možda ti kupi tri udaha.”';
+
+  @override
+  String get sceneFiveAskGuardWhereToGoChildDeadOutput =>
+      '„Šta je napolju?”\nStražar pogleda ka telu i odgovori jer je lakše govoriti nego gledati.\n„Put se nadgleda. Trg je gori. Idi suvim potokom iza kožare. Kod razdvajanja ne levo. Levo je Ravnica. Stara vodenica ako hoćeš ljude koji se još pretvaraju da pravila nešto znače.”\nBaci ti seoski znak.\n„Uzmi. Ne želim da me išta iz ovog mesta dodiruje.”';
+
+  @override
+  String get sceneFiveLeaveUnaWithGuardOutput =>
+      'Ostavljaš Unu sa jedinim čovekom ovde koji još želi da bude odgovoran za ono što sledi.\nStražar pomera ruku sa nožem daleko od nje pre nego što klekne.\n„Neću te dirati”, kaže joj. „Ne osim ako sama tražiš.”\nUna ne odgovara.\nZakoračiš u hladniji hodnik sam, noseći pravac, sumnju i zvuk deteta koje odlučuje da li preživljavanje sme da ima svedoke.';
+
+  @override
+  String get sceneFiveLeaveAloneOutput =>
+      'Ovde više nema ničega što se može popraviti stajanjem u mestu.\nKrećeš putem koji su živi pomenuli, a mrtvi nisu mogli. Iza tebe donja soba, stražar i dete postaju jedna ista težina u mraku.\nNapred čeka suvi potok.';
 
   @override
   String get chapterSelectTitle => 'Izbor Poglavlja';

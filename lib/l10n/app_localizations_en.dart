@@ -495,7 +495,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneFiveQuietBody =>
-      'The door stays quieter behind you than it has any right to. Colder air meets you outside the lower room, but brings no relief. It smells of damp stone, old straw, and the sharp sour sweat of a man who has not slept for days. You climb one step higher.\n“Do not come closer.”\nThe voice is male, hoarse, tense as a string about to snap. It is not speaking to you. From the shadow you see a little girl against the wall, knees drawn to her chest. Before her stands a man in a leather vest with the faded mark of the village guard. He holds a knife. The blade is steady. But the man is trembling.\nOn the girl\'s fingers you see stains. Yellow, green, dark around the nails. He has not fully understood you in the dark yet. You have one moment before you become part of the scene.';
+      'The door stays quieter behind you than it has any right to. Colder air meets you outside the lower room, but brings no relief. It smells of damp stone, old straw, and the sharp sour sweat of a man who has not slept for days. You climb one step higher.\n“Do not come closer.”\nThe voice is male, hoarse, tense as a string about to snap. It is not speaking to you. From the shadow you see a little girl against the wall, knees drawn to her chest. Before her stands a man in a leather vest with the faded mark of the village guard. He holds a knife. The blade is steady. But the man is trembling.\nOn the girl\'s fingers you see stains. Yellow, green, dark around the nails. He has not fully understood you in the dark yet. You have one moment before you become part of the scene.\nThe guard finally sees you. The knife jerks toward your chest.\n\"Who are you?\"';
 
   @override
   String get sceneFiveChoiceDontKnow => '“I do not know.”';
@@ -576,6 +576,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneFiveChoiceCalmGuard => 'Try to calm him';
+
+  @override
+  String get sceneFiveChoiceDuelGuard => 'Duel the guard';
+
+  @override
+  String get sceneFiveChoiceManipulateGuard =>
+      'Convince him the sickness is already in him';
+
+  @override
+  String get sceneFiveChoiceTradeLoot => 'Trade loot for your life';
+
+  @override
+  String get sceneFiveChoiceAskUnaWhereToGo => 'Ask Una about the nearby roads';
+
+  @override
+  String get sceneFiveChoiceTravelWithUna => 'Take Una with you';
+
+  @override
+  String get sceneFiveChoiceLeaveUnaBehind => 'Leave Una behind';
+
+  @override
+  String get sceneFiveChoiceAskGuardWhereToGo =>
+      'Ask what lies beyond the village';
+
+  @override
+  String get sceneFiveChoiceLeaveUnaWithGuard => 'Leave Una with the guard';
+
+  @override
+  String get sceneFiveChoiceLeaveAlone => 'Leave alone';
 
   @override
   String get sceneFiveDontKnowOutput =>
@@ -683,7 +712,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneFiveHelpGuardOutput =>
-      '“You are right.”\nThe words come out calmer than you expected.\nThe guard looks at you as if you have just lifted part of the weight from his shoulders.\nUna immediately starts shaking her head.\n“I am not sick.”\nYou do not look at her for long.\nIf you look long enough, it may become harder.\nThe guard says:\n“Hold her.”\nAnd then you learn something about yourself: you can.';
+      '“You are right.”\nThe words come out calmer than you expected.\nThe guard looks at you as if you have just lifted part of the weight from his shoulders.\nUna immediately starts shaking her head.\n“I am not sick.”\nYou do not look at her for long.\nIf you look long enough, it may become harder.\nThe guard says:\n“Hold her.”\nAnd then you learn something about yourself: you can.\nAfterward the two of you stand in a silence that feels almost formal.\n\"It was mercy,\" he says.\nYou both know he needs you to agree.\n\"It was survival,\" you answer instead.\nThat helps him more. Mercy would require a clean soul. Survival only requires someone else to still be breathing.\nHe nods once, and some terrible fellowship passes between you.';
 
   @override
   String get sceneFiveTakeChildAndRunOutput =>
@@ -691,7 +720,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneFiveCalmGuardOutput =>
-      'The guard slowly lowers the knife.\nNot completely.\nBut enough for Una to breathe fully for the first time.\n“I cannot let her go,” he says.\n“You can not kill her,” you answer.\nThat is not the same thing.\nBut for now it is enough.\nHe looks at Eleanor\'s salve in your hand. Then Una\'s scratch. Then the door of the lower room you came from.\n“You were down there,” he says.\n“I was.”\n“And you came out.”\nYou do not know if he hears it as a miracle, a curse, or proof that the world no longer respects rules.\nUna whispers:\n“Eleanor told me to go toward the dry creek.”\nThe guard closes his eyes.\n“Like anyone smart.”\nThen he tosses you a small leather token carved with the village mark.\n“If you take her, show this at the old mill. Maybe they will not kill you immediately.”\nThat is the closest thing to thanks he knows how to say.';
+      'The guard slowly lowers the knife.\nNot completely.\nBut enough for Una to breathe fully for the first time.\n\"I cannot let her go,\" he says.\n\"You can keep her alive,\" you answer.\nThat is not the same thing as freedom. Tonight it is enough.\nHe looks at Eleanor\'s salve in your hand. Then Una\'s scratch. Then the door of the lower room you came from.\n\"You were down there,\" he says.\n\"I was.\"\n\"And you came out.\"\nHe looks at Una for a long time, as if seeing a child again instead of a verdict.\n\"I will take her to the back storehouse,\" he says. \"No crowd. No line. No priest with clean hands. If she worsens, I will know. If she does not... then I will spend the rest of my life remembering this minute.\"\nUna does not forgive him. Not yet. But she stops shrinking from the knife.';
+
+  @override
+  String get sceneFiveGuardKillsYouOutput =>
+      'You move too soon.\nThe guard has been afraid for days. Fear is faster than mercy.\nHis knife finds the weak place under your ribs before your hand can finish its promise. The corridor folds inward. Una screams once, very far away.\nThen there is stone under your cheek again. Cold air. The smell of straw. The moment before you chose badly.';
+
+  @override
+  String get sceneFiveDuelGuardOutput =>
+      'This time your body obeys.\nThe potion keeps the walls still. The bandage holds your side together. The knife in your hand is ugly, short, enough.\nThe guard attacks like a man who has already done the unforgivable and cannot bear a witness. You meet him in the narrow passage. Steel catches steel. Shoulder hits stone. Pain opens white and hot, but you stay standing.\nWhen it ends, he is on the floor and does not rise. The child is already dead. Victory has no clean place to stand.';
+
+  @override
+  String get sceneFiveCalmGuardFailedOutput =>
+      'You try to slow the room with words.\n\"Listen to me. Think. She is a child.\"\nFor one heartbeat the guard does listen. That is what makes it worse. You see the man inside him reach for the world as it used to be.\nThen Una coughs.\nOnly once.\nThe guard breaks.\nBy the time you move, the decision has already crossed the space between them. When he turns back to you, the knife is red and his face is ruined.\n\"You should have stopped me,\" he says.\nThen his eyes sharpen.\n\"Now I have to stop you too.\"';
+
+  @override
+  String get sceneFiveManipulateGuardOutput =>
+      'You look at the blood on his sleeve, then at the tremor in his jaw.\n\"It is already in you,\" you say.\nThe guard freezes.\n\"You touched her. You breathed beside her. You stood in the line with the others, did you not?\"\nHe says nothing. That is enough.\nYou lower your voice until it sounds almost kind.\n\"If you walk outside, you carry it with you. If you live, you become what you killed her to prevent.\"\nThe guard stares at his own hands. Whatever was holding him upright lets go. He turns the knife inward before courage can leave him.\nYou survive because you understood which fear was larger.';
+
+  @override
+  String get sceneFiveTradeLootOutput =>
+      'You open your hand and offer what little the dead left you.\n\"Take it. Let me walk out. Tell yourself I was never here.\"\nThe guard looks at the payment with disgust, then hunger, then exhaustion.\n\"Go,\" he says. \"Before I remember what kind of man I am supposed to be.\"\nBehind him, the corridor is too quiet. Some bargains leave you alive and still cost too much.';
+
+  @override
+  String get sceneFiveAskUnaWhereToGoOutput =>
+      '\"Where did Eleanor tell you to go?\"\nUna wipes her face with the back of her wrist. She notices the stains and hides the hand again.\n\"The dry creek,\" she says. \"Where the stone splits. Not the left path. The left goes to Ravnica. She said the old mill has people who still ask questions before they kill.\"\nThat is not comfort. It is a direction.';
+
+  @override
+  String get sceneFiveTravelWithUnaOutput =>
+      '\"Come with me.\"\nUna studies you like a door that might lock from either side.\n\"You do not know where you are going,\" she says.\n\"No.\"\nAfter a moment she stands anyway.\nSmall fingers catch the edge of your sleeve, not your hand. Trust, but not yet warmth. Together you leave the lower hall behind.';
+
+  @override
+  String get sceneFiveLeaveUnaBehindOutput =>
+      'You crouch so she does not have to look up at another armed adult.\n\"Go to the dry creek. Stay off the road. If anyone asks, Eleanor sent you.\"\nUna waits for the rest. There is no rest.\n\"You are leaving me?\"\nThe answer is too heavy to dress as kindness.\n\"Yes.\"\nShe nods once, with a child\'s terrible practice at accepting what should not be acceptable, and slips into the dark alone.';
+
+  @override
+  String get sceneFiveAskGuardWhereToGoOutput =>
+      '\"What lies outside?\"\nThe guard rubs a shaking hand over his mouth.\n\"Road is watched. Square is worse. If you have any sense left, take the dry creek behind the tannery. When the stones split, avoid the left path unless you want Ravnica. The old mill is safer. Not safe. Safer.\"\nHe pulls a small leather token from his belt.\n\"Show this before you speak. It may buy you three breaths.\"';
+
+  @override
+  String get sceneFiveAskGuardWhereToGoChildDeadOutput =>
+      '\"What lies outside?\"\nThe guard looks toward the body and answers because speaking is easier than looking.\n\"Road is watched. Square is worse. Take the dry creek behind the tannery. At the split, not left. Left is Ravnica. Old mill if you want people who still pretend rules matter.\"\nHe throws you a village token.\n\"Take it. I do not want anything from this place touching me.\"';
+
+  @override
+  String get sceneFiveLeaveUnaWithGuardOutput =>
+      'You leave Una with the only person here still willing to be responsible for what happens next.\nThe guard moves his knife hand far from her before he kneels.\n\"I will not touch you,\" he tells her. \"Not unless you ask.\"\nUna does not answer.\nYou step into the colder corridor alone, carrying directions, doubt, and the sound of a child deciding whether survival is allowed to have witnesses.';
+
+  @override
+  String get sceneFiveLeaveAloneOutput =>
+      'There is nothing more here that can be repaired by standing still.\nYou take the road the living mentioned and the dead could not. Behind you, the lower room, the guard, and the child become a single weight in the dark.\nAhead, the dry creek waits.';
 
   @override
   String get chapterSelectTitle => 'Chapter Select';
