@@ -258,6 +258,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sabes que no puedes. Lo intentas porque no tienes una idea mejor. Tu hombro te agradecería que pararas.';
 
   @override
+  String get sceneOneForceDoorExhaustedOutput =>
+      'Vuelves a colocar el hombro contra la puerta, pero el cuerpo se niega antes de que empiece el golpe.\nYa no te quedan fuerzas para esto. No así. No hasta que algo cambie.';
+
+  @override
   String get sceneOneForceDoorSuccessOutput =>
       'Apoyas el hombro contra la puerta.\nEsta vez el mundo no huye de ti. Las piernas siguen débiles, pero obedecen. Las manos tiemblan, pero no se rinden.\nGolpeas una vez. La madera gime. La segunda vez apuntas más abajo, donde la humedad se ha comido el borde. No sabes por qué ahí. Solo ves que es más débil. El tercer golpe rompe algo en el marco. No la cerradura. La madera que la rodea.\nEl aire frío entra por la grieta.\nLa puerta se abre lo suficiente para que puedas pasar.';
 

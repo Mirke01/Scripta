@@ -186,7 +186,7 @@ class _SceneTwoViewState extends State<SceneTwoView> {
       localizations.sceneTwoChoiceTakeKnife,
       localizations.sceneTwoTakeKnifeOutput,
       _gameState
-          .applyDelta(const GameStateDelta(ruthlessness: 1))
+          .applyDelta(const GameStateDelta(conviction: 1))
           .copyWith(hasKnife: true),
     );
   }

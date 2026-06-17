@@ -408,6 +408,33 @@ void main() {
     expect(find.text('Search the coat'), findsOneWidget);
   });
 
+  testWidgets('scene one stops force door attempts after two injuries', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(),
+      ),
+    );
+
+    for (var attempt = 0; attempt < 4; attempt++) {
+      final forceDoor = find.text('Try to force the door');
+      await tester.ensureVisible(forceDoor);
+      await tester.tap(forceDoor);
+      await tester.pump();
+    }
+
+    expect(find.textContaining('no strength left'), findsOneWidget);
+  });
+
   testWidgets('scene two coat search unlocks letter reading', (
     WidgetTester tester,
   ) async {

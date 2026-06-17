@@ -172,12 +172,14 @@ class _SceneThreeViewState extends State<SceneThreeView> {
     _applyChoice(
       localizations.sceneThreeChoiceSearchBelt,
       localizations.sceneThreeSearchBeltOutput,
-      _gameState.copyWith(
-        doorCorpseBeltSearched: true,
-        hasBentWire: true,
-        hasDarkWax: true,
-        hasSmallCoins: true,
-      ),
+      _gameState
+          .copyWith(
+            doorCorpseBeltSearched: true,
+            hasBentWire: true,
+            hasDarkWax: true,
+            hasSmallCoins: true,
+          )
+          .applyDelta(const GameStateDelta(awareness: 1)),
     );
   }
 
@@ -213,7 +215,9 @@ class _SceneThreeViewState extends State<SceneThreeView> {
     _applyChoice(
       localizations.sceneThreeChoiceSavePotion,
       localizations.sceneThreeSavePotionOutput,
-      _gameState.copyWith(hasDarkPotion: true),
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(hasDarkPotion: true),
     );
   }
 

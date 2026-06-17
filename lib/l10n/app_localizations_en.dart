@@ -256,6 +256,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'You know you cannot do it. You try because you have no better idea. Your shoulder would be grateful if you stopped.';
 
   @override
+  String get sceneOneForceDoorExhaustedOutput =>
+      'You set your shoulder toward the door again, but your body refuses before the blow begins.\nThere is no strength left for this. Not like this. Not until something changes.';
+
+  @override
   String get sceneOneForceDoorSuccessOutput =>
       'You set your shoulder against the door.\nThis time the world does not flee from you. Your legs are still weak, but they obey. Your hands tremble, but they do not give up.\nYou strike once. The wood groans. The second time you aim lower, where damp has eaten the edge. You do not know why there. You only see that it is weaker. The third blow breaks something in the frame. Not the lock. The wood around it.\nCold air enters through the crack.\nThe door opens enough for you to slip through.';
 

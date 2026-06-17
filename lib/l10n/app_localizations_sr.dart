@@ -254,6 +254,10 @@ class AppLocalizationsSr extends AppLocalizations {
       'Znaš da ne možeš. Pokušavaš jer nemaš bolju ideju. Rame bi ti bilo zahvalno kad bi prestao.';
 
   @override
+  String get sceneOneForceDoorExhaustedOutput =>
+      'Ponovo namestiš rame prema vratima, ali telo odbije pre nego što udarac uopšte počne.\nNemaš više snage za ovo. Ne ovakav. Ne dok se nešto ne promeni.';
+
+  @override
   String get sceneOneForceDoorSuccessOutput =>
       'Nasloniš rame na vrata.\nOvog puta svet ne beži od tebe. Noge su ti i dalje slabe, ali slušaju. Ruke ti se tresu, ali ne odustaju.\nUdariš jednom. Drvo zastenji. Drugi put ciljaš niže, tamo gde je vlaga pojela ivicu. Ne znaš zašto baš tamo. Samo vidiš da je slabije. Treći udarac razbije nešto u okviru. Ne bravu. Drvo oko nje.\nHladan vazduh uđe kroz pukotinu.\nVrata se otvore dovoljno da se provučeš.';
 

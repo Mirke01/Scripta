@@ -174,7 +174,9 @@ class _SceneOneViewState extends State<SceneOneView> {
       _applyChoice(
         localizations.sceneOneChoiceSearchRoom,
         localizations.sceneOneSearchRoomFirstOutput,
-        _gameState.copyWith(roomSearched: true),
+        _gameState
+            .applyDelta(const GameStateDelta(awareness: 1))
+            .copyWith(roomSearched: true),
       );
       return;
     }
@@ -246,6 +248,15 @@ class _SceneOneViewState extends State<SceneOneView> {
       return;
     }
 
+    if (_gameState.forceDoorAttempts >= 3) {
+      _applyChoice(
+        choiceLabel,
+        localizations.sceneOneForceDoorExhaustedOutput,
+        _gameState,
+      );
+      return;
+    }
+
     final nextAttempt = _gameState.forceDoorAttempts + 1;
     final output = switch (nextAttempt) {
       1 => localizations.sceneOneForceDoorFirstOutput,
@@ -270,12 +281,15 @@ class _SceneOneViewState extends State<SceneOneView> {
 
   void _callForHelp(AppLocalizations localizations) {
     final nextAttempt = _gameState.callForHelpAttempts + 1;
+    final nextGameState = nextAttempt == 1
+        ? _gameState.applyDelta(const GameStateDelta(influence: 1))
+        : _gameState;
     _applyChoice(
       localizations.sceneOneChoiceCallForHelp,
       nextAttempt == 1
           ? localizations.sceneOneCallForHelpFirstOutput
           : localizations.sceneOneCallForHelpRepeatOutput,
-      _gameState.copyWith(callForHelpAttempts: nextAttempt),
+      nextGameState.copyWith(callForHelpAttempts: nextAttempt),
     );
   }
 

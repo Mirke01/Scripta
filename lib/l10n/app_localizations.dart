@@ -562,6 +562,12 @@ abstract class AppLocalizations {
   /// **'You know you cannot do it. You try because you have no better idea. Your shoulder would be grateful if you stopped.'**
   String get sceneOneForceDoorRepeatOutput;
 
+  /// No description provided for @sceneOneForceDoorExhaustedOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You set your shoulder toward the door again, but your body refuses before the blow begins.\nThere is no strength left for this. Not like this. Not until something changes.'**
+  String get sceneOneForceDoorExhaustedOutput;
+
   /// No description provided for @sceneOneForceDoorSuccessOutput.
   ///
   /// In en, this message translates to:

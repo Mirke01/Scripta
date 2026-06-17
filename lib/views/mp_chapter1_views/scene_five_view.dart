@@ -620,7 +620,9 @@ class _SceneFiveViewState extends State<SceneFiveView> {
         localizations.sceneFiveChoiceDuelGuard,
         localizations.sceneFiveDuelGuardOutput,
         _gameState
-            .applyDelta(const GameStateDelta(conviction: 2, health: -20))
+            .applyDelta(
+              const GameStateDelta(ruthlessness: 1, conviction: 2, health: -20),
+            )
             .copyWith(
               sceneFiveFailedToCalm: false,
               sceneFiveGuardKilled: true,
@@ -634,7 +636,9 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveChoiceAttackGuard,
       localizations.sceneFiveAttackGuardOutput,
       _gameState
-          .applyDelta(const GameStateDelta(conviction: 2, health: -15))
+          .applyDelta(
+            const GameStateDelta(empathy: 1, conviction: 2, health: -15),
+          )
           .copyWith(sceneFiveGuardDisarmed: true),
     );
   }
@@ -644,7 +648,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveChoiceSpareGuard,
       localizations.sceneFiveSpareGuardOutput,
       _gameState
-          .applyDelta(const GameStateDelta(empathy: 2))
+          .applyDelta(const GameStateDelta(empathy: 2, conviction: 1))
           .copyWith(
             sceneFiveGuardDisarmed: false,
             sceneFiveGuardSpared: true,
@@ -672,7 +676,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveChoiceTakeWeapon,
       localizations.sceneFiveTakeWeaponOutput,
       _gameState
-          .applyDelta(const GameStateDelta(conviction: 1))
+          .applyDelta(const GameStateDelta(ruthlessness: 1, conviction: 1))
           .copyWith(
             sceneFiveGuardDisarmed: false,
             sceneFiveGuardWeaponTaken: true,
@@ -687,7 +691,9 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveChoiceGivePotion,
       localizations.sceneFiveGivePotionOutput,
       _gameState
-          .applyDelta(const GameStateDelta(empathy: 2, awareness: 2))
+          .applyDelta(
+            const GameStateDelta(empathy: 2, awareness: 2, conviction: 1),
+          )
           .copyWith(
             hasDarkPotion: false,
             sceneFivePotionGivenToChild: true,
@@ -747,7 +753,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveCalmGuardOutput,
       _gameState
           .applyDelta(
-            const GameStateDelta(empathy: 3, awareness: 1, influence: 1),
+            const GameStateDelta(empathy: 2, awareness: 1, influence: 2),
           )
           .copyWith(
             sceneFivePeacefulResolution: true,
@@ -790,7 +796,9 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveChoiceTradeLoot,
       localizations.sceneFiveTradeLootOutput,
       gameStateWithoutPayment
-          .applyDelta(const GameStateDelta(influence: 1, conviction: -1))
+          .applyDelta(
+            const GameStateDelta(empathy: -1, conviction: -1, influence: 1),
+          )
           .copyWith(
             sceneFiveFailedToCalm: false,
             sceneFiveGuardBribed: true,
@@ -829,7 +837,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveChoiceLeaveUnaBehind,
       localizations.sceneFiveLeaveUnaBehindOutput,
       _gameState
-          .applyDelta(const GameStateDelta(empathy: -1, conviction: 1))
+          .applyDelta(const GameStateDelta(empathy: -2, conviction: 1))
           .copyWith(sceneFiveChildLeftBehind: true),
     );
   }
@@ -841,7 +849,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
           ? localizations.sceneFiveAskGuardWhereToGoChildDeadOutput
           : localizations.sceneFiveAskGuardWhereToGoOutput,
       _gameState
-          .applyDelta(const GameStateDelta(awareness: 1))
+          .applyDelta(const GameStateDelta(awareness: 1, influence: 1))
           .copyWith(
             sceneFiveAskedNearbyPlaces: true,
             hasGuardToken: true,
@@ -857,7 +865,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
       localizations.sceneFiveChoiceLeaveUnaWithGuard,
       localizations.sceneFiveLeaveUnaWithGuardOutput,
       _gameState
-          .applyDelta(const GameStateDelta(empathy: 1))
+          .applyDelta(const GameStateDelta(empathy: 1, influence: 1))
           .copyWith(sceneFivePlayerLeftAlone: true),
     );
   }

@@ -168,7 +168,9 @@ class _SceneFourViewState extends State<SceneFourView> {
     _applyChoice(
       localizations.sceneFourChoiceInspectFace,
       localizations.sceneFourInspectFaceOutput,
-      _gameState.copyWith(thirdCorpseFaceInspected: true),
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(thirdCorpseFaceInspected: true),
     );
   }
 
@@ -176,7 +178,9 @@ class _SceneFourViewState extends State<SceneFourView> {
     _applyChoice(
       localizations.sceneFourChoiceInspectHands,
       localizations.sceneFourInspectHandsOutput,
-      _gameState.copyWith(thirdCorpseHandsInspected: true),
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(thirdCorpseHandsInspected: true),
     );
   }
 
@@ -242,11 +246,13 @@ class _SceneFourViewState extends State<SceneFourView> {
     _applyChoice(
       localizations.sceneFourChoiceInspectClayBox,
       localizations.sceneFourInspectClayBoxOutput,
-      _gameState.copyWith(
-        thirdCorpseOintmentInspected: true,
-        hasElanorOintment: true,
-        ointmentClueUnlocked: true,
-      ),
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(
+            thirdCorpseOintmentInspected: true,
+            hasElanorOintment: true,
+            ointmentClueUnlocked: true,
+          ),
     );
   }
 
@@ -254,7 +260,9 @@ class _SceneFourViewState extends State<SceneFourView> {
     _applyChoice(
       localizations.sceneFourChoiceTakeThreeKnotThread,
       localizations.sceneFourTakeThreeKnotThreadOutput,
-      _gameState.copyWith(hasThreeKnotThread: true),
+      _gameState
+          .applyDelta(const GameStateDelta(empathy: 1))
+          .copyWith(hasThreeKnotThread: true),
     );
   }
 
