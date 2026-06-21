@@ -1,13 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
+import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_crafting.dart';
 import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
-import 'package:scripta/views/scene_one_view.dart';
-import 'package:scripta/views/scene_three_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
 const _mpChapterOneId = 'mp_ch1';
@@ -16,11 +19,9 @@ class SceneTwoView extends StatefulWidget {
   const SceneTwoView({
     super.key,
     this.initialGameState = const GameState.initial(),
-    this.loadSavedGameState = false,
   });
 
   final GameState initialGameState;
-  final bool loadSavedGameState;
 
   @override
   State<SceneTwoView> createState() => _SceneTwoViewState();
@@ -35,23 +36,7 @@ class _SceneTwoViewState extends State<SceneTwoView> {
     super.initState();
     _gameState = widget.initialGameState;
     _restoreSceneHistory();
-    if (widget.loadSavedGameState) {
-      _loadSavedGameState();
-    }
-  }
-
-  Future<void> _loadSavedGameState() async {
-    final savedGameState = await LocalStorageService.getChapterGameState(
-      _mpChapterOneId,
-    );
-    if (!mounted || savedGameState == null) {
-      return;
-    }
-
-    setState(() {
-      _gameState = savedGameState;
-      _restoreSceneHistory();
-    });
+    unawaited(_saveAutosave(_gameState, sceneTwoRoute));
   }
 
   void _restoreSceneHistory() {
@@ -65,23 +50,47 @@ class _SceneTwoViewState extends State<SceneTwoView> {
   }
 
   void _applyChoice(String choiceLabel, String output, GameState gameState) {
+    late GameState nextGameState;
     setState(() {
       if (output.isNotEmpty) {
         _eventOutputs.add(output);
       }
-      _gameState = gameState.addNarrativeHistoryEntry(
+      nextGameState = gameState.addNarrativeHistoryEntry(
         sceneRoute: sceneTwoRoute,
         choiceLabel: choiceLabel,
         output: output,
       );
+      _gameState = nextGameState;
     });
+    unawaited(_saveAutosave(nextGameState, sceneTwoRoute));
   }
 
-  void _recordChoice(String choiceLabel) {
-    _gameState = _gameState.addNarrativeHistoryEntry(
+  GameState _recordChoice(String choiceLabel) {
+    final nextGameState = _gameState.addNarrativeHistoryEntry(
       sceneRoute: sceneTwoRoute,
       choiceLabel: choiceLabel,
       output: '',
+    );
+    _gameState = nextGameState;
+    return nextGameState;
+  }
+
+  Future<void> _saveAutosave(GameState gameState, String routeName) async {
+    final activeGameSlot = await LocalStorageService.getActiveGameSlot();
+    if (activeGameSlot == null) {
+      return;
+    }
+
+    await LocalStorageService.saveChapterAutosave(
+      GameSaveSnapshot(
+        gameSlot: activeGameSlot,
+        chapterId: _mpChapterOneId,
+        routeName: routeName,
+        progress: calculateMpChapterOneProgress(gameState),
+        gameState: gameState,
+        savedAt: DateTime.now(),
+        isAutosave: true,
+      ),
     );
   }
 
@@ -93,13 +102,10 @@ class _SceneTwoViewState extends State<SceneTwoView> {
     return '${localizations.sceneTwoBody}\n\n${_eventOutputs.join('\n\n')}';
   }
 
-  bool get _knifeDecisionMade =>
-      _gameState.hasKnife || _gameState.leftWallCorpseKnife;
-
   bool get _canSearchCorpseCarefully =>
       _gameState.wallCorpseCoatSearched &&
       _gameState.wallCorpseBootsSearched &&
-      _knifeDecisionMade &&
+      _gameState.hasKnife &&
       !_gameState.wallCorpseCarefullySearched;
 
   List<NarrativeChoice> _choices(AppLocalizations localizations) {
@@ -120,16 +126,11 @@ class _SceneTwoViewState extends State<SceneTwoView> {
           label: localizations.sceneTwoChoiceSearchBoots,
           onSelected: () => _searchBoots(localizations),
         ),
-      if (_gameState.wallCorpseBootsSearched && !_knifeDecisionMade) ...[
+      if (_gameState.wallCorpseBootsSearched && !_gameState.hasKnife)
         NarrativeChoice(
           label: localizations.sceneTwoChoiceTakeKnife,
           onSelected: () => _takeKnife(localizations),
         ),
-        NarrativeChoice(
-          label: localizations.sceneTwoChoiceLeaveKnife,
-          onSelected: () => _leaveKnife(localizations),
-        ),
-      ],
       if (_canSearchCorpseCarefully)
         NarrativeChoice(
           label: localizations.sceneTwoChoiceSearchCorpseCarefully,
@@ -185,18 +186,8 @@ class _SceneTwoViewState extends State<SceneTwoView> {
       localizations.sceneTwoChoiceTakeKnife,
       localizations.sceneTwoTakeKnifeOutput,
       _gameState
-          .applyDelta(const GameStateDelta(ruthlessness: 1))
+          .applyDelta(const GameStateDelta(conviction: 1))
           .copyWith(hasKnife: true),
-    );
-  }
-
-  void _leaveKnife(AppLocalizations localizations) {
-    _applyChoice(
-      localizations.sceneTwoChoiceLeaveKnife,
-      localizations.sceneTwoLeaveKnifeOutput,
-      _gameState
-          .applyDelta(const GameStateDelta(empathy: 1))
-          .copyWith(leftWallCorpseKnife: true),
     );
   }
 
@@ -219,19 +210,23 @@ class _SceneTwoViewState extends State<SceneTwoView> {
   }
 
   void _leaveBody(AppLocalizations localizations) {
-    _recordChoice(localizations.sceneTwoChoiceLeaveBody);
+    final nextGameState = _recordChoice(localizations.sceneTwoChoiceLeaveBody);
+    unawaited(_saveAutosave(nextGameState, sceneOneRoute));
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
-        builder: (context) => SceneOneView(initialGameState: _gameState),
+        builder: (context) => SceneOneView(initialGameState: nextGameState),
       ),
     );
   }
 
   void _openSceneThree(AppLocalizations localizations) {
-    _recordChoice(localizations.sceneTwoChoiceInspectDoorCorpse);
+    final nextGameState = _recordChoice(
+      localizations.sceneTwoChoiceInspectDoorCorpse,
+    );
+    unawaited(_saveAutosave(nextGameState, sceneThreeRoute));
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
-        builder: (context) => SceneThreeView(initialGameState: _gameState),
+        builder: (context) => SceneThreeView(initialGameState: nextGameState),
       ),
     );
   }

@@ -117,7 +117,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get createNewGameTitle => 'Nueva partida - Elige un espacio (hasta 5)';
 
   @override
-  String get loadGameTitle => 'Cargar partida - Elige un espacio (hasta 10)';
+  String get loadGameTitle => 'Cargar partida - Elige un espacio (hasta 5)';
 
   @override
   String get newSlot => 'Espacio nuevo';
@@ -130,6 +130,33 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get load => 'Cargar';
+
+  @override
+  String get emptySlot => 'Espacio vacío';
+
+  @override
+  String get allocatedSlot => 'Asignado';
+
+  @override
+  String get deleteSlot => 'Eliminar';
+
+  @override
+  String get deleteSlotConfirmationTitle => '¿Eliminar espacio de partida?';
+
+  @override
+  String get deleteSlotConfirmationMessage =>
+      '¿Seguro que quieres eliminar este espacio? Se borrarán su autoguardado y todas las partidas guardadas manualmente.';
+
+  @override
+  String get deleteSaveConfirmationTitle => '¿Eliminar partida guardada?';
+
+  @override
+  String get deleteSaveConfirmationMessage =>
+      '¿Seguro que quieres eliminar esta partida guardada? Solo se borrará este espacio de guardado manual.';
+
+  @override
+  String get startOrLoadGameSlotFirst =>
+      'Inicia o carga un espacio de partida primero.';
 
   @override
   String get saveGameButton => 'Guardar partida';
@@ -151,17 +178,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quitGameOption => 'Dejar';
-
-  @override
-  String get todoSlotPreview =>
-      'TODO: mostrar vista previa / metadatos del espacio';
-
-  @override
-  String get todoSaveTimestamp => 'TODO: mostrar fecha de guardado / progreso';
-
-  @override
-  String get todoLanguageSelection =>
-      'TODO: añadir selección de idioma (ej. inglés / serbio)';
 
   @override
   String get introSceneTitle => 'Prólogo';
@@ -215,7 +231,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneOneLookAtSelfOutput =>
-      'Bajas la mirada.\nLlevas una camisa campesina áspera. Las mangas son demasiado cortas. La tela raspa el cuello - como si no fuera tuya.\nEn la muñeca izquierda ves una marca más clara alrededor de la piel. Fina, regular. Como si algo hubiera estado allí durante mucho tiempo y ahora faltara.\nTienes sangre bajo las uñas.\nNo puedes saber si es tuya.\n\nQuizá no seas solo una víctima.';
+      'Bajas la mirada.\nLlevas una camisa campesina áspera. Las mangas son demasiado cortas. La tela te raspa el cuello – como si no fuera tuya. En la muñeca izquierda ves una marca más clara alrededor de la piel. Fina, regular. Como si algo hubiera estado allí durante mucho tiempo y ahora faltara. Tienes sangre bajo las uñas. No sabes si es tuya.\nEntonces sientes un dolor sordo y latente en el costado. Cuando levantas el borde de esa camisa ajena, encuentras un corte. No es profundo, las entrañas están a salvo, pero sangra lenta y obstinadamente. Intentas hacer un movimiento rápido hacia un lado, solo para comprobar tus reflejos, pero un dolor agudo te atraviesa de inmediato y te obliga a encorvarte.';
 
   @override
   String get sceneOneSearchRoomFirstOutput =>
@@ -240,6 +256,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sceneOneForceDoorRepeatOutput =>
       'Sabes que no puedes. Lo intentas porque no tienes una idea mejor. Tu hombro te agradecería que pararas.';
+
+  @override
+  String get sceneOneForceDoorExhaustedOutput =>
+      'Vuelves a colocar el hombro contra la puerta, pero el cuerpo se niega antes de que empiece el golpe.\nYa no te quedan fuerzas para esto. No así. No hasta que algo cambie.';
 
   @override
   String get sceneOneForceDoorSuccessOutput =>
@@ -297,9 +317,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sceneTwoChoiceTakeKnife => 'Tomar el cuchillo';
 
   @override
-  String get sceneTwoChoiceLeaveKnife => 'Dejar el cuchillo';
-
-  @override
   String get sceneTwoChoiceSearchCorpseCarefully =>
       'Registrar el cadáver con más cuidado';
 
@@ -325,10 +342,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sceneTwoTakeKnifeOutput =>
       'Lo guardas contigo. Está frío y es más ligero de lo que parece.';
-
-  @override
-  String get sceneTwoLeaveKnifeOutput =>
-      'Vuelves a colocar la bota en su sitio. El hombre muerto sigue pareciendo que protege algo.';
 
   @override
   String get sceneTwoSearchCorpseCarefullyOutput =>
@@ -403,6 +416,412 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sceneThreeCraftBobbyPinOutput =>
       'Apoyas el cuchillo corto contra el alambre doblado y trabajas con cuidado, calentando la cera entre los dedos hasta que sujeta donde el metal quiere resbalar.\nEl cuchillo se queda contigo. La cera aún puede usarse. El alambre ya no es alambre.\nEs tosco, pero servirá como ganzúa.';
+
+  @override
+  String get sceneFourTitle => 'Escena 4 - El cuerpo bajo la mesa';
+
+  @override
+  String get sceneFourBody =>
+      'Te acercas a la mesa volcada. No cayó por sí sola. La madera está arañada, y el ángulo en que quedó te dice que alguien la arrastró desesperadamente, intentando hacer una barricada, o un escudo. La tela áspera echada sobre el cuerpo bajo la mesa no fue colocada por piedad. Fue arrojada con prisa. Con pánico.\nCuando la apartas, descubres a una mujer. Sus pechos abundantes y sus curvas contrastan de forma aguda, casi dolorosa, con la muerte que llena la habitación. Una idea cínica te cruza la mente: no puedes creer que hicieran falta los sentidos aguzados por la poción para que la notaras. Es mayor que los otros dos, de finales de los treinta o principios de los cuarenta, aunque esta enfermedad tiene la brutal costumbre de robar años antes de robar el aliento.\nNo lleva hábito de monja, pero tampoco los harapos de una campesina común. Alrededor de la cintura tiene una bolsa de tela atada con fuerza. Sus manos están manchadas de jugos amarillos y verdes: lo último que tocó fue vida de las plantas, no manos juntas en oración. No lleva cadena religiosa al cuello, pero en la muñeca tiene un hilo tosco con tres nudos específicos. Algo te dice que no es un simple adorno. Es una marca.';
+
+  @override
+  String get sceneFourChoiceInspectFace => 'Examinarle el rostro';
+
+  @override
+  String get sceneFourChoiceInspectHands => 'Examinarle las manos';
+
+  @override
+  String get sceneFourChoiceTakeCloth => 'Tomar el trozo de tela de su mano';
+
+  @override
+  String get sceneFourChoiceSearchPouch => 'Examinar el cinturón y la bolsa';
+
+  @override
+  String get sceneFourChoiceInspectPlainKey =>
+      'Examinar la llave de hierro común';
+
+  @override
+  String get sceneFourChoiceInspectStrangeKey =>
+      'Examinar la extraña llave fina';
+
+  @override
+  String get sceneFourChoiceApplyBandage => 'Ponerte el vendaje';
+
+  @override
+  String get sceneFourChoiceInspectClayBox => 'Examinar la caja de arcilla';
+
+  @override
+  String get sceneFourChoiceLeaveBody => 'Dejar el cuerpo';
+
+  @override
+  String get sceneFourInspectFaceOutput =>
+      'Tiene los ojos entreabiertos, secos y vidriosos. No miran hacia la puerta. Tampoco te miran a ti. Su mirada muerta y fija está clavada en la parte inferior de la mesa volcada, como si hasta el último aliento hubiera intentado esconderse de algo que ya estaba en la habitación.\nSus labios están pálidos, pero limpios. No hay espuma sangrienta como en el desgraciado junto a la pared. Tampoco hay ese negro azulado de muerte alrededor de las uñas como en el de la puerta. Su muerte fue distinta. Quizá más lenta. Quizá simplemente luchó más tiempo antes de que el corazón cediera.';
+
+  @override
+  String get sceneFourInspectHandsOutput =>
+      'Le tocas las manos. La carne está horriblemente fría y rígida, pero sus manos cuentan una historia. Bajo las uñas no hay suciedad común. Ves corteza de árbol desmenuzada, hojas secas y algo oscuro, resinoso, que desprende un olor acre y herbal cuando acercas los dedos al rostro.\nEn las yemas notas cortes pequeños y precisos. No surgieron en una pelea. Surgieron de un trabajo largo y cuidadoso con una hoja pequeña: cortar hierbas y raíces. Entonces lo notas: el índice y el pulgar de la mano derecha están rígidos en un espasmo mortal alrededor de un pequeño trozo de tela.';
+
+  @override
+  String get sceneFourTakeClothOutput =>
+      'El espasmo de la muerte es implacable. Tienes que abrirle los dedos por la fuerza, uno a uno, con un leve crujido de articulaciones. A diferencia del hombre junto a la puerta, que aferraba algo solo para sí, su agarre parece distinto. Como si con los últimos restos de fuerza hubiera querido dejar una pista para alguien que vendría después. Alguien que llegaría tarde.\nExtraes un trozo de tela arrugado. Tiene palabras escritas con un pedazo de carbón quemado. Temblorosas, entrecortadas, pero perfectamente claras:\n\n“No es el pozo. No es el aire. Empieza donde la gente llega limpia. -E.”\n\nUn escalofrío te baja por la espalda. La enfermedad... quizá no se propaga por sí sola.';
+
+  @override
+  String get sceneFourSearchPouchOutput =>
+      'La bolsa de tela áspera está atada alrededor de su cintura. El nudo está tan apretado que la tela se ha hundido en sí misma. Sacas la hoja y cortas el cordón.\nVuelcas el contenido en la palma. Hierbas secas. Trozos de corteza desconocida. Una aguja oxidada e hilo. Una pequeña cuchara de madera. Una caja pesada de arcilla atada con cordel.\nEntonces algo blando cae bajo tus dedos. Un rollo ordenado de tela blanca hervida. Un vendaje. La mirada se te va de inmediato al costado ensangrentado. Es lo bastante largo y limpio para apretar salvajemente la herida, detener el sangrado y devolver movilidad al cuerpo antes de que los músculos se enfríen y se pongan rígidos por completo.\nEn el fondo de la bolsa, tintineando con un sonido sordo, yacen también dos llaves. Una es tosca y arañada. La otra es fina, de un negro apagado e innaturalmente ligera para su tamaño.';
+
+  @override
+  String get sceneFourInspectPlainKeyOutput =>
+      'Tomas el hierro común. La llave es pesada, forjada de forma basta, con rastros de óxido y moho en las ranuras. Es una llave de trabajo. Usada mil veces, probablemente para un sótano, un almacén o dependencias auxiliares de la iglesia.\nCuando la aprietas en la mano, solo sientes metal frío y muerto. Nada más. En una habitación llena de locura y venenos desconocidos, la simpleza del hierro frío resulta casi consoladora.';
+
+  @override
+  String get sceneFourInspectStrangeKeyOutput =>
+      'Tocas la llave oscura. No parece acero. No tiene óxido. No tiene humedad. Su superficie es de un negro apagado, mate, como si el propio metal hubiera nacido en la oscuridad.\nEn la cabeza de la llave apenas se distingue un símbolo grabado. Tan superficial que lo habrías pasado por alto si el pulgar no hubiera resbalado justo sobre él. Tres líneas cortas alrededor de un espacio vacío. O eslabones rotos. O un ojo incompleto. No sabes qué es.\nPero mientras pasas el dedo sobre la señal, la mandíbula se te tensa inconscientemente hasta doler. La sangre te golpea los oídos. Durante un instante terrible e irreal, crees oír una voz. No son palabras. Es un ritmo. El pulso de un juramento antiguo, algo que tu cuerpo recuerda instintivamente de algún lugar remoto, aunque tu mente no debe recordarlo.\nEntonces la presión se rompe. Desaparece. Te quedas solo. En la mano sostienes solo una llave y respiras aceleradamente.';
+
+  @override
+  String get sceneFourApplyBandageOutput =>
+      'Desenrollas la tela limpia y la presionas sobre el corte. Por un instante el dolor te arranca el aire de los pulmones, pero no la sueltas. Aprietas el vendaje todo lo que puedes, de forma brusca, casi salvaje, hasta que la sangre deja de deslizarse por el costado.\nNo es una curación. Ni de cerca. Pero el cuerpo se deshace menos con cada movimiento. Puedes respirar más hondo. Puedes enderezarte un poco más.';
+
+  @override
+  String get sceneFourInspectClayBoxOutput =>
+      'La caja es pequeña y tosca, hecha de arcilla cocida. La tapa no es una tapa verdadera, sino un trozo de tela sujeto con cordel. Cuando lo quitas, ves dentro una pomada oscura. No es negra. No del todo. Más bien verde parda, con rastros amarillos en el borde, como tierra mezclada con hierbas machacadas. El olor es fuerte. Amargo. Agudo. No es igual que la poción del hombre junto a la puerta.';
+
+  @override
+  String get sceneFourChoiceTakeThreeKnotThread =>
+      'Tomar el hilo de tres nudos';
+
+  @override
+  String get sceneFourTakeThreeKnotThreadOutput =>
+      'Retiras con cuidado el hilo áspero de su muñeca. Los tres nudos están apretados de forma irregular, como si los hubieran atado unas manos que sabían qué prometían. No sabes qué significa esa marca, pero no la dejas en la sala de los muertos.';
+
+  @override
+  String get sceneFiveTitle => 'Escena 5 - El guardia y la niña';
+
+  @override
+  String get sceneFiveForcedBody =>
+      'El chirrido de la madera rompiéndose bajo tu hombro aún resuena en el pasillo. Has hecho demasiado ruido.\nUn aire más frío te recibe fuera de la sala inferior, pero no trae alivio. Huele a piedra húmeda, paja vieja y al sudor agrio de un hombre que lleva días sin dormir. Subes un escalón más.\n«No te acerques».\nLa voz es masculina, ronca, tensa como una cuerda a punto de romperse. No te habla a ti. Te mueves hacia la sombra y los ves. Una niña está sentada contra la pared, con las rodillas contra el pecho. Apenas tendrá diez años, pequeña, encogida por el terror. Frente a ella hay un hombre con chaleco de cuero y una marca desvaída de la guardia del pueblo. Tiene un cuchillo en la mano. La hoja está quieta. Pero el hombre tiembla.\nEn los dedos de la niña ves manchas. Amarillas, verdes, oscuras junto a las uñas. El guardia te nota. Se le abren los ojos y el cuchillo se sacude hacia ti.\n«¿Quién eres?»';
+
+  @override
+  String get sceneFiveQuietBody =>
+      'La puerta queda detrás de ti más silenciosa de lo que debería. Un aire más frío te recibe fuera de la sala inferior, pero no trae alivio. Huele a piedra húmeda, paja vieja y al sudor agrio de un hombre que lleva días sin dormir. Subes un escalón más.\n«No te acerques».\nLa voz es masculina, ronca, tensa como una cuerda a punto de romperse. No te habla a ti. Desde la sombra ves a una niña contra la pared, con las rodillas contra el pecho. Frente a ella hay un hombre con chaleco de cuero y una marca desvaída de la guardia del pueblo. Tiene un cuchillo en la mano. La hoja está quieta. Pero el hombre tiembla.\nEn los dedos de la niña ves manchas. Amarillas, verdes, oscuras junto a las uñas. Todavía no te ha entendido del todo en la oscuridad. Tienes un instante antes de formar parte de la escena.\nEl guardia por fin te ve. El cuchillo se mueve hacia tu pecho.\n«¿Quién eres?»';
+
+  @override
+  String get sceneFiveChoiceDontKnow => '«No lo sé.»';
+
+  @override
+  String get sceneFiveChoiceWokeBelow => '«Desperté abajo.»';
+
+  @override
+  String get sceneFiveChoiceAskChildAction => '«¿Qué hizo la niña?»';
+
+  @override
+  String get sceneFiveChoiceDropKnife => '«Baja el cuchillo.»';
+
+  @override
+  String get sceneFiveChoiceObserve => 'Callar y observar';
+
+  @override
+  String get sceneFiveChoiceAskWhatHappened => '«¿Qué ha pasado?»';
+
+  @override
+  String get sceneFiveChoiceInspectChildHand => 'Mirar la mano de la niña';
+
+  @override
+  String get sceneFiveChoiceProveOintment =>
+      '«Eso no es enfermedad. Es pomada.»';
+
+  @override
+  String get sceneFiveChoiceUncertainDisease =>
+      '«No es seguro que sea enfermedad.»';
+
+  @override
+  String get sceneFiveChoiceShowHealerMessage =>
+      'Mostrar el mensaje de la curandera';
+
+  @override
+  String get sceneFiveChoiceAskLine => '«¿Estuviste en la fila?»';
+
+  @override
+  String get sceneFiveChoiceAskLineContents =>
+      'Preguntar qué se repartía en la fila';
+
+  @override
+  String get sceneFiveChoiceMentionEleanor => 'Mencionar a Eleanor';
+
+  @override
+  String get sceneFiveChoiceShowThread => 'Mostrar el hilo de tres nudos';
+
+  @override
+  String get sceneFiveChoiceDrawKnife => 'Sacar el cuchillo';
+
+  @override
+  String get sceneFiveChoiceLowerKnife => 'Bajar el cuchillo y seguir hablando';
+
+  @override
+  String get sceneFiveChoiceThreatenGuard => 'Amenazar al guardia';
+
+  @override
+  String get sceneFiveChoiceAttackGuard => 'Atacar al guardia';
+
+  @override
+  String get sceneFiveChoiceSpareGuard => 'Perdonar al guardia';
+
+  @override
+  String get sceneFiveChoiceKillGuard => 'Matar al guardia';
+
+  @override
+  String get sceneFiveChoiceTakeWeapon => 'Quitarle el arma y dejarlo';
+
+  @override
+  String get sceneFiveChoiceGivePotion => 'Darle a Una la poción oscura';
+
+  @override
+  String get sceneFiveChoiceLetGuardKillChild =>
+      'Dejar que el guardia mate a la niña';
+
+  @override
+  String get sceneFiveChoiceHelpGuard => 'Ayudar al guardia';
+
+  @override
+  String get sceneFiveChoiceTakeChildAndRun => 'Tomar a la niña y huir';
+
+  @override
+  String get sceneFiveChoiceCalmGuard => 'Intentar calmarlo';
+
+  @override
+  String get sceneFiveChoiceDuelGuard => 'Batirte con el guardia';
+
+  @override
+  String get sceneFiveChoiceManipulateGuard =>
+      'Convencerlo de que la enfermedad ya está en él';
+
+  @override
+  String get sceneFiveChoiceTradeLoot => 'Cambiar botín por tu vida';
+
+  @override
+  String get sceneFiveChoiceAskUnaWhereToGo =>
+      'Preguntar a Una por los caminos cercanos';
+
+  @override
+  String get sceneFiveChoiceTravelWithUna => 'Llevar a Una contigo';
+
+  @override
+  String get sceneFiveChoiceLeaveUnaBehind => 'Dejar a Una atrás';
+
+  @override
+  String get sceneFiveChoiceAskGuardWhereToGo =>
+      'Preguntar qué hay más allá del pueblo';
+
+  @override
+  String get sceneFiveChoiceLeaveUnaWithGuard => 'Dejar a Una con el guardia';
+
+  @override
+  String get sceneFiveChoiceLeaveAlone => 'Marcharte';
+
+  @override
+  String get sceneFiveChoiceLeave => 'Marcharte';
+
+  @override
+  String get sceneFiveDontKnowOutput =>
+      'Las palabras suenan más tontas cuando las dices en voz alta. El guardia te mira durante varios instantes. Luego suelta una risa seca y muerta.\n«¿No lo sabes?»\nEl cuchillo no se aparta de la niña.\n«Qué suerte.»\nLa niña te mira por primera vez. No como una salvación. Más bien como lo último que apareció antes del final.';
+
+  @override
+  String get sceneFiveWokeBelowOutput =>
+      'El rostro del guardia cambia antes de que logre contenerlo.\n«¿En la sala inferior?»\nMira tu ropa. Tus manos. La sangre bajo las uñas, si todavía se ve.\n«Abajo no dejaban vivos.»\nLa niña susurra:\n«Eleanor bajó allí.»\nEl guardia le lanza una mirada:\n«Calla.»';
+
+  @override
+  String get sceneFiveAskChildActionOutput =>
+      '«¿Qué hizo la niña?»\nEl guardia mira a la niña.\n«Todavía nada.»\nPor un instante parece que va a detenerse ahí.\nLuego dice:\n«Ese es el problema.»\nLa niña niega con la cabeza.\n«No estoy enferma.»\nÉl: «Mostraste la mano.»\nElla: «Es de la pomada.»\nÉl: «De la enfermedad.»\nElla: «Eleanor puso-»\nÉl: «Eleanor está muerta.»\nLa niña calla como si la hubiera golpeado.\n«Una niña aquí, o todo el pueblo allí fuera. Así se elige cuando ya no quedan personas buenas.»';
+
+  @override
+  String get sceneFiveDropKnifeOutput =>
+      '«Baja el cuchillo.»\nEl guardia se ríe. No porque le haga gracia.\n«Las órdenes suenan mejor en boca de un hombre que no parece recién salido de una tumba.»\nEl cuchillo se alza un poco.\nNo hacia ti.\nHacia la niña.\n«Alto. Ni un paso más.»';
+
+  @override
+  String get sceneFiveObserveOutput =>
+      'No dices nada.\nObservas.\nEl guardia está más cerca de la niña que de ti. Si corres, llegarás tarde, salvo que él dude.\nY duda.\nSe le nota en el hombro. En la forma de tener el cuchillo listo sin haberlo usado todavía.\nLa niña sostiene la mano izquierda contra el vientre. Las manchas oscuras no están por todas partes. Se concentran alrededor de un arañazo en la muñeca.\nNo es así como se veían los muertos de abajo. O al menos eso esperas.';
+
+  @override
+  String get sceneFiveAskWhatHappenedOutput =>
+      '«¿Qué ha pasado?»\nEl guardia mira un instante hacia las escaleras, como si todo el pueblo siguiera esperando detrás.\n«Lo mismo que pasa en todas partes cuando la gente entiende que nadie vendrá.»\nSu voz es plana, pero la mano no se queda quieta.\n«Primero tosían. Luego mentían diciendo que no era nada. Luego empezaron a caer.»';
+
+  @override
+  String get sceneFiveInspectChildHandOutput =>
+      'Le miras la mano.\nUna intenta esconderla, pero no tiene dónde.\nEn la muñeca tiene un arañazo. Poco profundo, pero feo. Alrededor hay manchas oscuras. Amarillentas en los bordes, verde pardas cerca de los dedos.\nEl guardia ve enfermedad.\nTú ves una posibilidad.\nSi viste la pomada de Eleanor, la posibilidad se vuelve más afilada. El recuerdo de la caja de arcilla. El olor amargo. Una mancha en tu yema. Las manos de Eleanor.\nLos mismos colores.';
+
+  @override
+  String get sceneFiveProveOintmentHealerOutput =>
+      '«Eso no es enfermedad.»\nEl guardia te mira como si lo hubieras insultado.\n«No te hagas el listo. He visto lo que hace la enfermedad.»\n«Sé cómo se ve.»\nSeñalas la mano de la niña.\n«Vi las mismas manchas en la mujer de abajo. En la curandera. En sus dedos. En su bolsa había una caja de arcilla con una pomada amarga, verde parda. La pomada se pone sobre heridas. Por eso sus dedos eran así.»\nEl guardia no baja el cuchillo. Pero por primera vez no mira a la niña. Mira la mano.\nUna gira despacio la muñeca. Bajo la mancha oscura se ve un arañazo.\nNo una erupción.\nUna herida.\n«Te lo dije...», susurra.\nEl guardia cierra los ojos. Lo que cruza su rostro no es alivio. Parece más bien un hombre al que acaban de quitarle la justificación.';
+
+  @override
+  String get sceneFiveProveOintmentEleanorOutput =>
+      '«Eso no es enfermedad.»\nEl guardia te mira como si lo hubieras insultado.\n«No te hagas el listo. He visto lo que hace la enfermedad.»\n«Sé cómo se ve.»\nSeñalas la mano de la niña.\n«Vi las mismas manchas en Eleanor. En sus dedos. En su bolsa había una caja de arcilla con una pomada amarga, verde parda. La pomada se pone sobre heridas. Por eso sus dedos eran así.»\nEl guardia no baja el cuchillo. Pero por primera vez no mira a la niña. Mira la mano.\nUna gira despacio la muñeca. Bajo la mancha oscura se ve un arañazo.\nNo una erupción.\nUna herida.\n«Te lo dije...», susurra.\nEl guardia cierra los ojos. Lo que cruza su rostro no es alivio. Parece más bien un hombre al que acaban de quitarle la justificación.';
+
+  @override
+  String get sceneFiveUncertainDiseaseOutput =>
+      'El guardia se vuelve hacia ti.\n«¿No es seguro?»\nLa voz se le quiebra.\n«Nada es seguro. El pozo no era seguro. La iglesia no era segura. Gente que ayer comió en mi mesa esta mañana tenía la boca negra.»\nUna se encoge aún más.\nEl guardia continúa en voz más baja:\n«No puedo esperar a la certeza.»';
+
+  @override
+  String get sceneFiveShowHealerMessageOutput =>
+      'Sacas el trozo de tela de la bolsa.\n«Esto estaba con la mujer de abajo. Con la curandera.»\nEl guardia se sobresalta, pero no se acerca.\nLees en voz alta:\n«No es el pozo. No es el aire. Empieza donde la gente llega limpia.»\nLas palabras permanecen en el pasillo más de lo debido.\nEl guardia traga saliva.\n«Escribía de todo al final.»\nPero el cuchillo baja un dedo. Solo un dedo. Lo suficiente para saber que te ha oído.';
+
+  @override
+  String get sceneFiveShowHealerMessageEleanorOutput =>
+      'Sacas el trozo de tela de la bolsa.\n«Esto estaba con Eleanor.»\nEl guardia se sobresalta, pero no se acerca.\nLees en voz alta:\n«No es el pozo. No es el aire. Empieza donde la gente llega limpia.»\nLas palabras permanecen en el pasillo más de lo debido.\nEl guardia traga saliva.\n«Escribía de todo al final.»\nPero el cuchillo baja un dedo. Solo un dedo. Lo suficiente para saber que te ha oído.';
+
+  @override
+  String get sceneFiveAskLineOutput =>
+      '«¿Estuviste en la fila?»\nUna te mira.\n«¿Qué fila?»\nNo sabes por qué esa frase te resulta conocida.\nNo vengas si estuviste en la fila.\n«En la iglesia. En la plaza. Donde la gente esperaba.»\nEl guardia se pone rígido.\nUna niega con la cabeza.\n«Eleanor no me dejó. Dijo que los niños no debían estar allí.»\nEl guardia susurra:\n«Miente.»\nPero no suena seguro.';
+
+  @override
+  String get sceneFiveAskLineContentsOutput =>
+      '«¿Qué se repartía en la fila?»\nEl guardia te mira demasiado tiempo.\n«Agua. Pan. Bendición. Mentiras. Lo que te sea más fácil tragar.»\n«¿Quién estaba allí?»\n«Todos.»\nLuego mira a la niña.\n«Casi todos.»\nUna dice en voz baja:\n«Eleanor me dijo que no fuera.»\nEl rostro del guardia se deforma.\nNo de rabia.\nDe recuerdo.';
+
+  @override
+  String get sceneFiveMentionEleanorOutput =>
+      '«Eleanor estaba abajo.»\nEl guardia no responde de inmediato.\nPero Una levanta la cabeza.\n«¿La vio?»\nNo sabes si es mejor decir la verdad.\n«Sí.»\nUna traga lágrimas que no llegaron a salir.\n«¿Está...?»\nNo termina la pregunta.\nEl guardia termina por ella.\n«Muerta.»\nUna se encoge como si el golpe llegara tarde.\nEl guardia no la mira mientras habla.\n«Le dije que no bajara. Le dije que ya no quedaba nadie a quien curar abajo.»\nSe detiene.\n«No escuchó.»\nPor primera vez no suena furioso. Suena como un hombre que ya perdió esa discusión.\nUna susurra:\n«Me ayudaba.»\nEl guardia mira su mano, luego el cuchillo en la suya.\n«Ayudaba a todos.»\nLuego, más bajo:\n«Y por eso acabó abajo.»';
+
+  @override
+  String get sceneFiveShowThreadOutput =>
+      'Sacas el hilo de tres nudos.\nUna lo ve al instante.\n«¿Dónde lo encontraste?»\nNo pregunta como alguien que quiere el objeto. Pregunta como alguien que teme la respuesta.\n«Estaba con la curandera.»\nEl guardia mira el hilo y por primera vez ves en sus ojos algo que no es miedo.\nCulpa.\n«Lo llevaba cuando prometía a alguien que no se rendiría.»';
+
+  @override
+  String get sceneFiveShowThreadEleanorOutput =>
+      'Sacas el hilo de tres nudos.\nUna lo ve al instante.\n«¿Dónde lo encontraste?»\nNo pregunta como alguien que quiere el objeto. Pregunta como alguien que teme la respuesta.\n«Estaba con Eleanor.»\nEl guardia mira el hilo y por primera vez ves en sus ojos algo que no es miedo.\nCulpa.\n«Lo llevaba cuando prometía a alguien que no se rendiría.»';
+
+  @override
+  String get sceneFiveDrawKnifeOutput =>
+      'La mano se te va al cuchillo.\nNo es del todo decisión tuya.\nEl guardia lo ve.\nClaro que lo ve. La gente que sobrevive lo suficiente para llevar armas siempre mira las manos.\n«No», dice.\nNo es una súplica.\nUna advertencia.\nUna deja de llorar.';
+
+  @override
+  String get sceneFiveLowerKnifeOutput =>
+      'Bajas lentamente el cuchillo. No lo bastante para que lo olvide. Lo bastante para que la niña vuelva a respirar.\nEl guardia no baja su hoja, pero sus ojos pasan de tu mano a tu rostro.\nLa conversación aún no está muerta.';
+
+  @override
+  String get sceneFiveThreatenGuardOutput =>
+      '«Apártate de ella.»\nEl guardia mira tu cuchillo.\nLuego tu cara.\nQuizá ve enfermedad. Quizá a un hombre que no sabe quién es.\nQuizá algo peor: un hombre al que le falta una razón para detenerse.\n«¿Me matarás por una niña que puede matar al pueblo?»\n«Quizá.»\nLa palabra sale con demasiada facilidad.\nEl guardia se mueve medio paso.\nNo porque lo hayas convencido. Porque cree que estás lo bastante vacío para hacerlo.';
+
+  @override
+  String get sceneFiveAttackGuardOutput =>
+      'No esperas más.\nVas hacia él.\nEl guardia reacciona rápido, pero cansado. Su primer movimiento es militar. El segundo, enfermo.\nAhí está la diferencia.\nLe agarras la mano del cuchillo. Ambos chocáis contra la pared. El dolor te corta el hombro. Es más débil de lo que parece, pero tú no eres tan fuerte como quisieras.\nUna grita.\nAl final el guardia queda en el suelo, desarmado.\nVivo.\nPor ahora.';
+
+  @override
+  String get sceneFiveSpareGuardOutput =>
+      'Podrías rematarlo.\nÉl lo sabe.\nUna lo sabe.\nEn lugar de eso, empujas el cuchillo lejos de su mano.\n«No te levantes.»\nEl guardia permanece en el suelo, respirando entre dientes.\nPor un momento crees que discutirá. Luego mira a Una, el cuchillo, la sangre en su manga, y algo en él elige por fin la vergüenza antes que el deber.\nRetrocede, consigue ponerse en pie y huye por el pasillo sin su arma.\nEntonces solo quedáis Una y tú.';
+
+  @override
+  String get sceneFiveKillGuardOutput =>
+      'No gastas palabras en discutir. Avanzas.\nLa hoja entra con suavidad, con esa resistencia cálida y enfermiza que recuerda lo blando que es en realidad el cuerpo humano. El guardia suelta un aliento breve y cortado, como si quisiera preguntarte algo, y se desploma en la paja. Tu mano está caliente con su sangre.\nMientras limpias el cuchillo en tu camisa, comprendes que Una no grita. No llora. Eso es lo que te hiela. Está sentada en un rincón, mirándote con un vacío absoluto en los ojos. Acaba de aprender la peor lección de este lugar: salvador y verdugo pueden tener el mismo rostro.';
+
+  @override
+  String get sceneFiveTakeWeaponOutput =>
+      'De una patada apartas su arma y luego la recoges. El guardia queda en el suelo, doblado alrededor de su propia respiración.\nNo lo matas.\nNo lo ayudas.\nLo dejas con vida suficiente para recordar que pudiste elegir otra cosa.\nÉl entiende la forma de esa misericordia. Sin cuchillo, sin autoridad, sin una niña a la que amenazar.\nSe levanta torpemente y huye antes de que cambies de opinión.\nEntonces solo quedáis Una y tú.';
+
+  @override
+  String get sceneFiveGivePotionOutput =>
+      'Sacas la botella oscura. El líquido del interior es pesado, opaco. El guardia levanta la hoja al instante, listo para saltar.\n«¿Qué es eso? ¿Qué le das?»\n«No lo sé», respondes con honestidad, mientras tus dedos aprietan el vidrio frío.\nEs la respuesta más sincera que tienes.\n«Quizá medicina. Quizá veneno.»\nUna mira la botella. En sus ojos no hay miedo a la muerte, solo el brillo febril de los niños que vieron demasiado pronto el fin. Esperanza. Se inclina y traga unas gotas.\nLos primeros segundos son silencio. Nada. Entonces la niña empieza a toser, urgente y profundo. El guardia maldice y avanza para apuñalarte, pero Una alza una mano, luchando por aire.\n«Espera... espera...», dice.\nLa tos se rompe, cambia de tono. Más superficial. Menos aguda. La niña respira una vez, luego otra, más limpia. El temblor de sus hombros se apaga lentamente.\nMiras la botella en tu mano. Lo que hay dentro tiene poder sobre este cuerpo. Pero saberlo no te trae paz.';
+
+  @override
+  String get sceneFiveLetGuardKillChildOutput =>
+      'No te mueves.\nEso también es una elección.\nSolo no hagas ruido mientras ocurre.\nEl guardia espera un instante más. Quizá te da una última oportunidad para detenerlo. Quizá se da a sí mismo una última oportunidad para desistir.\nLuego se inclina hacia la niña.\nNo miras.\nPero oyes suficiente.\nCuando se endereza, su rostro está vacío.\n«Una niña», dice.\nNo sabes si habla contigo, consigo mismo o con Dios.\n«Una niña o todo el pueblo allí fuera.»';
+
+  @override
+  String get sceneFiveHelpGuardOutput =>
+      '«Tienes razón.»\nLas palabras salen más tranquilas de lo que esperabas.\nEl guardia te mira como si le hubieras quitado parte del peso de los hombros.\nUna empieza enseguida a negar con la cabeza.\n«No estoy enferma.»\nNo la miras mucho tiempo.\nSi la miras lo bastante, quizá se vuelva más difícil.\nEl guardia dice:\n«Sujétala.»\nY entonces aprendes algo sobre ti: puedes.\nDespués, los dos permanecéis en un silencio casi formal.\n«Fue misericordia», dice él.\nAmbos sabéis que necesita que estés de acuerdo.\n«Fue supervivencia», respondes en cambio.\nEso le ayuda más. La misericordia exige un alma limpia. La supervivencia solo exige que alguien siga respirando.\nAsiente una vez, y una fraternidad terrible pasa entre vosotros.';
+
+  @override
+  String get sceneFiveTakeChildAndRunOutput =>
+      'No intentas convencerlo.\nNo intentas vencer.\nSolo eliges el momento en que mira su mano en vez de la tuya.\nTe mueves.\nAgarras a Una por el hombro y la arrastras hacia ti. El guardia ataca, pero llega medio aliento tarde.\nEso es todo lo que tienes.\nMedio aliento.\nSuficiente para pasar junto a él.\nSuficiente para que Una grite.\nSuficiente para que ambos corráis por el pasillo sin plan.\nDetrás de ti el guardia grita:\n«¡Devuélvela! ¡Si cruza el camino, los muertos la seguirán!»';
+
+  @override
+  String get sceneFiveCalmGuardOutput =>
+      'El guardia baja lentamente el cuchillo.\nNo del todo.\nPero lo suficiente para que Una respire por primera vez hasta el fondo.\n«No puedo dejarla ir», dice.\n«Puedes mantenerla con vida», respondes.\nNo es lo mismo que libertad. Esta noche basta.\nÉl mira la pomada de Eleanor en tu mano. Luego el arañazo de Una. Luego la puerta de la sala inferior de donde saliste.\n«Estuviste abajo», dice.\n«Sí.»\n«Y saliste.»\nMira a Una durante largo rato, como si volviera a ver una niña en vez de una sentencia.\n«La llevaré al almacén trasero», dice. «Sin multitud. Sin fila. Sin sacerdote de manos limpias. Si empeora, lo sabré. Si no... recordaré este minuto toda la vida.»\nUna no lo perdona. Todavía no. Pero deja de encogerse ante el cuchillo.';
+
+  @override
+  String get sceneFiveGuardKillsYouOutput =>
+      'Te mueves demasiado pronto.\nEl guardia lleva días con miedo. El miedo es más rápido que la piedad.\nSu cuchillo encuentra el punto débil bajo tus costillas antes de que tu mano termine su promesa. El pasillo se dobla hacia dentro. Una grita una vez, muy lejos.\nLuego vuelve a haber piedra bajo tu mejilla. Aire frío. Olor a paja. El momento antes de elegir mal.';
+
+  @override
+  String get sceneFiveTakeChildAndRunFailedOutput =>
+      'Agarras a Una y corres.\nDurante tres pasos casi funciona.\nEntonces el costado herido se abre con calor y la pierna te falla. El guardia te alcanza antes de que el pasillo se convierta en escape. Su hoja cae una vez, dura y segura.\nCuando vuelve la oscuridad, vuelve al principio del momento: aire frío, paja y la elección aún no tomada.';
+
+  @override
+  String get sceneFiveDuelGuardOutput =>
+      'Esta vez tu cuerpo obedece.\nLa poción mantiene quietas las paredes. El vendaje mantiene cerrado tu costado. El cuchillo en tu mano es feo, corto, suficiente.\nEl guardia ataca como un hombre que ya hizo lo imperdonable y no soporta un testigo. Os encontráis en el paso estrecho. Acero contra acero. Hombro contra piedra. El dolor se abre blanco y caliente, pero sigues en pie.\nCuando termina, él está en el suelo y no se levanta. La niña ya está muerta. La victoria no tiene un lugar limpio donde quedarse.';
+
+  @override
+  String get sceneFiveCalmGuardFailedOutput =>
+      'Intentas frenar la sala con palabras.\n«Escúchame. Piensa. Es una niña.»\nDurante un latido el guardia escucha de verdad. Eso lo hace peor. Ves al hombre dentro de él tender la mano hacia el mundo como era antes.\nEntonces Una tose.\nSolo una vez.\nEl guardia se rompe.\nCuando te mueves, la decisión ya ha cruzado el espacio entre ellos. Cuando se vuelve hacia ti, el cuchillo está rojo y su rostro destruido.\n«Debiste detenerme», dice.\nLuego sus ojos se afilan.\n«Ahora también tengo que detenerte a ti.»';
+
+  @override
+  String get sceneFiveManipulateGuardOutput =>
+      'Miras la sangre en su manga y luego el temblor de su mandíbula.\n«Ya está en ti», dices.\nEl guardia se queda inmóvil.\n«La tocaste. Respiraste junto a ella. Estuviste en la fila con los demás, ¿verdad?»\nNo dice nada. Es suficiente.\nBajas la voz hasta que casi parece amable.\n«Si sales, la llevas contigo. Si vives, te conviertes en lo que la mataste para impedir.»\nEl guardia mira sus propias manos. Lo que lo sostenía se suelta. Gira el cuchillo hacia dentro antes de que el valor lo abandone.\nSobrevives porque entendiste qué miedo era mayor.';
+
+  @override
+  String get sceneFiveTradeLootOutput =>
+      'Abres la mano y ofreces lo poco que los muertos te dejaron.\n«Tómalo. Déjame salir. Dite que nunca estuve aquí.»\nEl guardia mira el pago con asco, luego hambre, luego cansancio.\n«Vete», dice. «Antes de que recuerde qué clase de hombre se supone que debo ser.»\nDetrás de él, el pasillo está demasiado callado. Algunos tratos te dejan vivo y aun así cuestan demasiado.';
+
+  @override
+  String get sceneFiveAskUnaWhereToGoOutput =>
+      '«¿Adónde te dijo Eleanor que fueras?»\nUna se limpia la cara con el dorso de la muñeca. Nota las manchas y vuelve a esconder la mano.\n«Al arroyo seco», dice. «Donde la piedra se parte. No por la izquierda. La izquierda va a Ravnica. Dijo que en el viejo molino hay gente que todavía pregunta antes de matar.»\nNo es consuelo. Es dirección.';
+
+  @override
+  String get sceneFiveTravelWithUnaOutput =>
+      '«Ven conmigo.»\nUna te estudia como una puerta que podría cerrarse desde cualquier lado.\n«No sabes adónde vas», dice.\n«No.»\nDespués de un momento se pone en pie de todos modos.\nSus dedos pequeños agarran el borde de tu manga, no tu mano. Confianza, pero todavía no calor. Juntos dejáis atrás el pasillo inferior.';
+
+  @override
+  String get sceneFiveLeaveUnaBehindOutput =>
+      'Te agachas para que no tenga que mirar hacia arriba a otro adulto armado.\n«Ve al arroyo seco. No tomes el camino. Si alguien pregunta, Eleanor te envió.»\nUna espera el resto. No hay resto.\n«¿Me dejas?»\nLa respuesta pesa demasiado para vestirla de bondad.\n«Sí.»\nAsiente una vez, con la terrible práctica infantil de aceptar lo inaceptable, y se desliza sola hacia la oscuridad.';
+
+  @override
+  String get sceneFiveAskGuardWhereToGoOutput =>
+      '«¿Qué hay fuera?»\nEl guardia se pasa una mano temblorosa por la boca.\n«El camino está vigilado. La plaza es peor. Si te queda juicio, toma el arroyo seco detrás de la curtiduría. Cuando las piedras se partan, evita la izquierda salvo que quieras Ravnica. El viejo molino es más seguro. No seguro. Más seguro.»\nSaca una pequeña ficha de cuero del cinturón.\n«Muestra esto antes de hablar. Quizá te compre tres respiraciones.»';
+
+  @override
+  String get sceneFiveAskGuardWhereToGoChildDeadOutput =>
+      '«¿Qué hay fuera?»\nEl guardia mira hacia el cuerpo y responde porque hablar es más fácil que mirar.\n«El camino está vigilado. La plaza es peor. Toma el arroyo seco detrás de la curtiduría. En la división, no a la izquierda. La izquierda es Ravnica. El viejo molino si quieres gente que aún finge que las reglas importan.»\nTe lanza una ficha del pueblo.\n«Tómala. No quiero que nada de este lugar me toque.»';
+
+  @override
+  String get sceneFiveLeaveUnaWithGuardOutput =>
+      'Dejas a Una con la única persona aquí que aún quiere responder por lo que ocurra después.\nEl guardia aparta la mano del cuchillo antes de arrodillarse.\n«No te tocaré», le dice. «No a menos que me lo pidas.»\nUna no responde.\nEntras solo en el pasillo más frío, llevando direcciones, duda y el sonido de una niña decidiendo si la supervivencia puede tener testigos.';
+
+  @override
+  String get sceneFiveLeaveAloneOutput =>
+      'Aquí ya no queda nada que pueda repararse permaneciendo quieto.\nTomas el camino que mencionaron los vivos y que los muertos no pudieron. Detrás de ti, la sala inferior, el guardia y la niña se vuelven un solo peso en la oscuridad.\nDelante espera el arroyo seco.';
+
+  @override
+  String get mpTravelTitle => 'Viaje - Salir del pueblo';
+
+  @override
+  String get mpTravelBody =>
+      'El pueblo se deshace detrás de ti en pedazos: una línea de tejados, una lámpara muerta, el último olor agrio de humo y paja enferma.\nPor primera vez desde que despertaste, ninguna puerta te mantiene quieto.\nEso no vuelve abierto al mundo. Solo más grande.\nTe detienes donde el camino se rompe en opciones y decides qué peligro merece tus pasos.';
+
+  @override
+  String get mpTravelChoiceMainRoad => 'Seguir el camino principal';
+
+  @override
+  String get mpTravelChoiceDryCreek => 'Tomar el arroyo seco';
+
+  @override
+  String get mpTravelChoiceOldMill => 'Ir al viejo molino';
+
+  @override
+  String get mpTravelChoiceRavnica => 'Ir hacia Ravnica';
+
+  @override
+  String get mpTravelMainRoadOutput =>
+      'Eliges el camino porque los caminos prometen sentido: marcas de ruedas, viejos hitos, la idea de que la gente alguna vez esperaba llegar a alguna parte.\nTambién es el lugar más fácil de vigilar.\nCada paso se siente visible.';
+
+  @override
+  String get mpTravelDryCreekOutput =>
+      'Dejas el camino y sigues el lecho del arroyo seco. Las piedras se mueven bajo tus botas. Las raíces de espino arañan tus tobillos.\nNingún carro podría pasar por aquí. Ninguna multitud elegiría esta dirección.\nEs la primera misericordia que el lugar te ofrece.';
+
+  @override
+  String get mpTravelOldMillOutput =>
+      'Giras hacia el viejo molino. Si el guardia o Una dijeron la verdad, allí todavía hay gente que hace preguntas antes de matar extraños.\nNo es mucho.\nEsta noche, casi parece civilización.';
+
+  @override
+  String get mpTravelRavnicaOutput =>
+      'Tomas el camino de la izquierda hacia Ravnica pese a cada advertencia atada a su nombre.\nQuizá un peligro con nombre sea mejor que uno sin nombre.\nO quizá solo estés cansado de obedecer a gente que sobrevivió temiéndolo todo.';
 
   @override
   String get chapterSelectTitle => 'Selección de Capítulos';

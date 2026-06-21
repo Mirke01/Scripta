@@ -3,6 +3,10 @@ import 'package:scripta/common_functions/show_language_dialog.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/journal_sheet.dart';
 
+const _fpSceneBackgroundColor = Color(0xFF070504);
+const _fpScenePanelColor = Color(0xFF0E0C0A);
+const _fpSceneChoiceColor = Color(0xFF12100D);
+
 class FpBaseView extends StatefulWidget {
   // Genericke stvari koje idu u svaku scenu
   final String title;
@@ -66,7 +70,7 @@ class _FpBaseViewState extends State<FpBaseView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: _fpSceneBackgroundColor,
 
       // ZONA 1: Gornja traka (Naslov lokacije + Akcija za Dnevnik)
       appBar: AppBar(
@@ -85,6 +89,7 @@ class _FpBaseViewState extends State<FpBaseView> {
         elevation: 0,
         // LEADING: Sistemski meni igre (Save, Quit, Jezik)
         leading: PopupMenuButton<String>(
+          color: _fpSceneChoiceColor,
           icon: const Icon(Icons.tune, color: Colors.orangeAccent, size: 26),
           onSelected: (value) {
             if (value == 'Save') {
@@ -132,7 +137,7 @@ class _FpBaseViewState extends State<FpBaseView> {
                   ],
                 ),
               ),
-              const PopupMenuDivider(color: Colors.white10),
+              const PopupMenuDivider(color: Colors.white24),
               PopupMenuItem<String>(
                 value: 'Quit',
                 child: Row(
@@ -189,7 +194,7 @@ class _FpBaseViewState extends State<FpBaseView> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(20.0),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF121212),
+                    color: _fpScenePanelColor,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: Colors.orangeAccent.withValues(alpha: 0.15),
@@ -228,7 +233,7 @@ class _FpBaseViewState extends State<FpBaseView> {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 10.0),
                     child: Material(
-                      color: const Color(0xFF151515),
+                      color: _fpSceneChoiceColor,
                       borderRadius: BorderRadius.circular(4),
                       clipBehavior: Clip.antiAlias,
                       child: InkWell(

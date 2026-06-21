@@ -1,13 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
+import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_crafting.dart';
 import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
-import 'package:scripta/views/scene_three_view.dart';
-import 'package:scripta/views/scene_two_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_five_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
 const _mpChapterOneId = 'mp_ch1';
@@ -16,11 +21,9 @@ class SceneOneView extends StatefulWidget {
   const SceneOneView({
     super.key,
     this.initialGameState = const GameState.initial(),
-    this.loadSavedGameState = false,
   });
 
   final GameState initialGameState;
-  final bool loadSavedGameState;
 
   @override
   State<SceneOneView> createState() => _SceneOneViewState();
@@ -35,23 +38,7 @@ class _SceneOneViewState extends State<SceneOneView> {
     super.initState();
     _gameState = widget.initialGameState;
     _restoreSceneHistory();
-    if (widget.loadSavedGameState) {
-      _loadSavedGameState();
-    }
-  }
-
-  Future<void> _loadSavedGameState() async {
-    final savedGameState = await LocalStorageService.getChapterGameState(
-      _mpChapterOneId,
-    );
-    if (!mounted || savedGameState == null) {
-      return;
-    }
-
-    setState(() {
-      _gameState = savedGameState;
-      _restoreSceneHistory();
-    });
+    unawaited(_saveAutosave(_gameState, sceneOneRoute));
   }
 
   void _restoreSceneHistory() {
@@ -65,23 +52,47 @@ class _SceneOneViewState extends State<SceneOneView> {
   }
 
   void _applyChoice(String choiceLabel, String output, GameState gameState) {
+    late GameState nextGameState;
     setState(() {
       if (output.isNotEmpty) {
         _eventOutputs.add(output);
       }
-      _gameState = gameState.addNarrativeHistoryEntry(
+      nextGameState = gameState.addNarrativeHistoryEntry(
         sceneRoute: sceneOneRoute,
         choiceLabel: choiceLabel,
         output: output,
       );
+      _gameState = nextGameState;
     });
+    unawaited(_saveAutosave(nextGameState, sceneOneRoute));
   }
 
-  void _recordChoice(String choiceLabel) {
-    _gameState = _gameState.addNarrativeHistoryEntry(
+  GameState _recordChoice(String choiceLabel) {
+    final nextGameState = _gameState.addNarrativeHistoryEntry(
       sceneRoute: sceneOneRoute,
       choiceLabel: choiceLabel,
       output: '',
+    );
+    _gameState = nextGameState;
+    return nextGameState;
+  }
+
+  Future<void> _saveAutosave(GameState gameState, String routeName) async {
+    final activeGameSlot = await LocalStorageService.getActiveGameSlot();
+    if (activeGameSlot == null) {
+      return;
+    }
+
+    await LocalStorageService.saveChapterAutosave(
+      GameSaveSnapshot(
+        gameSlot: activeGameSlot,
+        chapterId: _mpChapterOneId,
+        routeName: routeName,
+        progress: calculateMpChapterOneProgress(gameState),
+        gameState: gameState,
+        savedAt: DateTime.now(),
+        isAutosave: true,
+      ),
     );
   }
 
@@ -117,11 +128,7 @@ class _SceneOneViewState extends State<SceneOneView> {
       if (_gameState.thirdBodyRevealed)
         NarrativeChoice(
           label: localizations.sceneOneChoiceInspectThirdCorpse,
-          onSelected: () => _applyChoice(
-            localizations.sceneOneChoiceInspectThirdCorpse,
-            localizations.sceneOneThirdCorpsePlaceholder,
-            _gameState,
-          ),
+          onSelected: () => _openSceneFour(localizations),
         ),
       if (canCraftBobbyPin(_gameState))
         NarrativeChoice(
@@ -167,7 +174,9 @@ class _SceneOneViewState extends State<SceneOneView> {
       _applyChoice(
         localizations.sceneOneChoiceSearchRoom,
         localizations.sceneOneSearchRoomFirstOutput,
-        _gameState.copyWith(roomSearched: true),
+        _gameState
+            .applyDelta(const GameStateDelta(awareness: 1))
+            .copyWith(roomSearched: true),
       );
       return;
     }
@@ -191,10 +200,17 @@ class _SceneOneViewState extends State<SceneOneView> {
   void _interactWithDoor(AppLocalizations localizations) {
     final choiceLabel = _doorChoiceLabel(localizations);
     if (_gameState.doorOpened) {
-      _applyChoice(
-        choiceLabel,
-        localizations.sceneOneExitPlaceholder,
-        _gameState,
+      final nextGameState = _gameState.addNarrativeHistoryEntry(
+        sceneRoute: sceneOneRoute,
+        choiceLabel: choiceLabel,
+        output: '',
+      );
+      _gameState = nextGameState;
+      unawaited(_saveAutosave(nextGameState, sceneFiveRoute));
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => SceneFiveView(initialGameState: nextGameState),
+        ),
       );
       return;
     }
@@ -205,7 +221,7 @@ class _SceneOneViewState extends State<SceneOneView> {
         localizations.sceneOneUnlockDoorOutput,
         _gameState
             .applyDelta(const GameStateDelta(awareness: 1))
-            .copyWith(doorOpened: true),
+            .copyWith(doorOpened: true, doorOpenedByForce: false),
       );
       return;
     }
@@ -216,7 +232,7 @@ class _SceneOneViewState extends State<SceneOneView> {
         localizations.sceneOnePickLockOutput,
         _gameState
             .applyDelta(const GameStateDelta(awareness: 2, conviction: 1))
-            .copyWith(doorOpened: true),
+            .copyWith(doorOpened: true, doorOpenedByForce: false),
       );
       return;
     }
@@ -227,7 +243,16 @@ class _SceneOneViewState extends State<SceneOneView> {
         localizations.sceneOneForceDoorSuccessOutput,
         _gameState
             .applyDelta(const GameStateDelta(health: -10))
-            .copyWith(doorOpened: true),
+            .copyWith(doorOpened: true, doorOpenedByForce: true),
+      );
+      return;
+    }
+
+    if (_gameState.forceDoorAttempts >= 3) {
+      _applyChoice(
+        choiceLabel,
+        localizations.sceneOneForceDoorExhaustedOutput,
+        _gameState,
       );
       return;
     }
@@ -256,12 +281,15 @@ class _SceneOneViewState extends State<SceneOneView> {
 
   void _callForHelp(AppLocalizations localizations) {
     final nextAttempt = _gameState.callForHelpAttempts + 1;
+    final nextGameState = nextAttempt == 1
+        ? _gameState.applyDelta(const GameStateDelta(influence: 1))
+        : _gameState;
     _applyChoice(
       localizations.sceneOneChoiceCallForHelp,
       nextAttempt == 1
           ? localizations.sceneOneCallForHelpFirstOutput
           : localizations.sceneOneCallForHelpRepeatOutput,
-      _gameState.copyWith(callForHelpAttempts: nextAttempt),
+      nextGameState.copyWith(callForHelpAttempts: nextAttempt),
     );
   }
 
@@ -274,19 +302,37 @@ class _SceneOneViewState extends State<SceneOneView> {
   }
 
   void _openSceneTwo(AppLocalizations localizations) {
-    _recordChoice(localizations.sceneOneChoiceInspectWallCorpse);
+    final nextGameState = _recordChoice(
+      localizations.sceneOneChoiceInspectWallCorpse,
+    );
+    unawaited(_saveAutosave(nextGameState, sceneTwoRoute));
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
-        builder: (context) => SceneTwoView(initialGameState: _gameState),
+        builder: (context) => SceneTwoView(initialGameState: nextGameState),
       ),
     );
   }
 
   void _openSceneThree(AppLocalizations localizations) {
-    _recordChoice(localizations.sceneOneChoiceInspectDoorCorpse);
+    final nextGameState = _recordChoice(
+      localizations.sceneOneChoiceInspectDoorCorpse,
+    );
+    unawaited(_saveAutosave(nextGameState, sceneThreeRoute));
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
-        builder: (context) => SceneThreeView(initialGameState: _gameState),
+        builder: (context) => SceneThreeView(initialGameState: nextGameState),
+      ),
+    );
+  }
+
+  void _openSceneFour(AppLocalizations localizations) {
+    final nextGameState = _recordChoice(
+      localizations.sceneOneChoiceInspectThirdCorpse,
+    );
+    unawaited(_saveAutosave(nextGameState, sceneFourRoute));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (context) => SceneFourView(initialGameState: nextGameState),
       ),
     );
   }

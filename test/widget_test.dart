@@ -2,12 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scripta/l10n/app_localizations.dart';
+import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
-import 'package:scripta/views/intro_scene_view.dart';
-import 'package:scripta/views/scene_one_view.dart';
-import 'package:scripta/views/scene_three_view.dart';
-import 'package:scripta/views/scene_two_view.dart';
+import 'package:scripta/models/narrative_choice_history_group.dart';
+import 'package:scripta/sevices/local_storage_service.dart';
+import 'package:scripta/views/mp_chapter1_views/intro_scene_view.dart';
+import 'package:scripta/views/mp_chapter1_views/mp_travel_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_five_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
+import 'package:scripta/widgets/narrative_scene_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -41,6 +48,124 @@ void main() {
       greaterThan(sceneThreeFirstProgress),
     );
   });
+
+  test(
+    'local storage keeps autosave separate from manual save slots',
+    () async {
+      await LocalStorageService.startNewGameSlot(2);
+
+      final autosave = GameSaveSnapshot(
+        gameSlot: 2,
+        chapterId: 'mp_ch1',
+        routeName: '/sceneOne/',
+        progress: 0.25,
+        gameState: const GameState(lookedAtSelf: true),
+        savedAt: DateTime(2026, 6, 13, 12),
+        isAutosave: true,
+      );
+
+      await LocalStorageService.saveChapterAutosave(autosave);
+      final manualPreviewBeforeSave =
+          await LocalStorageService.getLatestManualSaveSnapshotForGameSlot(2);
+
+      await LocalStorageService.saveManualGame(3, autosave);
+
+      final activeSlot = await LocalStorageService.getActiveGameSlot();
+      final restoredAutosave =
+          await LocalStorageService.getChapterAutosaveSnapshot(2, 'mp_ch1');
+      final manualSaves = await LocalStorageService.getManualSaveSnapshots(2);
+      final latestSnapshot =
+          await LocalStorageService.getLatestSnapshotForGameSlot(2);
+      final manualPreviewAfterSave =
+          await LocalStorageService.getLatestManualSaveSnapshotForGameSlot(2);
+
+      expect(activeSlot, 2);
+      expect(restoredAutosave?.isAutosave, isTrue);
+      expect(restoredAutosave?.manualSaveSlot, isNull);
+      expect(manualPreviewBeforeSave, isNull);
+      expect(manualSaves, hasLength(LocalStorageService.manualSaveSlotCount));
+      expect(manualSaves[2]?.isAutosave, isFalse);
+      expect(manualSaves[2]?.manualSaveSlot, 3);
+      expect(latestSnapshot, isNotNull);
+      expect(manualPreviewAfterSave, isNotNull);
+      expect(manualPreviewAfterSave?.isAutosave, isFalse);
+    },
+  );
+
+  test(
+    'local storage deletes one manual save without touching others',
+    () async {
+      await LocalStorageService.startNewGameSlot(2);
+
+      final autosave = GameSaveSnapshot(
+        gameSlot: 2,
+        chapterId: 'mp_ch1',
+        routeName: '/sceneOne/',
+        progress: 0.25,
+        gameState: const GameState(roomSearched: true),
+        savedAt: DateTime(2026, 6, 13, 12),
+        isAutosave: true,
+      );
+      final laterSave = autosave.copyWith(
+        progress: 0.5,
+        savedAt: DateTime(2026, 6, 13, 13),
+      );
+
+      await LocalStorageService.saveChapterAutosave(autosave);
+      await LocalStorageService.saveManualGame(1, autosave);
+      await LocalStorageService.saveManualGame(2, laterSave);
+
+      await LocalStorageService.deleteManualSave(2, 1);
+
+      final deletedManualSave = await LocalStorageService.getManualSaveSnapshot(
+        2,
+        1,
+      );
+      final remainingManualSave =
+          await LocalStorageService.getManualSaveSnapshot(2, 2);
+      final remainingAutosave =
+          await LocalStorageService.getChapterAutosaveSnapshot(2, 'mp_ch1');
+
+      expect(deletedManualSave, isNull);
+      expect(remainingManualSave?.manualSaveSlot, 2);
+      expect(remainingManualSave?.progress, 0.5);
+      expect(remainingAutosave?.isAutosave, isTrue);
+      expect(remainingAutosave?.progress, 0.25);
+    },
+  );
+
+  test(
+    'local storage requires deleting a game slot before reusing it',
+    () async {
+      await LocalStorageService.startNewGameSlot(1);
+
+      final firstSnapshot = GameSaveSnapshot(
+        gameSlot: 1,
+        chapterId: 'mp_ch1',
+        routeName: '/sceneOne/',
+        progress: 0.4,
+        gameState: const GameState(roomSearched: true),
+        savedAt: DateTime(2026, 6, 13, 12),
+        isAutosave: true,
+      );
+      await LocalStorageService.saveChapterAutosave(firstSnapshot);
+
+      await LocalStorageService.startNewGameSlot(1);
+      final snapshotAfterBlockedReuse =
+          await LocalStorageService.getChapterAutosaveSnapshot(1, 'mp_ch1');
+
+      await LocalStorageService.deleteGameSlot(1);
+      final snapshotAfterDelete =
+          await LocalStorageService.getChapterAutosaveSnapshot(1, 'mp_ch1');
+
+      await LocalStorageService.startNewGameSlot(1);
+      final activeSlot = await LocalStorageService.getActiveGameSlot();
+
+      expect(snapshotAfterBlockedReuse?.progress, 0.4);
+      expect(snapshotAfterDelete, isNull);
+      expect(activeSlot, 1);
+    },
+  );
 
   testWidgets('intro scene uses the selected locale', (
     WidgetTester tester,
@@ -142,7 +267,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('Pogledaj sebe'), findsNothing);
-    expect(find.textContaining('Možda nisi samo žrtva.'), findsOneWidget);
+    expect(find.textContaining('tup, tinjajući bol u boku'), findsOneWidget);
 
     final searchRoom = find.text('Pretraži prostoriju');
     await tester.ensureVisible(searchRoom);
@@ -186,6 +311,66 @@ void main() {
     expect(find.text('Look at yourself'), findsOneWidget);
   });
 
+  testWidgets('previous choices pauses and resets narrative auto scroll', (
+    WidgetTester tester,
+  ) async {
+    final longBody = List.generate(
+      80,
+      (index) => 'Narrative line $index',
+    ).join('\n');
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: NarrativeSceneView(
+          title: 'Long scene',
+          body: longBody,
+          previousChoiceGroups: const [
+            NarrativeChoiceHistoryGroup(
+              sceneTitle: 'Scene 1',
+              choices: ['Look at yourself'],
+            ),
+          ],
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final scrollView = tester.widget<SingleChildScrollView>(
+      find.byType(SingleChildScrollView).first,
+    );
+    final scrollController = scrollView.controller!;
+    expect(scrollController.position.maxScrollExtent, greaterThan(0));
+
+    final previousChoices = find.text('See previous choices');
+    await tester.ensureVisible(previousChoices);
+    await tester.tap(previousChoices);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+
+    expect(find.text('Previous choices'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 5));
+    expect(scrollController.offset, 0);
+
+    Navigator.of(tester.element(find.byType(NarrativeSceneView))).pop();
+    await tester.pumpAndSettle();
+
+    await tester.pump(const Duration(seconds: 3));
+    expect(scrollController.offset, 0);
+
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(scrollController.offset, greaterThan(0));
+  });
+
   testWidgets('scene one can navigate to scene two', (
     WidgetTester tester,
   ) async {
@@ -223,6 +408,33 @@ void main() {
     expect(find.text('Search the coat'), findsOneWidget);
   });
 
+  testWidgets('scene one stops force door attempts after two injuries', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(),
+      ),
+    );
+
+    for (var attempt = 0; attempt < 4; attempt++) {
+      final forceDoor = find.text('Try to force the door');
+      await tester.ensureVisible(forceDoor);
+      await tester.tap(forceDoor);
+      await tester.pump();
+    }
+
+    expect(find.textContaining('no strength left'), findsOneWidget);
+  });
+
   testWidgets('scene two coat search unlocks letter reading', (
     WidgetTester tester,
   ) async {
@@ -247,6 +459,40 @@ void main() {
 
     expect(find.textContaining('A letter. Opened many times.'), findsOneWidget);
     expect(find.text('Read the letter'), findsOneWidget);
+  });
+
+  testWidgets('scene two does not offer a separate leave knife choice', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneTwoView(),
+      ),
+    );
+
+    final searchBoots = find.text('Search the boots');
+    await tester.ensureVisible(searchBoots);
+    await tester.tap(searchBoots);
+    await tester.pump();
+
+    expect(find.text('Take the knife'), findsOneWidget);
+    expect(find.text('Leave the knife'), findsNothing);
+    expect(find.text('Leave the body'), findsOneWidget);
+
+    final takeKnife = find.text('Take the knife');
+    await tester.ensureVisible(takeKnife);
+    await tester.tap(takeKnife);
+    await tester.pump();
+
+    expect(find.text('Take the knife'), findsNothing);
   });
 
   testWidgets('scene one can navigate to scene three and use found keys', (
@@ -455,5 +701,254 @@ void main() {
     );
 
     expect(find.text('Craft a lockpick'), findsOneWidget);
+  });
+
+  testWidgets('scene one can navigate to scene four after potion reveal', (
+    WidgetTester tester,
+  ) async {
+    const thirdBodyReadyState = GameState(
+      roomSearched: true,
+      potionIngested: true,
+      thirdBodyRevealed: true,
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(initialGameState: thirdBodyReadyState),
+      ),
+    );
+
+    final inspectThirdCorpse = find.text('Inspect the corpse under the table');
+    await tester.ensureVisible(inspectThirdCorpse);
+    await tester.tap(inspectThirdCorpse);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Scene 4 - The body under the table'), findsWidgets);
+    expect(find.text('Inspect her hands'), findsOneWidget);
+    expect(find.text('Inspect the belt and pouch'), findsOneWidget);
+  });
+
+  testWidgets('scene four hand search unlocks the cloth clue', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneFourView(),
+      ),
+    );
+
+    final inspectHands = find.text('Inspect her hands');
+    await tester.ensureVisible(inspectHands);
+    await tester.tap(inspectHands);
+    await tester.pump();
+
+    expect(find.text('Take the piece of cloth from her hand'), findsOneWidget);
+
+    final takeCloth = find.text('Take the piece of cloth from her hand');
+    await tester.ensureVisible(takeCloth);
+    await tester.tap(takeCloth);
+    await tester.pump();
+
+    expect(find.textContaining('It is not the well.'), findsOneWidget);
+  });
+
+  testWidgets(
+    'scene five entry asks identity once and uses dialogue to inspect',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SceneFiveView(),
+        ),
+      );
+
+      expect(find.text('Scene 5 - The guard and the child'), findsWidgets);
+      expect(find.textContaining('Who are you?'), findsOneWidget);
+      expect(find.text('“I do not know.”'), findsOneWidget);
+      expect(find.text('“I woke up below.”'), findsOneWidget);
+
+      final dontKnow = find.text('“I do not know.”');
+      await tester.ensureVisible(dontKnow);
+      await tester.tap(dontKnow);
+      await tester.pump();
+
+      expect(find.text('“I do not know.”'), findsNothing);
+      expect(find.text('“I woke up below.”'), findsNothing);
+
+      final askChild = find.text('“What did the child do?”');
+      await tester.ensureVisible(askChild);
+      await tester.tap(askChild);
+      await tester.pump();
+
+      expect(find.text('Look at the child\'s hand'), findsOneWidget);
+    },
+  );
+
+  testWidgets('scene five forced entry removes observation', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneFiveView(
+          initialGameState: GameState(doorOpenedByForce: true),
+        ),
+      ),
+    );
+
+    expect(find.textContaining('You made too much noise.'), findsOneWidget);
+    expect(find.text('Stay silent and observe'), findsNothing);
+  });
+
+  testWidgets('scene five ointment clue can save Una nonviolently', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneFiveView(
+          initialGameState: GameState(hasElanorOintment: true),
+        ),
+      ),
+    );
+
+    final askChild = find.text('“What did the child do?”');
+    await tester.ensureVisible(askChild);
+    await tester.tap(askChild);
+    await tester.pump();
+
+    final inspectHand = find.text('Look at the child\'s hand');
+    await tester.ensureVisible(inspectHand);
+    await tester.tap(inspectHand);
+    await tester.pump();
+
+    final proveOintment = find.text('“That is not sickness. It is salve.”');
+    await tester.ensureVisible(proveOintment);
+    await tester.tap(proveOintment);
+    await tester.pump();
+
+    expect(find.text('Try to calm him'), findsOneWidget);
+
+    final calmGuard = find.text('Try to calm him');
+    await tester.ensureVisible(calmGuard);
+    await tester.tap(calmGuard);
+    await tester.pump();
+
+    expect(
+      find.textContaining('The guard slowly lowers the knife.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets(
+    'scene five successful attack leaves only guard outcome choices',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SceneFiveView(
+            initialGameState: GameState(
+              hasKnife: true,
+              potionIngested: true,
+              bandageApplied: true,
+              sceneFiveKnifeDrawn: true,
+              sceneFiveKnifeDrawnOnce: true,
+            ),
+          ),
+        ),
+      );
+
+      final attackGuard = find.text('Attack the guard');
+      await tester.ensureVisible(attackGuard);
+      await tester.tap(attackGuard);
+      await tester.pump();
+
+      expect(find.text('Spare the guard'), findsOneWidget);
+      expect(find.text('Kill the guard'), findsOneWidget);
+      expect(find.text('Take his weapon and leave him'), findsOneWidget);
+      expect(find.text('Help the guard'), findsNothing);
+
+      final spareGuard = find.text('Spare the guard');
+      await tester.ensureVisible(spareGuard);
+      await tester.tap(spareGuard);
+      await tester.pump();
+
+      expect(find.text('Ask Una about the nearby roads'), findsOneWidget);
+      expect(find.text('Take Una with you'), findsNothing);
+    },
+  );
+
+  testWidgets('travel scene offers destinations unlocked by scene five clues', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MpTravelView(
+          initialGameState: GameState(
+            dryCreekRouteKnown: true,
+            oldMillRouteKnown: true,
+            ravnicaRouteKnown: true,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Travelling - Leaving the village'), findsWidgets);
+    expect(find.text('Follow the main road'), findsOneWidget);
+    expect(find.text('Take the dry creek'), findsOneWidget);
+    expect(find.text('Go to the old mill'), findsOneWidget);
+    expect(find.text('Go toward Ravnica'), findsOneWidget);
   });
 }

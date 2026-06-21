@@ -20,11 +20,14 @@ List<NarrativeChoiceHistoryGroup> buildMpChapterOneChoiceHistoryGroups(
   }
 
   return choicesByScene.entries
-      .map(                                     
-        (entry) => NarrativeChoiceHistoryGroup( // sluzi za grupisanje izbora po scenama, gde je entry.key naziv scene, a entry.value lista izbora koje je igrac napravio u toj sceni
-          sceneTitle: entry.key,                // sceneTitle: 'Scene 1 - Awakening in the lower room',
-          choices: entry.value,                 // choices: ['Search the room', 'Inspect the corpse by the door'],               
-        ),                                       
+      .map(
+        (entry) => NarrativeChoiceHistoryGroup(
+          // sluzi za grupisanje izbora po scenama, gde je entry.key naziv scene, a entry.value lista izbora koje je igrac napravio u toj sceni
+          sceneTitle:
+              entry.key, // sceneTitle: 'Scene 1 - Awakening in the lower room',
+          choices: entry
+              .value, // choices: ['Search the room', 'Inspect the corpse by the door'],
+        ),
       )
       .toList(growable: false);
 }
@@ -34,6 +37,9 @@ String _sceneTitle(String sceneRoute, AppLocalizations localizations) {
     sceneOneRoute => localizations.sceneOneTitle,
     sceneTwoRoute => localizations.sceneTwoTitle,
     sceneThreeRoute => localizations.sceneThreeTitle,
+    sceneFourRoute => localizations.sceneFourTitle,
+    sceneFiveRoute => localizations.sceneFiveTitle,
+    mpTravelRoute => localizations.mpTravelTitle,
     _ => sceneRoute,
   };
 }

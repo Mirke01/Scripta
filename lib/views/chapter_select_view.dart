@@ -46,30 +46,26 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
 
   // miricV: Ključna metoda koja presreće podrazumevane rute i procente i menja ih pravim podacima iz SharedPreferences-a
   Future<void> _loadChaptersProgressAndRoutes() async {
-    // miricV: Metode za testiranje:
-    /*await LocalStorageService.saveChapterRoute(
-      'mp_ch1',
-      sceneOneRoute,
-    ); 
-    await LocalStorageService.saveChapterProgress('mp_ch1', 0.35); // 35%
-    */
     List<ChapterItem> updatedChapters = [];
+    final activeGameSlot = await LocalStorageService.getActiveGameSlot();
 
     for (var chapter in _chapters) {
-      // Čitamo iz Local Storage servisa
-      final savedRoute = await LocalStorageService.getChapterRoute(chapter.id);
-      final savedProgress = await LocalStorageService.getChapterProgress(
-        chapter.id,
-      );
+      final autosaveSnapshot = activeGameSlot == null
+          ? null
+          : await LocalStorageService.getChapterAutosaveSnapshot(
+              activeGameSlot,
+              chapter.id,
+            );
 
       // miricV: Pomoću copyWith metode menjamo samo ono što se promenilo u memoriji
       updatedChapters.add(
         chapter.copyWith(
           route:
-              savedRoute ??
+              autosaveSnapshot?.routeName ??
               chapter.route, // Ako ima save rute uzmi nju, inače ostaje početna
-          currentProgress: savedProgress,
-          hasSavedGame: savedRoute != null,
+          currentProgress: autosaveSnapshot?.progress ?? 0.0,
+          hasSavedGame: autosaveSnapshot != null,
+          autosaveSnapshot: autosaveSnapshot,
         ),
       );
     }
@@ -203,7 +199,7 @@ class _ChapterSelectViewState extends State<ChapterSelectView> {
                                   // miricV: Idemo na odgovarajuci view u zavisnosti od izabranog chaptera
                                   Navigator.of(context).pushNamed(
                                     chapter.route,
-                                    arguments: chapter.hasSavedGame,
+                                    arguments: chapter.autosaveSnapshot,
                                   );
                                 },
                                 borderRadius: BorderRadius.circular(12),

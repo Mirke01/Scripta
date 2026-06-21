@@ -1,6 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:scripta/sevices/auth/auth_service.dart';
+import 'package:scripta/models/game_save_snapshot.dart';
+import 'package:scripta/models/game_state.dart';
 import 'package:scripta/sevices/local_storage_service.dart'; // Uvezen lokalni keš servis
 import 'package:scripta/views/chapter_select_view.dart';
 import 'package:scripta/views/fp_chapter1_views/fp_scene1_view.dart';
@@ -10,10 +12,13 @@ import 'package:scripta/views/login_view.dart';
 import 'package:scripta/views/register_view.dart';
 import 'package:scripta/views/verify_email_view.dart';
 import 'package:scripta/views/main_menu_view.dart';
-import 'package:scripta/views/intro_scene_view.dart';
-import 'package:scripta/views/scene_one_view.dart';
-import 'package:scripta/views/scene_three_view.dart';
-import 'package:scripta/views/scene_two_view.dart';
+import 'package:scripta/views/mp_chapter1_views/intro_scene_view.dart';
+import 'package:scripta/views/mp_chapter1_views/mp_travel_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_five_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
@@ -88,18 +93,42 @@ class _MainAppState extends State<MainApp> {
         mainMenuRoute: (context) => const MainMenuView(),
         verifyEmailRoute: (context) => const VerifyEmailView(),
         introSceneRoute: (context) => const IntroSceneView(),
-        sceneOneRoute: (context) => SceneOneView(
-          loadSavedGameState:
-              ModalRoute.of(context)?.settings.arguments == true,
-        ),
-        sceneTwoRoute: (context) => SceneTwoView(
-          loadSavedGameState:
-              ModalRoute.of(context)?.settings.arguments == true,
-        ),
-        sceneThreeRoute: (context) => SceneThreeView(
-          loadSavedGameState:
-              ModalRoute.of(context)?.settings.arguments == true,
-        ),
+        sceneOneRoute: (context) {
+          final snapshot = _snapshotFromRoute(context);
+          return SceneOneView(
+            initialGameState: snapshot?.gameState ?? const GameState.initial(),
+          );
+        },
+        sceneTwoRoute: (context) {
+          final snapshot = _snapshotFromRoute(context);
+          return SceneTwoView(
+            initialGameState: snapshot?.gameState ?? const GameState.initial(),
+          );
+        },
+        sceneThreeRoute: (context) {
+          final snapshot = _snapshotFromRoute(context);
+          return SceneThreeView(
+            initialGameState: snapshot?.gameState ?? const GameState.initial(),
+          );
+        },
+        sceneFourRoute: (context) {
+          final snapshot = _snapshotFromRoute(context);
+          return SceneFourView(
+            initialGameState: snapshot?.gameState ?? const GameState.initial(),
+          );
+        },
+        sceneFiveRoute: (context) {
+          final snapshot = _snapshotFromRoute(context);
+          return SceneFiveView(
+            initialGameState: snapshot?.gameState ?? const GameState.initial(),
+          );
+        },
+        mpTravelRoute: (context) {
+          final snapshot = _snapshotFromRoute(context);
+          return MpTravelView(
+            initialGameState: snapshot?.gameState ?? const GameState.initial(),
+          );
+        },
         chapterSelectRoute: (context) => const ChapterSelectView(),
         fpTutorialRoute: (context) => const FpTutorialView(),
         fpOpeningSceneRoute: (context) => const FpOppeningSceneView(),
@@ -108,6 +137,14 @@ class _MainAppState extends State<MainApp> {
       home: const Scripta(),
     );
   }
+}
+
+GameSaveSnapshot? _snapshotFromRoute(BuildContext context) {
+  final arguments = ModalRoute.of(context)?.settings.arguments;
+  if (arguments is GameSaveSnapshot) {
+    return arguments;
+  }
+  return null;
 }
 
 // Scripta klasa:

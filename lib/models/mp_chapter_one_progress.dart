@@ -1,6 +1,6 @@
 import 'package:scripta/models/game_state.dart';
 
-const _mpChapterOneProgressStepCount = 18;
+const _mpChapterOneProgressStepCount = 39;
 
 double calculateMpChapterOneProgress(GameState gameState) {
   var completedSteps = 0;
@@ -13,7 +13,7 @@ double calculateMpChapterOneProgress(GameState gameState) {
   if (gameState.wallCorpseCoatSearched) completedSteps++;
   if (gameState.wallCorpseLoveLetterRead) completedSteps++;
   if (gameState.wallCorpseBootsSearched) completedSteps++;
-  if (gameState.hasKnife || gameState.leftWallCorpseKnife) completedSteps++;
+  if (gameState.hasKnife) completedSteps++;
   if (gameState.wallCorpseCarefullySearched) completedSteps++;
 
   if (gameState.doorCorpseHandOpened) completedSteps++;
@@ -24,8 +24,39 @@ double calculateMpChapterOneProgress(GameState gameState) {
   if (gameState.hasBobbyPin) completedSteps++;
 
   if (gameState.thirdBodyRevealed) completedSteps++;
+  if (gameState.thirdCorpseFaceInspected) completedSteps++;
+  if (gameState.thirdCorpseHandsInspected) completedSteps++;
+  if (gameState.hasCharcoalMarkedCloth) completedSteps++;
+  if (gameState.thirdCorpsePouchSearched) completedSteps++;
+  if (gameState.thirdCorpsePlainKeyInspected) completedSteps++;
+  if (gameState.thirdCorpseStrangeKeyInspected) completedSteps++;
+  if (gameState.thirdCorpseOintmentInspected) completedSteps++;
+  if (gameState.bandageApplied) completedSteps++;
+  if (gameState.hasThreeKnotThread) completedSteps++;
   if (gameState.hasKey || gameState.hasBobbyPin) completedSteps++;
   if (gameState.doorOpened) completedSteps++;
+
+  if (_hasSceneFiveContact(gameState)) completedSteps++;
+  if (gameState.sceneFiveChildHandInspected) completedSteps++;
+  if (gameState.sceneFiveOintmentProved) completedSteps++;
+  if (gameState.sceneFiveHealerMessageShown) completedSteps++;
+  if (gameState.sceneFiveAskedLine) completedSteps++;
+  if (gameState.sceneFiveAskedLineContents) completedSteps++;
+  if (gameState.sceneFiveMentionedEleanor) completedSteps++;
+  if (gameState.sceneFiveThreadShown) completedSteps++;
+  if (gameState.sceneFiveKnifeDrawnOnce) completedSteps++;
+  if (gameState.sceneFivePotionGivenToChild) completedSteps++;
+  if (gameState.sceneFivePeacefulResolution ||
+      gameState.sceneFiveTookChildAndRan ||
+      gameState.sceneFiveChildTravelsWithPlayer ||
+      gameState.sceneFiveChildLeftBehind ||
+      gameState.sceneFivePlayerLeftAlone ||
+      gameState.sceneFiveGuardSpared ||
+      gameState.sceneFiveGuardKilled ||
+      gameState.sceneFiveGuardWeaponTaken) {
+    completedSteps++;
+  }
+  if (gameState.mpTravelDestinationChosen) completedSteps++;
 
   return (completedSteps / _mpChapterOneProgressStepCount).clamp(0.0, 1.0);
 }
@@ -34,4 +65,12 @@ bool _hasDarkPotionDecision(GameState gameState) {
   return gameState.potionIngested ||
       gameState.hasDarkPotion ||
       gameState.darkPotionSpilled;
+}
+
+bool _hasSceneFiveContact(GameState gameState) {
+  return gameState.sceneFiveSaidDontKnow ||
+      gameState.sceneFiveSaidWokeBelow ||
+      gameState.sceneFiveAskedChildAction ||
+      gameState.sceneFiveObservedSituation ||
+      gameState.sceneFiveOrderedDropKnife;
 }
