@@ -36,6 +36,7 @@ class _FpOppeningSceneViewState extends State<FpOppeningSceneView> {
         FpCharacter(
           id: 'captain',
           defaultName: l10n.charCaptainName,
+          realName: 'Andriano',
           dynamicDesc: l10n.charCaptainDesc,
           loyalty: 0.15,
           isDiscovered: true,
