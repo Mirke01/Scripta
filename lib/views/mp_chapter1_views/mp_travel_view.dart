@@ -8,6 +8,7 @@ import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_six_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
 const _mpChapterOneId = 'mp_ch1';
@@ -46,23 +47,10 @@ class _MpTravelViewState extends State<MpTravelView> {
       );
   }
 
-  void _applyChoice(String choiceLabel, String output, GameState gameState) {
-    late GameState nextGameState;
-    setState(() {
-      if (output.isNotEmpty) {
-        _eventOutputs.add(output);
-      }
-      nextGameState = gameState.addNarrativeHistoryEntry(
-        sceneRoute: mpTravelRoute,
-        choiceLabel: choiceLabel,
-        output: output,
-      );
-      _gameState = nextGameState;
-    });
-    unawaited(_saveAutosave(nextGameState));
-  }
-
-  Future<void> _saveAutosave(GameState gameState) async {
+  Future<void> _saveAutosave(
+    GameState gameState, [
+    String routeName = mpTravelRoute,
+  ]) async {
     final activeGameSlot = await LocalStorageService.getActiveGameSlot();
     if (activeGameSlot == null) {
       return;
@@ -72,7 +60,7 @@ class _MpTravelViewState extends State<MpTravelView> {
       GameSaveSnapshot(
         gameSlot: activeGameSlot,
         chapterId: _mpChapterOneId,
-        routeName: mpTravelRoute,
+        routeName: routeName,
         progress: calculateMpChapterOneProgress(gameState),
         gameState: gameState,
         savedAt: DateTime.now(),
@@ -103,10 +91,22 @@ class _MpTravelViewState extends State<MpTravelView> {
   }
 
   void _chooseOldMill(AppLocalizations localizations) {
-    _applyChoice(
-      localizations.mpTravelChoiceOldMill,
-      localizations.mpTravelOldMillOutput,
-      _gameState.copyWith(mpTravelDestinationChosen: true),
+    final nextGameState = _gameState
+        .copyWith(mpTravelDestinationChosen: true)
+        .addNarrativeHistoryEntry(
+          sceneRoute: mpTravelRoute,
+          choiceLabel: localizations.mpTravelChoiceOldMill,
+          output: localizations.mpTravelOldMillOutput,
+        );
+    setState(() {
+      _eventOutputs.add(localizations.mpTravelOldMillOutput);
+      _gameState = nextGameState;
+    });
+    unawaited(_saveAutosave(nextGameState, sceneSixRoute));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (context) => SceneSixView(initialGameState: nextGameState),
+      ),
     );
   }
 

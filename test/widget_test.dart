@@ -12,6 +12,7 @@ import 'package:scripta/views/mp_chapter1_views/mp_travel_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_five_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_six_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
@@ -1013,5 +1014,103 @@ void main() {
     expect(find.text('Follow the main road'), findsNothing);
     expect(find.text('Take the dry creek'), findsNothing);
     expect(find.text('Go toward the Valley'), findsNothing);
+  });
+
+  testWidgets('travel scene opens the old mill scene', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MpTravelView(
+          initialGameState: GameState(oldMillRouteKnown: true),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Go to the old mill'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Scene 6 - The Old Mill'), findsWidgets);
+    expect(find.text('"Who are you?"'), findsOneWidget);
+  });
+
+  testWidgets('old mill starts Bitter Water when Una is present', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSixView(
+          initialGameState: GameState(
+            empathy: 5,
+            sceneFiveChildTravelsWithPlayer: true,
+            knowsEleanorName: true,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Scene 6 - The Old Mill'), findsWidgets);
+    expect(find.text('Reassure Una'), findsOneWidget);
+
+    final knewEleanor = find.text('"You knew Eleanor?"');
+    await tester.ensureVisible(knewEleanor);
+    await tester.tap(knewEleanor);
+    await tester.pump();
+
+    expect(
+      find.textContaining('Feverbark under the old wheel'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Quest started'), findsNothing);
+  });
+
+  testWidgets('old mill opening-only choices disappear after another choice', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSixView(
+          initialGameState: GameState(
+            empathy: 5,
+            sceneFiveChildTravelsWithPlayer: true,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Reassure Una'), findsOneWidget);
+    expect(find.text('"I have heard that today."'), findsOneWidget);
+
+    final whoAreYou = find.text('"Who are you?"');
+    await tester.ensureVisible(whoAreYou);
+    await tester.tap(whoAreYou);
+    await tester.pump();
+
+    expect(find.text('Reassure Una'), findsNothing);
+    expect(find.text('"I have heard that today."'), findsNothing);
   });
 }

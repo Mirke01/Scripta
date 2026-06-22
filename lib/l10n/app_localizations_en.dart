@@ -817,6 +817,135 @@ class AppLocalizationsEn extends AppLocalizations {
       'You take the downward road toward the Valley.\nMaybe danger with a name is better than danger without one.\nOr maybe you are only tired of obeying people who survived by fearing everything.';
 
   @override
+  String get sceneSixTitle => 'Scene 6 - The Old Mill';
+
+  @override
+  String get sceneSixBodyWithUna =>
+      'The dry creek leads you out of the village like an old scar.\nNo water runs through it now. Only pale stones, cracked mud, and thin weeds that have learned to live without mercy. The further you walk, the quieter the village becomes behind you. Not safer. Only farther.\nThen you see the mill.\nIt stands crooked at the edge of the creek bed, half-sunk into the earth, its great wooden wheel frozen in place. Moss grows between its boards. One of the sails has broken loose and hangs like a torn wing. The whole building leans toward the water that is no longer there, as if still listening for a sound it has forgotten.\nA smell comes from inside.\nNot rot.\nFlour.\nOld grain. Damp wood. Bitter herbs drying somewhere in the dark.\nUna stops beside you. Her hand is hot when it brushes your sleeve.\n\"I do not like this place,\" she whispers.\nBefore you answer, a voice speaks from the mill door.\n\"You should not.\"\nAn old woman stands in the doorway with a short bow in her hand. She is not aiming it at you yet. That almost makes it worse. Her hair is grey and tied back with black thread. Around her neck hangs a small bone charm, polished from years of nervous fingers. Her eyes move from your face, to your hands, to the child.\nThen back to your face.\nThe old woman goes still.\n\"No,\" she says quietly.\nThe bow lowers by a finger.\nYou wait.\nShe looks at you as if your face has opened an old wound.\n\"You are dead.\"';
+
+  @override
+  String get sceneSixBodyAlone =>
+      'The dry creek leads you out of the village like an old scar.\nNo water runs through it now. Only pale stones, cracked mud, and thin weeds that have learned to live without mercy. The further you walk, the quieter the village becomes behind you. Not safer. Only farther.\nThen you see the mill.\nIt stands crooked at the edge of the creek bed, half-sunk into the earth, its great wooden wheel frozen in place. Moss grows between its boards. One of the sails has broken loose and hangs like a torn wing. The whole building leans toward the water that is no longer there, as if still listening for a sound it has forgotten.\nA smell comes from inside.\nNot rot.\nFlour.\nOld grain. Damp wood. Bitter herbs drying somewhere in the dark.\nThe mill watches the empty creek bed like a patient predator.\nYou approach alone.\nBefore you reach the door, a voice cuts through the silence.\n\"You should not.\"\nAn old woman stands in the doorway with a short bow in her hand. She is not aiming it at you yet. That almost makes it worse. Her hair is grey and tied back with black thread. Around her neck hangs a small bone charm, polished from years of nervous fingers.\nHer eyes move over you carefully.\nYour face.\nYour hands.\nThe road behind you.\nThen back to your face.\nThe old woman goes still.\n\"No,\" she says quietly.\nThe bow lowers by a finger.\nYou wait.\nShe looks at you as if your face has opened an old wound.\n\"You are dead.\"';
+
+  @override
+  String get sceneSixChoiceReassureUna => 'Reassure Una';
+
+  @override
+  String get sceneSixChoiceHeardThatToday => '\"I have heard that today.\"';
+
+  @override
+  String get sceneSixChoiceAskFearMemory =>
+      '\"What exactly are you afraid I will remember?\"';
+
+  @override
+  String get sceneSixChoiceWhoAreYou => '\"Who are you?\"';
+
+  @override
+  String get sceneSixChoiceKnewEleanor => '\"You knew Eleanor?\"';
+
+  @override
+  String get sceneSixChoiceShowThread =>
+      'Show Mara the thread with three knots';
+
+  @override
+  String get sceneSixChoiceAskAboutSelf => '\"What do you know about me?\"';
+
+  @override
+  String get sceneSixChoiceWhySaveMe => '\"Why would she do that?\"';
+
+  @override
+  String get sceneSixChoiceAskSickness => 'Ask about the sickness';
+
+  @override
+  String get sceneSixChoiceSheChoseAnotherPath => '\"She chose another path.\"';
+
+  @override
+  String get sceneSixChoiceHelpMeHelpHer =>
+      '\"Help me, and I may still help her.\"';
+
+  @override
+  String get sceneSixChoiceEnterMill => 'Enter the mill';
+
+  @override
+  String get sceneSixChoiceAskSoundBelow => 'Ask about the sound below';
+
+  @override
+  String get sceneSixReassureUnaOutput =>
+      'You lower your voice before the old woman can take the moment from you.\n\"Stay close. I am not leaving you here.\"\nUna does not answer, but her hand finds your sleeve again and holds it with more purpose than fear.';
+
+  @override
+  String get sceneSixHeardThatTodayOutput =>
+      'The woman does not smile.\n\"Then people are getting braver with the truth.\"\nHer eyes narrow.\n\"You do not remember me.\"\nIt is not a question.\nYou say nothing.\nShe spits to the side, but not in anger. In fear.\n\"Of course you do not.\"';
+
+  @override
+  String get sceneSixFearMemoryUnlockedOutput =>
+      'Something about her reaction feels wrong.\nShe is not afraid of what you are.\nShe is afraid of what you might remember.';
+
+  @override
+  String get sceneSixAskFearMemoryOutput =>
+      'Mara\'s jaw tightens.\n\"The same thing that made Eleanor drag you here half-dead and beg me to hide you. The same thing that made men with church marks search the creek for three nights.\"\nShe looks toward the mill.\n\"Memory is not mercy. Not yours.\"';
+
+  @override
+  String get sceneSixWhoAreYouOutput =>
+      '\"Mara,\" she says. \"Widow of the mill. Keeper of doors no one admits exist.\"\nShe lifts the bow again, but her arm has lost some certainty.\n\"And you were brought here once before. At night. Wrapped in a cloak. Bleeding through it.\"\nYou feel something tighten behind your eyes.\nNot a memory.\nThe shape of one.\n\"By whom?\"\nMara\'s mouth hardens.\n\"By Eleanor.\"';
+
+  @override
+  String get sceneSixKnewEleanorOutput =>
+      'At the name, Mara\'s face changes.\nFor a moment she is not the woman with the bow. She is only old.\n\"Knew her?\" Mara says. \"That woman kicked my door open twice in one winter, stole my last clean bandage, called my soup disgusting, then came back three days later with salt because she said guilt tastes better when seasoned.\"\nMara looks at your clothes again.\n\"If Eleanor sent you here, she had a reason.\"\n\"She is dead,\" you say.\nMara closes her eyes.\nOnly once.\nWhen she opens them, they are harder.\n\"Then she had a reason and no time.\"';
+
+  @override
+  String get sceneSixUnaFeverOutput =>
+      'Una sways.\nAt first you think she has only stumbled on loose stone. Then her knees fold.\nYou catch her before she hits the ground.\nHer skin burns.\nMara steps forward so quickly the bow nearly falls from her hand.\n\"Put her down. Gently.\"\nUna tries to speak, but coughs instead. The sound is small and wet. Too old for a child.\nMara pulls back Una\'s sleeve and looks at the stained wrist.\nFor one terrible moment, she says nothing.\nThen:\n\"Not the black mouth. Not yet.\"\n\"Can you help her?\"\nMara looks toward the mill, then toward the dry creek.\n\"I can slow it.\"\n\"That is not what I asked.\"\n\"No,\" she says. \"It is what you can have.\"\nShe points toward the back of the mill.\n\"Feverbark under the old wheel. Silver yarrow by the broken sluice. Clean cloth boiled in bitter water. If you have Eleanor\'s thread, keep it close.\"';
+
+  @override
+  String get sceneSixShowThreadOutput =>
+      'You take out the thread.\nMara\'s breath catches before she can hide it.\n\"Where did you get that?\"\n\"Eleanor had it.\"\nMara does not reach for it. She only looks.\n\"Three knots,\" she says. \"One for the body. One for the blood. One for the name.\"\nYou look at her.\n\"What name?\"\nMara\'s eyes lift to yours.\n\"The one they took from you.\"\nThe silence after that is heavier than the mill.';
+
+  @override
+  String get sceneSixAskAboutSelfOutput =>
+      'Mara laughs once.\nIt is not a kind sound.\n\"I know enough to be afraid.\"\n\"That is not an answer.\"\n\"No. It is the only answer that kept me alive.\"\nShe leans closer.\n\"Listen to me carefully. Eleanor did not drag strangers through winter mud. She did not hide dying men in my mill. And she did not beg.\"\nSomething cold moves through your chest.\n\"She begged for you.\"';
+
+  @override
+  String get sceneSixFragmentedMemoryOutput =>
+      'You force yourself to focus on the feeling.\nFor a split second:\nBlood.\nSnow.\nA lantern.\nA woman shouting your name.\nThen it is gone.\nGain: Fragmented Memory.';
+
+  @override
+  String get sceneSixWhySaveMeOutput =>
+      'Mara looks toward Una, or toward the empty road where the child should have been.\n\"Because some people are stupid enough to believe a soul can be saved after the world has already spent it.\"\nThen, quieter:\n\"And because you knew where the sickness began.\"';
+
+  @override
+  String get sceneSixAskSicknessOutput =>
+      'Mara steps back into the mill and motions for you to follow, but keeps the bow in hand.\nInside, the air is thick with old flour. It covers the beams, the floor, the sacks, the dead machinery. Every step leaves a mark. Hooks hang from the ceiling. Bundles of herbs dry above a cold hearth.\nOn the far wall, someone has scratched words into the wood.\nDO NOT DRINK WHAT HAS BEEN BLESSED.\nMara watches you read it.\n\"The village thought the church water would protect them,\" she says. \"People brought bottles. Bowls. Children cupped it in their hands.\"\nYou remember the cloth from below.\nIt is not the well.\nIt is not the air.\nIt begins where people come clean.';
+
+  @override
+  String get sceneSixSicknessHighAwarenessOutput =>
+      'You notice newer scratches beneath the warning.\nSomeone tried to erase a name.\nOnly a few letters remain.\n\"...REN\"\nMara notices you staring.\nHer expression darkens.\n\"Eleanor came to the same conclusion.\"\n\"And then?\"\n\"And then she went back.\"\n\"For what?\"\nMara looks at you.\n\"For you.\"';
+
+  @override
+  String get sceneSixSheChoseAnotherPathOutput =>
+      'Mara studies the empty road behind you.\n\"Where is the child?\"\nYou say nothing.\nHer jaw tightens.\n\"Eleanor told her to come here.\"\n\"I came alone.\"\n\"That is not the same thing.\"\nThe bow rises again.\n\"No one comes alone anymore. They only arrive after leaving someone behind.\"\nYou say she chose another path.\n\"Children do not choose paths,\" Mara says. \"Adults fail to keep them.\"\nThe words land harder than they should.';
+
+  @override
+  String get sceneSixMissingUnaGuiltUnlockedOutput =>
+      'For once, you let the guilt have its name.\n\"I should have stayed with her.\"\nMara lowers the bow after a long moment, but her face does not soften.\n\"If she still breathes, the fever will find her by nightfall. Remember that before the road teaches you how easy it is to become practical.\"';
+
+  @override
+  String get sceneSixHelpMeHelpHerOutput =>
+      'Mara\'s eyes sharpen.\n\"There. That sounded like someone Eleanor would hate.\"\nThen she steps aside.\n\"But she helped you anyway. So come in.\"';
+
+  @override
+  String get sceneSixEnterMillOutput =>
+      'The inside of the mill is larger than it looked from the road.\nThat should not be possible.\nThe beams vanish upward into shadow. The grinding stone sits in the center of the floor, split down the middle. Something dark has dried inside the crack. Not blood. Too thick. Too resinous. Around it, someone has drawn a circle in ash.\nMara sees you looking.\n\"Do not step over that.\"\n\"What is it?\"\n\"A mistake that has learned to wait.\"\nFrom somewhere beneath the floorboards comes a slow scrape.\nWood against wood.\nThen silence.\nMara takes a small iron key from her belt and holds it out.\n\"The feverbark is below the wheel. The yarrow is outside by the sluice. If you hear singing under the floor, do not answer it.\"\nYou stare at her.\nShe stares back.\n\"I am old,\" Mara says. \"Not poetic.\"';
+
+  @override
+  String get sceneSixAskSoundBelowOutput =>
+      'The old woman\'s face becomes unreadable.\n\"The mill ground grain for sixty years,\" she says. \"Then the village changed what it wanted ground.\"\n\"What does that mean?\"\n\"It means people are hungry in more ways than one.\"\nThe scrape comes again.\nCloser.';
+
+  @override
+  String get sceneSixSoundHighAwarenessOutput =>
+      'You realize the sound is matching your breathing.\nExactly.\nMara notices your expression.\nFor the first time, she looks frightened.\nMara pushes the key into your hand.\n\"Go. And if the wheel starts turning, run before you understand why.\"';
+
+  @override
   String get chapterSelectTitle => 'Chapter Select';
 
   @override

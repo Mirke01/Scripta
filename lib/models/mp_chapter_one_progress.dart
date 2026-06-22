@@ -1,6 +1,6 @@
 import 'package:scripta/models/game_state.dart';
 
-const _mpChapterOneProgressStepCount = 39;
+const _mpChapterOneProgressStepCount = 48;
 
 double calculateMpChapterOneProgress(GameState gameState) {
   var completedSteps = 0;
@@ -57,6 +57,15 @@ double calculateMpChapterOneProgress(GameState gameState) {
     completedSteps++;
   }
   if (gameState.mpTravelDestinationChosen) completedSteps++;
+  if (gameState.sceneSixHeardDeadClaim) completedSteps++;
+  if (gameState.sceneSixAskedMaraIdentity) completedSteps++;
+  if (gameState.sceneSixAskedAboutEleanor) completedSteps++;
+  if (gameState.sceneSixBitterWaterStarted) completedSteps++;
+  if (gameState.sceneSixShowedThread) completedSteps++;
+  if (gameState.sceneSixAskedAboutSelf) completedSteps++;
+  if (gameState.sceneSixAskedSickness) completedSteps++;
+  if (gameState.sceneSixEnteredMill) completedSteps++;
+  if (gameState.sceneSixAskedSoundBelow) completedSteps++;
 
   return (completedSteps / _mpChapterOneProgressStepCount).clamp(0.0, 1.0);
 }

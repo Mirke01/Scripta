@@ -1498,6 +1498,216 @@ abstract class AppLocalizations {
   /// **'You take the downward road toward the Valley.\nMaybe danger with a name is better than danger without one.\nOr maybe you are only tired of obeying people who survived by fearing everything.'**
   String get mpTravelValleyOutput;
 
+  /// No description provided for @sceneSixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene 6 - The Old Mill'**
+  String get sceneSixTitle;
+
+  /// No description provided for @sceneSixBodyWithUna.
+  ///
+  /// In en, this message translates to:
+  /// **'The dry creek leads you out of the village like an old scar.\nNo water runs through it now. Only pale stones, cracked mud, and thin weeds that have learned to live without mercy. The further you walk, the quieter the village becomes behind you. Not safer. Only farther.\nThen you see the mill.\nIt stands crooked at the edge of the creek bed, half-sunk into the earth, its great wooden wheel frozen in place. Moss grows between its boards. One of the sails has broken loose and hangs like a torn wing. The whole building leans toward the water that is no longer there, as if still listening for a sound it has forgotten.\nA smell comes from inside.\nNot rot.\nFlour.\nOld grain. Damp wood. Bitter herbs drying somewhere in the dark.\nUna stops beside you. Her hand is hot when it brushes your sleeve.\n\"I do not like this place,\" she whispers.\nBefore you answer, a voice speaks from the mill door.\n\"You should not.\"\nAn old woman stands in the doorway with a short bow in her hand. She is not aiming it at you yet. That almost makes it worse. Her hair is grey and tied back with black thread. Around her neck hangs a small bone charm, polished from years of nervous fingers. Her eyes move from your face, to your hands, to the child.\nThen back to your face.\nThe old woman goes still.\n\"No,\" she says quietly.\nThe bow lowers by a finger.\nYou wait.\nShe looks at you as if your face has opened an old wound.\n\"You are dead.\"'**
+  String get sceneSixBodyWithUna;
+
+  /// No description provided for @sceneSixBodyAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'The dry creek leads you out of the village like an old scar.\nNo water runs through it now. Only pale stones, cracked mud, and thin weeds that have learned to live without mercy. The further you walk, the quieter the village becomes behind you. Not safer. Only farther.\nThen you see the mill.\nIt stands crooked at the edge of the creek bed, half-sunk into the earth, its great wooden wheel frozen in place. Moss grows between its boards. One of the sails has broken loose and hangs like a torn wing. The whole building leans toward the water that is no longer there, as if still listening for a sound it has forgotten.\nA smell comes from inside.\nNot rot.\nFlour.\nOld grain. Damp wood. Bitter herbs drying somewhere in the dark.\nThe mill watches the empty creek bed like a patient predator.\nYou approach alone.\nBefore you reach the door, a voice cuts through the silence.\n\"You should not.\"\nAn old woman stands in the doorway with a short bow in her hand. She is not aiming it at you yet. That almost makes it worse. Her hair is grey and tied back with black thread. Around her neck hangs a small bone charm, polished from years of nervous fingers.\nHer eyes move over you carefully.\nYour face.\nYour hands.\nThe road behind you.\nThen back to your face.\nThe old woman goes still.\n\"No,\" she says quietly.\nThe bow lowers by a finger.\nYou wait.\nShe looks at you as if your face has opened an old wound.\n\"You are dead.\"'**
+  String get sceneSixBodyAlone;
+
+  /// No description provided for @sceneSixChoiceReassureUna.
+  ///
+  /// In en, this message translates to:
+  /// **'Reassure Una'**
+  String get sceneSixChoiceReassureUna;
+
+  /// No description provided for @sceneSixChoiceHeardThatToday.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I have heard that today.\"'**
+  String get sceneSixChoiceHeardThatToday;
+
+  /// No description provided for @sceneSixChoiceAskFearMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'\"What exactly are you afraid I will remember?\"'**
+  String get sceneSixChoiceAskFearMemory;
+
+  /// No description provided for @sceneSixChoiceWhoAreYou.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Who are you?\"'**
+  String get sceneSixChoiceWhoAreYou;
+
+  /// No description provided for @sceneSixChoiceKnewEleanor.
+  ///
+  /// In en, this message translates to:
+  /// **'\"You knew Eleanor?\"'**
+  String get sceneSixChoiceKnewEleanor;
+
+  /// No description provided for @sceneSixChoiceShowThread.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Mara the thread with three knots'**
+  String get sceneSixChoiceShowThread;
+
+  /// No description provided for @sceneSixChoiceAskAboutSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'\"What do you know about me?\"'**
+  String get sceneSixChoiceAskAboutSelf;
+
+  /// No description provided for @sceneSixChoiceWhySaveMe.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Why would she do that?\"'**
+  String get sceneSixChoiceWhySaveMe;
+
+  /// No description provided for @sceneSixChoiceAskSickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about the sickness'**
+  String get sceneSixChoiceAskSickness;
+
+  /// No description provided for @sceneSixChoiceSheChoseAnotherPath.
+  ///
+  /// In en, this message translates to:
+  /// **'\"She chose another path.\"'**
+  String get sceneSixChoiceSheChoseAnotherPath;
+
+  /// No description provided for @sceneSixChoiceHelpMeHelpHer.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Help me, and I may still help her.\"'**
+  String get sceneSixChoiceHelpMeHelpHer;
+
+  /// No description provided for @sceneSixChoiceEnterMill.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the mill'**
+  String get sceneSixChoiceEnterMill;
+
+  /// No description provided for @sceneSixChoiceAskSoundBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about the sound below'**
+  String get sceneSixChoiceAskSoundBelow;
+
+  /// No description provided for @sceneSixReassureUnaOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You lower your voice before the old woman can take the moment from you.\n\"Stay close. I am not leaving you here.\"\nUna does not answer, but her hand finds your sleeve again and holds it with more purpose than fear.'**
+  String get sceneSixReassureUnaOutput;
+
+  /// No description provided for @sceneSixHeardThatTodayOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The woman does not smile.\n\"Then people are getting braver with the truth.\"\nHer eyes narrow.\n\"You do not remember me.\"\nIt is not a question.\nYou say nothing.\nShe spits to the side, but not in anger. In fear.\n\"Of course you do not.\"'**
+  String get sceneSixHeardThatTodayOutput;
+
+  /// No description provided for @sceneSixFearMemoryUnlockedOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Something about her reaction feels wrong.\nShe is not afraid of what you are.\nShe is afraid of what you might remember.'**
+  String get sceneSixFearMemoryUnlockedOutput;
+
+  /// No description provided for @sceneSixAskFearMemoryOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mara\'s jaw tightens.\n\"The same thing that made Eleanor drag you here half-dead and beg me to hide you. The same thing that made men with church marks search the creek for three nights.\"\nShe looks toward the mill.\n\"Memory is not mercy. Not yours.\"'**
+  String get sceneSixAskFearMemoryOutput;
+
+  /// No description provided for @sceneSixWhoAreYouOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Mara,\" she says. \"Widow of the mill. Keeper of doors no one admits exist.\"\nShe lifts the bow again, but her arm has lost some certainty.\n\"And you were brought here once before. At night. Wrapped in a cloak. Bleeding through it.\"\nYou feel something tighten behind your eyes.\nNot a memory.\nThe shape of one.\n\"By whom?\"\nMara\'s mouth hardens.\n\"By Eleanor.\"'**
+  String get sceneSixWhoAreYouOutput;
+
+  /// No description provided for @sceneSixKnewEleanorOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'At the name, Mara\'s face changes.\nFor a moment she is not the woman with the bow. She is only old.\n\"Knew her?\" Mara says. \"That woman kicked my door open twice in one winter, stole my last clean bandage, called my soup disgusting, then came back three days later with salt because she said guilt tastes better when seasoned.\"\nMara looks at your clothes again.\n\"If Eleanor sent you here, she had a reason.\"\n\"She is dead,\" you say.\nMara closes her eyes.\nOnly once.\nWhen she opens them, they are harder.\n\"Then she had a reason and no time.\"'**
+  String get sceneSixKnewEleanorOutput;
+
+  /// No description provided for @sceneSixUnaFeverOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Una sways.\nAt first you think she has only stumbled on loose stone. Then her knees fold.\nYou catch her before she hits the ground.\nHer skin burns.\nMara steps forward so quickly the bow nearly falls from her hand.\n\"Put her down. Gently.\"\nUna tries to speak, but coughs instead. The sound is small and wet. Too old for a child.\nMara pulls back Una\'s sleeve and looks at the stained wrist.\nFor one terrible moment, she says nothing.\nThen:\n\"Not the black mouth. Not yet.\"\n\"Can you help her?\"\nMara looks toward the mill, then toward the dry creek.\n\"I can slow it.\"\n\"That is not what I asked.\"\n\"No,\" she says. \"It is what you can have.\"\nShe points toward the back of the mill.\n\"Feverbark under the old wheel. Silver yarrow by the broken sluice. Clean cloth boiled in bitter water. If you have Eleanor\'s thread, keep it close.\"'**
+  String get sceneSixUnaFeverOutput;
+
+  /// No description provided for @sceneSixShowThreadOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You take out the thread.\nMara\'s breath catches before she can hide it.\n\"Where did you get that?\"\n\"Eleanor had it.\"\nMara does not reach for it. She only looks.\n\"Three knots,\" she says. \"One for the body. One for the blood. One for the name.\"\nYou look at her.\n\"What name?\"\nMara\'s eyes lift to yours.\n\"The one they took from you.\"\nThe silence after that is heavier than the mill.'**
+  String get sceneSixShowThreadOutput;
+
+  /// No description provided for @sceneSixAskAboutSelfOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mara laughs once.\nIt is not a kind sound.\n\"I know enough to be afraid.\"\n\"That is not an answer.\"\n\"No. It is the only answer that kept me alive.\"\nShe leans closer.\n\"Listen to me carefully. Eleanor did not drag strangers through winter mud. She did not hide dying men in my mill. And she did not beg.\"\nSomething cold moves through your chest.\n\"She begged for you.\"'**
+  String get sceneSixAskAboutSelfOutput;
+
+  /// No description provided for @sceneSixFragmentedMemoryOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You force yourself to focus on the feeling.\nFor a split second:\nBlood.\nSnow.\nA lantern.\nA woman shouting your name.\nThen it is gone.\nGain: Fragmented Memory.'**
+  String get sceneSixFragmentedMemoryOutput;
+
+  /// No description provided for @sceneSixWhySaveMeOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mara looks toward Una, or toward the empty road where the child should have been.\n\"Because some people are stupid enough to believe a soul can be saved after the world has already spent it.\"\nThen, quieter:\n\"And because you knew where the sickness began.\"'**
+  String get sceneSixWhySaveMeOutput;
+
+  /// No description provided for @sceneSixAskSicknessOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mara steps back into the mill and motions for you to follow, but keeps the bow in hand.\nInside, the air is thick with old flour. It covers the beams, the floor, the sacks, the dead machinery. Every step leaves a mark. Hooks hang from the ceiling. Bundles of herbs dry above a cold hearth.\nOn the far wall, someone has scratched words into the wood.\nDO NOT DRINK WHAT HAS BEEN BLESSED.\nMara watches you read it.\n\"The village thought the church water would protect them,\" she says. \"People brought bottles. Bowls. Children cupped it in their hands.\"\nYou remember the cloth from below.\nIt is not the well.\nIt is not the air.\nIt begins where people come clean.'**
+  String get sceneSixAskSicknessOutput;
+
+  /// No description provided for @sceneSixSicknessHighAwarenessOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You notice newer scratches beneath the warning.\nSomeone tried to erase a name.\nOnly a few letters remain.\n\"...REN\"\nMara notices you staring.\nHer expression darkens.\n\"Eleanor came to the same conclusion.\"\n\"And then?\"\n\"And then she went back.\"\n\"For what?\"\nMara looks at you.\n\"For you.\"'**
+  String get sceneSixSicknessHighAwarenessOutput;
+
+  /// No description provided for @sceneSixSheChoseAnotherPathOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mara studies the empty road behind you.\n\"Where is the child?\"\nYou say nothing.\nHer jaw tightens.\n\"Eleanor told her to come here.\"\n\"I came alone.\"\n\"That is not the same thing.\"\nThe bow rises again.\n\"No one comes alone anymore. They only arrive after leaving someone behind.\"\nYou say she chose another path.\n\"Children do not choose paths,\" Mara says. \"Adults fail to keep them.\"\nThe words land harder than they should.'**
+  String get sceneSixSheChoseAnotherPathOutput;
+
+  /// No description provided for @sceneSixMissingUnaGuiltUnlockedOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'For once, you let the guilt have its name.\n\"I should have stayed with her.\"\nMara lowers the bow after a long moment, but her face does not soften.\n\"If she still breathes, the fever will find her by nightfall. Remember that before the road teaches you how easy it is to become practical.\"'**
+  String get sceneSixMissingUnaGuiltUnlockedOutput;
+
+  /// No description provided for @sceneSixHelpMeHelpHerOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mara\'s eyes sharpen.\n\"There. That sounded like someone Eleanor would hate.\"\nThen she steps aside.\n\"But she helped you anyway. So come in.\"'**
+  String get sceneSixHelpMeHelpHerOutput;
+
+  /// No description provided for @sceneSixEnterMillOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The inside of the mill is larger than it looked from the road.\nThat should not be possible.\nThe beams vanish upward into shadow. The grinding stone sits in the center of the floor, split down the middle. Something dark has dried inside the crack. Not blood. Too thick. Too resinous. Around it, someone has drawn a circle in ash.\nMara sees you looking.\n\"Do not step over that.\"\n\"What is it?\"\n\"A mistake that has learned to wait.\"\nFrom somewhere beneath the floorboards comes a slow scrape.\nWood against wood.\nThen silence.\nMara takes a small iron key from her belt and holds it out.\n\"The feverbark is below the wheel. The yarrow is outside by the sluice. If you hear singing under the floor, do not answer it.\"\nYou stare at her.\nShe stares back.\n\"I am old,\" Mara says. \"Not poetic.\"'**
+  String get sceneSixEnterMillOutput;
+
+  /// No description provided for @sceneSixAskSoundBelowOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The old woman\'s face becomes unreadable.\n\"The mill ground grain for sixty years,\" she says. \"Then the village changed what it wanted ground.\"\n\"What does that mean?\"\n\"It means people are hungry in more ways than one.\"\nThe scrape comes again.\nCloser.'**
+  String get sceneSixAskSoundBelowOutput;
+
+  /// No description provided for @sceneSixSoundHighAwarenessOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You realize the sound is matching your breathing.\nExactly.\nMara notices your expression.\nFor the first time, she looks frightened.\nMara pushes the key into your hand.\n\"Go. And if the wheel starts turning, run before you understand why.\"'**
+  String get sceneSixSoundHighAwarenessOutput;
+
   /// Title for the chapter selection screen
   ///
   /// In en, this message translates to:

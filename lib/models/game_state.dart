@@ -149,6 +149,20 @@ class GameState {
     this.dryCreekRouteKnown = false,
     this.ravnicaRouteKnown = false,
     this.mpTravelDestinationChosen = false,
+    this.sceneSixReassuredUna = false,
+    this.sceneSixHeardDeadClaim = false,
+    this.sceneSixAskedMaraIdentity = false,
+    this.sceneSixAskedFearMemory = false,
+    this.sceneSixAskedAboutEleanor = false,
+    this.sceneSixBitterWaterStarted = false,
+    this.sceneSixShowedThread = false,
+    this.sceneSixAskedAboutSelf = false,
+    this.sceneSixAskedWhySaved = false,
+    this.sceneSixAskedSickness = false,
+    this.sceneSixAddressedMissingUna = false,
+    this.sceneSixEnteredMill = false,
+    this.sceneSixAskedSoundBelow = false,
+    this.fragmentedMemoryUnlocked = false,
     this.forceDoorAttempts = 0,
     this.callForHelpAttempts = 0,
     this.narrativeHistory = const [],
@@ -246,6 +260,20 @@ class GameState {
       dryCreekRouteKnown = false,
       ravnicaRouteKnown = false,
       mpTravelDestinationChosen = false,
+      sceneSixReassuredUna = false,
+      sceneSixHeardDeadClaim = false,
+      sceneSixAskedMaraIdentity = false,
+      sceneSixAskedFearMemory = false,
+      sceneSixAskedAboutEleanor = false,
+      sceneSixBitterWaterStarted = false,
+      sceneSixShowedThread = false,
+      sceneSixAskedAboutSelf = false,
+      sceneSixAskedWhySaved = false,
+      sceneSixAskedSickness = false,
+      sceneSixAddressedMissingUna = false,
+      sceneSixEnteredMill = false,
+      sceneSixAskedSoundBelow = false,
+      fragmentedMemoryUnlocked = false,
       forceDoorAttempts = 0,
       callForHelpAttempts = 0,
       narrativeHistory = const [];
@@ -341,6 +369,20 @@ class GameState {
   final bool dryCreekRouteKnown;
   final bool ravnicaRouteKnown;
   final bool mpTravelDestinationChosen;
+  final bool sceneSixReassuredUna;
+  final bool sceneSixHeardDeadClaim;
+  final bool sceneSixAskedMaraIdentity;
+  final bool sceneSixAskedFearMemory;
+  final bool sceneSixAskedAboutEleanor;
+  final bool sceneSixBitterWaterStarted;
+  final bool sceneSixShowedThread;
+  final bool sceneSixAskedAboutSelf;
+  final bool sceneSixAskedWhySaved;
+  final bool sceneSixAskedSickness;
+  final bool sceneSixAddressedMissingUna;
+  final bool sceneSixEnteredMill;
+  final bool sceneSixAskedSoundBelow;
+  final bool fragmentedMemoryUnlocked;
   final int forceDoorAttempts;
   final int callForHelpAttempts;
   final List<NarrativeHistoryEntry> narrativeHistory;
@@ -472,6 +514,20 @@ class GameState {
       'dryCreekRouteKnown': dryCreekRouteKnown,
       'ravnicaRouteKnown': ravnicaRouteKnown,
       'mpTravelDestinationChosen': mpTravelDestinationChosen,
+      'sceneSixReassuredUna': sceneSixReassuredUna,
+      'sceneSixHeardDeadClaim': sceneSixHeardDeadClaim,
+      'sceneSixAskedMaraIdentity': sceneSixAskedMaraIdentity,
+      'sceneSixAskedFearMemory': sceneSixAskedFearMemory,
+      'sceneSixAskedAboutEleanor': sceneSixAskedAboutEleanor,
+      'sceneSixBitterWaterStarted': sceneSixBitterWaterStarted,
+      'sceneSixShowedThread': sceneSixShowedThread,
+      'sceneSixAskedAboutSelf': sceneSixAskedAboutSelf,
+      'sceneSixAskedWhySaved': sceneSixAskedWhySaved,
+      'sceneSixAskedSickness': sceneSixAskedSickness,
+      'sceneSixAddressedMissingUna': sceneSixAddressedMissingUna,
+      'sceneSixEnteredMill': sceneSixEnteredMill,
+      'sceneSixAskedSoundBelow': sceneSixAskedSoundBelow,
+      'fragmentedMemoryUnlocked': fragmentedMemoryUnlocked,
       'forceDoorAttempts': forceDoorAttempts,
       'callForHelpAttempts': callForHelpAttempts,
       'narrativeHistory': narrativeHistory
@@ -595,6 +651,20 @@ class GameState {
       dryCreekRouteKnown: readBool('dryCreekRouteKnown'),
       ravnicaRouteKnown: readBool('ravnicaRouteKnown'),
       mpTravelDestinationChosen: readBool('mpTravelDestinationChosen'),
+      sceneSixReassuredUna: readBool('sceneSixReassuredUna'),
+      sceneSixHeardDeadClaim: readBool('sceneSixHeardDeadClaim'),
+      sceneSixAskedMaraIdentity: readBool('sceneSixAskedMaraIdentity'),
+      sceneSixAskedFearMemory: readBool('sceneSixAskedFearMemory'),
+      sceneSixAskedAboutEleanor: readBool('sceneSixAskedAboutEleanor'),
+      sceneSixBitterWaterStarted: readBool('sceneSixBitterWaterStarted'),
+      sceneSixShowedThread: readBool('sceneSixShowedThread'),
+      sceneSixAskedAboutSelf: readBool('sceneSixAskedAboutSelf'),
+      sceneSixAskedWhySaved: readBool('sceneSixAskedWhySaved'),
+      sceneSixAskedSickness: readBool('sceneSixAskedSickness'),
+      sceneSixAddressedMissingUna: readBool('sceneSixAddressedMissingUna'),
+      sceneSixEnteredMill: readBool('sceneSixEnteredMill'),
+      sceneSixAskedSoundBelow: readBool('sceneSixAskedSoundBelow'),
+      fragmentedMemoryUnlocked: readBool('fragmentedMemoryUnlocked'),
       forceDoorAttempts: readInt('forceDoorAttempts', 0),
       callForHelpAttempts: readInt('callForHelpAttempts', 0),
       narrativeHistory: readNarrativeHistory(),
@@ -693,6 +763,20 @@ class GameState {
     bool? dryCreekRouteKnown,
     bool? ravnicaRouteKnown,
     bool? mpTravelDestinationChosen,
+    bool? sceneSixReassuredUna,
+    bool? sceneSixHeardDeadClaim,
+    bool? sceneSixAskedMaraIdentity,
+    bool? sceneSixAskedFearMemory,
+    bool? sceneSixAskedAboutEleanor,
+    bool? sceneSixBitterWaterStarted,
+    bool? sceneSixShowedThread,
+    bool? sceneSixAskedAboutSelf,
+    bool? sceneSixAskedWhySaved,
+    bool? sceneSixAskedSickness,
+    bool? sceneSixAddressedMissingUna,
+    bool? sceneSixEnteredMill,
+    bool? sceneSixAskedSoundBelow,
+    bool? fragmentedMemoryUnlocked,
     int? forceDoorAttempts,
     int? callForHelpAttempts,
     List<NarrativeHistoryEntry>? narrativeHistory,
@@ -838,6 +922,31 @@ class GameState {
       ravnicaRouteKnown: ravnicaRouteKnown ?? this.ravnicaRouteKnown,
       mpTravelDestinationChosen:
           mpTravelDestinationChosen ?? this.mpTravelDestinationChosen,
+      sceneSixReassuredUna: sceneSixReassuredUna ?? this.sceneSixReassuredUna,
+      sceneSixHeardDeadClaim:
+          sceneSixHeardDeadClaim ?? this.sceneSixHeardDeadClaim,
+      sceneSixAskedMaraIdentity:
+          sceneSixAskedMaraIdentity ?? this.sceneSixAskedMaraIdentity,
+      sceneSixAskedFearMemory:
+          sceneSixAskedFearMemory ?? this.sceneSixAskedFearMemory,
+      sceneSixAskedAboutEleanor:
+          sceneSixAskedAboutEleanor ?? this.sceneSixAskedAboutEleanor,
+      sceneSixBitterWaterStarted:
+          sceneSixBitterWaterStarted ?? this.sceneSixBitterWaterStarted,
+      sceneSixShowedThread: sceneSixShowedThread ?? this.sceneSixShowedThread,
+      sceneSixAskedAboutSelf:
+          sceneSixAskedAboutSelf ?? this.sceneSixAskedAboutSelf,
+      sceneSixAskedWhySaved:
+          sceneSixAskedWhySaved ?? this.sceneSixAskedWhySaved,
+      sceneSixAskedSickness:
+          sceneSixAskedSickness ?? this.sceneSixAskedSickness,
+      sceneSixAddressedMissingUna:
+          sceneSixAddressedMissingUna ?? this.sceneSixAddressedMissingUna,
+      sceneSixEnteredMill: sceneSixEnteredMill ?? this.sceneSixEnteredMill,
+      sceneSixAskedSoundBelow:
+          sceneSixAskedSoundBelow ?? this.sceneSixAskedSoundBelow,
+      fragmentedMemoryUnlocked:
+          fragmentedMemoryUnlocked ?? this.fragmentedMemoryUnlocked,
       forceDoorAttempts: forceDoorAttempts ?? this.forceDoorAttempts,
       callForHelpAttempts: callForHelpAttempts ?? this.callForHelpAttempts,
       narrativeHistory: narrativeHistory ?? this.narrativeHistory,
