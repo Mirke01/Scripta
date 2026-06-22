@@ -479,6 +479,7 @@ class _FpBaseViewState extends State<FpBaseView> {
 class FpCharacter {
   final String id;
   final String defaultName;
+  final String? realName;
   final String dynamicDesc;
   final double loyalty;
   final bool isDiscovered;
@@ -487,6 +488,7 @@ class FpCharacter {
   const FpCharacter({
     required this.id,
     required this.defaultName,
+    this.realName,
     required this.dynamicDesc,
     required this.loyalty,
     required this.isDiscovered,

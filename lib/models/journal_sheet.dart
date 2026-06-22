@@ -217,7 +217,7 @@ class JournalBottomSheetContent extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Ime lika ili ???
+                          // Titula lika (ili ???)
                           Text(
                             character.displayName(context),
                             style: TextStyle(
@@ -230,7 +230,23 @@ class JournalBottomSheetContent extends StatelessWidget {
                                   : FontWeight.bold,
                             ),
                           ),
+
+                          // miricV: Pravo ime (npr. Andriano) - prikazuje se samo ako je lik otkriven i ima definisano ime
+                          if (character.isDiscovered &&
+                              character.realName != null) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              character.realName!,
+                              style: const TextStyle(
+                                color: Colors.orangeAccent,
+                                fontSize: 12,
+                                fontStyle: FontStyle.italic,
+                              ),
+                            ),
+                          ],
+
                           const SizedBox(height: 4),
+                          // Loyalty bar se iscrtava samo ako je lik otkriven na dvoru
                           // Loyalty bar se iscrtava samo ako je lik otkriven na dvoru
                           ClipRRect(
                             borderRadius: BorderRadius.circular(4),
