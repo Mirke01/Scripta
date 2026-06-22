@@ -979,5 +979,5 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get charDoctorDesc =>
-      'Carski lični lekar. Ispod njegovih lekovitih eliksira krije se alhemijska laboratorija posvećena višem cilju.';
+      'Kraljev lični lekar. Ispod njegovih lekovitih eliksira krije se alhemijska laboratorija posvećena višem cilju.';
 }

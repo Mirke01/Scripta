@@ -86,6 +86,7 @@ class SaveGameData {
 
 class _NarrativeSceneViewState extends State<NarrativeSceneView> {
   final _scrollController = ScrollController();
+  final _bodyTextKey = GlobalKey();
   Timer? _autoScrollStartTimer;
   bool _autoScrollStarted = false;
   bool _isPreviousChoicesVisible = false;
@@ -102,9 +103,60 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
   void didUpdateWidget(covariant NarrativeSceneView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.body != widget.body || oldWidget.title != widget.title) {
-      _autoScrollStartTimer?.cancel();
-      _autoScrollStarted = false;
+      _resetAutoScrollDelay();
+      if (widget.body.startsWith(oldWidget.body) &&
+          widget.body.length > oldWidget.body.length) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          _jumpToNewBodyStart(oldWidget.body, widget.body);
+        });
+      }
     }
+  }
+
+  TextStyle _narrativeTextStyle() {
+    return TextStyle(
+      color: Colors.white.withValues(alpha: 0.9),
+      fontSize: 16,
+      height: 1.6,
+      fontStyle: FontStyle.italic,
+    );
+  }
+
+  void _jumpToNewBodyStart(String oldBody, String newBody) {
+    if (!mounted ||
+        !_scrollController.hasClients ||
+        !newBody.startsWith(oldBody) ||
+        newBody.length <= oldBody.length) {
+      return;
+    }
+
+    final textContext = _bodyTextKey.currentContext;
+    final renderObject = textContext?.findRenderObject();
+    if (renderObject is! RenderBox || renderObject.size.width <= 0) {
+      return;
+    }
+
+    var newTextStartIndex = oldBody.length;
+    while (newTextStartIndex < newBody.length) {
+      final codeUnit = newBody.codeUnitAt(newTextStartIndex);
+      if (codeUnit != 10 && codeUnit != 13) {
+        break;
+      }
+      newTextStartIndex++;
+    }
+
+    final textPainter = TextPainter(
+      text: TextSpan(text: newBody, style: _narrativeTextStyle()),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: renderObject.size.width);
+    final newTextOffset = textPainter
+        .getOffsetForCaret(TextPosition(offset: newTextStartIndex), Rect.zero)
+        .dy;
+    final position = _scrollController.position;
+    _scrollController.jumpTo(
+      newTextOffset.clamp(position.minScrollExtent, position.maxScrollExtent),
+    );
   }
 
   void _startAutoScrollIfNeeded() {
@@ -651,13 +703,9 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
                         controller: _scrollController,
                         physics: const BouncingScrollPhysics(),
                         child: Text(
+                          key: _bodyTextKey,
                           body,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.9),
-                            fontSize: 16,
-                            height: 1.6,
-                            fontStyle: FontStyle.italic,
-                          ),
+                          style: _narrativeTextStyle(),
                         ),
                       ),
                     ),

@@ -371,6 +371,69 @@ void main() {
     expect(scrollController.offset, greaterThan(0));
   });
 
+  testWidgets('new choice output scrolls to the start of appended text', (
+    WidgetTester tester,
+  ) async {
+    final initialBody = List.generate(
+      70,
+      (index) => 'Initial narrative line $index',
+    ).join('\n');
+    final appendedOutput = List.generate(
+      40,
+      (index) => 'Selected choice output line $index',
+    ).join('\n');
+    var body = initialBody;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: StatefulBuilder(
+          builder: (context, setState) {
+            return NarrativeSceneView(
+              title: 'Long scene',
+              body: body,
+              choices: [
+                NarrativeChoice(
+                  label: 'Append output',
+                  onSelected: () {
+                    setState(() {
+                      body = '$initialBody\n\n$appendedOutput';
+                    });
+                  },
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final scrollView = tester.widget<SingleChildScrollView>(
+      find.byType(SingleChildScrollView).first,
+    );
+    final scrollController = scrollView.controller!;
+    expect(scrollController.offset, 0);
+
+    final appendOutput = find.text('Append output');
+    await tester.ensureVisible(appendOutput);
+    await tester.tap(appendOutput);
+    await tester.pump();
+
+    expect(scrollController.offset, greaterThan(0));
+    expect(
+      scrollController.offset,
+      lessThan(scrollController.position.maxScrollExtent),
+    );
+  });
+
   testWidgets('scene one can navigate to scene two', (
     WidgetTester tester,
   ) async {
