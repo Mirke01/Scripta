@@ -96,55 +96,16 @@ class _MpTravelViewState extends State<MpTravelView> {
 
     return [
       NarrativeChoice(
-        label: localizations.mpTravelChoiceMainRoad,
-        onSelected: () => _chooseMainRoad(localizations),
+        label: localizations.mpTravelChoiceOldMill,
+        onSelected: () => _chooseOldMill(localizations),
       ),
-      if (_gameState.dryCreekRouteKnown)
-        NarrativeChoice(
-          label: localizations.mpTravelChoiceDryCreek,
-          onSelected: () => _chooseDryCreek(localizations),
-        ),
-      if (_gameState.oldMillRouteKnown)
-        NarrativeChoice(
-          label: localizations.mpTravelChoiceOldMill,
-          onSelected: () => _chooseOldMill(localizations),
-        ),
-      if (_gameState.ravnicaRouteKnown)
-        NarrativeChoice(
-          label: localizations.mpTravelChoiceRavnica,
-          onSelected: () => _chooseRavnica(localizations),
-        ),
     ];
-  }
-
-  void _chooseMainRoad(AppLocalizations localizations) {
-    _applyChoice(
-      localizations.mpTravelChoiceMainRoad,
-      localizations.mpTravelMainRoadOutput,
-      _gameState.copyWith(mpTravelDestinationChosen: true),
-    );
-  }
-
-  void _chooseDryCreek(AppLocalizations localizations) {
-    _applyChoice(
-      localizations.mpTravelChoiceDryCreek,
-      localizations.mpTravelDryCreekOutput,
-      _gameState.copyWith(mpTravelDestinationChosen: true),
-    );
   }
 
   void _chooseOldMill(AppLocalizations localizations) {
     _applyChoice(
       localizations.mpTravelChoiceOldMill,
       localizations.mpTravelOldMillOutput,
-      _gameState.copyWith(mpTravelDestinationChosen: true),
-    );
-  }
-
-  void _chooseRavnica(AppLocalizations localizations) {
-    _applyChoice(
-      localizations.mpTravelChoiceRavnica,
-      localizations.mpTravelRavnicaOutput,
       _gameState.copyWith(mpTravelDestinationChosen: true),
     );
   }

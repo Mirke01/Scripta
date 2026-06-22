@@ -685,7 +685,7 @@ abstract class AppLocalizations {
   /// No description provided for @sceneTwoReadLetterOutput.
   ///
   /// In en, this message translates to:
-  /// **'The letter says:\n\nDo not wait for me by the square. My husband locked the back door, and old Portforio watches through the window even when he sleeps.\nIf you are still alive when this passes, go to the dry creek. Where the stone splits - do not take the left path. The left leads to Ravnica.\nThe right leads where even the dead do not ask for a name.\nDo not come if you cough.\nDo not come if you stood in the line.'**
+  /// **'The letter says:\n\nDo not wait for me by the square. My husband locked the back door, and old Portforio watches through the window even when he sleeps.\nIf you are still alive when this passes, go to the dry creek. Where the stone splits, keep to the right until the old mill. Beyond it, the road bends toward the Valley.\nDo not come if you cough.\nDo not come if you stood in the line.'**
   String get sceneTwoReadLetterOutput;
 
   /// No description provided for @sceneTwoSearchBootsOutput.
@@ -1399,7 +1399,7 @@ abstract class AppLocalizations {
   /// No description provided for @sceneFiveAskUnaWhereToGoOutput.
   ///
   /// In en, this message translates to:
-  /// **'\"Where did Eleanor tell you to go?\"\nUna wipes her face with the back of her wrist. She notices the stains and hides the hand again.\n\"The dry creek,\" she says. \"Where the stone splits. Not the left path. The left goes to Ravnica. She said the old mill has people who still ask questions before they kill.\"\nThat is not comfort. It is a direction.'**
+  /// **'\"Where did Eleanor tell you to go?\"\nUna wipes her face with the back of her wrist. She notices the stains and hides the hand again.\n\"The old mill,\" she says. \"Follow the dry creek until the stones split, then keep right. Eleanor said people there still ask questions before they kill. Past the mill, the road goes down into the Valley.\"\nThat is not comfort. It is a direction.'**
   String get sceneFiveAskUnaWhereToGoOutput;
 
   /// No description provided for @sceneFiveTravelWithUnaOutput.
@@ -1417,13 +1417,13 @@ abstract class AppLocalizations {
   /// No description provided for @sceneFiveAskGuardWhereToGoOutput.
   ///
   /// In en, this message translates to:
-  /// **'\"What lies outside?\"\nThe guard rubs a shaking hand over his mouth.\n\"Road is watched. Square is worse. If you have any sense left, take the dry creek behind the tannery. When the stones split, avoid the left path unless you want Ravnica. The old mill is safer. Not safe. Safer.\"\nHe pulls a small leather token from his belt.\n\"Show this before you speak. It may buy you three breaths.\"'**
+  /// **'\"What lies outside?\"\nThe guard rubs a shaking hand over his mouth.\n\"Road is watched. Square is worse. If you have any sense left, take the dry creek behind the tannery. When the stones split, keep right. The old mill is safer. Not safe. Safer. Past it, the land drops toward the Valley.\"\nHe pulls a small leather token from his belt.\n\"Show this before you speak. It may buy you three breaths.\"'**
   String get sceneFiveAskGuardWhereToGoOutput;
 
   /// No description provided for @sceneFiveAskGuardWhereToGoChildDeadOutput.
   ///
   /// In en, this message translates to:
-  /// **'\"What lies outside?\"\nThe guard looks toward the body and answers because speaking is easier than looking.\n\"Road is watched. Square is worse. Take the dry creek behind the tannery. At the split, not left. Left is Ravnica. Old mill if you want people who still pretend rules matter.\"\nHe throws you a village token.\n\"Take it. I do not want anything from this place touching me.\"'**
+  /// **'\"What lies outside?\"\nThe guard looks toward the body and answers because speaking is easier than looking.\n\"Road is watched. Square is worse. Take the dry creek behind the tannery. At the split, keep right. Old mill if you want people who still pretend rules matter. Beyond it, the Valley road begins.\"\nHe throws you a village token.\n\"Take it. I do not want anything from this place touching me.\"'**
   String get sceneFiveAskGuardWhereToGoChildDeadOutput;
 
   /// No description provided for @sceneFiveLeaveUnaWithGuardOutput.
@@ -1447,7 +1447,7 @@ abstract class AppLocalizations {
   /// No description provided for @mpTravelBody.
   ///
   /// In en, this message translates to:
-  /// **'The village loosens behind you in pieces: a roofline, a dead lantern, the last sour smell of smoke and sick straw.\nFor the first time since waking, no door holds you in place.\nThat does not make the world open. Only larger.\nYou stop where the road breaks into choices and decide which danger deserves your feet.'**
+  /// **'The village loosens behind you in pieces: a roofline, a dead lantern, the last sour smell of smoke and sick straw.\nFor the first time since waking, no door holds you in place.\nThat does not make the world open. Only larger.\nThe dry creek gives you one useful direction: the old mill first. Beyond it, the Valley waits, and beyond the Valley, if the road holds, a larger village with real streets.'**
   String get mpTravelBody;
 
   /// No description provided for @mpTravelChoiceMainRoad.
@@ -1468,11 +1468,11 @@ abstract class AppLocalizations {
   /// **'Go to the old mill'**
   String get mpTravelChoiceOldMill;
 
-  /// No description provided for @mpTravelChoiceRavnica.
+  /// No description provided for @mpTravelChoiceValley.
   ///
   /// In en, this message translates to:
-  /// **'Go toward Ravnica'**
-  String get mpTravelChoiceRavnica;
+  /// **'Go toward the Valley'**
+  String get mpTravelChoiceValley;
 
   /// No description provided for @mpTravelMainRoadOutput.
   ///
@@ -1489,14 +1489,14 @@ abstract class AppLocalizations {
   /// No description provided for @mpTravelOldMillOutput.
   ///
   /// In en, this message translates to:
-  /// **'You turn toward the old mill. If the guard or Una told the truth, someone there still asks questions before killing strangers.\nIt is not much.\nTonight, it is almost civilization.'**
+  /// **'You turn toward the old mill because there is no longer any sense in scattering the road into maybes. If the guard or Una told the truth, someone there still asks questions before killing strangers.\nIt is not much.\nTonight, it is almost civilization.\nAfter the mill, the path narrows toward the Valley. Past the Valley, there should be a larger village, almost a small town, with walls, trade, and enough noise for one stranger to disappear.'**
   String get mpTravelOldMillOutput;
 
-  /// No description provided for @mpTravelRavnicaOutput.
+  /// No description provided for @mpTravelValleyOutput.
   ///
   /// In en, this message translates to:
-  /// **'You take the leftward way toward Ravnica despite every warning tied to its name.\nMaybe danger with a name is better than danger without one.\nOr maybe you are only tired of obeying people who survived by fearing everything.'**
-  String get mpTravelRavnicaOutput;
+  /// **'You take the downward road toward the Valley.\nMaybe danger with a name is better than danger without one.\nOr maybe you are only tired of obeying people who survived by fearing everything.'**
+  String get mpTravelValleyOutput;
 
   /// Title for the chapter selection screen
   ///

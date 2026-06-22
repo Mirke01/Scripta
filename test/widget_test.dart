@@ -985,7 +985,7 @@ void main() {
     },
   );
 
-  testWidgets('travel scene offers destinations unlocked by scene five clues', (
+  testWidgets('travel scene offers only old mill as the next destination', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
@@ -1009,9 +1009,9 @@ void main() {
     );
 
     expect(find.text('Travelling - Leaving the village'), findsWidgets);
-    expect(find.text('Follow the main road'), findsOneWidget);
-    expect(find.text('Take the dry creek'), findsOneWidget);
     expect(find.text('Go to the old mill'), findsOneWidget);
-    expect(find.text('Go toward Ravnica'), findsOneWidget);
+    expect(find.text('Follow the main road'), findsNothing);
+    expect(find.text('Take the dry creek'), findsNothing);
+    expect(find.text('Go toward the Valley'), findsNothing);
   });
 }

@@ -333,7 +333,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneTwoReadLetterOutput =>
-      'La carta dice:\n\nNo me esperes junto a la plaza. Mi marido cerró la puerta trasera, y el viejo Portforio mira por la ventana incluso cuando duerme.\nSi sigues vivo cuando esto pase, ve al arroyo seco. Donde la piedra se divide, no tomes el camino de la izquierda. El izquierdo lleva a Ravnica.\nEl derecho lleva adonde ni los muertos preguntan el nombre.\nNo vengas si toses.\nNo vengas si estuviste en la fila.';
+      'La carta dice:\n\nNo me esperes junto a la plaza. Mi marido cerró la puerta trasera, y el viejo Portforio mira por la ventana incluso cuando duerme.\nSi sigues vivo cuando esto pase, ve al arroyo seco. Donde la piedra se divide, mantente a la derecha hasta el viejo molino. Más allá, el camino baja hacia el Valle.\nNo vengas si toses.\nNo vengas si estuviste en la fila.';
 
   @override
   String get sceneTwoSearchBootsOutput =>
@@ -762,7 +762,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneFiveAskUnaWhereToGoOutput =>
-      '«¿Adónde te dijo Eleanor que fueras?»\nUna se limpia la cara con el dorso de la muñeca. Nota las manchas y vuelve a esconder la mano.\n«Al arroyo seco», dice. «Donde la piedra se parte. No por la izquierda. La izquierda va a Ravnica. Dijo que en el viejo molino hay gente que todavía pregunta antes de matar.»\nNo es consuelo. Es dirección.';
+      '«¿Adónde te dijo Eleanor que fueras?»\nUna se limpia la cara con el dorso de la muñeca. Nota las manchas y vuelve a esconder la mano.\n«Al viejo molino», dice. «Sigue el arroyo seco hasta donde la piedra se parte, y luego a la derecha. Eleanor dijo que allí todavía hay gente que pregunta antes de matar. Más allá del molino, el camino baja hacia el Valle.»\nNo es consuelo. Es dirección.';
 
   @override
   String get sceneFiveTravelWithUnaOutput =>
@@ -774,11 +774,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneFiveAskGuardWhereToGoOutput =>
-      '«¿Qué hay fuera?»\nEl guardia se pasa una mano temblorosa por la boca.\n«El camino está vigilado. La plaza es peor. Si te queda juicio, toma el arroyo seco detrás de la curtiduría. Cuando las piedras se partan, evita la izquierda salvo que quieras Ravnica. El viejo molino es más seguro. No seguro. Más seguro.»\nSaca una pequeña ficha de cuero del cinturón.\n«Muestra esto antes de hablar. Quizá te compre tres respiraciones.»';
+      '«¿Qué hay fuera?»\nEl guardia se pasa una mano temblorosa por la boca.\n«El camino está vigilado. La plaza es peor. Si te queda juicio, toma el arroyo seco detrás de la curtiduría. Cuando las piedras se partan, mantente a la derecha. El viejo molino es más seguro. No seguro. Más seguro. Más allá, la tierra baja hacia el Valle.»\nSaca una pequeña ficha de cuero del cinturón.\n«Muestra esto antes de hablar. Quizá te compre tres respiraciones.»';
 
   @override
   String get sceneFiveAskGuardWhereToGoChildDeadOutput =>
-      '«¿Qué hay fuera?»\nEl guardia mira hacia el cuerpo y responde porque hablar es más fácil que mirar.\n«El camino está vigilado. La plaza es peor. Toma el arroyo seco detrás de la curtiduría. En la división, no a la izquierda. La izquierda es Ravnica. El viejo molino si quieres gente que aún finge que las reglas importan.»\nTe lanza una ficha del pueblo.\n«Tómala. No quiero que nada de este lugar me toque.»';
+      '«¿Qué hay fuera?»\nEl guardia mira hacia el cuerpo y responde porque hablar es más fácil que mirar.\n«El camino está vigilado. La plaza es peor. Toma el arroyo seco detrás de la curtiduría. En la división, a la derecha. El viejo molino si quieres gente que aún finge que las reglas importan. Más allá empieza el camino al Valle.»\nTe lanza una ficha del pueblo.\n«Tómala. No quiero que nada de este lugar me toque.»';
 
   @override
   String get sceneFiveLeaveUnaWithGuardOutput =>
@@ -793,7 +793,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mpTravelBody =>
-      'El pueblo se deshace detrás de ti en pedazos: una línea de tejados, una lámpara muerta, el último olor agrio de humo y paja enferma.\nPor primera vez desde que despertaste, ninguna puerta te mantiene quieto.\nEso no vuelve abierto al mundo. Solo más grande.\nTe detienes donde el camino se rompe en opciones y decides qué peligro merece tus pasos.';
+      'El pueblo se deshace detrás de ti en pedazos: una línea de tejados, una lámpara muerta, el último olor agrio de humo y paja enferma.\nPor primera vez desde que despertaste, ninguna puerta te mantiene quieto.\nEso no vuelve abierto al mundo. Solo más grande.\nEl arroyo seco te da una dirección útil: primero el viejo molino. Más allá espera el Valle, y más allá del Valle, si el camino aguanta, una villa más grande con calles de verdad.';
 
   @override
   String get mpTravelChoiceMainRoad => 'Seguir el camino principal';
@@ -805,7 +805,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mpTravelChoiceOldMill => 'Ir al viejo molino';
 
   @override
-  String get mpTravelChoiceRavnica => 'Ir hacia Ravnica';
+  String get mpTravelChoiceValley => 'Ir hacia el Valle';
 
   @override
   String get mpTravelMainRoadOutput =>
@@ -817,11 +817,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mpTravelOldMillOutput =>
-      'Giras hacia el viejo molino. Si el guardia o Una dijeron la verdad, allí todavía hay gente que hace preguntas antes de matar extraños.\nNo es mucho.\nEsta noche, casi parece civilización.';
+      'Giras hacia el viejo molino porque ya no tiene sentido dispersar el camino en posibilidades. Si el guardia o Una dijeron la verdad, allí todavía hay gente que hace preguntas antes de matar extraños.\nNo es mucho.\nEsta noche, casi parece civilización.\nDespués del molino, el sendero se estrecha hacia el Valle. Más allá del Valle debería haber una villa más grande, casi una pequeña ciudad, con muros, comercio y suficiente ruido para que un extraño desaparezca.';
 
   @override
-  String get mpTravelRavnicaOutput =>
-      'Tomas el camino de la izquierda hacia Ravnica pese a cada advertencia atada a su nombre.\nQuizá un peligro con nombre sea mejor que uno sin nombre.\nO quizá solo estés cansado de obedecer a gente que sobrevivió temiéndolo todo.';
+  String get mpTravelValleyOutput =>
+      'Tomas el camino que baja hacia el Valle.\nQuizá un peligro con nombre sea mejor que uno sin nombre.\nO quizá solo estés cansado de obedecer a gente que sobrevivió temiéndolo todo.';
 
   @override
   String get chapterSelectTitle => 'Selección de Capítulos';

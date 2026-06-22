@@ -327,7 +327,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneTwoReadLetterOutput =>
-      'Sadržaj pisma:\n\nNe čekaj me kod trga. Moj muž je zaključao zadnja vrata, a stari Portforio gleda kroz prozor i kad spava.\nAko si još živ kad ovo prođe, idi na suvi potok. Tamo gde se kamen račva - nemoj levim putem. Levi vodi ka Ravnici.\nDesni vodi tamo gde ni mrtvi ne pitaju za ime.\nNe dolazi ako kašlješ.\nNe dolazi ako si bio u redu.';
+      'Sadržaj pisma:\n\nNe čekaj me kod trga. Moj muž je zaključao zadnja vrata, a stari Portforio gleda kroz prozor i kad spava.\nAko si još živ kad ovo prođe, idi na suvi potok. Tamo gde se kamen račva, drži se desno do stare vodenice. Iza nje put pada ka Dolini.\nNe dolazi ako kašlješ.\nNe dolazi ako si bio u redu.';
 
   @override
   String get sceneTwoSearchBootsOutput =>
@@ -747,7 +747,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneFiveAskUnaWhereToGoOutput =>
-      '„Gde ti je Eleanor rekla da ideš?”\nUna obriše lice nadlanicom. Primeti mrlje i opet sakrije ruku.\n„Ka suvom potoku”, kaže. „Gde se kamen deli. Ne levo. Levo vodi u Ravnicu. Rekla je da kod stare vodenice ima ljudi koji još pitaju pre nego što ubiju.”\nTo nije uteha. To je pravac.';
+      '„Gde ti je Eleanor rekla da ideš?”\nUna obriše lice nadlanicom. Primeti mrlje i opet sakrije ruku.\n„Ka staroj vodenici”, kaže. „Prati suvi potok dok se kamen ne razdvoji, pa desno. Eleanor je rekla da tamo još ima ljudi koji pitaju pre nego što ubiju. Iza vodenice put ide naniže, ka Dolini.”\nTo nije uteha. To je pravac.';
 
   @override
   String get sceneFiveTravelWithUnaOutput =>
@@ -759,11 +759,11 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneFiveAskGuardWhereToGoOutput =>
-      '„Šta je napolju?”\nStražar pređe drhtavom rukom preko usta.\n„Put se nadgleda. Trg je gori. Ako ti je ostalo pameti, idi suvim potokom iza kožare. Kad se kamen razdvoji, ne levo, osim ako hoćeš u Ravnicu. Stara vodenica je sigurnija. Ne sigurna. Sigurnija.”\nIzvuče mali kožni znak sa pojasa.\n„Pokaži ovo pre nego što progovoriš. Možda ti kupi tri udaha.”';
+      '„Šta je napolju?”\nStražar pređe drhtavom rukom preko usta.\n„Put se nadgleda. Trg je gori. Ako ti je ostalo pameti, idi suvim potokom iza kožare. Kad se kamen razdvoji, drži se desno. Stara vodenica je sigurnija. Ne sigurna. Sigurnija. Iza nje se zemlja spušta ka Dolini.”\nIzvuče mali kožni znak sa pojasa.\n„Pokaži ovo pre nego što progovoriš. Možda ti kupi tri udaha.”';
 
   @override
   String get sceneFiveAskGuardWhereToGoChildDeadOutput =>
-      '„Šta je napolju?”\nStražar pogleda ka telu i odgovori jer je lakše govoriti nego gledati.\n„Put se nadgleda. Trg je gori. Idi suvim potokom iza kožare. Kod razdvajanja ne levo. Levo je Ravnica. Stara vodenica ako hoćeš ljude koji se još pretvaraju da pravila nešto znače.”\nBaci ti seoski znak.\n„Uzmi. Ne želim da me išta iz ovog mesta dodiruje.”';
+      '„Šta je napolju?”\nStražar pogleda ka telu i odgovori jer je lakše govoriti nego gledati.\n„Put se nadgleda. Trg je gori. Idi suvim potokom iza kožare. Kod razdvajanja desno. Stara vodenica ako hoćeš ljude koji se još pretvaraju da pravila nešto znače. Iza nje počinje put ka Dolini.”\nBaci ti seoski znak.\n„Uzmi. Ne želim da me išta iz ovog mesta dodiruje.”';
 
   @override
   String get sceneFiveLeaveUnaWithGuardOutput =>
@@ -778,7 +778,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get mpTravelBody =>
-      'Selo se iza tebe raspada u delovima: linija krovova, mrtav fenjer, poslednji kiseli miris dima i bolesne slame.\nPrvi put otkad si se probudio, nijedna vrata te ne drže u mestu.\nTo ne znači da je svet otvoren. Samo je veći.\nStaješ tamo gde se put lomi u izbore i odlučuješ koja opasnost zaslužuje tvoje korake.';
+      'Selo se iza tebe raspada u delovima: linija krovova, mrtav fenjer, poslednji kiseli miris dima i bolesne slame.\nPrvi put otkad si se probudio, nijedna vrata te ne drže u mestu.\nTo ne znači da je svet otvoren. Samo je veći.\nSuvi potok daje ti jedan koristan pravac: prvo stara vodenica. Iza nje čeka Dolina, a iza Doline, ako put izdrži, veća varoš sa pravim ulicama.';
 
   @override
   String get mpTravelChoiceMainRoad => 'Kreni glavnim putem';
@@ -790,7 +790,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get mpTravelChoiceOldMill => 'Idi ka staroj vodenici';
 
   @override
-  String get mpTravelChoiceRavnica => 'Idi ka Ravnici';
+  String get mpTravelChoiceValley => 'Idi ka Dolini';
 
   @override
   String get mpTravelMainRoadOutput =>
@@ -802,11 +802,11 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get mpTravelOldMillOutput =>
-      'Skrećeš ka staroj vodenici. Ako su stražar ili Una rekli istinu, tamo još ima ljudi koji postavljaju pitanja pre nego što ubiju strance.\nNije mnogo.\nVečeras je skoro civilizacija.';
+      'Skrećeš ka staroj vodenici jer više nema smisla da se put rasipa na možda. Ako su stražar ili Una rekli istinu, tamo još ima ljudi koji postavljaju pitanja pre nego što ubiju strance.\nNije mnogo.\nVečeras je skoro civilizacija.\nPosle vodenice staza se sužava ka Dolini. Iza Doline bi trebalo da postoji veća varoš, skoro mali grad, sa zidovima, trgovinom i dovoljno buke da jedan stranac nestane.';
 
   @override
-  String get mpTravelRavnicaOutput =>
-      'Biraš levi put ka Ravnici uprkos svakom upozorenju zakačenom za to ime.\nMožda je opasnost sa imenom bolja od opasnosti bez njega.\nA možda si samo umoran od slušanja ljudi koji su preživeli tako što su se plašili svega.';
+  String get mpTravelValleyOutput =>
+      'Krećeš putem koji se spušta ka Dolini.\nMožda je opasnost sa imenom bolja od opasnosti bez njega.\nA možda si samo umoran od slušanja ljudi koji su preživeli tako što su se plašili svega.';
 
   @override
   String get chapterSelectTitle => 'Izbor Poglavlja';
