@@ -274,6 +274,73 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
     );
   }
 
+  Future<void> _showManualLoadSlots(AppLocalizations localizations) async {
+    final activeGameSlot = await LocalStorageService.getActiveGameSlot();
+    if (!mounted) {
+      return;
+    }
+
+    if (activeGameSlot == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(localizations.startOrLoadGameSlotFirst)),
+      );
+      return;
+    }
+
+    final snapshots = await LocalStorageService.getManualSaveSnapshots(
+      activeGameSlot,
+    );
+    if (!mounted) {
+      return;
+    }
+
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: _mpSceneBackgroundColor,
+      barrierColor: Colors.black87,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
+      ),
+      builder: (sheetContext) {
+        return _MpSheetSurface(
+          child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: LocalStorageService.manualSaveSlotCount,
+            itemBuilder: (context, index) {
+              final manualSaveSlot = index + 1;
+              final snapshot = snapshots[index];
+              return _MpSheetTile(
+                leading: Icons.folder_open,
+                title: '${localizations.saveSlot} $manualSaveSlot',
+                subtitle: _saveSlotSubtitle(localizations, snapshot),
+                trailing: ElevatedButton(
+                  style: _mpSheetButtonStyle(),
+                  onPressed: snapshot == null
+                      ? null
+                      : () async {
+                          await LocalStorageService.setActiveGameSlot(
+                            activeGameSlot,
+                          );
+                          if (sheetContext.mounted) {
+                            Navigator.of(sheetContext).pop();
+                          }
+                          if (mounted) {
+                            Navigator.of(context).pushReplacementNamed(
+                              snapshot.routeName,
+                              arguments: snapshot,
+                            );
+                          }
+                        },
+                  child: Text(localizations.load),
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+
   String _saveSlotSubtitle(
     AppLocalizations localizations,
     GameSaveSnapshot? snapshot,
@@ -383,6 +450,10 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
   void _handleMenuAction(String value, AppLocalizations localizations) {
     if (value == 'save') {
       _showManualSaveSlots(localizations);
+      return;
+    }
+    if (value == 'load') {
+      _showManualLoadSlots(localizations);
       return;
     }
     if (value == 'language') {
@@ -534,6 +605,11 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
                   icon: Icons.save,
                   label: localizations.saveGameButton,
                 ),
+              _menuItem(
+                value: 'load',
+                icon: Icons.folder_open,
+                label: localizations.loadGame,
+              ),
               _menuItem(
                 value: 'language',
                 icon: Icons.language,

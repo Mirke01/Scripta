@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:scripta/common_functions/show_language_dialog.dart';
 import 'package:scripta/l10n/app_localizations.dart';
+import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:scripta/models/journal_sheet.dart';
+import 'package:scripta/sevices/local_storage_service.dart';
 
 const _fpSceneBackgroundColor = Color(0xFF070504);
 const _fpScenePanelColor = Color(0xFF0E0C0A);
@@ -67,8 +69,125 @@ class _FpBaseViewState extends State<FpBaseView> {
     }
   }
 
+  Future<void> _showManualLoadSlots(AppLocalizations localizations) async {
+    final activeGameSlot = await LocalStorageService.getActiveGameSlot();
+    if (!mounted) {
+      return;
+    }
+
+    if (activeGameSlot == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(localizations.startOrLoadGameSlotFirst)),
+      );
+      return;
+    }
+
+    final snapshots = await LocalStorageService.getManualSaveSnapshots(
+      activeGameSlot,
+    );
+    if (!mounted) {
+      return;
+    }
+
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: _fpSceneBackgroundColor,
+      barrierColor: Colors.black87,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
+      ),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Container(
+            color: _fpSceneBackgroundColor,
+            padding: const EdgeInsets.only(top: 8, bottom: 12),
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: LocalStorageService.manualSaveSlotCount,
+              itemBuilder: (context, index) {
+                final manualSaveSlot = index + 1;
+                final snapshot = snapshots[index];
+                return Container(
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: _fpSceneChoiceColor,
+                    border: Border.all(
+                      color: Colors.orangeAccent.withValues(alpha: 0.2),
+                    ),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: ListTile(
+                    iconColor: Colors.orangeAccent,
+                    leading: const Icon(Icons.folder_open),
+                    title: Text(
+                      '${localizations.saveSlot} $manualSaveSlot',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    subtitle: Text(
+                      _saveSlotSubtitle(localizations, snapshot),
+                      style: const TextStyle(color: Colors.white70),
+                    ),
+                    trailing: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.orangeAccent,
+                        disabledBackgroundColor: Colors.orangeAccent.withValues(
+                          alpha: 0.25,
+                        ),
+                        foregroundColor: Colors.black,
+                        disabledForegroundColor: Colors.white54,
+                      ),
+                      onPressed: snapshot == null
+                          ? null
+                          : () async {
+                              await LocalStorageService.setActiveGameSlot(
+                                activeGameSlot,
+                              );
+                              if (sheetContext.mounted) {
+                                Navigator.of(sheetContext).pop();
+                              }
+                              if (mounted) {
+                                Navigator.of(context).pushReplacementNamed(
+                                  snapshot.routeName,
+                                  arguments: snapshot,
+                                );
+                              }
+                            },
+                      child: Text(localizations.load),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  String _saveSlotSubtitle(
+    AppLocalizations localizations,
+    GameSaveSnapshot? snapshot,
+  ) {
+    if (snapshot == null) {
+      return localizations.emptySlot;
+    }
+
+    final savedAt = snapshot.savedAt.toLocal().toString();
+    final timestamp = savedAt.length >= 16 ? savedAt.substring(0, 16) : savedAt;
+    final progress = (snapshot.progress * 100).round();
+    return '$timestamp - $progress%';
+  }
+
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: _fpSceneBackgroundColor,
 
@@ -94,6 +213,8 @@ class _FpBaseViewState extends State<FpBaseView> {
           onSelected: (value) {
             if (value == 'Save') {
               // TODO: Implementirati lokalni čuvanje stanja (SharedPreferences/Hive)
+            } else if (value == 'Load') {
+              _showManualLoadSlots(localizations);
             } else if (value == 'Change Language') {
               showLanguageDialog(context);
             } else if (value == 'Quit') {
@@ -101,7 +222,6 @@ class _FpBaseViewState extends State<FpBaseView> {
             }
           },
           itemBuilder: (BuildContext context) {
-            final localizations = AppLocalizations.of(context)!;
             return [
               PopupMenuItem<String>(
                 value: 'Save',
@@ -115,6 +235,23 @@ class _FpBaseViewState extends State<FpBaseView> {
                     const SizedBox(width: 10),
                     Text(
                       localizations.saveGameButton,
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                  ],
+                ),
+              ),
+              PopupMenuItem<String>(
+                value: 'Load',
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.folder_open,
+                      color: Colors.orangeAccent,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 10),
+                    Text(
+                      localizations.loadGame,
                       style: const TextStyle(color: Colors.white),
                     ),
                   ],
