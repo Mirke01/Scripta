@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:scripta/sevices/auth/auth_service.dart';
 import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:scripta/models/game_state.dart';
@@ -25,7 +26,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
 
 void main() {
+  // Inicilazijacije:
   WidgetsFlutterBinding.ensureInitialized();
+  MobileAds.instance.initialize();
   runApp(const MainApp()); // Pokrećemo MainApp koji drži stanje jezika
 }
 

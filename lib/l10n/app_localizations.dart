@@ -2019,6 +2019,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The Emperor\'s personal physician. Beneath his healing elixirs lies an alchemical laboratory dedicated to a higher cause.'**
   String get charDoctorDesc;
+
+  /// No description provided for @menuSupportDevs.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Developers'**
+  String get menuSupportDevs;
+
+  /// No description provided for @menuSupportDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello! \n\nWe are two hobby developers who invest our free time into developing Scripta. The game is completely free, but if you want to support us and help us pay for servers (or at least coffee while coding late into the night), you can do so by watching a short ad.\n\nYour support means the world to us!'**
+  String get menuSupportDesc;
+
+  /// No description provided for @menuSupportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Us!'**
+  String get menuSupportTitle;
+
+  /// No description provided for @menuSupportLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get menuSupportLater;
+
+  /// No description provided for @menuSupportWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Ad'**
+  String get menuSupportWatchAd;
+
+  /// No description provided for @menuSupportLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading Ad...'**
+  String get menuSupportLoading;
 }
 
 class _AppLocalizationsDelegate

@@ -318,5 +318,11 @@
     "charBlacksmithName": "Hijo del Herrero",
     "charBlacksmithDesc": "Un revolucionario escondido a la vista de todos en las forjas de la ciudad. Su martillo golpea por un tipo diferente de justicia.",
     "charDoctorName": "Médico Real",
-    "charDoctorDesc": "El médico personal del Emperador. Bajo sus elixires curativos se esconde un laboratorio alquímico dedicado a una causa mayor."
+    "charDoctorDesc": "El médico personal del Emperador. Bajo sus elixires curativos se esconde un laboratorio alquímico dedicado a una causa mayor.",
+    "menuSupportDevs": "Apoya a los Desarrolladores",
+    "menuSupportDesc": "¡Hola! \n\nSomos dos desarrolladores aficionados que invierten su tiempo libre en el desarrollo de Scripta. El juego es completamente gratuito, pero si deseas apoyarnos y ayudarnos a pagar los servidores (o al menos el café mientras programamos hasta tarde en la noche), puedes hacerlo viendo un breve anuncio.\n\n¡Tu apoyo significa el mundo para nosotros!",
+    "menuSupportLater": "Quizás más tarde",
+    "menuSupportWatchAd": "Ver anuncio",
+    "menuSupportLoading": "Cargando anuncio...",
+    "menuSupportTitle": "¡Apóyanos!"
 }

@@ -1124,4 +1124,23 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get charDoctorDesc =>
       'El médico personal del Emperador. Bajo sus elixires curativos se esconde un laboratorio alquímico dedicado a una causa mayor.';
+
+  @override
+  String get menuSupportDevs => 'Apoya a los Desarrolladores';
+
+  @override
+  String get menuSupportDesc =>
+      '¡Hola! \n\nSomos dos desarrolladores aficionados que invierten su tiempo libre en el desarrollo de Scripta. El juego es completamente gratuito, pero si deseas apoyarnos y ayudarnos a pagar los servidores (o al menos el café mientras programamos hasta tarde en la noche), puedes hacerlo viendo un breve anuncio.\n\n¡Tu apoyo significa el mundo para nosotros!';
+
+  @override
+  String get menuSupportTitle => '¡Apóyanos!';
+
+  @override
+  String get menuSupportLater => 'Quizás más tarde';
+
+  @override
+  String get menuSupportWatchAd => 'Ver anuncio';
+
+  @override
+  String get menuSupportLoading => 'Cargando anuncio...';
 }

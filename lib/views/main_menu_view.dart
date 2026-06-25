@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart'; // Uvezen lokalizacioni paket
 import 'package:scripta/models/game_save_snapshot.dart';
@@ -50,6 +51,24 @@ class _MainMenuViewState extends State<MainMenuView> {
   static const _sheetBackgroundColor = Color(0xFF0D0A08);
   static const _sheetTileColor = Color(0xFF15110E);
   static const _sheetBorderColor = Color(0x44FFAB40);
+
+  // Varijabla koja cuva ucitanu reklamu
+  RewardedAd? _rewardedAd;
+
+  // Ad unit Id -> Napravljen preko Admob-a
+  final String _adUnitId = 'ca-app-pub-2134870293550647/9903379516';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadRewardedAd(); // Ucitavamo reklamu cim se ucita Main Menu
+  }
+
+  @override
+  void dispose() {
+    _rewardedAd?.dispose(); // Ne zaboravi memory management
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -260,7 +279,29 @@ class _MainMenuViewState extends State<MainMenuView> {
                         icon: const Icon(Icons.settings),
                         label: Text(AppLocalizations.of(context)!.settings),
                       ),
+                      const SizedBox(height: 16),
+                      const Divider(color: Colors.orangeAccent, thickness: 0.5),
                       const SizedBox(height: 8),
+                      // Dugme za podrsku
+                      ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.transparent,
+                          foregroundColor: Colors.orangeAccent,
+                          side: const BorderSide(color: Colors.orangeAccent),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 14,
+                            horizontal: 20,
+                          ),
+                        ),
+                        onPressed: () => _showSupportDialog(context),
+                        icon: const Icon(Icons.local_cafe),
+                        label: Text(
+                          AppLocalizations.of(
+                            context,
+                          )!.menuSupportDevs, // Izmena ovde
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -269,6 +310,151 @@ class _MainMenuViewState extends State<MainMenuView> {
           ),
         ],
       ),
+    );
+  }
+
+  void _loadRewardedAd() {
+    RewardedAd.load(
+      adUnitId: _adUnitId,
+      request: const AdRequest(),
+      rewardedAdLoadCallback: RewardedAdLoadCallback(
+        onAdLoaded: (ad) {
+          debugPrint('$ad loaded.');
+          if (mounted) {
+            setState(() {
+              _rewardedAd = ad;
+            });
+          }
+        },
+        onAdFailedToLoad: (LoadAdError error) {
+          debugPrint('RewardedAd failed to load: $error');
+          setState(() {
+            _rewardedAd = null;
+          });
+        },
+      ),
+    );
+  }
+
+  void _showRewardedAd() {
+    if (_rewardedAd == null) {
+      debugPrint('Warning: attempt to show rewarded before loaded.');
+      // Opciono: Prikazi neki mali SnackBar da se reklama jos ucitava
+      return;
+    }
+
+    _rewardedAd!.fullScreenContentCallback = FullScreenContentCallback(
+      onAdShowedFullScreenContent: (ad) =>
+          debugPrint('ad onAdShowedFullScreenContent.'),
+      onAdDismissedFullScreenContent: (ad) {
+        debugPrint('$ad onAdDismissedFullScreenContent.');
+        ad.dispose();
+        _loadRewardedAd(); // Odmah ucitaj novu za sledeci put
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        debugPrint('$ad onAdFailedToShowFullScreenContent: $error');
+        ad.dispose();
+        _loadRewardedAd();
+      },
+    );
+
+    _rewardedAd!.setImmersiveMode(true);
+    _rewardedAd!.show(
+      onUserEarnedReward: (AdWithoutView ad, RewardItem reward) {
+        debugPrint(
+          'Korisnik je odgledao reklamu do kraja i zaradio nagradu: ${reward.amount}',
+        );
+      },
+    );
+
+    _rewardedAd =
+        null; // Resetuj varijablu da bi se sprecilo duplo prikazivanje iste reklame
+  }
+
+  void _showSupportDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            final isAdReady = _rewardedAd != null;
+
+            // Izvlačimo lokalizaciju u varijablu radi lakšeg i čitljivijeg koda ispod
+            final localizations = AppLocalizations.of(context)!;
+
+            return AlertDialog(
+              backgroundColor: Colors.black.withOpacity(0.9),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: const BorderSide(color: Colors.orangeAccent, width: 2),
+              ),
+              title: Row(
+                // Sklonjen const
+                children: [
+                  const Icon(Icons.local_cafe, color: Colors.orangeAccent),
+                  const SizedBox(width: 10),
+                  Text(
+                    localizations.menuSupportTitle, // Lokalizovan naslov
+                    style: const TextStyle(
+                      color: Colors.orangeAccent,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+              content: Text(
+                // Sklonjen const
+                localizations
+                    .menuSupportDesc, // Lokalizovan glavni tekst sa opisom
+                style: const TextStyle(color: Colors.white70, fontSize: 16),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(
+                    // Sklonjen const
+                    localizations
+                        .menuSupportLater, // Lokalizovano "Možda kasnije"
+                    style: const TextStyle(color: Colors.grey),
+                  ),
+                ),
+                ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.orangeAccent,
+                    foregroundColor: Colors.black,
+                    disabledBackgroundColor: Colors.orangeAccent.withValues(),
+                    disabledForegroundColor: Colors.black38,
+                  ),
+                  onPressed: isAdReady
+                      ? () {
+                          Navigator.of(context).pop();
+                          _showRewardedAd();
+                        }
+                      : null,
+                  icon: isAdReady
+                      ? const Icon(Icons.play_arrow)
+                      : const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.black38,
+                          ),
+                        ),
+                  label: Text(
+                    // Sklonjen const sa celog widgeta
+                    isAdReady
+                        ? localizations
+                              .menuSupportWatchAd // Lokalizovano "Pogledaj reklamu"
+                        : localizations
+                              .menuSupportLoading, // Lokalizovano "Učitavanje reklame..."
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 

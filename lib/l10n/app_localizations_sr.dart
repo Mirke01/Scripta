@@ -1108,4 +1108,23 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get charDoctorDesc =>
       'Kraljev lični lekar. Ispod njegovih lekovitih eliksira krije se alhemijska laboratorija posvećena višem cilju.';
+
+  @override
+  String get menuSupportDevs => 'Podrži developere';
+
+  @override
+  String get menuSupportDesc =>
+      'Zdravo! \n\nMi smo dva hobi developera koji ulažu svoje slobodno vreme u razvoj Scripte. Igra je potpuno besplatna, ali ukoliko želiš da nas podržiš i pomogneš nam da platimo servere (ili makar kafu dok kodiramo do kasno u noć), možeš to učiniti gledanjem jedne kratke reklame.\n\nTvoja podrška nam znači svet!';
+
+  @override
+  String get menuSupportTitle => 'Podrži nas!';
+
+  @override
+  String get menuSupportLater => 'Možda kasnije';
+
+  @override
+  String get menuSupportWatchAd => 'Pogledaj reklamu';
+
+  @override
+  String get menuSupportLoading => 'Učitavanje reklame...';
 }

@@ -1117,4 +1117,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get charDoctorDesc =>
       'The Emperor\'s personal physician. Beneath his healing elixirs lies an alchemical laboratory dedicated to a higher cause.';
+
+  @override
+  String get menuSupportDevs => 'Support Developers';
+
+  @override
+  String get menuSupportDesc =>
+      'Hello! \n\nWe are two hobby developers who invest our free time into developing Scripta. The game is completely free, but if you want to support us and help us pay for servers (or at least coffee while coding late into the night), you can do so by watching a short ad.\n\nYour support means the world to us!';
+
+  @override
+  String get menuSupportTitle => 'Support Us!';
+
+  @override
+  String get menuSupportLater => 'Maybe later';
+
+  @override
+  String get menuSupportWatchAd => 'Watch Ad';
+
+  @override
+  String get menuSupportLoading => 'Loading Ad...';
 }
