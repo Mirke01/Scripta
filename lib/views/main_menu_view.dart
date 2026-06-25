@@ -137,6 +137,7 @@ class _MainMenuViewState extends State<MainMenuView> {
         iconTheme: const IconThemeData(color: Colors.orangeAccent),
         actions: [
           PopupMenuButton<MenuActions>(
+            color: Colors.black.withValues(),
             onSelected: (value) async {
               switch (value) {
                 case MenuActions.logout:
@@ -155,7 +156,13 @@ class _MainMenuViewState extends State<MainMenuView> {
               return [
                 PopupMenuItem<MenuActions>(
                   value: MenuActions.logout,
-                  child: Text(AppLocalizations.of(context)!.logout),
+                  child: Text(
+                    AppLocalizations.of(context)!.logout,
+                    style: const TextStyle(
+                      color: Colors.orangeAccent,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ];
             },
