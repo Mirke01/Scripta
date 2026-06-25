@@ -14,21 +14,46 @@ Future<bool> showLogOutDialog(BuildContext context) {
   return showDialog<bool>(
     context: context,
     builder: (context) {
+      final localizations = AppLocalizations.of(context)!;
+
       return AlertDialog(
-        title: Text(AppLocalizations.of(context)!.signOutTitle),
-        content: Text(AppLocalizations.of(context)!.logoutConfirmation),
+        backgroundColor: Colors.black.withValues(),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: Colors.orangeAccent, width: 2),
+        ),
+        title: Text(
+          localizations.signOutTitle,
+          style: const TextStyle(
+            color: Colors.orangeAccent,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        content: Text(
+          localizations.logoutConfirmation,
+          style: const TextStyle(color: Colors.white70),
+        ),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.of(context).pop(false);
             },
-            child: Text(AppLocalizations.of(context)!.cancel),
+            child: Text(
+              localizations.cancel,
+              style: const TextStyle(color: Colors.grey),
+            ),
           ),
           TextButton(
             onPressed: () {
               Navigator.of(context).pop(true);
             },
-            child: Text(AppLocalizations.of(context)!.logout),
+            child: Text(
+              localizations.logout,
+              style: const TextStyle(
+                color: Colors.orangeAccent,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
         ],
       );
@@ -89,6 +114,7 @@ class _MainMenuViewState extends State<MainMenuView> {
     // Select Campaign  -> Dugme za izbor kampanje koje je trenutno onemoguceno (disabled) i vizuelno zakljucano.
     // Chapter Select   -> Dugme za izbor pojedinacnih poglavlja. Trenutno su samo dva dostupna. mp_ch1(who am I) i fp_ch1(TODO: dati ime poglavlju)
     // Settings Button  -> Otvara brza podesavanja sa dna ekrana gde je za sada predvidjena izmena jezika aplikacije.
+    // Support Button   -> Otvara alert dialog, koji korisniku omogucava da dobrovoljno pogleda reklamu
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -379,11 +405,10 @@ class _MainMenuViewState extends State<MainMenuView> {
           builder: (context, setDialogState) {
             final isAdReady = _rewardedAd != null;
 
-            // Izvlačimo lokalizaciju u varijablu radi lakšeg i čitljivijeg koda ispod
             final localizations = AppLocalizations.of(context)!;
 
             return AlertDialog(
-              backgroundColor: Colors.black.withOpacity(0.9),
+              backgroundColor: Colors.black.withValues(),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: const BorderSide(color: Colors.orangeAccent, width: 2),
@@ -394,7 +419,7 @@ class _MainMenuViewState extends State<MainMenuView> {
                   const Icon(Icons.local_cafe, color: Colors.orangeAccent),
                   const SizedBox(width: 10),
                   Text(
-                    localizations.menuSupportTitle, // Lokalizovan naslov
+                    localizations.menuSupportTitle,
                     style: const TextStyle(
                       color: Colors.orangeAccent,
                       fontWeight: FontWeight.bold,
@@ -404,17 +429,14 @@ class _MainMenuViewState extends State<MainMenuView> {
               ),
               content: Text(
                 // Sklonjen const
-                localizations
-                    .menuSupportDesc, // Lokalizovan glavni tekst sa opisom
+                localizations.menuSupportDesc,
                 style: const TextStyle(color: Colors.white70, fontSize: 16),
               ),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
                   child: Text(
-                    // Sklonjen const
-                    localizations
-                        .menuSupportLater, // Lokalizovano "Možda kasnije"
+                    localizations.menuSupportLater,
                     style: const TextStyle(color: Colors.grey),
                   ),
                 ),
@@ -442,12 +464,9 @@ class _MainMenuViewState extends State<MainMenuView> {
                           ),
                         ),
                   label: Text(
-                    // Sklonjen const sa celog widgeta
                     isAdReady
-                        ? localizations
-                              .menuSupportWatchAd // Lokalizovano "Pogledaj reklamu"
-                        : localizations
-                              .menuSupportLoading, // Lokalizovano "Učitavanje reklame..."
+                        ? localizations.menuSupportWatchAd
+                        : localizations.menuSupportLoading,
                   ),
                 ),
               ],
