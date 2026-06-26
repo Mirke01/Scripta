@@ -427,12 +427,46 @@ void main() {
     await tester.ensureVisible(appendOutput);
     await tester.tap(appendOutput);
     await tester.pump();
+    await tester.pump();
 
     expect(scrollController.offset, greaterThan(0));
     expect(
       scrollController.offset,
       lessThan(scrollController.position.maxScrollExtent),
     );
+
+    expect(find.byKey(const Key('new-body-start-indicator')), findsOneWidget);
+    expect(
+      tester
+          .widget<AnimatedOpacity>(
+            find.byKey(const Key('new-body-start-indicator-opacity')),
+          )
+          .opacity,
+      1,
+    );
+
+    await tester.pump(const Duration(seconds: 1));
+    expect(
+      tester
+          .widget<AnimatedOpacity>(
+            find.byKey(const Key('new-body-start-indicator-opacity')),
+          )
+          .opacity,
+      1,
+    );
+
+    await tester.pump(const Duration(seconds: 1));
+    expect(
+      tester
+          .widget<AnimatedOpacity>(
+            find.byKey(const Key('new-body-start-indicator-opacity')),
+          )
+          .opacity,
+      0,
+    );
+
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(find.byKey(const Key('new-body-start-indicator')), findsNothing);
   });
 
   testWidgets('scene one can navigate to scene two', (

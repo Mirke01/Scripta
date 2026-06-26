@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:scripta/common_functions/show_language_dialog.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
@@ -12,6 +13,10 @@ import 'package:scripta/sevices/local_storage_service.dart';
 
 const _narrativeScrollPixelsPerSecond = 18.0;
 const _narrativeScrollStartDelay = Duration(seconds: 4);
+const _newBodyStartIndicatorDuration = Duration(seconds: 2);
+const _newBodyStartIndicatorFadeDuration = Duration(milliseconds: 350);
+const _newBodyStartIndicatorGap = 8.0;
+const _newBodyStartViewportInset = 44.0;
 const _mpSceneBackgroundColor = Color(0xFF070504);
 const _mpScenePanelColor = Color(0xFF0E0C0A);
 const _mpSceneChoiceColor = Color(0xFF12100D);
@@ -88,13 +93,19 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
   final _scrollController = ScrollController();
   final _bodyTextKey = GlobalKey();
   Timer? _autoScrollStartTimer;
+  Timer? _newBodyStartIndicatorFadeTimer;
+  Timer? _newBodyStartIndicatorRemoveTimer;
+  double? _newBodyStartIndicatorOffset;
   bool _autoScrollStarted = false;
+  bool _isNewBodyStartIndicatorVisible = false;
   bool _isPreviousChoicesVisible = false;
   bool _isSaving = false;
 
   @override
   void dispose() {
     _autoScrollStartTimer?.cancel();
+    _newBodyStartIndicatorFadeTimer?.cancel();
+    _newBodyStartIndicatorRemoveTimer?.cancel();
     _scrollController.dispose();
     super.dispose();
   }
@@ -132,7 +143,7 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
 
     final textContext = _bodyTextKey.currentContext;
     final renderObject = textContext?.findRenderObject();
-    if (renderObject is! RenderBox || renderObject.size.width <= 0) {
+    if (renderObject is! RenderParagraph || renderObject.size.width <= 0) {
       return;
     }
 
@@ -145,17 +156,53 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
       newTextStartIndex++;
     }
 
-    final textPainter = TextPainter(
-      text: TextSpan(text: newBody, style: _narrativeTextStyle()),
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-    )..layout(maxWidth: renderObject.size.width);
-    final newTextOffset = textPainter
+    final newTextOffset = renderObject
         .getOffsetForCaret(TextPosition(offset: newTextStartIndex), Rect.zero)
         .dy;
     final position = _scrollController.position;
-    _scrollController.jumpTo(
-      newTextOffset.clamp(position.minScrollExtent, position.maxScrollExtent),
+    final targetOffset = (newTextOffset - _newBodyStartViewportInset)
+        .clamp(position.minScrollExtent, position.maxScrollExtent)
+        .toDouble();
+    _scrollController.jumpTo(targetOffset);
+
+    final maxIndicatorOffset = position.viewportDimension <= 2
+        ? 0.0
+        : position.viewportDimension - 2;
+    final indicatorOffset =
+        (newTextOffset - targetOffset - _newBodyStartIndicatorGap)
+            .clamp(0.0, maxIndicatorOffset)
+            .toDouble();
+    _showNewBodyStartIndicator(indicatorOffset);
+  }
+
+  void _showNewBodyStartIndicator(double offset) {
+    _newBodyStartIndicatorFadeTimer?.cancel();
+    _newBodyStartIndicatorRemoveTimer?.cancel();
+
+    setState(() {
+      _newBodyStartIndicatorOffset = offset;
+      _isNewBodyStartIndicatorVisible = true;
+    });
+
+    _newBodyStartIndicatorFadeTimer = Timer(_newBodyStartIndicatorDuration, () {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _isNewBodyStartIndicatorVisible = false;
+      });
+    });
+
+    _newBodyStartIndicatorRemoveTimer = Timer(
+      _newBodyStartIndicatorDuration + _newBodyStartIndicatorFadeDuration,
+      () {
+        if (!mounted) {
+          return;
+        }
+        setState(() {
+          _newBodyStartIndicatorOffset = null;
+        });
+      },
     );
   }
 
@@ -699,14 +746,55 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: _mpSceneBorderColor),
                       ),
-                      child: SingleChildScrollView(
-                        controller: _scrollController,
-                        physics: const BouncingScrollPhysics(),
-                        child: Text(
-                          key: _bodyTextKey,
-                          body,
-                          style: _narrativeTextStyle(),
-                        ),
+                      child: Stack(
+                        children: [
+                          Positioned.fill(
+                            child: SingleChildScrollView(
+                              controller: _scrollController,
+                              physics: const BouncingScrollPhysics(),
+                              child: Text(
+                                key: _bodyTextKey,
+                                body,
+                                style: _narrativeTextStyle(),
+                              ),
+                            ),
+                          ),
+                          if (_newBodyStartIndicatorOffset != null)
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              top: _newBodyStartIndicatorOffset,
+                              child: IgnorePointer(
+                                child: AnimatedOpacity(
+                                  key: const Key(
+                                    'new-body-start-indicator-opacity',
+                                  ),
+                                  opacity: _isNewBodyStartIndicatorVisible
+                                      ? 1
+                                      : 0,
+                                  duration: _newBodyStartIndicatorFadeDuration,
+                                  curve: Curves.easeOut,
+                                  child: Container(
+                                    key: const Key('new-body-start-indicator'),
+                                    height: 2,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white.withValues(
+                                        alpha: 0.92,
+                                      ),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.white.withValues(
+                                            alpha: 0.45,
+                                          ),
+                                          blurRadius: 6,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                   ),
