@@ -8,6 +8,7 @@ import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
+import 'package:scripta/views/mp_chapter1_views/game_over_view.dart';
 import 'package:scripta/views/mp_chapter1_views/mp_travel_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
@@ -27,14 +28,12 @@ class SceneFiveView extends StatefulWidget {
 
 class _SceneFiveViewState extends State<SceneFiveView> {
   late GameState _gameState;
-  late final GameState _sceneEntryGameState;
   final List<String> _eventOutputs = [];
 
   @override
   void initState() {
     super.initState();
     _gameState = widget.initialGameState;
-    _sceneEntryGameState = _resetSceneFiveState(widget.initialGameState);
     _restoreSceneHistory();
     unawaited(_saveAutosave(_gameState));
   }
@@ -47,56 +46,6 @@ class _SceneFiveViewState extends State<SceneFiveView> {
             .narrativeHistoryForScene(sceneFiveRoute)
             .map((entry) => entry.output),
       );
-  }
-
-  GameState _resetSceneFiveState(GameState gameState) {
-    return gameState.copyWith(
-      sceneFiveSaidDontKnow: false,
-      sceneFiveSaidWokeBelow: false,
-      sceneFiveAskedChildAction: false,
-      sceneFiveOrderedDropKnife: false,
-      sceneFiveObservedSituation: false,
-      sceneFiveAskedWhatHappened: false,
-      sceneFiveChildHandInspected: false,
-      sceneFiveOintmentProved: false,
-      sceneFiveUncertainDiseaseClaim: false,
-      sceneFiveHealerMessageShown: false,
-      sceneFiveAskedLine: false,
-      sceneFiveAskedLineContents: false,
-      sceneFiveMentionedEleanor: false,
-      sceneFiveThreadShown: false,
-      sceneFiveKnifeDrawn: false,
-      sceneFiveKnifeDrawnOnce: false,
-      sceneFiveKnifeLowered: false,
-      sceneFiveGuardThreatened: false,
-      sceneFiveGuardDisarmed: false,
-      sceneFiveGuardSpared: false,
-      sceneFiveGuardKilled: false,
-      sceneFiveGuardWeaponTaken: false,
-      sceneFivePotionGivenToChild: false,
-      sceneFivePotionHelpedChild: false,
-      sceneFiveChildDead: false,
-      sceneFiveHelpedGuard: false,
-      sceneFiveTookChildAndRan: false,
-      sceneFivePeacefulResolution: false,
-      sceneFiveGuardDoubtCreated: false,
-      sceneFiveFailedToCalm: false,
-      sceneFiveGuardManipulated: false,
-      sceneFiveGuardBribed: false,
-      sceneFiveAskedNearbyPlaces: false,
-      sceneFiveAloneWithUna: false,
-      sceneFiveChildTravelsWithPlayer: false,
-      sceneFiveChildLeftBehind: false,
-      sceneFivePlayerLeftAlone: false,
-      hasGuardToken: false,
-      oldMillRouteKnown: false,
-      dryCreekRouteKnown: false,
-      ravnicaRouteKnown: false,
-      mpTravelDestinationChosen: false,
-      narrativeHistory: gameState.narrativeHistory
-          .where((entry) => entry.sceneRoute != sceneFiveRoute)
-          .toList(growable: false),
-    );
   }
 
   void _applyChoice(String choiceLabel, String output, GameState gameState) {
@@ -137,14 +86,10 @@ class _SceneFiveViewState extends State<SceneFiveView> {
     );
   }
 
-  void _resetAfterDeath(String output) {
-    setState(() {
-      _eventOutputs
-        ..clear()
-        ..add(output);
-      _gameState = _sceneEntryGameState;
-    });
-    unawaited(_saveAutosave(_sceneEntryGameState));
+  void _showGameOver(String output) {
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (context) => GameOverView(deathText: output)),
+    );
   }
 
   String _sceneBody(AppLocalizations localizations) {
@@ -611,7 +556,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
 
   void _attackGuard(AppLocalizations localizations) {
     if (!_canBeatGuard) {
-      _resetAfterDeath(localizations.sceneFiveGuardKillsYouOutput);
+      _showGameOver(localizations.sceneFiveGuardKillsYouOutput);
       return;
     }
 
@@ -714,7 +659,7 @@ class _SceneFiveViewState extends State<SceneFiveView> {
 
   void _takeChildAndRun(AppLocalizations localizations) {
     if (_gameState.health < 55) {
-      _resetAfterDeath(localizations.sceneFiveTakeChildAndRunFailedOutput);
+      _showGameOver(localizations.sceneFiveTakeChildAndRunFailedOutput);
       return;
     }
 

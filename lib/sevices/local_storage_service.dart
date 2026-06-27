@@ -66,6 +66,13 @@ class LocalStorageService {
     await prefs.setString(_gameSlotUpdatedAtKey(gameSlot), now);
   }
 
+  static Future<void> restartGameSlot(int gameSlot) async {
+    if (!_isValidGameSlot(gameSlot)) return;
+
+    await deleteGameSlot(gameSlot);
+    await startNewGameSlot(gameSlot);
+  }
+
   static Future<void> deleteGameSlot(int gameSlot) async {
     if (!_isValidGameSlot(gameSlot)) return;
 

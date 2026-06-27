@@ -430,6 +430,54 @@ abstract class AppLocalizations {
   /// **'Quit'**
   String get quitGameOption;
 
+  /// No description provided for @gameOverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Game Over'**
+  String get gameOverTitle;
+
+  /// No description provided for @gameOverClosingText1.
+  ///
+  /// In en, this message translates to:
+  /// **'The dark takes the rest. Your story ends here - unless you choose where to begin again.'**
+  String get gameOverClosingText1;
+
+  /// No description provided for @gameOverClosingText2.
+  ///
+  /// In en, this message translates to:
+  /// **'The road does not mourn you. By dawn, rain has thinned your blood in the dust, and the world has already found another silence to keep.'**
+  String get gameOverClosingText2;
+
+  /// No description provided for @gameOverClosingText3.
+  ///
+  /// In en, this message translates to:
+  /// **'No song carries your name beyond this place. Those who might have remembered you will only remember that someone never arrived.'**
+  String get gameOverClosingText3;
+
+  /// No description provided for @gameOverClosingText4.
+  ///
+  /// In en, this message translates to:
+  /// **'Somewhere beyond the dark, the quiet voice continues without you. It has lost a hand, perhaps, but not its purpose.'**
+  String get gameOverClosingText4;
+
+  /// No description provided for @reloadLastSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload last save'**
+  String get reloadLastSave;
+
+  /// No description provided for @startOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get startOver;
+
+  /// No description provided for @gameOverNoSaveAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved game is available.'**
+  String get gameOverNoSaveAvailable;
+
   /// No description provided for @introSceneTitle.
   ///
   /// In en, this message translates to:
@@ -1363,13 +1411,13 @@ abstract class AppLocalizations {
   /// No description provided for @sceneFiveGuardKillsYouOutput.
   ///
   /// In en, this message translates to:
-  /// **'You move too soon.\nThe guard has been afraid for days. Fear is faster than mercy.\nHis knife finds the weak place under your ribs before your hand can finish its promise. The corridor folds inward. Una screams once, very far away.\nThen there is stone under your cheek again. Cold air. The smell of straw. The moment before you chose badly.'**
+  /// **'You move too soon.\nThe guard has been afraid for days. Fear is faster than mercy.\nHis knife finds the weak place under your ribs before your hand can finish its promise. The corridor folds inward. Una screams once, very far away.\nThe stone rises toward your cheek. Cold air. The smell of straw. Then even those are gone.'**
   String get sceneFiveGuardKillsYouOutput;
 
   /// No description provided for @sceneFiveTakeChildAndRunFailedOutput.
   ///
   /// In en, this message translates to:
-  /// **'You grab Una and run.\nFor three steps it almost works.\nThen your wounded side opens with heat and your leg folds under you. The guard catches you before the corridor can become escape. His blade comes down once, hard and certain.\nWhen the dark returns, it returns to the beginning of the moment: cold air, straw, and the choice not yet made.'**
+  /// **'You grab Una and run.\nFor three steps it almost works.\nThen your wounded side opens with heat and your leg folds under you. The guard catches you before the corridor can become escape. His blade comes down once, hard and certain.\nDarkness closes before Una\'s scream can become a name. It does not open again.'**
   String get sceneFiveTakeChildAndRunFailedOutput;
 
   /// No description provided for @sceneFiveDuelGuardOutput.

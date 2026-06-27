@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/models/narrative_choice_history_group.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
+import 'package:scripta/views/mp_chapter1_views/game_over_view.dart';
 import 'package:scripta/views/mp_chapter1_views/intro_scene_view.dart';
 import 'package:scripta/views/mp_chapter1_views/mp_travel_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_five_view.dart';
@@ -29,7 +31,6 @@ void main() {
     final sceneThreeFirstState = initialState.copyWith(
       roomSearched: true,
       doorCorpseHandOpened: true,
-      hasKey: true,
     );
     final sceneTwoAfterSceneThreeState = sceneThreeFirstState.copyWith(
       wallCorpseCoatSearched: true,
@@ -594,7 +595,7 @@ void main() {
     expect(find.text('Take the knife'), findsNothing);
   });
 
-  testWidgets('scene one can navigate to scene three and use found keys', (
+  testWidgets('keys on the second corpse do not unlock the door', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
@@ -635,12 +636,8 @@ void main() {
     await tester.tap(leaveBody);
     await tester.pumpAndSettle();
 
-    final unlockDoor = find.text('Try to unlock the door');
-    await tester.ensureVisible(unlockDoor);
-    await tester.tap(unlockDoor);
-    await tester.pump();
-
-    expect(find.textContaining('The door unlocks.'), findsOneWidget);
+    expect(find.text('Try to unlock the door'), findsNothing);
+    expect(find.text('Try to force the door'), findsOneWidget);
   });
 
   testWidgets('scene history is restored when returning to a scene', (
@@ -759,7 +756,7 @@ void main() {
     expect(scene.saveGameData?.gameState?.hasBobbyPin, isFalse);
   });
 
-  testWidgets('player can choose the lockpick while also carrying a key', (
+  testWidgets('player can choose the lockpick while carrying a valid key', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
@@ -773,7 +770,11 @@ void main() {
         ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: SceneOneView(
-          initialGameState: GameState(hasKey: true, hasBobbyPin: true),
+          initialGameState: GameState(
+            hasKey: true,
+            hasStrangeThinKey: true,
+            hasBobbyPin: true,
+          ),
         ),
       ),
     );
@@ -795,6 +796,29 @@ void main() {
     expect(scene.saveGameData?.gameState?.doorOpened, isTrue);
     expect(scene.saveGameData?.gameState?.hasBobbyPin, isFalse);
     expect(scene.saveGameData?.gameState?.hasKey, isTrue);
+  });
+
+  testWidgets('stale generic key flag does not offer door unlocking', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(
+          initialGameState: GameState(hasKey: true, hasBobbyPin: true),
+        ),
+      ),
+    );
+
+    expect(find.text('Try to unlock the door'), findsNothing);
+    expect(find.text('Try to pick the lock'), findsOneWidget);
   });
 
   testWidgets('lockpick crafting is available outside scene three', (
@@ -1067,6 +1091,181 @@ void main() {
       expect(find.text('Take Una with you'), findsNothing);
     },
   );
+
+  testWidgets('a fatal choice opens the game over actions', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneFiveView(
+          initialGameState: GameState(sceneFiveKnifeDrawn: true),
+        ),
+      ),
+    );
+
+    final attackGuard = find.text('Attack the guard');
+    await tester.ensureVisible(attackGuard);
+    await tester.tap(attackGuard);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Game Over'), findsWidgets);
+    expect(
+      find.textContaining('His knife finds the weak place'),
+      findsOneWidget,
+    );
+    expect(find.text('Reload last save'), findsOneWidget);
+    expect(find.text('Start over'), findsOneWidget);
+    expect(find.text('Quit'), findsWidgets);
+  });
+
+  testWidgets('game over reloads the newest autosave or manual save', (
+    WidgetTester tester,
+  ) async {
+    await LocalStorageService.startNewGameSlot(1);
+    await LocalStorageService.saveChapterAutosave(
+      GameSaveSnapshot(
+        gameSlot: 1,
+        chapterId: 'mp_ch1',
+        routeName: sceneOneRoute,
+        progress: 0.1,
+        gameState: const GameState(lookedAtSelf: true),
+        savedAt: DateTime(2026),
+        isAutosave: true,
+      ),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await LocalStorageService.saveManualGame(
+      1,
+      GameSaveSnapshot(
+        gameSlot: 1,
+        chapterId: 'mp_ch1',
+        routeName: sceneTwoRoute,
+        progress: 0.2,
+        gameState: const GameState(wallCorpseCoatSearched: true),
+        savedAt: DateTime(2026),
+        isAutosave: false,
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        routes: {
+          sceneOneRoute: (_) => const Scaffold(body: Text('autosave loaded')),
+          sceneTwoRoute: (context) {
+            final snapshot =
+                ModalRoute.of(context)?.settings.arguments as GameSaveSnapshot?;
+            return Scaffold(
+              body: Text(
+                snapshot?.gameState.wallCorpseCoatSearched == true
+                    ? 'newest manual save loaded'
+                    : 'wrong save loaded',
+              ),
+            );
+          },
+        },
+        home: const GameOverView(deathText: 'You died.'),
+      ),
+    );
+
+    await tester.tap(find.text('Reload last save'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('newest manual save loaded'), findsOneWidget);
+    expect(find.text('autosave loaded'), findsNothing);
+  });
+
+  testWidgets('game over supports all four closing messages', (
+    WidgetTester tester,
+  ) async {
+    const messages = [
+      'The dark takes the rest.',
+      'The road does not mourn you.',
+      'No song carries your name',
+      'the quiet voice continues without you',
+    ];
+
+    for (var index = 0; index < messages.length; index++) {
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: GameOverView(
+            key: ValueKey(index),
+            deathText: 'You died.',
+            closingMessageIndex: index,
+          ),
+        ),
+      );
+
+      expect(find.textContaining(messages[index]), findsOneWidget);
+    }
+  });
+
+  testWidgets('game over start over clears the active game slot', (
+    WidgetTester tester,
+  ) async {
+    await LocalStorageService.startNewGameSlot(1);
+    await LocalStorageService.saveChapterAutosave(
+      GameSaveSnapshot(
+        gameSlot: 1,
+        chapterId: 'mp_ch1',
+        routeName: sceneFiveRoute,
+        progress: 0.5,
+        gameState: const GameState(sceneFiveKnifeDrawn: true),
+        savedAt: DateTime(2026),
+        isAutosave: true,
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        routes: {
+          introSceneRoute: (_) => const Scaffold(body: Text('fresh prologue')),
+        },
+        home: const GameOverView(deathText: 'You died.'),
+      ),
+    );
+
+    await tester.tap(find.text('Start over'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('fresh prologue'), findsOneWidget);
+    expect(await LocalStorageService.getActiveGameSlot(), 1);
+    expect(await LocalStorageService.hasGameSlotData(1), isTrue);
+    expect(await LocalStorageService.getLatestSnapshotForGameSlot(1), isNull);
+  });
 
   testWidgets('travel scene offers only old mill as the next destination', (
     WidgetTester tester,

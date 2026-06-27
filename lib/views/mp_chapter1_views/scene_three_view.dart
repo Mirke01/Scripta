@@ -164,7 +164,7 @@ class _SceneThreeViewState extends State<SceneThreeView> {
       localizations.sceneThreeOpenHandOutput,
       _gameState
           .applyDelta(const GameStateDelta(awareness: 1))
-          .copyWith(doorCorpseHandOpened: true, hasKey: true),
+          .copyWith(doorCorpseHandOpened: true),
     );
   }
 

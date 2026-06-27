@@ -178,6 +178,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quitGameOption => 'Quit';
 
   @override
+  String get gameOverTitle => 'Game Over';
+
+  @override
+  String get gameOverClosingText1 =>
+      'The dark takes the rest. Your story ends here - unless you choose where to begin again.';
+
+  @override
+  String get gameOverClosingText2 =>
+      'The road does not mourn you. By dawn, rain has thinned your blood in the dust, and the world has already found another silence to keep.';
+
+  @override
+  String get gameOverClosingText3 =>
+      'No song carries your name beyond this place. Those who might have remembered you will only remember that someone never arrived.';
+
+  @override
+  String get gameOverClosingText4 =>
+      'Somewhere beyond the dark, the quiet voice continues without you. It has lost a hand, perhaps, but not its purpose.';
+
+  @override
+  String get reloadLastSave => 'Reload last save';
+
+  @override
+  String get startOver => 'Start over';
+
+  @override
+  String get gameOverNoSaveAvailable => 'No saved game is available.';
+
+  @override
   String get introSceneTitle => 'Prologue';
 
   @override
@@ -731,11 +759,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneFiveGuardKillsYouOutput =>
-      'You move too soon.\nThe guard has been afraid for days. Fear is faster than mercy.\nHis knife finds the weak place under your ribs before your hand can finish its promise. The corridor folds inward. Una screams once, very far away.\nThen there is stone under your cheek again. Cold air. The smell of straw. The moment before you chose badly.';
+      'You move too soon.\nThe guard has been afraid for days. Fear is faster than mercy.\nHis knife finds the weak place under your ribs before your hand can finish its promise. The corridor folds inward. Una screams once, very far away.\nThe stone rises toward your cheek. Cold air. The smell of straw. Then even those are gone.';
 
   @override
   String get sceneFiveTakeChildAndRunFailedOutput =>
-      'You grab Una and run.\nFor three steps it almost works.\nThen your wounded side opens with heat and your leg folds under you. The guard catches you before the corridor can become escape. His blade comes down once, hard and certain.\nWhen the dark returns, it returns to the beginning of the moment: cold air, straw, and the choice not yet made.';
+      'You grab Una and run.\nFor three steps it almost works.\nThen your wounded side opens with heat and your leg folds under you. The guard catches you before the corridor can become escape. His blade comes down once, hard and certain.\nDarkness closes before Una\'s scream can become a name. It does not open again.';
 
   @override
   String get sceneFiveDuelGuardOutput =>

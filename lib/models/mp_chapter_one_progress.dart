@@ -33,7 +33,11 @@ double calculateMpChapterOneProgress(GameState gameState) {
   if (gameState.thirdCorpseOintmentInspected) completedSteps++;
   if (gameState.bandageApplied) completedSteps++;
   if (gameState.hasThreeKnotThread) completedSteps++;
-  if (gameState.hasKey || gameState.hasBobbyPin) completedSteps++;
+  if (gameState.hasPlainIronKey ||
+      gameState.hasStrangeThinKey ||
+      gameState.hasBobbyPin) {
+    completedSteps++;
+  }
   if (gameState.doorOpened) completedSteps++;
 
   if (_hasSceneFiveContact(gameState)) completedSteps++;

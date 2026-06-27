@@ -179,6 +179,34 @@ class AppLocalizationsSr extends AppLocalizations {
   String get quitGameOption => 'Izađi';
 
   @override
+  String get gameOverTitle => 'Kraj igre';
+
+  @override
+  String get gameOverClosingText1 =>
+      'Mrak odnosi sve ostalo. Tvoja priča se ovde završava - osim ako izabereš odakle će ponovo početi.';
+
+  @override
+  String get gameOverClosingText2 =>
+      'Put ne tuguje za tobom. Do zore kiša razredi tvoju krv u prašini, a svet već pronađe novu tišinu koju će čuvati.';
+
+  @override
+  String get gameOverClosingText3 =>
+      'Nijedna pesma ne nosi tvoje ime dalje od ovog mesta. Oni koji su te možda mogli pamtiti pamtiće samo da neko nikada nije stigao.';
+
+  @override
+  String get gameOverClosingText4 =>
+      'Negde iza mraka, Tihi glas nastavlja bez tebe. Možda je izgubio jednu ruku, ali ne i svoju nameru.';
+
+  @override
+  String get reloadLastSave => 'Učitaj poslednji save';
+
+  @override
+  String get startOver => 'Počni iz početka';
+
+  @override
+  String get gameOverNoSaveAvailable => 'Nema dostupnog sačuvanog stanja igre.';
+
+  @override
   String get introSceneTitle => 'Prolog';
 
   @override
@@ -723,11 +751,11 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneFiveGuardKillsYouOutput =>
-      'Kreneš prerano.\nStražar je danima u strahu. Strah je brži od milosti.\nNjegov nož pronalazi slabo mesto ispod tvojih rebara pre nego što tvoja ruka dovrši obećanje. Hodnik se savija prema unutra. Una vrisne jednom, veoma daleko.\nOnda je opet kamen pod tvojim obrazom. Hladan vazduh. Miris slame. Trenutak pre nego što si izabrao pogrešno.';
+      'Kreneš prerano.\nStražar je danima u strahu. Strah je brži od milosti.\nNjegov nož pronalazi slabo mesto ispod tvojih rebara pre nego što tvoja ruka dovrši obećanje. Hodnik se savija prema unutra. Una vrisne jednom, veoma daleko.\nKamen ti poleti u susret. Hladan vazduh. Miris slame. Onda nestane i to.';
 
   @override
   String get sceneFiveTakeChildAndRunFailedOutput =>
-      'Zgrabiš Unu i potrčiš.\nTri koraka gotovo uspeva.\nOnda ti se ranjeni bok otvori vrelinom, a noga izda pod tobom. Stražar te stiže pre nego što hodnik postane bekstvo. Njegovo sečivo pada jednom, tvrdo i sigurno.\nKada se mrak vrati, vrati se na početak trenutka: hladan vazduh, slama i izbor koji još nije napravljen.';
+      'Zgrabiš Unu i potrčiš.\nTri koraka gotovo uspeva.\nOnda ti se ranjeni bok otvori vrelinom, a noga izda pod tobom. Stražar te stiže pre nego što hodnik postane bekstvo. Njegovo sečivo pada jednom, tvrdo i sigurno.\nMrak se zatvara pre nego što Unin vrisak uspe da postane ime. Više se ne otvara.';
 
   @override
   String get sceneFiveDuelGuardOutput =>

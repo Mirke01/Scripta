@@ -35,6 +35,9 @@ class _SceneOneViewState extends State<SceneOneView> {
   late GameState _gameState;
   final List<String> _eventOutputs = [];
 
+  bool get _hasDoorKey =>
+      _gameState.hasPlainIronKey || _gameState.hasStrangeThinKey;
+
   @override
   void initState() {
     super.initState();
@@ -156,7 +159,7 @@ class _SceneOneViewState extends State<SceneOneView> {
     }
 
     final choices = <NarrativeChoice>[];
-    if (_gameState.hasKey) {
+    if (_hasDoorKey) {
       choices.add(
         NarrativeChoice(
           label: localizations.sceneOneChoiceUnlockDoor,

@@ -180,6 +180,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quitGameOption => 'Dejar';
 
   @override
+  String get gameOverTitle => 'Fin de la partida';
+
+  @override
+  String get gameOverClosingText1 =>
+      'La oscuridad se lleva el resto. Tu historia termina aquí, a menos que elijas dónde volver a empezar.';
+
+  @override
+  String get gameOverClosingText2 =>
+      'El camino no te guarda luto. Al amanecer, la lluvia ha diluido tu sangre en el polvo y el mundo ya ha encontrado otro silencio que guardar.';
+
+  @override
+  String get gameOverClosingText3 =>
+      'Ninguna canción lleva tu nombre más allá de este lugar. Quienes podrían haberte recordado solo recordarán que alguien nunca llegó.';
+
+  @override
+  String get gameOverClosingText4 =>
+      'En algún lugar más allá de la oscuridad, la voz silenciosa continúa sin ti. Quizá haya perdido una mano, pero no su propósito.';
+
+  @override
+  String get reloadLastSave => 'Cargar la última partida';
+
+  @override
+  String get startOver => 'Empezar de nuevo';
+
+  @override
+  String get gameOverNoSaveAvailable =>
+      'No hay ninguna partida guardada disponible.';
+
+  @override
   String get introSceneTitle => 'Prólogo';
 
   @override
@@ -738,11 +767,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneFiveGuardKillsYouOutput =>
-      'Te mueves demasiado pronto.\nEl guardia lleva días con miedo. El miedo es más rápido que la piedad.\nSu cuchillo encuentra el punto débil bajo tus costillas antes de que tu mano termine su promesa. El pasillo se dobla hacia dentro. Una grita una vez, muy lejos.\nLuego vuelve a haber piedra bajo tu mejilla. Aire frío. Olor a paja. El momento antes de elegir mal.';
+      'Te mueves demasiado pronto.\nEl guardia lleva días con miedo. El miedo es más rápido que la piedad.\nSu cuchillo encuentra el punto débil bajo tus costillas antes de que tu mano termine su promesa. El pasillo se dobla hacia dentro. Una grita una vez, muy lejos.\nLa piedra sube hacia tu mejilla. Aire frío. Olor a paja. Luego incluso eso desaparece.';
 
   @override
   String get sceneFiveTakeChildAndRunFailedOutput =>
-      'Agarras a Una y corres.\nDurante tres pasos casi funciona.\nEntonces el costado herido se abre con calor y la pierna te falla. El guardia te alcanza antes de que el pasillo se convierta en escape. Su hoja cae una vez, dura y segura.\nCuando vuelve la oscuridad, vuelve al principio del momento: aire frío, paja y la elección aún no tomada.';
+      'Agarras a Una y corres.\nDurante tres pasos casi funciona.\nEntonces el costado herido se abre con calor y la pierna te falla. El guardia te alcanza antes de que el pasillo se convierta en escape. Su hoja cae una vez, dura y segura.\nLa oscuridad se cierra antes de que el grito de Una pueda convertirse en un nombre. No vuelve a abrirse.';
 
   @override
   String get sceneFiveDuelGuardOutput =>
