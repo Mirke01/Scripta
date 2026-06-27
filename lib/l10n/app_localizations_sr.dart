@@ -886,6 +886,16 @@ class AppLocalizationsSr extends AppLocalizations {
   String get sceneSixChoiceEnterMill => 'Uđi u vodenicu';
 
   @override
+  String get sceneSixChoiceExitMill => 'Vrati se napolje';
+
+  @override
+  String get sceneSixChoiceKillRatWithKnife => 'Ubij ogromnog pacova nožem';
+
+  @override
+  String get sceneSixChoiceKillRatUnarmed =>
+      'Ubij ogromnog pacova golim rukama';
+
+  @override
   String get sceneSixChoiceAskSoundBelow => 'Pitaj za zvuk ispod poda';
 
   @override
@@ -908,6 +918,12 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get sceneSixChoiceFollowForestPath =>
       'Prati Eleanorin put iza vodenice';
+
+  @override
+  String get sceneSixChoiceBackAwayFromBear => 'Polako se udalji od medveda';
+
+  @override
+  String get sceneSixChoiceDriveOffBear => 'Izvuci nož i oteraj medveda';
 
   @override
   String get sceneSixChoiceInspectCaveMouth =>
@@ -949,7 +965,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSixUnaFeverOutput =>
-      'Una se zaljulja.\nPrvo pomisliš da se samo spotakla o labav kamen. Onda joj kolena popuste.\nHvataš je pre nego što udari o zemlju.\nKoža joj gori.\nMara iskorači tako brzo da joj luk skoro ispadne iz ruke.\n„Spusti je. Polako.”\nUna pokuša da progovori, ali umesto toga zakašlje. Zvuk je sitan i mokar. Prestar za dete.\nMara joj zasuče rukav i pogleda umrljani zglob.\nJedan užasan trenutak ne kaže ništa.\nZatim:\n„Nije crna usta. Ne još.”\n„Možeš li da joj pomogneš?”\nMara pogleda ka vodenici, pa ka suvom potoku.\n„Mogu da usporim.”\n„To nisam pitao.”\n„Ne”, kaže. „To je ono što možeš da dobiješ.”\nPokazuje iza vodenice.\n„Groznokora ispod starog točka. Srebrni stolisnik kod slomljene ustave. Čista tkanina kuvana u gorkoj vodi. Ako imaš Eleanor-in konac, drži ga blizu.”';
+      'Una se zaljulja.\nPrvo pomisliš da se samo spotakla o labav kamen. Onda joj kolena popuste.\nHvataš je pre nego što udari o zemlju. Koža joj gori.\nMara iskorači tako brzo da joj luk skoro ispadne iz ruke.\n„Spusti je. Polako.”\nUna pokuša da progovori, ali umesto toga zakašlje. Zvuk je sitan i mokar. Prestar za dete.\nMara joj zasuče rukav, prouči umrljani zglob, pa palcem pritisne kožu ispod donje usne.\n„Usne joj još nisu pocrnele”, kaže. „To znači da još imamo vremena. Ne mnogo.”\n„Možeš li da joj pomogneš?”\nMara pogleda ka vodenici, pa ka suvom potoku.\n„Mogu da oborim groznicu večeras. Za ostalo će trebati dani.”\nPokazuje iza vodenice.\n„Groznokora ispod starog točka. Srebrni stolisnik kod slomljene ustave. Čista tkanina kuvana u gorkoj vodi. Ako imaš Eleanorin konac, drži ga blizu.”';
 
   @override
   String get sceneSixShowThreadOutput =>
@@ -969,7 +985,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSixAskSicknessOutput =>
-      'Mara se povuče u vodenicu i pokretom ti kaže da je pratiš, ali luk zadržava u ruci.\nUnutra je vazduh gust od starog brašna. Prekriva grede, pod, džakove, mrtvu mašineriju. Svaki korak ostavlja trag. Sa tavanice vise kuke. Snopovi trava suše se iznad hladnog ognjišta.\nNa dalekom zidu neko je ugrebao reči u drvo.\nNE PIJ ONO ŠTO JE BLAGOSLOVLJENO.\nMara te gleda dok čitaš.\n„Selo je mislilo da će ih crkvena voda zaštititi”, kaže. „Ljudi su donosili boce. Zdele. Deca su je hvatala šakama.”\nSećaš se tkanine odozdo.\nNije bunar.\nNije vazduh.\nPočinje tamo gde ljudi dolaze čisti.';
+      'Mara pokaže kroz otvorena vrata. Na dalekom zidu vodenice neko je ugrebao reči u drvo.\nNE PIJ ONO ŠTO JE BLAGOSLOVLJENO.\n„Selo je mislilo da će ih crkvena voda zaštititi”, kaže. „Ljudi su donosili boce. Zdele. Deca su je hvatala šakama.”\nSećaš se tkanine odozdo.\nNije bunar.\nNije vazduh.\nPočinje tamo gde ljudi dolaze čisti.';
 
   @override
   String get sceneSixSicknessHighAwarenessOutput =>
@@ -989,7 +1005,27 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSixEnterMillOutput =>
-      'Unutrašnjost vodenice veća je nego što je izgledala sa puta.\nTo ne bi trebalo da bude moguće.\nGrede nestaju visoko u senki. Mlinski kamen stoji u sredini poda, rascepljen po sredini. Nešto tamno se osušilo u pukotini. Nije krv. Previše gusto. Previše smolasto. Oko toga je neko nacrtao krug pepelom.\nMara vidi da gledaš.\n„Ne prekoračuj to.”\n„Šta je to?”\n„Greška koja je naučila da čeka.”\nNegde ispod podnih dasaka začuje se sporo struganje.\nDrvo o drvo.\nZatim tišina.\nMara izvadi mali gvozdeni ključ sa pojasa i pruži ga.\n„Groznokora je ispod točka. Stolisnik je napolju kod ustave. Ako čuješ pevanje ispod poda, ne odgovaraj.”\nZuriš u nju.\nOna zuri nazad.\n„Stara sam”, kaže Mara. „Nisam pesnik.”';
+      'Mara zastane na pragu i okrene se da nadgleda put. Ulaziš sam.\nVodenica je iznutra veća nego što je izgledala spolja. Grede nestaju u senci sivoj od brašna. Mlinski kamen stoji rascepljen nasred poda, okružen krugom pepela.\nDžak pored starog točka se pomeri.\nNešto ga pocepa iznutra i padne na daske: pacov gotovo velik kao mladi pas, bez dlake duž kičme, žutih zuba mokrih od kaše od žita. Ne beži. Ovo mesto ga je previše dobro hranilo da bi poznavao strah.';
+
+  @override
+  String get sceneSixEnterMillWithUnaOutput =>
+      'Mara klekne pored Une napolju i rukom ti pokaže da uđeš.\n„Nađi ono što nam treba. Ja ću je održati da diše.”\nUlaziš sam.\nVodenica je iznutra veća nego što je izgledala sa puta. Grede nestaju u senci sivoj od brašna. Mlinski kamen stoji rascepljen nasred poda, okružen krugom pepela.\nDžak pored starog točka se pomeri.\nNešto ga pocepa iznutra i padne na daske: pacov gotovo velik kao mladi pas, bez dlake duž kičme, žutih zuba mokrih od kaše od žita. Ne beži. Ovo mesto ga je previše dobro hranilo da bi poznavao strah.';
+
+  @override
+  String get sceneSixReenterMillOutput =>
+      'Ponovo zakoračiš u mrak gust od brašna. Mara ostaje napolju. Vodenica se nije promenila dok te nije bilo, ali daske odgovaraju na tvoju težinu kao da te pamte.';
+
+  @override
+  String get sceneSixKillRatWithKnifeOutput =>
+      'Pacov se baci na tebe pre nego što izvučeš nož do kraja. Težinom ti udari u cevanicu, a zubi zagrebu kožu čizme. Prikucaš ga uz slomljeni kamen i zariješ sečivo jednom, pa opet.\nUmire nevoljno. Krv i mokro brašno pretvaraju se u bledu kašu ispod njega. Ujed je plitak, ali peče.';
+
+  @override
+  String get sceneSixKillRatUnarmedOutput =>
+      'Pacov te udari nisko i brzo. Bez sečiva, hvataš ga iza lobanje dok ti kandže paraju podlaktice. Zubi prolaze kroz rukav i ulaze u meso.\nRazbijaš ga o mlinski kamen dok ne prestane da se pomera. Do tada su ti šake klizave, ruke iskidane, a svaki otkucaj srca gura vatru kroz ujed.';
+
+  @override
+  String get sceneSixExitMillOutput =>
+      'Povučeš se kroz vrata na hladan vazduh. Mara pogleda krv na tebi, pa tamu iza tebe. Ne postavlja pitanje. Ako je pacov još živ, čuješ ga kako se kreće među džakovima.';
 
   @override
   String get sceneSixAskSoundBelowOutput =>
@@ -1013,15 +1049,23 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSixBoilCleanClothOutput =>
-      'Mara ti daje traku platna iz zaključane fioke.\n„Ne pitaj ko ju je poslednji nosio.”\nGorka voda potamni dok ključa. Ne smeđa. Ne crna. Nešto između, kao stara modrica ispod kože.\nDržiš tkaninu pod vodom gvozdenim ključem dok ti para ne natera suze na oči.\nKada je podigneš, čista je na način koji ne deluje nevino.';
+      'U fioci koju je Mara opisala nalaziš traku platna i pocrneli gvozdeni lonac. Gorka voda potamni dok ključa. Ne smeđa. Ne crna. Nešto između, kao stara modrica ispod kože.\nDržiš tkaninu ispod površine dok ti para ne natera suze na oči. Kada je podigneš, čista je na način koji ne deluje nevino.';
 
   @override
   String get sceneSixPrepareRemedyOutput =>
-      'Mara drobi groznokoru poleđinom kašike, stolisnik cepa prstima, pa oboje uvija u prokuvanu tkaninu.\nSpušta zavežljaj u gorku vodu.\nPara miriše na koru, metal i kišu zarobljenu u zatvorenoj sobi.\nUna otvori oči kada joj činija priđe ustima.\n„Moram?”\n„Ne”, kaže Mara. „Ali bilo bi pametno.”\nPomažeš joj da pije.\nZakašlje jednom. Dvaput. Onda joj disanje nađe sporiji ritam.\nGroznica ne odlazi. Povlači se.\nMara joj navuče ćebe preko ramena.\n„Ostaje ovde”, kaže starica pre nego što stigneš da se pobuniš. „Ne zauvek. Dovoljno dugo da zauvek ostane moguće.”\nUna uhvati tvoj rukav, slabije nego ranije, ali sigurno.\n„Idi”, šapne. „Vrati se ako ti put dozvoli.”';
+      'Napolju Mara drobi groznokoru poleđinom kašike, stolisnik cepa prstima, pa oboje uvija u prokuvanu tkaninu.\nSpušta zavežljaj u gorku vodu. Para miriše na koru, metal i kišu zarobljenu u zatvorenoj sobi.\nUna otvori oči kada joj činija priđe ustima. Pomažeš joj da pije. Zakašlje dvaput, a onda joj disanje nađe sporiji ritam. Groznica se povlači.\n„Ovo nije lek”, kaže Mara. „Kupuje joj noć. Treba mi tri dana da izvučem ostatak iz krvi. Ako joj usne ostanu čiste, živeće.”\nMara joj navuče ćebe preko ramena.\n„Ostaje kod mene dok ne bude mogla da stoji bez laganja o bolu.”\nUna uhvati tvoj rukav, slabije nego ranije, ali sigurno.\n„Idi”, šapne. „Vrati se ako ti put dozvoli.”';
 
   @override
   String get sceneSixFollowForestPathOutput =>
-      'Mara otvara zadnja vrata i pokazuje kroz mokro šiblje.\n„Eleanor je išla tim putem kada nije želela da selo broji njene korake.”\nŠuma iza vodenice nije duboka, ali je gusta na pogrešan način. Grane vise prenisko. Korenje se pruža kroz blato kao vene. Vazduh miriše na kišu i star dim.\nUspravan kamen čeka među drvećem.\nJedna strana mu je ostrugana ravno.\nNe vremenom.';
+      'Iza vodenice pronalaziš stazu koju je Mara opisala. Čim se mokro šiblje zatvori za tobom, njen glas i vodenica nestanu zajedno.\nŠuma je gusta na pogrešan način. Grane vise prenisko. Korenje se pruža kroz blato kao vene. Onda ptice utihnu.\nMedved izađe iza oborene jove. Star, širok, bez jednog uha. Blato mu je potamnelo njušku. Podigne se tek toliko da ti pokaže šta bi trčanje izazvalo, pa se spusti na sve četiri i zakrči stazu.';
+
+  @override
+  String get sceneSixBackAwayFromBearOutput =>
+      'Spuštaš pogled i prepuštaš medvedu stazu, jedan pažljiv korak za drugim. Prati te nekoliko koraka, dišući dovoljno teško da pomera mokro lišće.\nNe trčiš. Na kraju skrene ka potoku, a šuma ponovo počne da proizvodi sitne zvuke. Kada zaobiđeš mesto, uspravan kamen te čeka iza jove.';
+
+  @override
+  String get sceneSixDriveOffBearOutput =>
+      'Izvučeš nož i udariš njegovom kičmom o uspravan kamen. Metal zazvoni kroz drveće.\nMedved ipak jurne. Ostaješ dok mu dah ne stigne do tvog lica, zatim zasečeš meki vrh njuške i bacaš se u stranu. Šapa ti zakači rame kao grana u padu.\nMedved rikne, više iznenađen nego ranjen, i protutnji kroz šiblje. Ostaješ na nogama. Jedva. Iza pokidanih grana čeka uspravan kamen.';
 
   @override
   String get sceneSixInspectCaveMouthOutput =>

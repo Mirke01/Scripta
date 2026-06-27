@@ -161,6 +161,8 @@ class GameState {
     this.sceneSixAskedSickness = false,
     this.sceneSixAddressedMissingUna = false,
     this.sceneSixEnteredMill = false,
+    this.sceneSixInsideMill = false,
+    this.sceneSixMillRatKilled = false,
     this.sceneSixAskedSoundBelow = false,
     this.sceneSixAskedForestWarning = false,
     this.sceneSixFeverbarkTaken = false,
@@ -169,6 +171,8 @@ class GameState {
     this.sceneSixRemedyPrepared = false,
     this.sceneSixUnaLeftAtMill = false,
     this.sceneSixForestPathFound = false,
+    this.sceneSixBearEncountered = false,
+    this.sceneSixBearResolved = false,
     this.sceneSixCaveMouthFound = false,
     this.sceneSixEnteredCave = false,
     this.sceneSixCaveCacheOpened = false,
@@ -301,6 +305,8 @@ class GameState {
       sceneSixAskedSickness = false,
       sceneSixAddressedMissingUna = false,
       sceneSixEnteredMill = false,
+      sceneSixInsideMill = false,
+      sceneSixMillRatKilled = false,
       sceneSixAskedSoundBelow = false,
       sceneSixAskedForestWarning = false,
       sceneSixFeverbarkTaken = false,
@@ -309,6 +315,8 @@ class GameState {
       sceneSixRemedyPrepared = false,
       sceneSixUnaLeftAtMill = false,
       sceneSixForestPathFound = false,
+      sceneSixBearEncountered = false,
+      sceneSixBearResolved = false,
       sceneSixCaveMouthFound = false,
       sceneSixEnteredCave = false,
       sceneSixCaveCacheOpened = false,
@@ -439,6 +447,8 @@ class GameState {
   final bool sceneSixAskedSickness;
   final bool sceneSixAddressedMissingUna;
   final bool sceneSixEnteredMill;
+  final bool sceneSixInsideMill;
+  final bool sceneSixMillRatKilled;
   final bool sceneSixAskedSoundBelow;
   final bool sceneSixAskedForestWarning;
   final bool sceneSixFeverbarkTaken;
@@ -447,6 +457,8 @@ class GameState {
   final bool sceneSixRemedyPrepared;
   final bool sceneSixUnaLeftAtMill;
   final bool sceneSixForestPathFound;
+  final bool sceneSixBearEncountered;
+  final bool sceneSixBearResolved;
   final bool sceneSixCaveMouthFound;
   final bool sceneSixEnteredCave;
   final bool sceneSixCaveCacheOpened;
@@ -613,6 +625,8 @@ class GameState {
       'sceneSixAskedSickness': sceneSixAskedSickness,
       'sceneSixAddressedMissingUna': sceneSixAddressedMissingUna,
       'sceneSixEnteredMill': sceneSixEnteredMill,
+      'sceneSixInsideMill': sceneSixInsideMill,
+      'sceneSixMillRatKilled': sceneSixMillRatKilled,
       'sceneSixAskedSoundBelow': sceneSixAskedSoundBelow,
       'sceneSixAskedForestWarning': sceneSixAskedForestWarning,
       'sceneSixFeverbarkTaken': sceneSixFeverbarkTaken,
@@ -621,6 +635,8 @@ class GameState {
       'sceneSixRemedyPrepared': sceneSixRemedyPrepared,
       'sceneSixUnaLeftAtMill': sceneSixUnaLeftAtMill,
       'sceneSixForestPathFound': sceneSixForestPathFound,
+      'sceneSixBearEncountered': sceneSixBearEncountered,
+      'sceneSixBearResolved': sceneSixBearResolved,
       'sceneSixCaveMouthFound': sceneSixCaveMouthFound,
       'sceneSixEnteredCave': sceneSixEnteredCave,
       'sceneSixCaveCacheOpened': sceneSixCaveCacheOpened,
@@ -779,6 +795,8 @@ class GameState {
       sceneSixAskedSickness: readBool('sceneSixAskedSickness'),
       sceneSixAddressedMissingUna: readBool('sceneSixAddressedMissingUna'),
       sceneSixEnteredMill: readBool('sceneSixEnteredMill'),
+      sceneSixInsideMill: readBool('sceneSixInsideMill'),
+      sceneSixMillRatKilled: readBool('sceneSixMillRatKilled'),
       sceneSixAskedSoundBelow: readBool('sceneSixAskedSoundBelow'),
       sceneSixAskedForestWarning: readBool('sceneSixAskedForestWarning'),
       sceneSixFeverbarkTaken: readBool('sceneSixFeverbarkTaken'),
@@ -787,6 +805,8 @@ class GameState {
       sceneSixRemedyPrepared: readBool('sceneSixRemedyPrepared'),
       sceneSixUnaLeftAtMill: readBool('sceneSixUnaLeftAtMill'),
       sceneSixForestPathFound: readBool('sceneSixForestPathFound'),
+      sceneSixBearEncountered: readBool('sceneSixBearEncountered'),
+      sceneSixBearResolved: readBool('sceneSixBearResolved'),
       sceneSixCaveMouthFound: readBool('sceneSixCaveMouthFound'),
       sceneSixEnteredCave: readBool('sceneSixEnteredCave'),
       sceneSixCaveCacheOpened: readBool('sceneSixCaveCacheOpened'),
@@ -924,6 +944,8 @@ class GameState {
     bool? sceneSixAskedSickness,
     bool? sceneSixAddressedMissingUna,
     bool? sceneSixEnteredMill,
+    bool? sceneSixInsideMill,
+    bool? sceneSixMillRatKilled,
     bool? sceneSixAskedSoundBelow,
     bool? sceneSixAskedForestWarning,
     bool? sceneSixFeverbarkTaken,
@@ -932,6 +954,8 @@ class GameState {
     bool? sceneSixRemedyPrepared,
     bool? sceneSixUnaLeftAtMill,
     bool? sceneSixForestPathFound,
+    bool? sceneSixBearEncountered,
+    bool? sceneSixBearResolved,
     bool? sceneSixCaveMouthFound,
     bool? sceneSixEnteredCave,
     bool? sceneSixCaveCacheOpened,
@@ -1121,6 +1145,9 @@ class GameState {
       sceneSixAddressedMissingUna:
           sceneSixAddressedMissingUna ?? this.sceneSixAddressedMissingUna,
       sceneSixEnteredMill: sceneSixEnteredMill ?? this.sceneSixEnteredMill,
+      sceneSixInsideMill: sceneSixInsideMill ?? this.sceneSixInsideMill,
+      sceneSixMillRatKilled:
+          sceneSixMillRatKilled ?? this.sceneSixMillRatKilled,
       sceneSixAskedSoundBelow:
           sceneSixAskedSoundBelow ?? this.sceneSixAskedSoundBelow,
       sceneSixAskedForestWarning:
@@ -1137,6 +1164,9 @@ class GameState {
           sceneSixUnaLeftAtMill ?? this.sceneSixUnaLeftAtMill,
       sceneSixForestPathFound:
           sceneSixForestPathFound ?? this.sceneSixForestPathFound,
+      sceneSixBearEncountered:
+          sceneSixBearEncountered ?? this.sceneSixBearEncountered,
+      sceneSixBearResolved: sceneSixBearResolved ?? this.sceneSixBearResolved,
       sceneSixCaveMouthFound:
           sceneSixCaveMouthFound ?? this.sceneSixCaveMouthFound,
       sceneSixEnteredCave: sceneSixEnteredCave ?? this.sceneSixEnteredCave,

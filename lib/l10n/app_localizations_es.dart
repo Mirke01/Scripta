@@ -903,6 +903,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sceneSixChoiceEnterMill => 'Entrar en el molino';
 
   @override
+  String get sceneSixChoiceExitMill => 'Volver afuera';
+
+  @override
+  String get sceneSixChoiceKillRatWithKnife =>
+      'Matar a la rata gigante con el cuchillo';
+
+  @override
+  String get sceneSixChoiceKillRatUnarmed =>
+      'Matar a la rata gigante con las manos';
+
+  @override
   String get sceneSixChoiceAskSoundBelow => 'Preguntar por el sonido de abajo';
 
   @override
@@ -928,6 +939,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sceneSixChoiceFollowForestPath =>
       'Seguir el sendero de Eleanor detras del molino';
+
+  @override
+  String get sceneSixChoiceBackAwayFromBear => 'Alejarse lentamente del oso';
+
+  @override
+  String get sceneSixChoiceDriveOffBear =>
+      'Sacar el cuchillo y ahuyentar al oso';
 
   @override
   String get sceneSixChoiceInspectCaveMouth =>
@@ -969,7 +987,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneSixUnaFeverOutput =>
-      'Una se tambalea.\nAl principio crees que solo tropezó con una piedra suelta. Luego las rodillas se le doblan.\nLa atrapas antes de que caiga al suelo.\nSu piel arde.\nMara avanza tan rápido que casi se le cae el arco.\n«Déjala en el suelo. Con cuidado.»\nUna intenta hablar, pero tose. El sonido es pequeño y húmedo. Demasiado viejo para una niña.\nMara le sube la manga y mira la muñeca manchada.\nDurante un momento terrible, no dice nada.\nLuego:\n«No es la boca negra. Todavía no.»\n«¿Puedes ayudarla?»\nMara mira hacia el molino, luego hacia el arroyo seco.\n«Puedo frenarlo.»\n«Eso no es lo que pregunté.»\n«No», dice. «Es lo que puedes tener.»\nSeñala la parte trasera del molino.\n«Corteza de fiebre bajo la rueda vieja. Milenrama plateada junto a la compuerta rota. Tela limpia hervida en agua amarga. Si tienes el hilo de Eleanor, mantenlo cerca.»';
+      'Una se tambalea.\nAl principio crees que solo tropezó con una piedra suelta. Luego las rodillas se le doblan.\nLa atrapas antes de que caiga al suelo. Su piel arde.\nMara avanza tan rápido que casi se le cae el arco.\n«Déjala en el suelo. Con cuidado.»\nUna intenta hablar, pero tose. El sonido es pequeño y húmedo. Demasiado viejo para una niña.\nMara le sube la manga, estudia la muñeca manchada y presiona con el pulgar bajo el labio inferior.\n«Sus labios aún no se han ennegrecido», dice. «Eso significa que todavía tenemos tiempo. No mucho.»\n«¿Puedes ayudarla?»\nMara mira hacia el molino, luego hacia el arroyo seco.\n«Puedo bajar la fiebre esta noche. El resto llevará días.»\nSeñala la parte trasera del molino.\n«Corteza de fiebre bajo la rueda vieja. Milenrama plateada junto a la compuerta rota. Tela limpia hervida en agua amarga. Si tienes el hilo de Eleanor, mantenlo cerca.»';
 
   @override
   String get sceneSixShowThreadOutput =>
@@ -989,7 +1007,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneSixAskSicknessOutput =>
-      'Mara retrocede al interior del molino y te indica que la sigas, pero mantiene el arco en la mano.\nDentro, el aire está espeso de harina vieja. Cubre las vigas, el suelo, los sacos, la maquinaria muerta. Cada paso deja una marca. Ganchos cuelgan del techo. Manojos de hierbas se secan sobre un hogar frío.\nEn la pared del fondo, alguien ha arañado palabras en la madera.\nNO BEBAS LO QUE HA SIDO BENDECIDO.\nMara te observa leerlo.\n«El pueblo creyó que el agua de la iglesia los protegería», dice. «La gente llevaba botellas. Cuencos. Los niños la recogían con las manos.»\nRecuerdas la tela de abajo.\nNo es el pozo.\nNo es el aire.\nEmpieza donde la gente acude limpia.';
+      'Mara señala a través de la puerta abierta. En la pared del fondo del molino, alguien ha arañado palabras en la madera.\nNO BEBAS LO QUE HA SIDO BENDECIDO.\n«El pueblo creyó que el agua de la iglesia los protegería», dice. «La gente llevaba botellas. Cuencos. Los niños la recogían con las manos.»\nRecuerdas la tela de abajo.\nNo es el pozo.\nNo es el aire.\nEmpieza donde la gente acude limpia.';
 
   @override
   String get sceneSixSicknessHighAwarenessOutput =>
@@ -1009,7 +1027,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneSixEnterMillOutput =>
-      'El interior del molino es más grande de lo que parecía desde el camino.\nEso no debería ser posible.\nLas vigas desaparecen hacia la sombra. La piedra de moler está en el centro del suelo, partida por la mitad. Algo oscuro se secó dentro de la grieta. No sangre. Demasiado espeso. Demasiado resinoso. Alrededor, alguien dibujó un círculo con ceniza.\nMara ve que miras.\n«No cruces eso.»\n«¿Qué es?»\n«Un error que aprendió a esperar.»\nDesde algún lugar bajo las tablas llega un lento raspado.\nMadera contra madera.\nLuego silencio.\nMara saca una pequeña llave de hierro del cinturón y te la ofrece.\n«La corteza de fiebre está bajo la rueda. La milenrama está fuera, junto a la compuerta. Si oyes cantar bajo el suelo, no respondas.»\nLa miras fijamente.\nElla te devuelve la mirada.\n«Soy vieja», dice Mara. «No poética.»';
+      'Mara se detiene en el umbral y se vuelve para vigilar el camino. Entras solo.\nEl molino es más grande por dentro de lo que parecía desde fuera. Las vigas desaparecen en una sombra gris de harina. La piedra de moler está partida en el centro del suelo, rodeada por un círculo de ceniza.\nUn saco se mueve junto a la rueda vieja.\nAlgo lo rompe desde dentro y cae sobre las tablas: una rata casi del tamaño de un perro joven, sin pelo a lo largo del lomo, con los dientes amarillos mojados de pasta de grano. No huye. Este lugar la ha alimentado demasiado bien para que conozca el miedo.';
+
+  @override
+  String get sceneSixEnterMillWithUnaOutput =>
+      'Mara se arrodilla junto a Una afuera y te indica que cruces la puerta.\n«Encuentra lo que necesitamos. Yo la mantendré respirando.»\nEntras solo.\nEl molino es más grande por dentro de lo que parecía desde el camino. Las vigas desaparecen en una sombra gris de harina. La piedra de moler está partida en el centro del suelo, rodeada por un círculo de ceniza.\nUn saco se mueve junto a la rueda vieja.\nAlgo lo rompe desde dentro y cae sobre las tablas: una rata casi del tamaño de un perro joven, sin pelo a lo largo del lomo, con los dientes amarillos mojados de pasta de grano. No huye. Este lugar la ha alimentado demasiado bien para que conozca el miedo.';
+
+  @override
+  String get sceneSixReenterMillOutput =>
+      'Vuelves a entrar en la oscuridad cargada de harina. Mara permanece afuera. El molino no ha cambiado mientras estabas fuera, pero las tablas responden a tu peso como si te recordaran.';
+
+  @override
+  String get sceneSixKillRatWithKnifeOutput =>
+      'La rata se lanza antes de que termines de sacar el cuchillo. Su peso golpea tu espinilla y sus dientes raspan el cuero. La inmovilizas contra la piedra rota y hundes la hoja una vez, luego otra.\nMuere a regañadientes. La sangre y la harina húmeda forman una pasta pálida debajo. La mordida es superficial, pero arde.';
+
+  @override
+  String get sceneSixKillRatUnarmedOutput =>
+      'La rata te golpea por abajo y con rapidez. Sin una hoja, la agarras detrás del cráneo mientras sus garras te desgarran los antebrazos. Sus dientes atraviesan la manga y entran en la carne.\nLa golpeas contra la piedra de moler hasta que deja de moverse. Para entonces tienes las manos resbaladizas, los brazos abiertos y cada latido empuja fuego por la mordida.';
+
+  @override
+  String get sceneSixExitMillOutput =>
+      'Retrocedes por la puerta hacia el aire frío. Mara mira la sangre sobre ti y luego la oscuridad a tu espalda. No hace preguntas. Si la rata sigue viva, la oyes moverse entre los sacos.';
 
   @override
   String get sceneSixAskSoundBelowOutput =>
@@ -1033,15 +1071,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneSixBoilCleanClothOutput =>
-      'Mara te da una tira de lino de un cajon cerrado.\n«No preguntes quien la llevo por ultima vez.»\nEl agua amarga se oscurece al hervir. No marron. No negra. Algo entre ambas, como un viejo moreton bajo la piel.\nSujetas la tela con la llave de hierro hasta que el vapor te hace llorar los ojos.\nCuando la levantas, esta limpia de una forma que no parece inocente.';
+      'En el cajón que describió Mara encuentras una tira de lino y una olla de hierro ennegrecida. El agua amarga se oscurece al hervir. No marrón. No negra. Algo intermedio, como un viejo moretón bajo la piel.\nMantienes la tela bajo la superficie hasta que el vapor te hace llorar. Cuando la levantas, está limpia de una forma que no parece inocente.';
 
   @override
   String get sceneSixPrepareRemedyOutput =>
-      'Mara machaca la corteza de fiebre con el dorso de una cuchara, desgarra la milenrama con los dedos y envuelve ambas en la tela hervida.\nBaja el paquete al agua amarga.\nEl vapor huele a corteza, metal y lluvia atrapada en una habitacion cerrada.\nUna abre los ojos cuando el cuenco llega a su boca.\n«Tengo que hacerlo?»\n«No», dice Mara. «Pero seria sensato.»\nLa ayudas a beber.\nTose una vez. Dos. Luego su respiracion encuentra un ritmo mas lento.\nLa fiebre no se va. Retrocede.\nMara le cubre los hombros con una manta.\n«Se queda aqui», dice la anciana antes de que puedas discutir. «No para siempre. Lo suficiente para que siempre siga siendo posible.»\nUna atrapa tu manga, mas debil que antes pero segura.\n«Ve», susurra. «Vuelve si el camino te deja.»';
+      'Afuera, Mara machaca la corteza de fiebre con el dorso de una cuchara, desgarra la milenrama con los dedos y envuelve ambas en la tela hervida.\nBaja el paquete al agua amarga. El vapor huele a corteza, metal y lluvia atrapada en una habitación cerrada.\nUna abre los ojos cuando el cuenco llega a su boca. La ayudas a beber. Tose dos veces y luego su respiración encuentra un ritmo más lento. La fiebre retrocede.\n«Esto no es la cura», dice Mara. «Le compra la noche. Necesito tres días para sacar el resto de su sangre. Si sus labios siguen limpios, vivirá.»\nMara cubre los hombros de Una con una manta.\n«Se queda conmigo hasta que pueda estar de pie sin mentir sobre el dolor.»\nUna atrapa tu manga, más débil que antes pero segura.\n«Ve», susurra. «Vuelve si el camino te deja.»';
 
   @override
   String get sceneSixFollowForestPathOutput =>
-      'Mara abre la puerta trasera y senala a traves de la maleza humeda.\n«Eleanor usaba ese sendero cuando no queria que el pueblo contara sus pasos.»\nEl bosque detras del molino no es profundo, pero es denso de la manera equivocada. Las ramas cuelgan demasiado bajas. Las raices cruzan el barro como venas. El aire huele a lluvia y humo viejo.\nUna piedra erguida espera entre los arboles.\nUn lado ha sido raspado hasta quedar plano.\nNo por el clima.';
+      'Detrás del molino encuentras el sendero que describió Mara. En cuanto la maleza húmeda se cierra a tu espalda, su voz y el molino desaparecen juntos.\nEl bosque es denso de la manera equivocada. Las ramas cuelgan demasiado bajas. Las raíces cruzan el barro como venas. Entonces los pájaros callan.\nUn oso sale de detrás de un aliso caído. Viejo, ancho, con una oreja arrancada. El barro le oscurece el hocico. Se alza lo justo para mostrarte lo que provocaría correr, luego cae a cuatro patas y bloquea el sendero.';
+
+  @override
+  String get sceneSixBackAwayFromBearOutput =>
+      'Bajas la mirada y cedes el sendero al oso, un paso cuidadoso cada vez. Te sigue durante varios pasos, respirando con fuerza suficiente para mover las hojas mojadas.\nNo corres. Al final gira hacia el arroyo y el bosque vuelve a producir pequeños sonidos. Cuando rodeas el lugar, la piedra erguida espera más allá del aliso.';
+
+  @override
+  String get sceneSixDriveOffBearOutput =>
+      'Sacas el cuchillo y golpeas su lomo contra la piedra erguida. El metal resuena entre los árboles.\nEl oso carga de todos modos. Aguantas hasta sentir su aliento en la cara, luego cortas la parte blanda del hocico y te arrojas a un lado. Una pata te alcanza el hombro como una rama al caer.\nEl oso ruge, más sorprendido que herido, y se pierde entre la maleza. Sigues de pie. Apenas. Más allá de las ramas rotas espera una piedra erguida.';
 
   @override
   String get sceneSixInspectCaveMouthOutput =>

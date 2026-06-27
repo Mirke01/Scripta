@@ -105,6 +105,13 @@ class _SceneSixViewState extends State<SceneSixView> {
   }
 
   List<NarrativeChoice> _choices(AppLocalizations localizations) {
+    if (_gameState.sceneSixForestPathFound) {
+      return _forestChoices(localizations);
+    }
+    if (_gameState.sceneSixInsideMill) {
+      return _millChoices(localizations);
+    }
+
     return [
       if (_unaIsWithPlayer &&
           _isOpeningMoment &&
@@ -175,6 +182,11 @@ class _SceneSixViewState extends State<SceneSixView> {
           label: localizations.sceneSixChoiceEnterMill,
           onSelected: () => _enterMill(localizations),
         ),
+      if (_gameState.sceneSixEnteredMill)
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceEnterMill,
+          onSelected: () => _enterMill(localizations),
+        ),
       if (_gameState.sceneSixEnteredMill && !_gameState.sceneSixAskedSoundBelow)
         NarrativeChoice(
           label: localizations.sceneSixChoiceAskSoundBelow,
@@ -189,20 +201,10 @@ class _SceneSixViewState extends State<SceneSixView> {
       if (_gameState.sceneSixEnteredMill &&
           _gameState.sceneSixBitterWaterStarted &&
           !_gameState.sceneSixRemedyPrepared) ...[
-        if (!_gameState.sceneSixFeverbarkTaken)
-          NarrativeChoice(
-            label: localizations.sceneSixChoiceTakeFeverbark,
-            onSelected: () => _takeFeverbark(localizations),
-          ),
         if (!_gameState.sceneSixSilverYarrowTaken)
           NarrativeChoice(
             label: localizations.sceneSixChoiceTakeSilverYarrow,
             onSelected: () => _takeSilverYarrow(localizations),
-          ),
-        if (!_gameState.sceneSixCleanClothBoiled)
-          NarrativeChoice(
-            label: localizations.sceneSixChoiceBoilCleanCloth,
-            onSelected: () => _boilCleanCloth(localizations),
           ),
         if (_hasRemedyIngredients)
           NarrativeChoice(
@@ -212,19 +214,72 @@ class _SceneSixViewState extends State<SceneSixView> {
       ],
       if (_gameState.sceneSixEnteredMill &&
           !_gameState.sceneSixForestPathFound &&
-          (!_gameState.sceneSixBitterWaterStarted ||
-              _gameState.sceneSixRemedyPrepared))
+          (!_unaIsWithPlayer || _gameState.sceneSixRemedyPrepared))
         NarrativeChoice(
           label: localizations.sceneSixChoiceFollowForestPath,
           onSelected: () => _followForestPath(localizations),
         ),
-      if (_gameState.sceneSixForestPathFound &&
+    ];
+  }
+
+  List<NarrativeChoice> _millChoices(AppLocalizations localizations) {
+    return [
+      if (!_gameState.sceneSixMillRatKilled)
+        NarrativeChoice(
+          label: _gameState.hasKnife
+              ? localizations.sceneSixChoiceKillRatWithKnife
+              : localizations.sceneSixChoiceKillRatUnarmed,
+          onSelected: () => _killMillRat(localizations),
+        ),
+      if (_gameState.sceneSixMillRatKilled &&
+          _gameState.sceneSixBitterWaterStarted &&
+          !_gameState.sceneSixRemedyPrepared) ...[
+        if (!_gameState.sceneSixFeverbarkTaken)
+          NarrativeChoice(
+            label: localizations.sceneSixChoiceTakeFeverbark,
+            onSelected: () => _takeFeverbark(localizations),
+          ),
+        if (!_gameState.sceneSixCleanClothBoiled)
+          NarrativeChoice(
+            label: localizations.sceneSixChoiceBoilCleanCloth,
+            onSelected: () => _boilCleanCloth(localizations),
+          ),
+      ],
+      NarrativeChoice(
+        label: localizations.sceneSixChoiceExitMill,
+        onSelected: () => _exitMill(localizations),
+      ),
+    ];
+  }
+
+  List<NarrativeChoice> _forestChoices(AppLocalizations localizations) {
+    return [
+      if (!_gameState.sceneSixBearEncountered &&
           !_gameState.sceneSixCaveMouthFound)
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceFollowForestPath,
+          onSelected: () => _followForestPath(localizations),
+        ),
+      if (_gameState.sceneSixBearEncountered &&
+          !_gameState.sceneSixBearResolved) ...[
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceBackAwayFromBear,
+          onSelected: () => _backAwayFromBear(localizations),
+        ),
+        if (_gameState.hasKnife)
+          NarrativeChoice(
+            label: localizations.sceneSixChoiceDriveOffBear,
+            onSelected: () => _driveOffBear(localizations),
+          ),
+      ],
+      if (_gameState.sceneSixBearResolved && !_gameState.sceneSixCaveMouthFound)
         NarrativeChoice(
           label: localizations.sceneSixChoiceInspectCaveMouth,
           onSelected: () => _inspectCaveMouth(localizations),
         ),
-      if (_gameState.sceneSixCaveMouthFound && !_gameState.sceneSixEnteredCave)
+      if (_gameState.sceneSixForestPathFound &&
+          _gameState.sceneSixCaveMouthFound &&
+          !_gameState.sceneSixEnteredCave)
         NarrativeChoice(
           label: localizations.sceneSixChoiceEnterCave,
           onSelected: () => _enterCave(localizations),
@@ -379,10 +434,42 @@ class _SceneSixViewState extends State<SceneSixView> {
   }
 
   void _enterMill(AppLocalizations localizations) {
+    final firstEntry = !_gameState.sceneSixEnteredMill;
     _applyChoice(
       localizations.sceneSixChoiceEnterMill,
-      localizations.sceneSixEnterMillOutput,
-      _gameState.copyWith(sceneSixEnteredMill: true),
+      firstEntry
+          ? (_unaIsWithPlayer && !_gameState.sceneSixUnaLeftAtMill
+                ? localizations.sceneSixEnterMillWithUnaOutput
+                : localizations.sceneSixEnterMillOutput)
+          : localizations.sceneSixReenterMillOutput,
+      _gameState.copyWith(sceneSixEnteredMill: true, sceneSixInsideMill: true),
+    );
+  }
+
+  void _killMillRat(AppLocalizations localizations) {
+    final hasKnife = _gameState.hasKnife;
+    _applyChoice(
+      hasKnife
+          ? localizations.sceneSixChoiceKillRatWithKnife
+          : localizations.sceneSixChoiceKillRatUnarmed,
+      hasKnife
+          ? localizations.sceneSixKillRatWithKnifeOutput
+          : localizations.sceneSixKillRatUnarmedOutput,
+      _gameState
+          .applyDelta(
+            hasKnife
+                ? const GameStateDelta(conviction: 1, health: -4)
+                : const GameStateDelta(conviction: 1, health: -18),
+          )
+          .copyWith(sceneSixMillRatKilled: true),
+    );
+  }
+
+  void _exitMill(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoiceExitMill,
+      localizations.sceneSixExitMillOutput,
+      _gameState.copyWith(sceneSixInsideMill: false),
     );
   }
 
@@ -455,7 +542,31 @@ class _SceneSixViewState extends State<SceneSixView> {
       localizations.sceneSixFollowForestPathOutput,
       _gameState
           .applyDelta(const GameStateDelta(awareness: 1))
-          .copyWith(sceneSixForestPathFound: true),
+          .copyWith(
+            sceneSixInsideMill: false,
+            sceneSixForestPathFound: true,
+            sceneSixBearEncountered: true,
+          ),
+    );
+  }
+
+  void _backAwayFromBear(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoiceBackAwayFromBear,
+      localizations.sceneSixBackAwayFromBearOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 2))
+          .copyWith(sceneSixBearResolved: true),
+    );
+  }
+
+  void _driveOffBear(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoiceDriveOffBear,
+      localizations.sceneSixDriveOffBearOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(conviction: 2, health: -10))
+          .copyWith(sceneSixBearResolved: true),
     );
   }
 

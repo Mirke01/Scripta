@@ -1428,8 +1428,8 @@ void main() {
     await tester.pump();
 
     for (final label in [
+      'Kill the giant rat with your bare hands',
       'Cut feverbark from under the wheel',
-      'Gather silver yarrow by the sluice',
       'Boil clean cloth in bitter water',
     ]) {
       final choice = find.text(label);
@@ -1438,12 +1438,23 @@ void main() {
       await tester.pump();
     }
 
+    final exitMill = find.text('Go back outside');
+    await tester.ensureVisible(exitMill);
+    await tester.tap(exitMill);
+    await tester.pump();
+
+    final gatherYarrow = find.text('Gather silver yarrow by the sluice');
+    await tester.ensureVisible(gatherYarrow);
+    await tester.tap(gatherYarrow);
+    await tester.pump();
+
     final prepareRemedy = find.text('Prepare the bitter-water remedy');
     await tester.ensureVisible(prepareRemedy);
     await tester.tap(prepareRemedy);
     await tester.pump();
 
-    expect(find.textContaining('The fever does not leave'), findsOneWidget);
+    expect(find.textContaining('This is not the cure'), findsOneWidget);
+    expect(find.textContaining('I need three days'), findsOneWidget);
     expect(find.text('Follow Eleanor\'s path behind the mill'), findsOneWidget);
     expect(find.textContaining('Quest started'), findsNothing);
   });
@@ -1469,6 +1480,7 @@ void main() {
 
     for (final label in [
       'Follow Eleanor\'s path behind the mill',
+      'Back away from the bear slowly',
       'Inspect the hidden cave mouth',
       'Enter the cave',
       'Open the swollen cache',
@@ -1488,6 +1500,130 @@ void main() {
 
     expect(find.text('Scene 7 - The Roadside Tavern'), findsWidgets);
     expect(find.text('Stand up for the tavernkeeper'), findsOneWidget);
+  });
+
+  testWidgets('mill interior hides Mara dialogue and supports reentry', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSixView(initialGameState: GameState(hasKnife: true)),
+      ),
+    );
+
+    final firstEnterMill = find.text('Enter the mill');
+    await tester.ensureVisible(firstEnterMill);
+    await tester.tap(firstEnterMill);
+    await tester.pump();
+
+    expect(find.text('"Who are you?"'), findsNothing);
+    expect(find.text('Kill the giant rat with the knife'), findsOneWidget);
+
+    final exitMill = find.text('Go back outside');
+    await tester.ensureVisible(exitMill);
+    await tester.tap(exitMill);
+    await tester.pump();
+
+    expect(find.text('"Who are you?"'), findsOneWidget);
+    final reenterMill = find.text('Enter the mill');
+    await tester.ensureVisible(reenterMill);
+    await tester.tap(reenterMill);
+    await tester.pump();
+
+    expect(find.textContaining('Mara remains outside'), findsOneWidget);
+    expect(find.text('"Who are you?"'), findsNothing);
+  });
+
+  testWidgets('fighting the mill rat unarmed costs much more health', (
+    WidgetTester tester,
+  ) async {
+    Future<int?> fightRat({required bool hasKnife, required Key key}) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          key: key,
+          locale: const Locale('en'),
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SceneSixView(
+            initialGameState: GameState(hasKnife: hasKnife, health: 50),
+          ),
+        ),
+      );
+
+      final enterMill = find.text('Enter the mill');
+      await tester.ensureVisible(enterMill);
+      await tester.tap(enterMill);
+      await tester.pump();
+      final fightChoice = find.text(
+        hasKnife
+            ? 'Kill the giant rat with the knife'
+            : 'Kill the giant rat with your bare hands',
+      );
+      await tester.ensureVisible(fightChoice);
+      await tester.tap(fightChoice);
+      await tester.pump();
+
+      return tester
+          .widget<NarrativeSceneView>(find.byType(NarrativeSceneView))
+          .saveGameData
+          ?.gameState
+          ?.health;
+    }
+
+    final knifeHealth = await fightRat(
+      hasKnife: true,
+      key: const ValueKey('knife-rat-fight'),
+    );
+    final unarmedHealth = await fightRat(
+      hasKnife: false,
+      key: const ValueKey('unarmed-rat-fight'),
+    );
+
+    expect(knifeHealth, 46);
+    expect(unarmedHealth, 32);
+  });
+
+  testWidgets('forest encounter removes Mara dialogue and reveals the bear', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSixView(
+          initialGameState: GameState(sceneSixEnteredMill: true),
+        ),
+      ),
+    );
+
+    final forestPath = find.text('Follow Eleanor\'s path behind the mill');
+    await tester.ensureVisible(forestPath);
+    await tester.tap(forestPath);
+    await tester.pump();
+
+    expect(find.textContaining('A bear steps'), findsOneWidget);
+    expect(find.text('Back away from the bear slowly'), findsOneWidget);
+    expect(find.text('"Who are you?"'), findsNothing);
+    expect(find.text('Ask about the sickness'), findsNothing);
   });
 
   testWidgets('tavern child quest has a good rescue resolution', (

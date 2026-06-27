@@ -895,6 +895,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sceneSixChoiceEnterMill => 'Enter the mill';
 
   @override
+  String get sceneSixChoiceExitMill => 'Go back outside';
+
+  @override
+  String get sceneSixChoiceKillRatWithKnife =>
+      'Kill the giant rat with the knife';
+
+  @override
+  String get sceneSixChoiceKillRatUnarmed =>
+      'Kill the giant rat with your bare hands';
+
+  @override
   String get sceneSixChoiceAskSoundBelow => 'Ask about the sound below';
 
   @override
@@ -917,6 +928,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sceneSixChoiceFollowForestPath =>
       'Follow Eleanor\'s path behind the mill';
+
+  @override
+  String get sceneSixChoiceBackAwayFromBear => 'Back away from the bear slowly';
+
+  @override
+  String get sceneSixChoiceDriveOffBear =>
+      'Draw the knife and drive the bear off';
 
   @override
   String get sceneSixChoiceInspectCaveMouth => 'Inspect the hidden cave mouth';
@@ -957,7 +975,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSixUnaFeverOutput =>
-      'Una sways.\nAt first you think she has only stumbled on loose stone. Then her knees fold.\nYou catch her before she hits the ground.\nHer skin burns.\nMara steps forward so quickly the bow nearly falls from her hand.\n\"Put her down. Gently.\"\nUna tries to speak, but coughs instead. The sound is small and wet. Too old for a child.\nMara pulls back Una\'s sleeve and looks at the stained wrist.\nFor one terrible moment, she says nothing.\nThen:\n\"Not the black mouth. Not yet.\"\n\"Can you help her?\"\nMara looks toward the mill, then toward the dry creek.\n\"I can slow it.\"\n\"That is not what I asked.\"\n\"No,\" she says. \"It is what you can have.\"\nShe points toward the back of the mill.\n\"Feverbark under the old wheel. Silver yarrow by the broken sluice. Clean cloth boiled in bitter water. If you have Eleanor\'s thread, keep it close.\"';
+      'Una sways.\nAt first you think she has only stumbled on loose stone. Then her knees fold.\nYou catch her before she hits the ground. Her skin burns.\nMara steps forward so quickly the bow nearly falls from her hand.\n\"Put her down. Gently.\"\nUna tries to speak, but coughs instead. The sound is small and wet. Too old for a child.\nMara pulls back Una\'s sleeve, studies the stained wrist, then presses a thumb beneath the girl\'s lower lip.\n\"Her lips have not blackened,\" she says. \"That means we still have time. Not much.\"\n\"Can you help her?\"\nMara looks toward the mill, then toward the dry creek.\n\"I can break the fever tonight. The rest will take days.\"\nShe points toward the back of the mill.\n\"Feverbark under the old wheel. Silver yarrow by the broken sluice. Clean cloth boiled in bitter water. If you have Eleanor\'s thread, keep it close.\"';
 
   @override
   String get sceneSixShowThreadOutput =>
@@ -977,7 +995,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSixAskSicknessOutput =>
-      'Mara steps back into the mill and motions for you to follow, but keeps the bow in hand.\nInside, the air is thick with old flour. It covers the beams, the floor, the sacks, the dead machinery. Every step leaves a mark. Hooks hang from the ceiling. Bundles of herbs dry above a cold hearth.\nOn the far wall, someone has scratched words into the wood.\nDO NOT DRINK WHAT HAS BEEN BLESSED.\nMara watches you read it.\n\"The village thought the church water would protect them,\" she says. \"People brought bottles. Bowls. Children cupped it in their hands.\"\nYou remember the cloth from below.\nIt is not the well.\nIt is not the air.\nIt begins where people come clean.';
+      'Mara points through the open doorway. On the far wall of the mill, someone has scratched words into the wood.\nDO NOT DRINK WHAT HAS BEEN BLESSED.\n\"The village thought the church water would protect them,\" she says. \"People brought bottles. Bowls. Children cupped it in their hands.\"\nYou remember the cloth from below.\nIt is not the well.\nIt is not the air.\nIt begins where people come clean.';
 
   @override
   String get sceneSixSicknessHighAwarenessOutput =>
@@ -997,7 +1015,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSixEnterMillOutput =>
-      'The inside of the mill is larger than it looked from the road.\nThat should not be possible.\nThe beams vanish upward into shadow. The grinding stone sits in the center of the floor, split down the middle. Something dark has dried inside the crack. Not blood. Too thick. Too resinous. Around it, someone has drawn a circle in ash.\nMara sees you looking.\n\"Do not step over that.\"\n\"What is it?\"\n\"A mistake that has learned to wait.\"\nFrom somewhere beneath the floorboards comes a slow scrape.\nWood against wood.\nThen silence.\nMara takes a small iron key from her belt and holds it out.\n\"The feverbark is below the wheel. The yarrow is outside by the sluice. If you hear singing under the floor, do not answer it.\"\nYou stare at her.\nShe stares back.\n\"I am old,\" Mara says. \"Not poetic.\"';
+      'Mara stops at the threshold and turns to watch the road. You enter alone.\nThe inside of the mill is larger than it looked from outside. Beams vanish upward into flour-grey shadow. The grinding stone sits split in the center of the floor, circled with ash.\nA sack moves beside the old wheel.\nSomething tears through it and drops onto the boards: a rat nearly the size of a hound pup, hairless along its spine, its yellow teeth wet with grain paste. It does not flee. This place has fed it too well for fear.';
+
+  @override
+  String get sceneSixEnterMillWithUnaOutput =>
+      'Mara kneels beside Una outside and waves you through the doorway.\n\"Find what we need. I will keep her breathing.\"\nYou enter alone.\nThe mill is larger inside than it looked from the road. Beams vanish upward into flour-grey shadow. The grinding stone sits split in the center of the floor, circled with ash.\nA sack moves beside the old wheel.\nSomething tears through it and drops onto the boards: a rat nearly the size of a hound pup, hairless along its spine, its yellow teeth wet with grain paste. It does not flee. This place has fed it too well for fear.';
+
+  @override
+  String get sceneSixReenterMillOutput =>
+      'You step back into the flour-heavy dark. Mara remains outside. The mill has not changed while you were gone, but the boards answer your weight as if they remember it.';
+
+  @override
+  String get sceneSixKillRatWithKnifeOutput =>
+      'The rat launches itself before you finish drawing the knife. Its weight strikes your shin and its teeth scrape leather. You pin it against the broken stone and drive the blade down once, then again.\nIt dies reluctantly. Blood and wet flour make a pale paste beneath it. The bite is shallow, but it burns.';
+
+  @override
+  String get sceneSixKillRatUnarmedOutput =>
+      'The rat hits you low and fast. With no blade, you catch it behind the skull while its claws rake your forearms. Its teeth close through your sleeve and into flesh.\nYou smash it against the grinding stone until it stops moving. By then your hands are slick, your arms are torn, and every heartbeat pushes fire through the bite.';
+
+  @override
+  String get sceneSixExitMillOutput =>
+      'You retreat through the doorway into cold air. Mara looks toward the blood on you, then toward the darkness behind you. She asks no question. If the rat still lives, you can hear it moving among the sacks.';
 
   @override
   String get sceneSixAskSoundBelowOutput =>
@@ -1021,15 +1059,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSixBoilCleanClothOutput =>
-      'Mara gives you a strip of linen from a locked drawer.\n\"Do not ask who wore it last.\"\nThe bitter water darkens as it boils. Not brown. Not black. Something between, like an old bruise under skin.\nYou hold the cloth down with the iron key until the steam makes your eyes water.\nWhen you lift it, it is clean in a way that does not feel innocent.';
+      'In the drawer Mara described, you find a strip of linen and a blackened iron pot. The bitter water darkens as it boils. Not brown. Not black. Something between, like an old bruise under skin.\nYou hold the cloth beneath the surface until the steam makes your eyes water. When you lift it, it is clean in a way that does not feel innocent.';
 
   @override
   String get sceneSixPrepareRemedyOutput =>
-      'Mara crushes the feverbark with the back of a spoon, tears the yarrow by hand, then wraps both inside the boiled cloth.\nShe lowers the bundle into bitter water.\nThe steam smells of bark, metal, and rain trapped in a closed room.\nUna opens her eyes when the bowl reaches her mouth.\n\"Must I?\"\n\"No,\" Mara says. \"But it would be wise.\"\nYou help her drink.\nShe coughs once. Twice. Then her breathing finds a slower rhythm.\nThe fever does not leave. It retreats.\nMara pulls a blanket over her shoulders.\n\"She stays here,\" the old woman says before you can argue. \"Not forever. Long enough that forever remains possible.\"\nUna catches your sleeve, weaker than before but sure.\n\"Go,\" she whispers. \"Come back if the road lets you.\"';
+      'Outside, Mara crushes the feverbark with the back of a spoon, tears the yarrow by hand, then wraps both inside the boiled cloth.\nShe lowers the bundle into bitter water. The steam smells of bark, metal, and rain trapped in a closed room.\nUna opens her eyes when the bowl reaches her mouth. You help her drink. She coughs twice, then her breathing finds a slower rhythm. The fever retreats.\n\"This is not the cure,\" Mara says. \"It buys her the night. I need three days to draw the rest from her blood. If her lips stay clear, she will live.\"\nMara pulls a blanket over Una\'s shoulders.\n\"She stays with me until she can stand without lying about the pain.\"\nUna catches your sleeve, weaker than before but sure.\n\"Go,\" she whispers. \"Come back if the road lets you.\"';
 
   @override
   String get sceneSixFollowForestPathOutput =>
-      'Mara opens the back door and points through the wet brush.\n\"Eleanor used that path when she did not want the village counting her steps.\"\nThe forest behind the mill is not deep, but it is dense in the wrong way. Branches hang too low. Roots cross the mud like veins. The air smells of rain and old smoke.\nA standing stone waits between the trees.\nOne side has been scraped flat.\nNot by weather.';
+      'Behind the mill, you find the path Mara described. Once the wet brush closes behind you, her voice and the mill disappear together.\nThe forest is dense in the wrong way. Branches hang too low. Roots cross the mud like veins. Then the birds stop.\nA bear steps from behind a fallen alder. Old, broad, one ear torn away. Mud darkens its muzzle. It rises just enough to show you what running would invite, then drops onto all fours and blocks the path.';
+
+  @override
+  String get sceneSixBackAwayFromBearOutput =>
+      'You lower your gaze and give the bear the path one careful step at a time. It follows for several paces, breathing hard enough to move the wet leaves.\nYou do not run. Eventually it turns toward the creek, and the forest begins making small sounds again. When you circle back, the standing stone waits beyond the alder.';
+
+  @override
+  String get sceneSixDriveOffBearOutput =>
+      'You draw the knife and strike its spine against the standing stone. Metal rings through the trees.\nThe bear charges anyway. You hold until its breath reaches your face, then cut across the soft end of its muzzle and throw yourself aside. A paw catches your shoulder like a falling branch.\nThe bear bellows, shocked more than wounded, and crashes away through the brush. You remain standing. Barely. Beyond the torn branches, a standing stone waits.';
 
   @override
   String get sceneSixInspectCaveMouthOutput =>
