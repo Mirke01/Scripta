@@ -162,6 +162,35 @@ class GameState {
     this.sceneSixAddressedMissingUna = false,
     this.sceneSixEnteredMill = false,
     this.sceneSixAskedSoundBelow = false,
+    this.sceneSixAskedForestWarning = false,
+    this.sceneSixFeverbarkTaken = false,
+    this.sceneSixSilverYarrowTaken = false,
+    this.sceneSixCleanClothBoiled = false,
+    this.sceneSixRemedyPrepared = false,
+    this.sceneSixUnaLeftAtMill = false,
+    this.sceneSixForestPathFound = false,
+    this.sceneSixCaveMouthFound = false,
+    this.sceneSixEnteredCave = false,
+    this.sceneSixCaveCacheOpened = false,
+    this.sceneSixLeftForValley = false,
+    this.hasRustySword = false,
+    this.hasOldArmor = false,
+    this.hasStrangeCoin = false,
+    this.hasMarkedCloth = false,
+    this.sceneSevenDefendedTavernkeeper = false,
+    this.sceneSevenStayedNeutral = false,
+    this.sceneSevenJoinedBullies = false,
+    this.sceneSevenMetJana = false,
+    this.sceneSevenAcceptedChildQuest = false,
+    this.sceneSevenRefusedChildQuest = false,
+    this.sceneSevenFoundChildClue = false,
+    this.sceneSevenConfrontedBullies = false,
+    this.sceneSevenBetrayedBullies = false,
+    this.sceneSevenChildRescued = false,
+    this.sceneSevenChildAbandoned = false,
+    this.sceneSevenRefusedReward = false,
+    this.sceneSevenTookReward = false,
+    this.sceneSevenDemandedSexualPayment = false,
     this.fragmentedMemoryUnlocked = false,
     this.forceDoorAttempts = 0,
     this.callForHelpAttempts = 0,
@@ -273,6 +302,35 @@ class GameState {
       sceneSixAddressedMissingUna = false,
       sceneSixEnteredMill = false,
       sceneSixAskedSoundBelow = false,
+      sceneSixAskedForestWarning = false,
+      sceneSixFeverbarkTaken = false,
+      sceneSixSilverYarrowTaken = false,
+      sceneSixCleanClothBoiled = false,
+      sceneSixRemedyPrepared = false,
+      sceneSixUnaLeftAtMill = false,
+      sceneSixForestPathFound = false,
+      sceneSixCaveMouthFound = false,
+      sceneSixEnteredCave = false,
+      sceneSixCaveCacheOpened = false,
+      sceneSixLeftForValley = false,
+      hasRustySword = false,
+      hasOldArmor = false,
+      hasStrangeCoin = false,
+      hasMarkedCloth = false,
+      sceneSevenDefendedTavernkeeper = false,
+      sceneSevenStayedNeutral = false,
+      sceneSevenJoinedBullies = false,
+      sceneSevenMetJana = false,
+      sceneSevenAcceptedChildQuest = false,
+      sceneSevenRefusedChildQuest = false,
+      sceneSevenFoundChildClue = false,
+      sceneSevenConfrontedBullies = false,
+      sceneSevenBetrayedBullies = false,
+      sceneSevenChildRescued = false,
+      sceneSevenChildAbandoned = false,
+      sceneSevenRefusedReward = false,
+      sceneSevenTookReward = false,
+      sceneSevenDemandedSexualPayment = false,
       fragmentedMemoryUnlocked = false,
       forceDoorAttempts = 0,
       callForHelpAttempts = 0,
@@ -382,6 +440,35 @@ class GameState {
   final bool sceneSixAddressedMissingUna;
   final bool sceneSixEnteredMill;
   final bool sceneSixAskedSoundBelow;
+  final bool sceneSixAskedForestWarning;
+  final bool sceneSixFeverbarkTaken;
+  final bool sceneSixSilverYarrowTaken;
+  final bool sceneSixCleanClothBoiled;
+  final bool sceneSixRemedyPrepared;
+  final bool sceneSixUnaLeftAtMill;
+  final bool sceneSixForestPathFound;
+  final bool sceneSixCaveMouthFound;
+  final bool sceneSixEnteredCave;
+  final bool sceneSixCaveCacheOpened;
+  final bool sceneSixLeftForValley;
+  final bool hasRustySword;
+  final bool hasOldArmor;
+  final bool hasStrangeCoin;
+  final bool hasMarkedCloth;
+  final bool sceneSevenDefendedTavernkeeper;
+  final bool sceneSevenStayedNeutral;
+  final bool sceneSevenJoinedBullies;
+  final bool sceneSevenMetJana;
+  final bool sceneSevenAcceptedChildQuest;
+  final bool sceneSevenRefusedChildQuest;
+  final bool sceneSevenFoundChildClue;
+  final bool sceneSevenConfrontedBullies;
+  final bool sceneSevenBetrayedBullies;
+  final bool sceneSevenChildRescued;
+  final bool sceneSevenChildAbandoned;
+  final bool sceneSevenRefusedReward;
+  final bool sceneSevenTookReward;
+  final bool sceneSevenDemandedSexualPayment;
   final bool fragmentedMemoryUnlocked;
   final int forceDoorAttempts;
   final int callForHelpAttempts;
@@ -527,6 +614,35 @@ class GameState {
       'sceneSixAddressedMissingUna': sceneSixAddressedMissingUna,
       'sceneSixEnteredMill': sceneSixEnteredMill,
       'sceneSixAskedSoundBelow': sceneSixAskedSoundBelow,
+      'sceneSixAskedForestWarning': sceneSixAskedForestWarning,
+      'sceneSixFeverbarkTaken': sceneSixFeverbarkTaken,
+      'sceneSixSilverYarrowTaken': sceneSixSilverYarrowTaken,
+      'sceneSixCleanClothBoiled': sceneSixCleanClothBoiled,
+      'sceneSixRemedyPrepared': sceneSixRemedyPrepared,
+      'sceneSixUnaLeftAtMill': sceneSixUnaLeftAtMill,
+      'sceneSixForestPathFound': sceneSixForestPathFound,
+      'sceneSixCaveMouthFound': sceneSixCaveMouthFound,
+      'sceneSixEnteredCave': sceneSixEnteredCave,
+      'sceneSixCaveCacheOpened': sceneSixCaveCacheOpened,
+      'sceneSixLeftForValley': sceneSixLeftForValley,
+      'hasRustySword': hasRustySword,
+      'hasOldArmor': hasOldArmor,
+      'hasStrangeCoin': hasStrangeCoin,
+      'hasMarkedCloth': hasMarkedCloth,
+      'sceneSevenDefendedTavernkeeper': sceneSevenDefendedTavernkeeper,
+      'sceneSevenStayedNeutral': sceneSevenStayedNeutral,
+      'sceneSevenJoinedBullies': sceneSevenJoinedBullies,
+      'sceneSevenMetJana': sceneSevenMetJana,
+      'sceneSevenAcceptedChildQuest': sceneSevenAcceptedChildQuest,
+      'sceneSevenRefusedChildQuest': sceneSevenRefusedChildQuest,
+      'sceneSevenFoundChildClue': sceneSevenFoundChildClue,
+      'sceneSevenConfrontedBullies': sceneSevenConfrontedBullies,
+      'sceneSevenBetrayedBullies': sceneSevenBetrayedBullies,
+      'sceneSevenChildRescued': sceneSevenChildRescued,
+      'sceneSevenChildAbandoned': sceneSevenChildAbandoned,
+      'sceneSevenRefusedReward': sceneSevenRefusedReward,
+      'sceneSevenTookReward': sceneSevenTookReward,
+      'sceneSevenDemandedSexualPayment': sceneSevenDemandedSexualPayment,
       'fragmentedMemoryUnlocked': fragmentedMemoryUnlocked,
       'forceDoorAttempts': forceDoorAttempts,
       'callForHelpAttempts': callForHelpAttempts,
@@ -664,6 +780,39 @@ class GameState {
       sceneSixAddressedMissingUna: readBool('sceneSixAddressedMissingUna'),
       sceneSixEnteredMill: readBool('sceneSixEnteredMill'),
       sceneSixAskedSoundBelow: readBool('sceneSixAskedSoundBelow'),
+      sceneSixAskedForestWarning: readBool('sceneSixAskedForestWarning'),
+      sceneSixFeverbarkTaken: readBool('sceneSixFeverbarkTaken'),
+      sceneSixSilverYarrowTaken: readBool('sceneSixSilverYarrowTaken'),
+      sceneSixCleanClothBoiled: readBool('sceneSixCleanClothBoiled'),
+      sceneSixRemedyPrepared: readBool('sceneSixRemedyPrepared'),
+      sceneSixUnaLeftAtMill: readBool('sceneSixUnaLeftAtMill'),
+      sceneSixForestPathFound: readBool('sceneSixForestPathFound'),
+      sceneSixCaveMouthFound: readBool('sceneSixCaveMouthFound'),
+      sceneSixEnteredCave: readBool('sceneSixEnteredCave'),
+      sceneSixCaveCacheOpened: readBool('sceneSixCaveCacheOpened'),
+      sceneSixLeftForValley: readBool('sceneSixLeftForValley'),
+      hasRustySword: readBool('hasRustySword'),
+      hasOldArmor: readBool('hasOldArmor'),
+      hasStrangeCoin: readBool('hasStrangeCoin'),
+      hasMarkedCloth: readBool('hasMarkedCloth'),
+      sceneSevenDefendedTavernkeeper: readBool(
+        'sceneSevenDefendedTavernkeeper',
+      ),
+      sceneSevenStayedNeutral: readBool('sceneSevenStayedNeutral'),
+      sceneSevenJoinedBullies: readBool('sceneSevenJoinedBullies'),
+      sceneSevenMetJana: readBool('sceneSevenMetJana'),
+      sceneSevenAcceptedChildQuest: readBool('sceneSevenAcceptedChildQuest'),
+      sceneSevenRefusedChildQuest: readBool('sceneSevenRefusedChildQuest'),
+      sceneSevenFoundChildClue: readBool('sceneSevenFoundChildClue'),
+      sceneSevenConfrontedBullies: readBool('sceneSevenConfrontedBullies'),
+      sceneSevenBetrayedBullies: readBool('sceneSevenBetrayedBullies'),
+      sceneSevenChildRescued: readBool('sceneSevenChildRescued'),
+      sceneSevenChildAbandoned: readBool('sceneSevenChildAbandoned'),
+      sceneSevenRefusedReward: readBool('sceneSevenRefusedReward'),
+      sceneSevenTookReward: readBool('sceneSevenTookReward'),
+      sceneSevenDemandedSexualPayment: readBool(
+        'sceneSevenDemandedSexualPayment',
+      ),
       fragmentedMemoryUnlocked: readBool('fragmentedMemoryUnlocked'),
       forceDoorAttempts: readInt('forceDoorAttempts', 0),
       callForHelpAttempts: readInt('callForHelpAttempts', 0),
@@ -776,6 +925,35 @@ class GameState {
     bool? sceneSixAddressedMissingUna,
     bool? sceneSixEnteredMill,
     bool? sceneSixAskedSoundBelow,
+    bool? sceneSixAskedForestWarning,
+    bool? sceneSixFeverbarkTaken,
+    bool? sceneSixSilverYarrowTaken,
+    bool? sceneSixCleanClothBoiled,
+    bool? sceneSixRemedyPrepared,
+    bool? sceneSixUnaLeftAtMill,
+    bool? sceneSixForestPathFound,
+    bool? sceneSixCaveMouthFound,
+    bool? sceneSixEnteredCave,
+    bool? sceneSixCaveCacheOpened,
+    bool? sceneSixLeftForValley,
+    bool? hasRustySword,
+    bool? hasOldArmor,
+    bool? hasStrangeCoin,
+    bool? hasMarkedCloth,
+    bool? sceneSevenDefendedTavernkeeper,
+    bool? sceneSevenStayedNeutral,
+    bool? sceneSevenJoinedBullies,
+    bool? sceneSevenMetJana,
+    bool? sceneSevenAcceptedChildQuest,
+    bool? sceneSevenRefusedChildQuest,
+    bool? sceneSevenFoundChildClue,
+    bool? sceneSevenConfrontedBullies,
+    bool? sceneSevenBetrayedBullies,
+    bool? sceneSevenChildRescued,
+    bool? sceneSevenChildAbandoned,
+    bool? sceneSevenRefusedReward,
+    bool? sceneSevenTookReward,
+    bool? sceneSevenDemandedSexualPayment,
     bool? fragmentedMemoryUnlocked,
     int? forceDoorAttempts,
     int? callForHelpAttempts,
@@ -945,6 +1123,58 @@ class GameState {
       sceneSixEnteredMill: sceneSixEnteredMill ?? this.sceneSixEnteredMill,
       sceneSixAskedSoundBelow:
           sceneSixAskedSoundBelow ?? this.sceneSixAskedSoundBelow,
+      sceneSixAskedForestWarning:
+          sceneSixAskedForestWarning ?? this.sceneSixAskedForestWarning,
+      sceneSixFeverbarkTaken:
+          sceneSixFeverbarkTaken ?? this.sceneSixFeverbarkTaken,
+      sceneSixSilverYarrowTaken:
+          sceneSixSilverYarrowTaken ?? this.sceneSixSilverYarrowTaken,
+      sceneSixCleanClothBoiled:
+          sceneSixCleanClothBoiled ?? this.sceneSixCleanClothBoiled,
+      sceneSixRemedyPrepared:
+          sceneSixRemedyPrepared ?? this.sceneSixRemedyPrepared,
+      sceneSixUnaLeftAtMill:
+          sceneSixUnaLeftAtMill ?? this.sceneSixUnaLeftAtMill,
+      sceneSixForestPathFound:
+          sceneSixForestPathFound ?? this.sceneSixForestPathFound,
+      sceneSixCaveMouthFound:
+          sceneSixCaveMouthFound ?? this.sceneSixCaveMouthFound,
+      sceneSixEnteredCave: sceneSixEnteredCave ?? this.sceneSixEnteredCave,
+      sceneSixCaveCacheOpened:
+          sceneSixCaveCacheOpened ?? this.sceneSixCaveCacheOpened,
+      sceneSixLeftForValley:
+          sceneSixLeftForValley ?? this.sceneSixLeftForValley,
+      hasRustySword: hasRustySword ?? this.hasRustySword,
+      hasOldArmor: hasOldArmor ?? this.hasOldArmor,
+      hasStrangeCoin: hasStrangeCoin ?? this.hasStrangeCoin,
+      hasMarkedCloth: hasMarkedCloth ?? this.hasMarkedCloth,
+      sceneSevenDefendedTavernkeeper:
+          sceneSevenDefendedTavernkeeper ?? this.sceneSevenDefendedTavernkeeper,
+      sceneSevenStayedNeutral:
+          sceneSevenStayedNeutral ?? this.sceneSevenStayedNeutral,
+      sceneSevenJoinedBullies:
+          sceneSevenJoinedBullies ?? this.sceneSevenJoinedBullies,
+      sceneSevenMetJana: sceneSevenMetJana ?? this.sceneSevenMetJana,
+      sceneSevenAcceptedChildQuest:
+          sceneSevenAcceptedChildQuest ?? this.sceneSevenAcceptedChildQuest,
+      sceneSevenRefusedChildQuest:
+          sceneSevenRefusedChildQuest ?? this.sceneSevenRefusedChildQuest,
+      sceneSevenFoundChildClue:
+          sceneSevenFoundChildClue ?? this.sceneSevenFoundChildClue,
+      sceneSevenConfrontedBullies:
+          sceneSevenConfrontedBullies ?? this.sceneSevenConfrontedBullies,
+      sceneSevenBetrayedBullies:
+          sceneSevenBetrayedBullies ?? this.sceneSevenBetrayedBullies,
+      sceneSevenChildRescued:
+          sceneSevenChildRescued ?? this.sceneSevenChildRescued,
+      sceneSevenChildAbandoned:
+          sceneSevenChildAbandoned ?? this.sceneSevenChildAbandoned,
+      sceneSevenRefusedReward:
+          sceneSevenRefusedReward ?? this.sceneSevenRefusedReward,
+      sceneSevenTookReward: sceneSevenTookReward ?? this.sceneSevenTookReward,
+      sceneSevenDemandedSexualPayment:
+          sceneSevenDemandedSexualPayment ??
+          this.sceneSevenDemandedSexualPayment,
       fragmentedMemoryUnlocked:
           fragmentedMemoryUnlocked ?? this.fragmentedMemoryUnlocked,
       forceDoorAttempts: forceDoorAttempts ?? this.forceDoorAttempts,

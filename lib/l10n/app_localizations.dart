@@ -1594,6 +1594,66 @@ abstract class AppLocalizations {
   /// **'Ask about the sound below'**
   String get sceneSixChoiceAskSoundBelow;
 
+  /// No description provided for @sceneSixChoiceAskForestWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask what waits behind the mill'**
+  String get sceneSixChoiceAskForestWarning;
+
+  /// No description provided for @sceneSixChoiceTakeFeverbark.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut feverbark from under the wheel'**
+  String get sceneSixChoiceTakeFeverbark;
+
+  /// No description provided for @sceneSixChoiceTakeSilverYarrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Gather silver yarrow by the sluice'**
+  String get sceneSixChoiceTakeSilverYarrow;
+
+  /// No description provided for @sceneSixChoiceBoilCleanCloth.
+  ///
+  /// In en, this message translates to:
+  /// **'Boil clean cloth in bitter water'**
+  String get sceneSixChoiceBoilCleanCloth;
+
+  /// No description provided for @sceneSixChoicePrepareRemedy.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the bitter-water remedy'**
+  String get sceneSixChoicePrepareRemedy;
+
+  /// No description provided for @sceneSixChoiceFollowForestPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Eleanor\'s path behind the mill'**
+  String get sceneSixChoiceFollowForestPath;
+
+  /// No description provided for @sceneSixChoiceInspectCaveMouth.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the hidden cave mouth'**
+  String get sceneSixChoiceInspectCaveMouth;
+
+  /// No description provided for @sceneSixChoiceEnterCave.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the cave'**
+  String get sceneSixChoiceEnterCave;
+
+  /// No description provided for @sceneSixChoiceOpenCaveCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the swollen cache'**
+  String get sceneSixChoiceOpenCaveCache;
+
+  /// No description provided for @sceneSixChoiceLeaveForValley.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the mill road for the Valley'**
+  String get sceneSixChoiceLeaveForValley;
+
   /// No description provided for @sceneSixReassureUnaOutput.
   ///
   /// In en, this message translates to:
@@ -1707,6 +1767,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You realize the sound is matching your breathing.\nExactly.\nMara notices your expression.\nFor the first time, she looks frightened.\nMara pushes the key into your hand.\n\"Go. And if the wheel starts turning, run before you understand why.\"'**
   String get sceneSixSoundHighAwarenessOutput;
+
+  /// No description provided for @sceneSixAskForestWarningOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"What waits behind the mill?\"\nMara listens to the question as if it has footsteps.\n\"A forest that remembers being larger,\" she says. \"A stone older than the road. A little cave where smugglers hid flour first, people later, and finally things no honest hand wanted near a hearth.\"\nShe tightens the thread around her wrist.\n\"If the brush goes quiet, do not be brave. Be elsewhere.\"'**
+  String get sceneSixAskForestWarningOutput;
+
+  /// No description provided for @sceneSixTakeFeverbarkOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The old wheel does not turn when you step beneath it.\nThat almost disappoints you.\nFeverbark grows in the wet gap between wheel and stone, pale under the rind and warm where your knife opens it. The smell is sharp enough to sting your eyes.\nFrom below the boards, something scrapes once.\nNot close.\nNot far enough.\nYou cut only what Mara asked for.'**
+  String get sceneSixTakeFeverbarkOutput;
+
+  /// No description provided for @sceneSixTakeSilverYarrowOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The broken sluice lies behind the mill, half buried in reeds and black mud.\nSilver yarrow grows where the water used to split. Its leaves are thin as fish bones, bright even under the dirt. When you pull it free, the roots come up red.\nYou look toward the creek bed.\nFor a moment you can almost hear water moving there.\nThen it is only wind.'**
+  String get sceneSixTakeSilverYarrowOutput;
+
+  /// No description provided for @sceneSixBoilCleanClothOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mara gives you a strip of linen from a locked drawer.\n\"Do not ask who wore it last.\"\nThe bitter water darkens as it boils. Not brown. Not black. Something between, like an old bruise under skin.\nYou hold the cloth down with the iron key until the steam makes your eyes water.\nWhen you lift it, it is clean in a way that does not feel innocent.'**
+  String get sceneSixBoilCleanClothOutput;
+
+  /// No description provided for @sceneSixPrepareRemedyOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mara crushes the feverbark with the back of a spoon, tears the yarrow by hand, then wraps both inside the boiled cloth.\nShe lowers the bundle into bitter water.\nThe steam smells of bark, metal, and rain trapped in a closed room.\nUna opens her eyes when the bowl reaches her mouth.\n\"Must I?\"\n\"No,\" Mara says. \"But it would be wise.\"\nYou help her drink.\nShe coughs once. Twice. Then her breathing finds a slower rhythm.\nThe fever does not leave. It retreats.\nMara pulls a blanket over her shoulders.\n\"She stays here,\" the old woman says before you can argue. \"Not forever. Long enough that forever remains possible.\"\nUna catches your sleeve, weaker than before but sure.\n\"Go,\" she whispers. \"Come back if the road lets you.\"'**
+  String get sceneSixPrepareRemedyOutput;
+
+  /// No description provided for @sceneSixFollowForestPathOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mara opens the back door and points through the wet brush.\n\"Eleanor used that path when she did not want the village counting her steps.\"\nThe forest behind the mill is not deep, but it is dense in the wrong way. Branches hang too low. Roots cross the mud like veins. The air smells of rain and old smoke.\nA standing stone waits between the trees.\nOne side has been scraped flat.\nNot by weather.'**
+  String get sceneSixFollowForestPathOutput;
+
+  /// No description provided for @sceneSixInspectCaveMouthOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Behind the standing stone, roots make a shadow too deep for the afternoon.\nYou crouch and find the opening.\nNot a cave made for songs.\nA narrow throat of earth, wet stone, and cold air breathing outward.\nA torn strip of grey cloth hangs from a root. On it, drawn in fading charcoal: a circle split by a line.\nThe same shape. Or close enough for your stomach to tighten.\nYou take the cloth because leaving it feels more dangerous.'**
+  String get sceneSixInspectCaveMouthOutput;
+
+  /// No description provided for @sceneSixEnterCaveOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The cave scrapes your shoulders as you enter.\nInside, there is only enough room to bend, not enough to forget the weight of earth overhead. Soot stains one wall. Someone once lit a fire here, not for warmth. For waiting.\nIn the corner sits a swollen wooden cache. Its metal edges have gone green. The lid bears the same circle-and-line mark.\nYour head hurts before you remember recognizing it.'**
+  String get sceneSixEnterCaveOutput;
+
+  /// No description provided for @sceneSixOpenCaveCacheCleanOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The wire finds the old lock like it has been here before.\nThe click is small.\nIn the cave it sounds final.\nInside there is no treasure. Only things left for a day with no better choices: a short rusted sword, ugly leather-and-iron armor, and a coin with no king\'s face.\nOnly the divided circle.\nWhen you pick it up, the cold stays in your palm too long.'**
+  String get sceneSixOpenCaveCacheCleanOutput;
+
+  /// No description provided for @sceneSixOpenCaveCacheForcedOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The lock refuses you, so you make the wood answer instead.\nIt cracks loudly enough to make the cave hold its breath.\nInside there is no treasure. Only things left for a day with no better choices: a short rusted sword, ugly leather-and-iron armor, and a coin with no king\'s face.\nOnly the divided circle.\nYou may have broken the chest. You did not break what waited inside.'**
+  String get sceneSixOpenCaveCacheForcedOutput;
+
+  /// No description provided for @sceneSixLeaveForValleyOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'When you return, the mill looks smaller.\nMaybe because the road beyond it has become real.\nMara stands at the back door and does not offer farewell kindly.\n\"The Valley road drops fast after the alder trees. Stay off the main stones until dawn. Men with clean boots use main stones.\"\nShe pauses.\n\"And when you hear someone speaking quieter than thought, do not answer too quickly. Answers are how they find you.\"\nThe mill door closes behind you.\nAhead, the land falls toward the Valley.'**
+  String get sceneSixLeaveForValleyOutput;
+
+  /// No description provided for @sceneSevenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene 7 - The Roadside Tavern'**
+  String get sceneSevenTitle;
+
+  /// No description provided for @sceneSevenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The tavern waits where the mill road begins to remember people.\nIt is not large. A low roof, smoke-stained beams, shutters swollen by rain. Outside, two carts lean in the mud like tired animals. Inside, warmth presses against you before welcome does.\nNo one stops talking when you enter.\nThat is almost a relief.\nNear the counter, three men in road-stained coats have trapped the tavernkeeper between laughter and work. One keeps moving her cups just out of reach. Another flicks copper coins into spilled ale and tells her to kneel if she wants payment. The third watches the room, smiling only when someone looks away.\nThe tavernkeeper\'s face is calm in the way a clenched fist is calm.\nBehind the hearth, a woman in a red shawl sits alone. Painted eyes. Tired hands. She is watching the door harder than anyone watches you.'**
+  String get sceneSevenBody;
+
+  /// No description provided for @sceneSevenChoiceDefendTavernkeeper.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand up for the tavernkeeper'**
+  String get sceneSevenChoiceDefendTavernkeeper;
+
+  /// No description provided for @sceneSevenChoiceStayNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay out of it and watch'**
+  String get sceneSevenChoiceStayNeutral;
+
+  /// No description provided for @sceneSevenChoiceJoinBullies.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the men at the counter'**
+  String get sceneSevenChoiceJoinBullies;
+
+  /// No description provided for @sceneSevenChoiceSpeakWithJana.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak with the woman in the red shawl'**
+  String get sceneSevenChoiceSpeakWithJana;
+
+  /// No description provided for @sceneSevenChoiceAcceptChildQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I will find her.\"'**
+  String get sceneSevenChoiceAcceptChildQuest;
+
+  /// No description provided for @sceneSevenChoiceAskReward.
+  ///
+  /// In en, this message translates to:
+  /// **'\"What are you paying?\"'**
+  String get sceneSevenChoiceAskReward;
+
+  /// No description provided for @sceneSevenChoiceRefuseChildQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I cannot help you.\"'**
+  String get sceneSevenChoiceRefuseChildQuest;
+
+  /// No description provided for @sceneSevenChoiceSearchTavernYard.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the tavern yard'**
+  String get sceneSevenChoiceSearchTavernYard;
+
+  /// No description provided for @sceneSevenChoiceAskBulliesAboutChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the men about the missing child'**
+  String get sceneSevenChoiceAskBulliesAboutChild;
+
+  /// No description provided for @sceneSevenChoiceConfrontBullies.
+  ///
+  /// In en, this message translates to:
+  /// **'Confront the men at the charcoal shed'**
+  String get sceneSevenChoiceConfrontBullies;
+
+  /// No description provided for @sceneSevenChoiceRescueChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the child out'**
+  String get sceneSevenChoiceRescueChild;
+
+  /// No description provided for @sceneSevenChoiceBetrayBullies.
+  ///
+  /// In en, this message translates to:
+  /// **'Betray the men and take the child'**
+  String get sceneSevenChoiceBetrayBullies;
+
+  /// No description provided for @sceneSevenChoiceStayWithBullies.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your place with the men'**
+  String get sceneSevenChoiceStayWithBullies;
+
+  /// No description provided for @sceneSevenChoiceReturnChildRefuseReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Return the child and refuse payment'**
+  String get sceneSevenChoiceReturnChildRefuseReward;
+
+  /// No description provided for @sceneSevenChoiceReturnChildTakeReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Return the child and take the coin'**
+  String get sceneSevenChoiceReturnChildTakeReward;
+
+  /// No description provided for @sceneSevenChoiceDemandSexualPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Demand more than coin'**
+  String get sceneSevenChoiceDemandSexualPayment;
+
+  /// No description provided for @sceneSevenDefendTavernkeeperOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You step between the men and the counter before you decide whether that is wise.\nThe room thins around the movement.\n\"Pay her,\" you say.\nThe man with the coins looks you over. He sees the road on you. Maybe the mill. Maybe something worse.\nHis smile falters first.\nThe tavernkeeper does not thank you. Not yet. She only takes the coins while the men pretend they meant to leave anyway.\nWhen they pass, one brushes your shoulder.\n\"Road\'s narrow outside,\" he murmurs.\nA promise. Or an invitation.'**
+  String get sceneSevenDefendTavernkeeperOutput;
+
+  /// No description provided for @sceneSevenStayNeutralOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You let the room keep its shape.\nThe men laugh. The tavernkeeper bends once, picks up the coins from the wet floor, and straightens without looking at anyone.\nIt is not courage.\nIt is practice.\nFrom the hearth, the woman in the red shawl watches you watch. Her expression says she has learned the price of neutral men.'**
+  String get sceneSevenStayNeutralOutput;
+
+  /// No description provided for @sceneSevenJoinBulliesOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You laugh with them.\nIt comes easier than it should.\nThe man with the coins makes room for you at the counter. The tavernkeeper\'s eyes lift to yours, then lower. Not fear. Measurement.\n\"New road friend,\" one of the men says. \"Drink with us, then. We like people who understand how a room works.\"\nBehind the hearth, the woman in the red shawl goes very still.'**
+  String get sceneSevenJoinBulliesOutput;
+
+  /// No description provided for @sceneSevenSpeakWithJanaOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The woman in the red shawl lets you approach, but her hand stays near the small knife hidden under the table.\n\"Name\'s Jana,\" she says. \"If you want warmth, pay the tavernkeeper. If you want lies, ask the men by the counter. If you want me, come back when my daughter is home.\"\nThe last words almost break.\nAlmost.\n\"Her name is Mila. Seven years old. Brown hair. One front tooth missing. She was playing behind the stable before dusk. Then she was gone.\"\nJana places three silver bits on the table.\n\"That is what I have. Find her if she can still be found.\"'**
+  String get sceneSevenSpeakWithJanaOutput;
+
+  /// No description provided for @sceneSevenAcceptChildQuestOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I will find her.\"\nJana stares as if kindness is another kind of trick.\nThen she closes her fingers over the silver and pulls it back.\n\"Bring her to me breathing,\" she says. \"We can argue about debt after.\"'**
+  String get sceneSevenAcceptChildQuestOutput;
+
+  /// No description provided for @sceneSevenAskRewardOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"What are you paying?\"\nJana\'s mouth tightens, but she pushes the three silver bits forward again.\n\"All I have that spends. I have other things men think they can price. Do not make me list them.\"\nThe shame in her voice is not hers. It belongs to everyone who taught her to expect the question.'**
+  String get sceneSevenAskRewardOutput;
+
+  /// No description provided for @sceneSevenRefuseChildQuestOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I cannot help you.\"\nJana nods once, as if she expected nothing else and hates herself for asking anyway.\n\"Then do not look sad about it,\" she says. \"Sad faces are for people who want credit without carrying weight.\"'**
+  String get sceneSevenRefuseChildQuestOutput;
+
+  /// No description provided for @sceneSevenSearchTavernYardOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The yard behind the tavern is mud, straw, and old wheel ruts.\nNear the stable door you find a child\'s footprint half-filled with rain. Beside it: ash from cheap pipe tobacco and a strip of blue ribbon snagged on a nail.\nA low shed squats beyond the carts, where charcoal is kept dry.\nFrom inside comes a tiny sound.\nNot a cry.\nThe effort of not crying.'**
+  String get sceneSevenSearchTavernYardOutput;
+
+  /// No description provided for @sceneSevenAskBulliesAboutChildOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You drink with the men until their caution loosens.\nOne complains about the girl before he remembers she is not supposed to exist.\n\"Little rat saw the marked bottles,\" he mutters. \"Saw which cart took them. Bert says road buyers pay more for a quiet child than a dead witness.\"\nThe others go silent.\nThen they look at you.\nWaiting to see what kind of person they have invited in.'**
+  String get sceneSevenAskBulliesAboutChildOutput;
+
+  /// No description provided for @sceneSevenConfrontBulliesOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The charcoal shed smells of damp sacks and old smoke.\nMila is inside, bound with rope too large for her wrists. Her eyes find you first. She does not call out. Smart child.\nThe men block the doorway behind you.\n\"Not yours,\" one says.\nAnother taps the side of a crate with his boot. The wood bears a faint church mark.\nNow the motive is plain enough: the girl saw their trade. Blessed water, stolen bottles, names moved through mud. A witness small enough to sell and poor enough to disappear.'**
+  String get sceneSevenConfrontBulliesOutput;
+
+  /// No description provided for @sceneSevenRescueChildOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You move before they finish deciding who should swing first.\nIt is not clean. A stool breaks. Someone\'s tooth hits the wall. Mila crawls under the sacks when you tell her to crawl, and when the last man drops to one knee you put yourself between him and the child.\n\"Run to the hearth,\" you tell her.\nThis time, she runs.'**
+  String get sceneSevenRescueChildOutput;
+
+  /// No description provided for @sceneSevenBetrayBulliesOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You smile like you are still one of them.\nThen you cut Mila\'s rope.\nFor one breath nobody understands the room.\nThat is enough.\nThe nearest man reaches for you; you use his own cup on his mouth. The second slips in the charcoal dust. The third decides loyalty is less useful than breathing and bolts through the side door.\nMila stares at you, shaking.\n\"Are you bad too?\" she asks.\nYou have no clean answer.\n\"Not tonight,\" you say.'**
+  String get sceneSevenBetrayBulliesOutput;
+
+  /// No description provided for @sceneSevenStayWithBulliesOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not move toward the rope.\nThe child understands before the men do.\nThat is the worst of it.\nOne of them claps your shoulder.\n\"Knew you had sense.\"\nOutside, the tavern keeps talking. Inside, Mila stops looking at you.\nSomething in you becomes easier to carry because it has become smaller.'**
+  String get sceneSevenStayWithBulliesOutput;
+
+  /// No description provided for @sceneSevenReturnChildRefuseRewardOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Jana sees Mila before the child reaches the room.\nThe sound she makes is not a word.\nMila crashes into her, and Jana folds around her so tightly it looks painful.\nWhen the silver appears in Jana\'s shaking hand, you close her fingers around it.\n\"Keep it.\"\nShe looks up, suspicious of mercy even now.\n\"Then what do you want?\"\nFor once, the answer costs you nothing.\n\"For her to sleep somewhere with a door that locks.\"'**
+  String get sceneSevenReturnChildRefuseRewardOutput;
+
+  /// No description provided for @sceneSevenReturnChildTakeRewardOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Jana holds Mila with one arm and pays you with the other.\nThree silver bits. Warm from her palm.\n\"I said I would pay,\" she says.\nYou take them because promises are one of the few currencies this place still understands.\nMila watches the coins vanish into your hand and says nothing.'**
+  String get sceneSevenReturnChildTakeRewardOutput;
+
+  /// No description provided for @sceneSevenDemandSexualPaymentOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You let the silver sit between you.\n\"More than coin,\" you say.\nJana goes still.\nNot surprised. That is worse.\nFor a moment you see how tired a person can become before they stop fighting every insult by name.\n\"After she sleeps,\" Jana says.\nThere is no softness in it. No desire. Only calculation and a door closing somewhere inside her.\nLater, when the room is dark and the matter is over without tenderness, you see the mark high on her thigh: a circle split by a thin line.\nYour stomach turns.\nA flash of memory breaks open.\nA red shawl on a floor. A woman\'s voice saying, \"Do not answer it when it whispers.\"\nYour own hand, younger or only cleaner, drawing the same divided circle in ash.\nThen the memory folds shut.\nJana does not ask what you saw.\nShe has already paid too much.'**
+  String get sceneSevenDemandSexualPaymentOutput;
 
   /// Title for the chapter selection screen
   ///

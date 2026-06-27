@@ -9,6 +9,7 @@ const sceneThreeRoute = '/sceneThree/';
 const sceneFourRoute = '/sceneFour/';
 const sceneFiveRoute = '/sceneFive/';
 const sceneSixRoute = '/sceneSix/';
+const sceneSevenRoute = '/sceneSeven/';
 const mpTravelRoute = '/mp-travel/';
 const chapterSelectRoute = '/chapter-select/';
 const fpTutorialRoute = '/fp-tutorial/';

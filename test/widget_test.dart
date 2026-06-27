@@ -12,6 +12,7 @@ import 'package:scripta/views/mp_chapter1_views/mp_travel_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_five_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_seven_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_six_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
@@ -1146,5 +1147,175 @@ void main() {
 
     expect(find.text('Reassure Una'), findsNothing);
     expect(find.text('"I have heard that today."'), findsNothing);
+  });
+
+  testWidgets('old mill remedy stabilizes Una before the forest path', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSixView(
+          initialGameState: GameState(
+            sceneFiveChildTravelsWithPlayer: true,
+            knowsEleanorName: true,
+          ),
+        ),
+      ),
+    );
+
+    final knewEleanor = find.text('"You knew Eleanor?"');
+    await tester.ensureVisible(knewEleanor);
+    await tester.tap(knewEleanor);
+    await tester.pump();
+
+    final enterMill = find.text('Enter the mill');
+    await tester.ensureVisible(enterMill);
+    await tester.tap(enterMill);
+    await tester.pump();
+
+    for (final label in [
+      'Cut feverbark from under the wheel',
+      'Gather silver yarrow by the sluice',
+      'Boil clean cloth in bitter water',
+    ]) {
+      final choice = find.text(label);
+      await tester.ensureVisible(choice);
+      await tester.tap(choice);
+      await tester.pump();
+    }
+
+    final prepareRemedy = find.text('Prepare the bitter-water remedy');
+    await tester.ensureVisible(prepareRemedy);
+    await tester.tap(prepareRemedy);
+    await tester.pump();
+
+    expect(find.textContaining('The fever does not leave'), findsOneWidget);
+    expect(find.text('Follow Eleanor\'s path behind the mill'), findsOneWidget);
+    expect(find.textContaining('Quest started'), findsNothing);
+  });
+
+  testWidgets('old mill cave cache leads toward the Valley', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSixView(
+          initialGameState: GameState(sceneSixEnteredMill: true),
+        ),
+      ),
+    );
+
+    for (final label in [
+      'Follow Eleanor\'s path behind the mill',
+      'Inspect the hidden cave mouth',
+      'Enter the cave',
+      'Open the swollen cache',
+    ]) {
+      final choice = find.text(label);
+      await tester.ensureVisible(choice);
+      await tester.tap(choice);
+      await tester.pump();
+    }
+
+    expect(find.textContaining('rusted sword'), findsOneWidget);
+
+    final leaveForValley = find.text('Leave the mill road for the Valley');
+    await tester.ensureVisible(leaveForValley);
+    await tester.tap(leaveForValley);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Scene 7 - The Roadside Tavern'), findsWidgets);
+    expect(find.text('Stand up for the tavernkeeper'), findsOneWidget);
+  });
+
+  testWidgets('tavern child quest has a good rescue resolution', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSevenView(),
+      ),
+    );
+
+    for (final label in [
+      'Stand up for the tavernkeeper',
+      'Speak with the woman in the red shawl',
+      '"I will find her."',
+      'Search the tavern yard',
+      'Confront the men at the charcoal shed',
+      'Get the child out',
+      'Return the child and refuse payment',
+    ]) {
+      final choice = find.text(label);
+      await tester.ensureVisible(choice);
+      await tester.tap(choice);
+      await tester.pump();
+    }
+
+    expect(find.textContaining('Keep it'), findsOneWidget);
+    expect(find.textContaining('Quest started'), findsNothing);
+  });
+
+  testWidgets('joining the tavern bullies unlocks a dark betrayal route', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSevenView(),
+      ),
+    );
+
+    for (final label in [
+      'Join the men at the counter',
+      'Speak with the woman in the red shawl',
+      '"What are you paying?"',
+      'Ask the men about the missing child',
+      'Confront the men at the charcoal shed',
+      'Betray the men and take the child',
+      'Demand more than coin',
+    ]) {
+      final choice = find.text(label);
+      await tester.ensureVisible(choice);
+      await tester.tap(choice);
+      await tester.pump();
+    }
+
+    expect(
+      find.textContaining('a circle split by a thin line'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('A flash of memory'), findsOneWidget);
   });
 }

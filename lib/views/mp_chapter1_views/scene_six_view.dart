@@ -8,6 +8,7 @@ import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_seven_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
 const _mpChapterOneId = 'mp_ch1';
@@ -30,6 +31,10 @@ class _SceneSixViewState extends State<SceneSixView> {
 
   bool get _unaIsWithPlayer => _gameState.sceneFiveChildTravelsWithPlayer;
   bool get _isOpeningMoment => _eventOutputs.isEmpty;
+  bool get _hasRemedyIngredients =>
+      _gameState.sceneSixFeverbarkTaken &&
+      _gameState.sceneSixSilverYarrowTaken &&
+      _gameState.sceneSixCleanClothBoiled;
 
   @override
   void initState() {
@@ -65,19 +70,23 @@ class _SceneSixViewState extends State<SceneSixView> {
     unawaited(_saveAutosave(nextGameState));
   }
 
-  Future<void> _saveAutosave(GameState gameState) async {
+  Future<void> _saveAutosave([
+    GameState? gameState,
+    String routeName = sceneSixRoute,
+  ]) async {
     final activeGameSlot = await LocalStorageService.getActiveGameSlot();
     if (activeGameSlot == null) {
       return;
     }
+    final snapshotGameState = gameState ?? _gameState;
 
     await LocalStorageService.saveChapterAutosave(
       GameSaveSnapshot(
         gameSlot: activeGameSlot,
         chapterId: _mpChapterOneId,
-        routeName: sceneSixRoute,
-        progress: calculateMpChapterOneProgress(gameState),
-        gameState: gameState,
+        routeName: routeName,
+        progress: calculateMpChapterOneProgress(snapshotGameState),
+        gameState: snapshotGameState,
         savedAt: DateTime.now(),
         isAutosave: true,
       ),
@@ -170,6 +179,66 @@ class _SceneSixViewState extends State<SceneSixView> {
         NarrativeChoice(
           label: localizations.sceneSixChoiceAskSoundBelow,
           onSelected: () => _askSoundBelow(localizations),
+        ),
+      if (_gameState.sceneSixEnteredMill &&
+          !_gameState.sceneSixAskedForestWarning)
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceAskForestWarning,
+          onSelected: () => _askForestWarning(localizations),
+        ),
+      if (_gameState.sceneSixEnteredMill &&
+          _gameState.sceneSixBitterWaterStarted &&
+          !_gameState.sceneSixRemedyPrepared) ...[
+        if (!_gameState.sceneSixFeverbarkTaken)
+          NarrativeChoice(
+            label: localizations.sceneSixChoiceTakeFeverbark,
+            onSelected: () => _takeFeverbark(localizations),
+          ),
+        if (!_gameState.sceneSixSilverYarrowTaken)
+          NarrativeChoice(
+            label: localizations.sceneSixChoiceTakeSilverYarrow,
+            onSelected: () => _takeSilverYarrow(localizations),
+          ),
+        if (!_gameState.sceneSixCleanClothBoiled)
+          NarrativeChoice(
+            label: localizations.sceneSixChoiceBoilCleanCloth,
+            onSelected: () => _boilCleanCloth(localizations),
+          ),
+        if (_hasRemedyIngredients)
+          NarrativeChoice(
+            label: localizations.sceneSixChoicePrepareRemedy,
+            onSelected: () => _prepareRemedy(localizations),
+          ),
+      ],
+      if (_gameState.sceneSixEnteredMill &&
+          !_gameState.sceneSixForestPathFound &&
+          (!_gameState.sceneSixBitterWaterStarted ||
+              _gameState.sceneSixRemedyPrepared))
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceFollowForestPath,
+          onSelected: () => _followForestPath(localizations),
+        ),
+      if (_gameState.sceneSixForestPathFound &&
+          !_gameState.sceneSixCaveMouthFound)
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceInspectCaveMouth,
+          onSelected: () => _inspectCaveMouth(localizations),
+        ),
+      if (_gameState.sceneSixCaveMouthFound && !_gameState.sceneSixEnteredCave)
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceEnterCave,
+          onSelected: () => _enterCave(localizations),
+        ),
+      if (_gameState.sceneSixEnteredCave && !_gameState.sceneSixCaveCacheOpened)
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceOpenCaveCache,
+          onSelected: () => _openCaveCache(localizations),
+        ),
+      if (_gameState.sceneSixCaveCacheOpened &&
+          !_gameState.sceneSixLeftForValley)
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceLeaveForValley,
+          onSelected: () => _leaveForValley(localizations),
         ),
     ];
   }
@@ -327,6 +396,129 @@ class _SceneSixViewState extends State<SceneSixView> {
       _gameState
           .applyDelta(const GameStateDelta(awareness: 1))
           .copyWith(sceneSixAskedSoundBelow: true),
+    );
+  }
+
+  void _askForestWarning(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoiceAskForestWarning,
+      localizations.sceneSixAskForestWarningOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(sceneSixAskedForestWarning: true),
+    );
+  }
+
+  void _takeFeverbark(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoiceTakeFeverbark,
+      localizations.sceneSixTakeFeverbarkOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(sceneSixFeverbarkTaken: true),
+    );
+  }
+
+  void _takeSilverYarrow(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoiceTakeSilverYarrow,
+      localizations.sceneSixTakeSilverYarrowOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(sceneSixSilverYarrowTaken: true),
+    );
+  }
+
+  void _boilCleanCloth(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoiceBoilCleanCloth,
+      localizations.sceneSixBoilCleanClothOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(conviction: 1))
+          .copyWith(sceneSixCleanClothBoiled: true),
+    );
+  }
+
+  void _prepareRemedy(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoicePrepareRemedy,
+      localizations.sceneSixPrepareRemedyOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(empathy: 2, conviction: 1))
+          .copyWith(sceneSixRemedyPrepared: true, sceneSixUnaLeftAtMill: true),
+    );
+  }
+
+  void _followForestPath(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoiceFollowForestPath,
+      localizations.sceneSixFollowForestPathOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(sceneSixForestPathFound: true),
+    );
+  }
+
+  void _inspectCaveMouth(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoiceInspectCaveMouth,
+      localizations.sceneSixInspectCaveMouthOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(sceneSixCaveMouthFound: true, hasMarkedCloth: true),
+    );
+  }
+
+  void _enterCave(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoiceEnterCave,
+      localizations.sceneSixEnterCaveOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(conviction: 1))
+          .copyWith(sceneSixEnteredCave: true),
+    );
+  }
+
+  void _openCaveCache(AppLocalizations localizations) {
+    final hasQuietTool = _gameState.hasBobbyPin || _gameState.hasBentWire;
+    final output = hasQuietTool
+        ? localizations.sceneSixOpenCaveCacheCleanOutput
+        : localizations.sceneSixOpenCaveCacheForcedOutput;
+    final delta = hasQuietTool
+        ? const GameStateDelta(awareness: 2)
+        : const GameStateDelta(conviction: 1, awareness: -1);
+    _applyChoice(
+      localizations.sceneSixChoiceOpenCaveCache,
+      output,
+      _gameState
+          .applyDelta(delta)
+          .copyWith(
+            sceneSixCaveCacheOpened: true,
+            hasRustySword: true,
+            hasOldArmor: true,
+            hasStrangeCoin: true,
+          ),
+    );
+  }
+
+  void _leaveForValley(AppLocalizations localizations) {
+    final nextGameState = _gameState
+        .applyDelta(const GameStateDelta(awareness: 1))
+        .copyWith(sceneSixLeftForValley: true, ravnicaRouteKnown: true)
+        .addNarrativeHistoryEntry(
+          sceneRoute: sceneSixRoute,
+          choiceLabel: localizations.sceneSixChoiceLeaveForValley,
+          output: localizations.sceneSixLeaveForValleyOutput,
+        );
+    setState(() {
+      _eventOutputs.add(localizations.sceneSixLeaveForValleyOutput);
+      _gameState = nextGameState;
+    });
+    unawaited(_saveAutosave(nextGameState, sceneSevenRoute));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (context) => SceneSevenView(initialGameState: nextGameState),
+      ),
     );
   }
 

@@ -861,6 +861,41 @@ class AppLocalizationsSr extends AppLocalizations {
   String get sceneSixChoiceAskSoundBelow => 'Pitaj za zvuk ispod poda';
 
   @override
+  String get sceneSixChoiceAskForestWarning => 'Pitaj šta čeka iza vodenice';
+
+  @override
+  String get sceneSixChoiceTakeFeverbark => 'Odseci groznokoru ispod točka';
+
+  @override
+  String get sceneSixChoiceTakeSilverYarrow =>
+      'Sakupi srebrni stolisnik kod ustave';
+
+  @override
+  String get sceneSixChoiceBoilCleanCloth =>
+      'Prokuvaj čistu tkaninu u gorkoj vodi';
+
+  @override
+  String get sceneSixChoicePrepareRemedy => 'Pripremi lek od gorke vode';
+
+  @override
+  String get sceneSixChoiceFollowForestPath =>
+      'Prati Eleanorin put iza vodenice';
+
+  @override
+  String get sceneSixChoiceInspectCaveMouth =>
+      'Pregledaj skriveni otvor pećine';
+
+  @override
+  String get sceneSixChoiceEnterCave => 'Uđi u pećinu';
+
+  @override
+  String get sceneSixChoiceOpenCaveCache => 'Otvori nabrekli sanduk';
+
+  @override
+  String get sceneSixChoiceLeaveForValley =>
+      'Napusti put od vodenice ka Dolini';
+
+  @override
   String get sceneSixReassureUnaOutput =>
       'Spuštaš glas pre nego što starica preuzme trenutak.\n„Ostani blizu. Neću te ostaviti ovde.”\nUna ne odgovara, ali opet pronalazi tvoj rukav i drži ga sa više namere nego straha.';
 
@@ -935,6 +970,173 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get sceneSixSoundHighAwarenessOutput =>
       'Shvataš da zvuk prati tvoje disanje.\nTačno.\nMara primeti tvoj izraz.\nPrvi put izgleda uplašeno.\nGurne ti ključ u ruku.\n„Idi. I ako točak počne da se okreće, trči pre nego što shvatiš zašto.”';
+
+  @override
+  String get sceneSixAskForestWarningOutput =>
+      '„Šta čeka iza vodenice?”\nMara sasluša pitanje kao da ono ima korake.\n„Šuma koja pamti da je nekad bila veća”, kaže. „Kamen stariji od puta. Mala pećina u kojoj su krijumčari prvo krili brašno, posle ljude, a na kraju stvari koje poštena ruka nije htela blizu ognjišta.”\nStegne konac oko zgloba.\n„Ako se šiblje utiša, nemoj biti hrabar. Budi negde drugde.”';
+
+  @override
+  String get sceneSixTakeFeverbarkOutput =>
+      'Stari točak se ne pomeri kada staneš ispod njega.\nTo te skoro razočara.\nGroznokora raste u mokrom rascepu između točka i kamena, bleda pod korom i topla tamo gde je nož otvori. Miris je dovoljno oštar da ti natera suze na oči.\nIspod dasaka nešto jednom zastruže.\nNije blizu.\nNije dovoljno daleko.\nSečeš samo onoliko koliko je Mara tražila.';
+
+  @override
+  String get sceneSixTakeSilverYarrowOutput =>
+      'Slomljena ustava leži iza vodenice, napola zatrpana trskom i crnim blatom.\nSrebrni stolisnik raste tamo gde se voda nekad razdvajala. Listovi su tanki kao riblje kosti, svetli čak i pod prljavštinom. Kada ga izvučeš, korenje izađe crveno.\nPogledaš ka suvom koritu.\nNa trenutak skoro čuješ vodu kako se pomera.\nOnda je to samo vetar.';
+
+  @override
+  String get sceneSixBoilCleanClothOutput =>
+      'Mara ti daje traku platna iz zaključane fioke.\n„Ne pitaj ko ju je poslednji nosio.”\nGorka voda potamni dok ključa. Ne smeđa. Ne crna. Nešto između, kao stara modrica ispod kože.\nDržiš tkaninu pod vodom gvozdenim ključem dok ti para ne natera suze na oči.\nKada je podigneš, čista je na način koji ne deluje nevino.';
+
+  @override
+  String get sceneSixPrepareRemedyOutput =>
+      'Mara drobi groznokoru poleđinom kašike, stolisnik cepa prstima, pa oboje uvija u prokuvanu tkaninu.\nSpušta zavežljaj u gorku vodu.\nPara miriše na koru, metal i kišu zarobljenu u zatvorenoj sobi.\nUna otvori oči kada joj činija priđe ustima.\n„Moram?”\n„Ne”, kaže Mara. „Ali bilo bi pametno.”\nPomažeš joj da pije.\nZakašlje jednom. Dvaput. Onda joj disanje nađe sporiji ritam.\nGroznica ne odlazi. Povlači se.\nMara joj navuče ćebe preko ramena.\n„Ostaje ovde”, kaže starica pre nego što stigneš da se pobuniš. „Ne zauvek. Dovoljno dugo da zauvek ostane moguće.”\nUna uhvati tvoj rukav, slabije nego ranije, ali sigurno.\n„Idi”, šapne. „Vrati se ako ti put dozvoli.”';
+
+  @override
+  String get sceneSixFollowForestPathOutput =>
+      'Mara otvara zadnja vrata i pokazuje kroz mokro šiblje.\n„Eleanor je išla tim putem kada nije želela da selo broji njene korake.”\nŠuma iza vodenice nije duboka, ali je gusta na pogrešan način. Grane vise prenisko. Korenje se pruža kroz blato kao vene. Vazduh miriše na kišu i star dim.\nUspravan kamen čeka među drvećem.\nJedna strana mu je ostrugana ravno.\nNe vremenom.';
+
+  @override
+  String get sceneSixInspectCaveMouthOutput =>
+      'Iza uspravnog kamena korenje pravi senku preduboku za popodne.\nSagneš se i pronađeš otvor.\nNe pećinu za pesme.\nUsko grlo zemlje, mokrog kamena i hladnog vazduha koji diše napolje.\nPocepana traka sive tkanine visi sa korena. Na njoj, izbledelem ugljenom: krug presečen linijom.\nIsti oblik. Ili dovoljno sličan da ti se stomak stegne.\nUzimaš tkaninu, jer je ostaviti deluje opasnije.';
+
+  @override
+  String get sceneSixEnterCaveOutput =>
+      'Pećina ti grebe ramena dok ulaziš.\nUnutra ima dovoljno mesta da se saviješ, ne dovoljno da zaboraviš težinu zemlje iznad glave. Čađ mrlja jedan zid. Neko je nekad ovde palio vatru, ne zbog toplote. Zbog čekanja.\nU uglu stoji nabrekli drveni sanduk. Metalne ivice pozelenile su od starosti. Na poklopcu je isti znak kruga i linije.\nGlava te zaboli pre nego što se setiš da ga prepoznaješ.';
+
+  @override
+  String get sceneSixOpenCaveCacheCleanOutput =>
+      'Žica pronađe staru bravu kao da je već bila ovde.\nKlik je sitan.\nU pećini zvuči konačno.\nUnutra nema blaga. Samo stvari ostavljene za dan kada nema boljih izbora: kratak zarđali mač, ružan kožno-gvozdeni oklop i novčić bez kraljevog lica.\nSamo presečeni krug.\nKada ga uzmeš, hladnoća predugo ostaje u dlanu.';
+
+  @override
+  String get sceneSixOpenCaveCacheForcedOutput =>
+      'Brava te odbija, pa nateraš drvo da odgovori umesto nje.\nPukne dovoljno glasno da pećina zadrži dah.\nUnutra nema blaga. Samo stvari ostavljene za dan kada nema boljih izbora: kratak zarđali mač, ružan kožno-gvozdeni oklop i novčić bez kraljevog lica.\nSamo presečeni krug.\nMožda si polomio sanduk. Nisi polomio ono što je čekalo unutra.';
+
+  @override
+  String get sceneSixLeaveForValleyOutput =>
+      'Kada se vratiš, vodenica deluje manja.\nMožda zato što je put iza nje postao stvaran.\nMara stoji na zadnjim vratima i ne oprašta se nežno.\n„Put ka Dolini naglo pada posle jova. Drži se dalje od glavnog kamenja do zore. Ljudi sa čistim čizmama koriste glavno kamenje.”\nZastane.\n„I kada čuješ nekoga da govori tiše od misli, nemoj odmah odgovoriti. Odgovori su način da te pronađu.”\nVrata vodenice zatvore se iza tebe.\nIspred, zemlja se spušta ka Dolini.';
+
+  @override
+  String get sceneSevenTitle => 'Scena 7 - Krčma kraj puta';
+
+  @override
+  String get sceneSevenBody =>
+      'Krčma te čeka tamo gde put od vodenice ponovo počinje da pamti ljude.\nNije velika. Nizak krov, grede potamnele od dima, kapci nabrekli od kiše. Napolju se dvoja kola krive u blatu. Unutra te toplota pritisne pre nego dobrodošlica.\nNiko ne prestaje da priča kada uđeš.\nTo je skoro olakšanje.\nKod šanka, trojica muškaraca u prljavim putnim kaputima zarobila su krčmaricu između smeha i posla. Jedan joj stalno pomera čaše tik izvan domašaja. Drugi baca bakarne novčiće u prosuto pivo i govori joj da klekne ako hoće platu. Treći posmatra sobu i smeši se samo kada neko skrene pogled.\nKrčmaričino lice mirno je onako kako je pesnica mirna kada je stegnuta.\nIza ognjišta, žena u crvenom šalu sedi sama. Našminkane oči. Umorne ruke. Ona vrata posmatra pažljivije nego što iko posmatra tebe.';
+
+  @override
+  String get sceneSevenChoiceDefendTavernkeeper => 'Stani u odbranu krčmarice';
+
+  @override
+  String get sceneSevenChoiceStayNeutral => 'Ne mešaj se i posmatraj';
+
+  @override
+  String get sceneSevenChoiceJoinBullies => 'Pridruži se muškarcima za šankom';
+
+  @override
+  String get sceneSevenChoiceSpeakWithJana =>
+      'Razgovaraj sa ženom u crvenom šalu';
+
+  @override
+  String get sceneSevenChoiceAcceptChildQuest => '„Pronaći ću je.”';
+
+  @override
+  String get sceneSevenChoiceAskReward => '„Koliko plaćaš?”';
+
+  @override
+  String get sceneSevenChoiceRefuseChildQuest => '„Ne mogu da ti pomognem.”';
+
+  @override
+  String get sceneSevenChoiceSearchTavernYard => 'Pretraži dvorište krčme';
+
+  @override
+  String get sceneSevenChoiceAskBulliesAboutChild =>
+      'Pitaj muškarce za nestalo dete';
+
+  @override
+  String get sceneSevenChoiceConfrontBullies =>
+      'Suoči se sa muškarcima kod ugljare';
+
+  @override
+  String get sceneSevenChoiceRescueChild => 'Izvuci dete napolje';
+
+  @override
+  String get sceneSevenChoiceBetrayBullies => 'Izdaj muškarce i uzmi dete';
+
+  @override
+  String get sceneSevenChoiceStayWithBullies => 'Ostani uz muškarce';
+
+  @override
+  String get sceneSevenChoiceReturnChildRefuseReward =>
+      'Vrati dete i odbij novac';
+
+  @override
+  String get sceneSevenChoiceReturnChildTakeReward => 'Vrati dete i uzmi novac';
+
+  @override
+  String get sceneSevenChoiceDemandSexualPayment => 'Traži više od novca';
+
+  @override
+  String get sceneSevenDefendTavernkeeperOutput =>
+      'Staješ između muškaraca i šanka pre nego što odlučiš da li je to pametno.\nSoba se istanji oko tog pokreta.\n„Platite joj”, kažeš.\nČovek sa novčićima te odmeri. Vidi put na tebi. Možda vodenicu. Možda nešto gore.\nPrvo njemu osmeh popusti.\nKrčmarica ti se ne zahvali. Ne još. Samo uzme novčiće dok se muškarci pretvaraju da su ionako hteli da odu.\nDok prolaze, jedan ti okrzne rame.\n„Put je napolju uzak”, promrmlja.\nObećanje. Ili poziv.';
+
+  @override
+  String get sceneSevenStayNeutralOutput =>
+      'Pustiš da soba zadrži svoj oblik.\nMuškarci se smeju. Krčmarica se sagne, pokupi novčiće sa mokrog poda i ispravi se ne gledajući nikoga.\nTo nije hrabrost.\nTo je praksa.\nOd ognjišta, žena u crvenom šalu posmatra kako ti posmatraš. Izraz joj kaže da je naučila cenu neutralnih ljudi.';
+
+  @override
+  String get sceneSevenJoinBulliesOutput =>
+      'Nasmeješ se sa njima.\nLakše je nego što bi trebalo.\nČovek sa novčićima pravi ti mesto za šankom. Krčmarica podigne oči ka tvojima, pa ih spusti. Ne strah. Procena.\n„Novi drumski prijatelj”, kaže jedan. „Pij sa nama, onda. Volimo ljude koji razumeju kako soba funkcioniše.”\nIza ognjišta, žena u crvenom šalu potpuno se ukoči.';
+
+  @override
+  String get sceneSevenSpeakWithJanaOutput =>
+      'Žena u crvenom šalu dozvoli ti da priđeš, ali ruka joj ostaje blizu malog noža sakrivenog pod stolom.\n„Zovem se Jana”, kaže. „Ako hoćeš toplinu, plati krčmarici. Ako hoćeš laži, pitaj muškarce za šankom. Ako hoćeš mene, vrati se kada mi ćerka bude kod kuće.”\nPoslednje reči skoro puknu.\nSkoro.\n„Zove se Mila. Sedam godina. Smeđa kosa. Fali joj jedan prednji zub. Igrala se iza štale pre sumraka. Onda je nestala.”\nJana spusti tri srebrnjaka na sto.\n„To imam. Nađi je ako još može da se nađe.”';
+
+  @override
+  String get sceneSevenAcceptChildQuestOutput =>
+      '„Pronaći ću je.”\nJana te gleda kao da je dobrota još jedna vrsta prevare.\nOnda sklopi prste oko srebra i povuče ga nazad.\n„Dovedi je da diše”, kaže. „O dugu ćemo se svađati posle.”';
+
+  @override
+  String get sceneSevenAskRewardOutput =>
+      '„Koliko plaćaš?”\nJani se usta stegnu, ali ponovo gurne tri srebrnjaka napred.\n„Sve što imam, a da se troši. Imam i druge stvari za koje muškarci misle da mogu da im odrede cenu. Nemoj me terati da ih nabrajam.”\nStid u njenom glasu nije njen. Pripada svima koji su je naučili da očekuje to pitanje.';
+
+  @override
+  String get sceneSevenRefuseChildQuestOutput =>
+      '„Ne mogu da ti pomognem.”\nJana klimne jednom, kao da ništa drugo nije ni očekivala i mrzi sebe što je uopšte pitala.\n„Onda nemoj izgledati tužno zbog toga”, kaže. „Tužna lica su za ljude koji hoće zaslugu bez tereta.”';
+
+  @override
+  String get sceneSevenSearchTavernYardOutput =>
+      'Dvorište iza krčme je blato, slama i stari tragovi točkova.\nKod vrata štale nalaziš dečji otisak napola ispunjen kišom. Pored njega: pepeo jeftinog duvana za lulu i plava traka zakačena za ekser.\nNiska šupa stoji iza kola, tamo gde drže ugalj na suvom.\nIznutra dolazi sitan zvuk.\nNe plač.\nNapor da se ne plače.';
+
+  @override
+  String get sceneSevenAskBulliesAboutChildOutput =>
+      'Piješ sa muškarcima dok im oprez ne omekša.\nJedan se požali na devojčicu pre nego što se seti da ona ne bi trebalo da postoji.\n„Mala gamad je videla obeležene boce”, promrmlja. „Videla koja kola su ih odnela. Bert kaže da drumski kupci više plaćaju tiho dete nego mrtvog svedoka.”\nOstali zaćute.\nOnda pogledaju u tebe.\nČekaju da vide kakvog su čoveka pozvali među sebe.';
+
+  @override
+  String get sceneSevenConfrontBulliesOutput =>
+      'Ugljara miriše na vlažne džakove i stari dim.\nMila je unutra, vezana konopcem prevelikim za njene zglobove. Prvo te pronađu njene oči. Ne doziva. Pametno dete.\nMuškarci ti zatvore vrata iza leđa.\n„Nije tvoja”, kaže jedan.\nDrugi čizmom kucne bočnu stranu sanduka. Na drvetu je bleda crkvena oznaka.\nSada je motiv dovoljno jasan: devojčica je videla njihovu trgovinu. Blagoslovljenu vodu, ukradene boce, imena vučena kroz blato. Svedok dovoljno mali da se proda i dovoljno siromašan da nestane.';
+
+  @override
+  String get sceneSevenRescueChildOutput =>
+      'Pokreneš se pre nego što odluče ko će prvi da zamahne.\nNije čisto. Stolica pukne. Nečiji zub udari u zid. Mila se zavuče pod džakove kada joj kažeš da se zavuče, a kada poslednji muškarac padne na jedno koleno, staneš između njega i deteta.\n„Trči ka ognjištu”, kažeš joj.\nOvog puta trči.';
+
+  @override
+  String get sceneSevenBetrayBulliesOutput =>
+      'Nasmeješ se kao da si još jedan od njih.\nOnda presečeš Milin konopac.\nJedan dah niko ne razume sobu.\nTo je dovoljno.\nNajbliži muškarac posegne ka tebi; njegovom sopstvenom čašom mu razbiješ usta. Drugi se oklizne u ugljenu prašinu. Treći zaključi da je lojalnost manje korisna od disanja i pobegne kroz bočna vrata.\nMila zuri u tebe, tresući se.\n„Jesi li i ti loš?” pita.\nNemaš čist odgovor.\n„Ne večeras”, kažeš.';
+
+  @override
+  String get sceneSevenStayWithBulliesOutput =>
+      'Ne pomeraš se ka konopcu.\nDete shvati pre muškaraca.\nTo je najgori deo.\nJedan od njih te pljesne po ramenu.\n„Znao sam da imaš pameti.”\nNapolju, krčma nastavlja da govori. Unutra, Mila prestaje da gleda u tebe.\nNešto u tebi postaje lakše za nošenje zato što je postalo manje.';
+
+  @override
+  String get sceneSevenReturnChildRefuseRewardOutput =>
+      'Jana vidi Milu pre nego što dete stigne do sobe.\nZvuk koji ispusti nije reč.\nMila se zakuca u nju, a Jana se savije oko nje toliko čvrsto da deluje bolno.\nKada se srebro pojavi u Janinoj drhtavoj ruci, zatvoriš joj prste oko njega.\n„Zadrži.”\nPogleda gore, sumnjičava prema milosti čak i sada.\n„Šta onda hoćeš?”\nJednom te odgovor ne košta ništa.\n„Da spava negde gde vrata mogu da se zaključaju.”';
+
+  @override
+  String get sceneSevenReturnChildTakeRewardOutput =>
+      'Jana jednom rukom drži Milu, a drugom ti plaća.\nTri srebrnjaka. Topla od njenog dlana.\n„Rekla sam da ću platiti”, kaže.\nUzimaš ih jer su obećanja jedna od retkih valuta koje ovo mesto još razume.\nMila gleda kako novčići nestaju u tvojoj ruci i ne kaže ništa.';
+
+  @override
+  String get sceneSevenDemandSexualPaymentOutput =>
+      'Pustiš da srebro ostane između vas.\n„Više od novca”, kažeš.\nJana se ukoči.\nNije iznenađena. To je gore.\nNa trenutak vidiš koliko čovek može da bude umoran pre nego što prestane da svaku uvredu zove njenim imenom.\n„Kad ona zaspi”, kaže Jana.\nU tome nema nežnosti. Nema želje. Samo računica i vrata koja se negde u njoj zatvaraju.\nKasnije, kada je soba mračna i stvar se završi bez nežnosti, vidiš znak visoko na njenoj butini: krug presečen tankom linijom.\nStomak ti se okrene.\nFragment sećanja se otvori.\nCrveni šal na podu. Ženski glas koji govori: „Ne odgovaraj kada šapuće.”\nTvoja ruka, mlađa ili samo čistija, crta isti presečeni krug u pepelu.\nOnda se sećanje sklopi.\nJana ne pita šta si video.\nVeć je platila previše.';
 
   @override
   String get chapterSelectTitle => 'Izbor Poglavlja';

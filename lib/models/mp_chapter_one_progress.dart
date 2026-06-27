@@ -1,6 +1,6 @@
 import 'package:scripta/models/game_state.dart';
 
-const _mpChapterOneProgressStepCount = 48;
+const _mpChapterOneProgressStepCount = 77;
 
 double calculateMpChapterOneProgress(GameState gameState) {
   var completedSteps = 0;
@@ -66,6 +66,37 @@ double calculateMpChapterOneProgress(GameState gameState) {
   if (gameState.sceneSixAskedSickness) completedSteps++;
   if (gameState.sceneSixEnteredMill) completedSteps++;
   if (gameState.sceneSixAskedSoundBelow) completedSteps++;
+  if (gameState.sceneSixAskedForestWarning) completedSteps++;
+  if (gameState.sceneSixFeverbarkTaken) completedSteps++;
+  if (gameState.sceneSixSilverYarrowTaken) completedSteps++;
+  if (gameState.sceneSixCleanClothBoiled) completedSteps++;
+  if (gameState.sceneSixRemedyPrepared) completedSteps++;
+  if (gameState.sceneSixUnaLeftAtMill) completedSteps++;
+  if (gameState.sceneSixForestPathFound) completedSteps++;
+  if (gameState.sceneSixCaveMouthFound) completedSteps++;
+  if (gameState.sceneSixEnteredCave) completedSteps++;
+  if (gameState.sceneSixCaveCacheOpened) completedSteps++;
+  if (gameState.sceneSixLeftForValley) completedSteps++;
+  if (gameState.hasRustySword) completedSteps++;
+  if (gameState.hasOldArmor) completedSteps++;
+  if (gameState.hasStrangeCoin) completedSteps++;
+  if (gameState.hasMarkedCloth) completedSteps++;
+  if (gameState.sceneSevenDefendedTavernkeeper ||
+      gameState.sceneSevenStayedNeutral ||
+      gameState.sceneSevenJoinedBullies) {
+    completedSteps++;
+  }
+  if (gameState.sceneSevenMetJana) completedSteps++;
+  if (gameState.sceneSevenAcceptedChildQuest) completedSteps++;
+  if (gameState.sceneSevenRefusedChildQuest) completedSteps++;
+  if (gameState.sceneSevenFoundChildClue) completedSteps++;
+  if (gameState.sceneSevenConfrontedBullies) completedSteps++;
+  if (gameState.sceneSevenBetrayedBullies) completedSteps++;
+  if (gameState.sceneSevenChildRescued) completedSteps++;
+  if (gameState.sceneSevenChildAbandoned) completedSteps++;
+  if (gameState.sceneSevenRefusedReward) completedSteps++;
+  if (gameState.sceneSevenTookReward) completedSteps++;
+  if (gameState.sceneSevenDemandedSexualPayment) completedSteps++;
 
   return (completedSteps / _mpChapterOneProgressStepCount).clamp(0.0, 1.0);
 }
