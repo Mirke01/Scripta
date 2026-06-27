@@ -17,6 +17,8 @@ import 'package:scripta/widgets/narrative_scene_view.dart';
 
 const _mpChapterOneId = 'mp_ch1';
 
+enum _DoorAction { exit, unlockWithKey, pickLock, force }
+
 class SceneOneView extends StatefulWidget {
   const SceneOneView({
     super.key,
@@ -135,10 +137,7 @@ class _SceneOneViewState extends State<SceneOneView> {
           label: localizations.sceneThreeChoiceCraftBobbyPin,
           onSelected: () => _craftBobbyPin(localizations),
         ),
-      NarrativeChoice(
-        label: _doorChoiceLabel(localizations),
-        onSelected: () => _interactWithDoor(localizations),
-      ),
+      ..._doorChoices(localizations),
       NarrativeChoice(
         label: localizations.sceneOneChoiceCallForHelp,
         onSelected: () => _callForHelp(localizations),
@@ -146,17 +145,44 @@ class _SceneOneViewState extends State<SceneOneView> {
     ];
   }
 
-  String _doorChoiceLabel(AppLocalizations localizations) {
+  List<NarrativeChoice> _doorChoices(AppLocalizations localizations) {
     if (_gameState.doorOpened) {
-      return localizations.sceneOneChoiceExitRoom;
+      return [
+        NarrativeChoice(
+          label: localizations.sceneOneChoiceExitRoom,
+          onSelected: () => _interactWithDoor(localizations, _DoorAction.exit),
+        ),
+      ];
     }
+
+    final choices = <NarrativeChoice>[];
     if (_gameState.hasKey) {
-      return localizations.sceneOneChoiceUnlockDoor;
+      choices.add(
+        NarrativeChoice(
+          label: localizations.sceneOneChoiceUnlockDoor,
+          onSelected: () =>
+              _interactWithDoor(localizations, _DoorAction.unlockWithKey),
+        ),
+      );
     }
     if (_gameState.hasBobbyPin) {
-      return localizations.sceneOneChoicePickLock;
+      choices.add(
+        NarrativeChoice(
+          label: localizations.sceneOneChoicePickLock,
+          onSelected: () =>
+              _interactWithDoor(localizations, _DoorAction.pickLock),
+        ),
+      );
     }
-    return localizations.sceneOneChoiceForceDoor;
+    if (choices.isEmpty) {
+      choices.add(
+        NarrativeChoice(
+          label: localizations.sceneOneChoiceForceDoor,
+          onSelected: () => _interactWithDoor(localizations, _DoorAction.force),
+        ),
+      );
+    }
+    return choices;
   }
 
   void _lookAtSelf(AppLocalizations localizations) {
@@ -197,9 +223,9 @@ class _SceneOneViewState extends State<SceneOneView> {
     );
   }
 
-  void _interactWithDoor(AppLocalizations localizations) {
-    final choiceLabel = _doorChoiceLabel(localizations);
-    if (_gameState.doorOpened) {
+  void _interactWithDoor(AppLocalizations localizations, _DoorAction action) {
+    if (action == _DoorAction.exit) {
+      final choiceLabel = localizations.sceneOneChoiceExitRoom;
       final nextGameState = _gameState.addNarrativeHistoryEntry(
         sceneRoute: sceneOneRoute,
         choiceLabel: choiceLabel,
@@ -215,9 +241,9 @@ class _SceneOneViewState extends State<SceneOneView> {
       return;
     }
 
-    if (_gameState.hasKey) {
+    if (action == _DoorAction.unlockWithKey) {
       _applyChoice(
-        choiceLabel,
+        localizations.sceneOneChoiceUnlockDoor,
         localizations.sceneOneUnlockDoorOutput,
         _gameState
             .applyDelta(const GameStateDelta(awareness: 1))
@@ -226,16 +252,22 @@ class _SceneOneViewState extends State<SceneOneView> {
       return;
     }
 
-    if (_gameState.hasBobbyPin) {
+    if (action == _DoorAction.pickLock) {
       _applyChoice(
-        choiceLabel,
+        localizations.sceneOneChoicePickLock,
         localizations.sceneOnePickLockOutput,
         _gameState
             .applyDelta(const GameStateDelta(awareness: 2, conviction: 1))
-            .copyWith(doorOpened: true, doorOpenedByForce: false),
+            .copyWith(
+              hasBobbyPin: false,
+              doorOpened: true,
+              doorOpenedByForce: false,
+            ),
       );
       return;
     }
+
+    final choiceLabel = localizations.sceneOneChoiceForceDoor;
 
     if (_gameState.potionIngested && _gameState.health >= 65) {
       _applyChoice(

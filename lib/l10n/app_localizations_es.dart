@@ -267,7 +267,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneOnePickLockOutput =>
-      'Empujas el alambre dentro de la cerradura.\nEl primer movimiento no hace nada. El segundo se atasca. El tercero casi rompe el alambre.\nEntonces dejas de intentarlo por la fuerza. Solo escuchas. Metal contra metal. En algún lugar dentro, un pequeño diente se niega a moverse.\nTus dedos se calman. La respiración se vuelve lenta.\nEso te asusta. Un hombre que despertó entre los muertos no debería abrir una cerradura con tanta calma.\nPresionas una vez más.\nClic.\nLa cerradura cede.';
+      'Empujas el alambre dentro de la cerradura.\nEl primer movimiento no hace nada. El segundo se atasca. El tercero casi rompe el alambre.\nEntonces dejas de intentarlo por la fuerza. Solo escuchas. Metal contra metal. En algún lugar dentro, un pequeño diente se niega a moverse.\nTus dedos se calman. La respiración se vuelve lenta.\nEso te asusta. Un hombre que despertó entre los muertos no debería abrir una cerradura con tanta calma.\nPresionas una vez más.\nClic.\nLa cerradura cede. En ese mismo instante, la tosca ganzúa se rompe dentro. Solo logras sacar una mitad inútil, pero la puerta está abierta.';
 
   @override
   String get sceneOneUnlockDoorOutput =>

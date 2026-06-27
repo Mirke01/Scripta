@@ -748,6 +748,53 @@ void main() {
     await tester.pump();
 
     expect(find.textContaining('The lock gives.'), findsOneWidget);
+    expect(find.textContaining('the crude lockpick snaps'), findsOneWidget);
+    expect(find.text('Go outside'), findsOneWidget);
+    expect(find.text('Try to pick the lock'), findsNothing);
+
+    final scene = tester.widget<NarrativeSceneView>(
+      find.byType(NarrativeSceneView),
+    );
+    expect(scene.saveGameData?.gameState?.doorOpened, isTrue);
+    expect(scene.saveGameData?.gameState?.hasBobbyPin, isFalse);
+  });
+
+  testWidgets('player can choose the lockpick while also carrying a key', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneOneView(
+          initialGameState: GameState(hasKey: true, hasBobbyPin: true),
+        ),
+      ),
+    );
+
+    expect(find.text('Try to unlock the door'), findsOneWidget);
+    final pickLock = find.text('Try to pick the lock');
+    expect(pickLock, findsOneWidget);
+
+    await tester.ensureVisible(pickLock);
+    await tester.tap(pickLock);
+    await tester.pump();
+
+    expect(find.textContaining('the crude lockpick snaps'), findsOneWidget);
+    expect(find.textContaining('The door unlocks.'), findsNothing);
+
+    final scene = tester.widget<NarrativeSceneView>(
+      find.byType(NarrativeSceneView),
+    );
+    expect(scene.saveGameData?.gameState?.doorOpened, isTrue);
+    expect(scene.saveGameData?.gameState?.hasBobbyPin, isFalse);
+    expect(scene.saveGameData?.gameState?.hasKey, isTrue);
   });
 
   testWidgets('lockpick crafting is available outside scene three', (

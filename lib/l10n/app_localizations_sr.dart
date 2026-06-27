@@ -263,7 +263,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneOnePickLockOutput =>
-      'Guraš žicu u bravu.\nPrvi pokret ne uradi ništa. Drugi zapne. Treći skoro slomi žicu.\nOnda prestaneš da pokušavaš na silu. Samo slušaš. Metal grebe metal. Negde unutra mali zubac odbija da se pomeri.\nPrsti ti se smire. Disanje ti se uspori.\nTo te uplaši. Čovek koji se probudio među mrtvima ne bi trebalo ovako mirno da obija vrata.\nPritisneš još jednom.\nKlik.\nBrava popusti.';
+      'Guraš žicu u bravu.\nPrvi pokret ne uradi ništa. Drugi zapne. Treći skoro slomi žicu.\nOnda prestaneš da pokušavaš na silu. Samo slušaš. Metal grebe metal. Negde unutra mali zubac odbija da se pomeri.\nPrsti ti se smire. Disanje ti se uspori.\nTo te uplaši. Čovek koji se probudio među mrtvima ne bi trebalo ovako mirno da obija vrata.\nPritisneš još jednom.\nKlik.\nBrava popusti. Istog trenutka grubi paklc pukne u njoj. Izvlačiš samo beskorisnu polovinu, ali vrata su otključana.';
 
   @override
   String get sceneOneUnlockDoorOutput =>

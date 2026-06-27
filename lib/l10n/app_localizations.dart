@@ -577,7 +577,7 @@ abstract class AppLocalizations {
   /// No description provided for @sceneOnePickLockOutput.
   ///
   /// In en, this message translates to:
-  /// **'You push the wire into the lock.\nThe first motion does nothing. The second catches. The third nearly snaps the wire.\nThen you stop trying by force. You only listen. Metal scrapes metal. Somewhere inside, a small tooth refuses to move.\nYour fingers steady. Your breathing slows.\nThat frightens you. A man who woke among the dead should not pick a lock this calmly.\nYou press once more.\nClick.\nThe lock gives.'**
+  /// **'You push the wire into the lock.\nThe first motion does nothing. The second catches. The third nearly snaps the wire.\nThen you stop trying by force. You only listen. Metal scrapes metal. Somewhere inside, a small tooth refuses to move.\nYour fingers steady. Your breathing slows.\nThat frightens you. A man who woke among the dead should not pick a lock this calmly.\nYou press once more.\nClick.\nThe lock gives. At the same instant, the crude lockpick snaps inside it. You pull out only a useless half, but the door is unlocked.'**
   String get sceneOnePickLockOutput;
 
   /// No description provided for @sceneOneUnlockDoorOutput.
