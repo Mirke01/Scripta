@@ -1,0 +1,54 @@
+abstract final class MpStoryFlags {
+  static const secondBearEncountered = 'second_bear_encountered';
+  static const secondBearResolved = 'second_bear_resolved';
+  static const bearKilled = 'bear_killed';
+  static const bearWoundedPlayer = 'bear_wounded_player';
+  static const crudeArmorDamaged = 'crude_armor_damaged';
+  static const knifeRecognizedByBand = 'knife_recognized_by_band';
+  static const bandTalkedToBert = 'band_talked_to_bert';
+  static const bandAskedAboutRoad = 'band_asked_about_road';
+  static const bandDrankWith = 'band_drank_with';
+  static const bandAskedAboutMila = 'band_asked_about_mila';
+  static const bandAmbushActive = 'band_ambush_active';
+  static const bandRobbedPlayer = 'band_robbed_player';
+  static const bandSuspicionDeadFriend = 'band_suspicion_dead_friend';
+  static const bandAmbushResolved = 'band_ambush_resolved';
+  static const bandDefeated = 'band_defeated';
+  static const bandQuestActive = 'band_quest_active';
+  static const bandQuestCommitted = 'band_quest_committed';
+  static const bandQuestDecisionMade = 'band_quest_decision_made';
+  static const bandDoubleAgent = 'band_double_agent';
+  static const bandSurvives = 'band_survives';
+  static const tavernkeeperHelped = 'tavernkeeper_helped';
+  static const tavernkeeperBriefed = 'tavernkeeper_briefed';
+  static const tavernkeeperHumiliated = 'tavernkeeper_humiliated';
+  static const tavernkeeperQuestActive = 'tavernkeeper_quest_active';
+  static const tavernkeeperKeyBorrowed = 'tavernkeeper_key_borrowed';
+  static const janaChildQuestActive = 'jana_child_quest_active';
+  static const janaAskedLastSeen = 'jana_asked_last_seen';
+  static const janaHiddenTruthKnown = 'jana_hidden_truth_known';
+  static const milaFound = 'mila_found';
+  static const milaRescued = 'mila_rescued';
+  static const milaQuestioned = 'mila_questioned';
+  static const bandArrivedAtCoalShed = 'band_arrived_at_coal_shed';
+  static const milaReassured = 'mila_reassured';
+  static const milaThreatened = 'mila_threatened';
+  static const milaSoldOrAbandoned = 'mila_sold_or_abandoned';
+  static const blueRibbonInspected = 'blue_ribbon_inspected';
+  static const pipeAshInspected = 'pipe_ash_inspected';
+  static const cartTracksInspected = 'cart_tracks_inspected';
+  static const stableSearched = 'stable_searched';
+  static const coalShedUnlocked = 'coal_shed_unlocked';
+  static const janaTattooSeen = 'jana_tattoo_seen';
+  static const janaFlashbackUnlocked = 'jana_flashback_unlocked';
+  static const janaConsensualIntimacy = 'jana_consensual_intimacy';
+  static const quietVoiceInterest = 'quiet_voice_interest';
+}
+
+abstract final class MpInventoryFlags {
+  static const roadBobbyPin = 'road_bobby_pin';
+  static const tavernkeeperKey = 'tavernkeeper_key';
+  static const blueRibbon = 'blue_ribbon';
+  static const debtLedger = 'debt_ledger';
+  static const roadToken = 'road_token';
+}

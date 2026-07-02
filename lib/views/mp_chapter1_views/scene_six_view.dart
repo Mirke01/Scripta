@@ -8,6 +8,8 @@ import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
+import 'package:scripta/views/mp_chapter1_views/game_over_view.dart';
+import 'package:scripta/views/mp_chapter1_views/mp_story_flags.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_seven_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
@@ -35,6 +37,19 @@ class _SceneSixViewState extends State<SceneSixView> {
       _gameState.sceneSixFeverbarkTaken &&
       _gameState.sceneSixSilverYarrowTaken &&
       _gameState.sceneSixCleanClothBoiled;
+  bool get _secondBearResolved =>
+      _gameState.hasStoryFlag(MpStoryFlags.secondBearResolved);
+
+  bool get _canKillBear =>
+      _gameState.health == 50 &&
+      !_gameState.hasStoryFlag(GameState.healthEverLostFlag) &&
+      _gameState.potionIngested &&
+      _gameState.bandageApplied &&
+      _gameState.hasKnife &&
+      _gameState.hasRustySword &&
+      _gameState.hasOldArmor &&
+      !_gameState.sceneSixMillRatKilled &&
+      !_gameState.hasStoryFlag(MpStoryFlags.bearWoundedPlayer);
 
   @override
   void initState() {
@@ -289,7 +304,23 @@ class _SceneSixViewState extends State<SceneSixView> {
           label: localizations.sceneSixChoiceOpenCaveCache,
           onSelected: () => _openCaveCache(localizations),
         ),
+      if (_gameState.sceneSixCaveCacheOpened && !_secondBearResolved) ...[
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceKillBear,
+          onSelected: () => _killBear(localizations),
+        ),
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceBackDownSecondBear,
+          onSelected: () => _backDownSecondBear(localizations),
+        ),
+        if (_gameState.hasOldArmor)
+          NarrativeChoice(
+            label: localizations.sceneSixChoiceUseArmorAsBait,
+            onSelected: () => _useArmorAsBait(localizations),
+          ),
+      ],
       if (_gameState.sceneSixCaveCacheOpened &&
+          _secondBearResolved &&
           !_gameState.sceneSixLeftForValley)
         NarrativeChoice(
           label: localizations.sceneSixChoiceLeaveForValley,
@@ -566,7 +597,8 @@ class _SceneSixViewState extends State<SceneSixView> {
       localizations.sceneSixDriveOffBearOutput,
       _gameState
           .applyDelta(const GameStateDelta(conviction: 2, health: -10))
-          .copyWith(sceneSixBearResolved: true),
+          .copyWith(sceneSixBearResolved: true)
+          .withStoryFlags(const [MpStoryFlags.bearWoundedPlayer]),
     );
   }
 
@@ -600,7 +632,7 @@ class _SceneSixViewState extends State<SceneSixView> {
         : const GameStateDelta(conviction: 1, awareness: -1);
     _applyChoice(
       localizations.sceneSixChoiceOpenCaveCache,
-      output,
+      '$output\n\n${localizations.sceneSixSecondBearEncounterOutput}',
       _gameState
           .applyDelta(delta)
           .copyWith(
@@ -608,21 +640,98 @@ class _SceneSixViewState extends State<SceneSixView> {
             hasRustySword: true,
             hasOldArmor: true,
             hasStrangeCoin: true,
+          )
+          .withStoryFlags(const [MpStoryFlags.secondBearEncountered]),
+    );
+  }
+
+  void _killBear(AppLocalizations localizations) {
+    if (_canKillBear) {
+      _applyChoice(
+        localizations.sceneSixChoiceKillBear,
+        localizations.sceneSixKillBearSuccessOutput,
+        _gameState
+            .applyDelta(
+              const GameStateDelta(conviction: 3, awareness: 1, health: -6),
+            )
+            .withStoryFlags(const [
+              MpStoryFlags.secondBearResolved,
+              MpStoryFlags.bearKilled,
+              MpStoryFlags.crudeArmorDamaged,
+            ]),
+      );
+      return;
+    }
+
+    final fatal =
+        !_gameState.potionIngested ||
+        !_gameState.bandageApplied ||
+        !_gameState.hasRustySword ||
+        !_gameState.hasOldArmor ||
+        _gameState.health <= 25;
+    if (fatal) {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => GameOverView(
+            deathText: localizations.sceneSixKillBearDeathOutput,
           ),
+        ),
+      );
+      return;
+    }
+
+    _applyChoice(
+      localizations.sceneSixChoiceKillBear,
+      localizations.sceneSixKillBearFailInjuredOutput,
+      _gameState
+          .applyDelta(
+            const GameStateDelta(conviction: -1, awareness: 1, health: -30),
+          )
+          .copyWith(hasStrangeCoin: false)
+          .withStoryFlags(const [
+            MpStoryFlags.secondBearResolved,
+            MpStoryFlags.bearWoundedPlayer,
+          ]),
+    );
+  }
+
+  void _backDownSecondBear(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoiceBackDownSecondBear,
+      localizations.sceneSixSecondBearBackDownOutput,
+      _gameState.applyDelta(const GameStateDelta(awareness: 1)).withStoryFlags(
+        const [MpStoryFlags.secondBearResolved],
+      ),
+    );
+  }
+
+  void _useArmorAsBait(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSixChoiceUseArmorAsBait,
+      localizations.sceneSixUseArmorAsBaitOutput,
+      _gameState
+          .applyDelta(const GameStateDelta(awareness: 1))
+          .copyWith(hasOldArmor: false)
+          .withStoryFlags(const [MpStoryFlags.secondBearResolved]),
     );
   }
 
   void _leaveForValley(AppLocalizations localizations) {
+    final output = _secondBearResolved
+        ? localizations.sceneSixLeaveForValleyOutput
+        : '${localizations.sceneSixSecondBearBackDownOutput}\n\n'
+              '${localizations.sceneSixLeaveForValleyOutput}';
     final nextGameState = _gameState
         .applyDelta(const GameStateDelta(awareness: 1))
         .copyWith(sceneSixLeftForValley: true, ravnicaRouteKnown: true)
+        .withStoryFlags(const [MpStoryFlags.secondBearResolved])
         .addNarrativeHistoryEntry(
           sceneRoute: sceneSixRoute,
           choiceLabel: localizations.sceneSixChoiceLeaveForValley,
-          output: localizations.sceneSixLeaveForValleyOutput,
+          output: output,
         );
     setState(() {
-      _eventOutputs.add(localizations.sceneSixLeaveForValleyOutput);
+      _eventOutputs.add(output);
       _gameState = nextGameState;
     });
     unawaited(_saveAutosave(nextGameState, sceneSevenRoute));

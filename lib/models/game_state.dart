@@ -57,6 +57,8 @@ class NarrativeHistoryEntry {
 }
 
 class GameState {
+  static const healthEverLostFlag = 'health_ever_lost';
+
   const GameState({
     this.empathy = 0,
     this.ruthlessness = 0,
@@ -198,6 +200,8 @@ class GameState {
     this.fragmentedMemoryUnlocked = false,
     this.forceDoorAttempts = 0,
     this.callForHelpAttempts = 0,
+    this.storyFlags = const {},
+    this.inventoryFlags = const {},
     this.narrativeHistory = const [],
   });
 
@@ -342,6 +346,8 @@ class GameState {
       fragmentedMemoryUnlocked = false,
       forceDoorAttempts = 0,
       callForHelpAttempts = 0,
+      storyFlags = const {},
+      inventoryFlags = const {},
       narrativeHistory = const [];
 
   final int empathy;
@@ -484,10 +490,32 @@ class GameState {
   final bool fragmentedMemoryUnlocked;
   final int forceDoorAttempts;
   final int callForHelpAttempts;
+  final Set<String> storyFlags;
+  final Set<String> inventoryFlags;
   final List<NarrativeHistoryEntry> narrativeHistory;
 
+  bool hasStoryFlag(String flag) => storyFlags.contains(flag);
+
+  bool hasInventoryFlag(String flag) => inventoryFlags.contains(flag);
+
+  GameState withStoryFlags(Iterable<String> flags) {
+    return copyWith(storyFlags: {...storyFlags, ...flags});
+  }
+
+  GameState withoutStoryFlags(Iterable<String> flags) {
+    return copyWith(storyFlags: {...storyFlags}..removeAll(flags));
+  }
+
+  GameState withInventoryFlags(Iterable<String> flags) {
+    return copyWith(inventoryFlags: {...inventoryFlags, ...flags});
+  }
+
+  GameState withoutInventoryFlags(Iterable<String> flags) {
+    return copyWith(inventoryFlags: {...inventoryFlags}..removeAll(flags));
+  }
+
   GameState applyDelta(GameStateDelta delta) {
-    return copyWith(
+    final nextState = copyWith(
       empathy: empathy + delta.empathy,
       ruthlessness: ruthlessness + delta.ruthlessness,
       awareness: awareness + delta.awareness,
@@ -495,6 +523,9 @@ class GameState {
       influence: influence + delta.influence,
       health: (health + delta.health).clamp(0, 100),
     );
+    return delta.health < 0
+        ? nextState.withStoryFlags(const [healthEverLostFlag])
+        : nextState;
   }
 
   GameState addNarrativeHistoryEntry({
@@ -662,6 +693,8 @@ class GameState {
       'fragmentedMemoryUnlocked': fragmentedMemoryUnlocked,
       'forceDoorAttempts': forceDoorAttempts,
       'callForHelpAttempts': callForHelpAttempts,
+      'storyFlags': storyFlags.toList(growable: false),
+      'inventoryFlags': inventoryFlags.toList(growable: false),
       'narrativeHistory': narrativeHistory
           .map((entry) => entry.toJson())
           .toList(growable: false),
@@ -683,6 +716,11 @@ class GameState {
           .map(NarrativeHistoryEntry.fromJson)
           .where((entry) => entry.choiceLabel != '')
           .toList(growable: false);
+    }
+
+    Set<String> readStringSet(String key) {
+      final value = json[key];
+      return value is List ? value.whereType<String>().toSet() : <String>{};
     }
 
     return GameState(
@@ -836,6 +874,8 @@ class GameState {
       fragmentedMemoryUnlocked: readBool('fragmentedMemoryUnlocked'),
       forceDoorAttempts: readInt('forceDoorAttempts', 0),
       callForHelpAttempts: readInt('callForHelpAttempts', 0),
+      storyFlags: readStringSet('storyFlags'),
+      inventoryFlags: readStringSet('inventoryFlags'),
       narrativeHistory: readNarrativeHistory(),
     );
   }
@@ -981,6 +1021,8 @@ class GameState {
     bool? fragmentedMemoryUnlocked,
     int? forceDoorAttempts,
     int? callForHelpAttempts,
+    Set<String>? storyFlags,
+    Set<String>? inventoryFlags,
     List<NarrativeHistoryEntry>? narrativeHistory,
   }) {
     return GameState(
@@ -1209,6 +1251,8 @@ class GameState {
           fragmentedMemoryUnlocked ?? this.fragmentedMemoryUnlocked,
       forceDoorAttempts: forceDoorAttempts ?? this.forceDoorAttempts,
       callForHelpAttempts: callForHelpAttempts ?? this.callForHelpAttempts,
+      storyFlags: storyFlags ?? this.storyFlags,
+      inventoryFlags: inventoryFlags ?? this.inventoryFlags,
       narrativeHistory: narrativeHistory ?? this.narrativeHistory,
     );
   }

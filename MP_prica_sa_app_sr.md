@@ -16,6 +16,11 @@ Ova verzija zamenjuje zastarele delove iz dokumenta „MP prica.docx” i kao iz
 | Stari dokument              | Korišćen kao kontekst za mehaniku, terminologiju i ton, ali je narativ prepisan po ARB-u. |
 | Jezik/stil                  | Srpski, ekavica, tamna low-fantasy atmosfera, Tihi glas ostaje diskretan.                 |
 
+
+**Napomena o proširenju**
+
+Ova verzija sadrži i **Dodatak B - predložena proširenja van trenutnog ARB-a**. Postojeći ARB narativni ključevi ostaju netaknuti i pokriveni 270/270; novi delovi su story-design draft za buduće ARB ključeve, pogotovo za Scenu 6 i Scenu 7.
+
 # 1.0 Mehanika i narativna pravila
 
 Ovaj deo je usklađen sa trenutnom strukturom priče u ARB-u i prethodnim pravilima projekta: igrač ne dobija klasičan “status ekran” za moral i psihološko stanje, nego kroz izbore i posledice gradi unutrašnji profil protagoniste.
@@ -58,6 +63,8 @@ Ovaj deo je usklađen sa trenutnom strukturom priče u ARB-u i prethodnim pravil
 7.  Scena 6 - Stara vodenica
 
 8.  Scena 7 - Krčma kraj puta
+
+9.  Dodatak B - Proširenja van trenutnog ARB-a: banda, Jana/Mila, bobby pin, medved i tetovaža
 
 # Prolog
 
@@ -2641,11 +2648,1579 @@ Jana ne pita šta si video.
 
 Već je platila previše.
 
-# Dodatak A - Pokrivenost ARB narativnih ključeva
+
+# Dodatak B - Proširenja van trenutnog ARB-a
+
+Ovaj dodatak proširuje postojeće Scene 6 i 7 bez brisanja trenutnih ARB tekstova. Svi nazivi ključeva ispod su **predloženi novi ARB ključevi**. Namerno su pisani u istom tonu kao ostatak dokumenta, ali ih treba ubaciti u `app_sr.arb` tek kada se odluči šta ulazi u implementaciju.
+
+## B.0 Novi globalni flagovi, itemi i uslovi
+
+| **Flag / item** | **Opis** |
+|---|---|
+| `hp_never_lost_so_far` | True samo ako igrač do ovog trenutka nije nijednom izgubio HP: nije više puta udarao vrata bez uspeha, nije se povredio u borbi sa stražarom, nije ubijao pacova golim rukama, nije bežao nespretno sa Unom, nije primio dodatne rane u vodenici/šumi. |
+| `body_fully_stabilized` | True ako je MP popio tamni napitak i stavio zavoj. |
+| `has_cave_cache_loot` | True ako je otvoren sanduk u pećini i uzeti su zarđali kratki mač, ružan kožno-gvozdeni oklop i novčić bez kraljevog lica. |
+| `has_bobby_pin` | Paklc napravljen od noža + žice + voska ili alternativno dobijen/ukraden od bande. |
+| `has_road_bobby_pin` | Alternativni paklc iz krčme/bande. Funkcionalno može otvarati isti set brava kao običan paklc, ali tekst treba da naglasi da nije “tvoj rad”, nego tuđ alat. |
+| `knife_recognized_by_band` | Banda je videla nož iz Scene 2 i prepoznala ga kao nož svog mrtvog prijatelja Miloša/Miliše. |
+| `band_robbed_player` | Banda je opljačkala MP-a. |
+| `band_suspicion_dead_friend` | Banda sumnja da je MP ubio njihovog prijatelja. |
+| `tavernkeeper_helped` | MP je stao u odbranu krčmarice. |
+| `tavernkeeper_humiliated` | MP se pridružio muškarcima i učestvovao u ponižavanju krčmarice. |
+| `jana_child_quest_active` | Jana/Mila quest je prihvaćen. |
+| `mila_found` | Mila je pronađena. |
+| `mila_rescued` | Mila je izvedena iz ugljare živa. |
+| `mila_sold_or_abandoned` | MP je svesno ostavio ili prodao Milu. |
+| `low_empathy_band_path_unlocked` | Otključava se ako je EMP vrlo nizak ili ako je MP ranije pomogao stražaru da ubije Unu, pustio Unu da umre, pridružio se bandi ili tražio ponižavajuću cenu od Jane. |
+| `jana_tattoo_seen` | MP je video tetovažu presečenog kruga na Janinom telu. |
+| `jana_flashback_unlocked` | Tetovaža je izazvala flešbek povezan sa Tihim glasom. |
+
+## B.1 Scena 6 - dodatak: pokušaj ubistva medveda
+
+### Dizajn logika
+
+Trenutni ARB medveda tretira kao prepreku koju treba preživeti: polako se udaljiš ili ga oteraš nožem. Proširenje dodaje treću opciju, ali je namerno ekstremno restriktivna. Ideja je da igrač ne može “herojski” ubiti medveda kao default fantasy potez. To sme da uspe samo ako je igrač praktično odigrao savršenu fizičku rutu do tog trenutka.
+
+Najvažnije: medved se ne ubija u prvom susretu pre pećine. Prvi susret ostaje lekcija: ne budi glup. Opcija za ubistvo se javlja tek u **drugom susretu**, kada se MP vraća iz pećine sa cache loot-om. Tada medved više nije samo prepreka ka pećini nego poslednji test: da li je telo zaista dovedeno do maksimuma.
+
+### Novi izbor u mapi Scene 6
+
+| **Izbor** | **Uslov / status** | **Predloženi output key** | **Napomena** |
+|---|---|---|---|
+| Pokušaj da ubiješ medveda | Drugi susret sa medvedom, posle pećine. | `sceneSixChoiceKillBear` → success/fail output | Uspeva samo ako su svi “savršeni” uslovi ispunjeni. |
+| Stani mirno i pusti ga da prođe | Drugi susret, ako igrač ne želi borbu. | `sceneSixSecondBearBackDownOutput` | Bez loot heroizma, ali najpametnija opcija. |
+| Iskoristi oklop kao mamac | Zahteva `has_cave_cache_loot`. | `sceneSixUseArmorAsBaitOutput` | Gubi se oklop, ali izbegava borba. |
+
+### Uslovi za uspešno ubistvo medveda
+
+Svi uslovi moraju biti true:
+
+- `hp_never_lost_so_far == true`
+- `body_fully_stabilized == true`
+- `has_cave_cache_loot == true`
+- `has_knife == true`
+- `has_short_rusted_sword == true`
+- `has_crude_iron_leather_armor == true`
+- MP nije ubio pacova golim rukama.
+- MP nije već ranjen od medveda u opciji “oteraj medveda nožem”.
+- MP nije razvaljivao vrata neuspešno više puta pre stabilizacije tela.
+- MP nije izgubio HP u sukobu sa stražarom, banditima ili bežanju sa Unom.
+
+Ako bilo šta od toga nije ispunjeno, pokušaj završava neuspehom. U zavisnosti od stanja, neuspeh može biti:
+1. trenutna smrt;
+2. teško ranjavanje i gubitak dela loot-a;
+3. primorano povlačenje ka vodenici.
+
+### Drugi susret sa medvedom
+
+**Predloženi ARB: `sceneSixSecondBearEncounterOutput`**
+
+Vraćaš se iz pećine sa tuđim gvožđem na sebi i tuđim znakom hladnim u džepu.
+
+Šuma te pusti deset koraka.
+
+Onda prestane.
+
+Ptice utihnu istim redosledom kao prvi put. Prvo one daleko. Zatim one bliže. Zatim lišće, kao da i ono zna da ne treba da se pomera.
+
+Medved izlazi iz trske bez žurbe.
+
+Stari, široki, bez jednog uha. Blato na njušci mu se osušilo u tamnu masku. Pogled mu nije besan. To je gore. Gleda te kao stvar koja je već jednom trebalo da razume granicu.
+
+Ovog puta ne stoji između tebe i pećine.
+
+Stoji između tebe i povratka.
+
+### Izbor: Pokušaj da ubiješ medveda
+
+**Predloženi ARB: `sceneSixChoiceKillBear`**
+
+Pokušaj da ubiješ medveda.
+
+#### Success output
+
+**Predloženi ARB: `sceneSixKillBearSuccessOutput`**
+
+Ne misliš da si jači od njega.
+
+To bi bila smrt.
+
+Misliš samo da si ovog jednog dana manje slomljen nego što bi trebalo da budeš.
+
+Napitak još drži svet mirnim. Zavoj drži bok zatvorenim. Oklop iz pećine smrdi na vlagu i staru krv, ali prima prvi udarac umesto tvoje kože. Kratak mač u desnoj ruci nije lep. Nož u levoj nije pošten. Ništa ovde ne traži poštenje.
+
+Medved jurne.
+
+Ne dočekuješ ga kao ratnik. Dočekuješ ga kao čovek koji je već naučio da vrata ne pucaju tamo gde su najtvrđa.
+
+Prvi udarac te baci na kolena. Oklop se ulubi. Rebra ti za trenutak zaborave kako se šire. Ali ne pukneš.
+
+Kada se podigne iznad tebe, vidiš staru ranu ispod vrata, mesto gde dlaka više ne raste. Tu ne udaraš jako.
+
+Tu udaraš tačno.
+
+Mač ulazi kratko, preplitko. Nož završava ono što mač nije mogao.
+
+Medved rikne tako da šuma za trenutak postane samo taj zvuk. Šapa ti prođe pored lica i zaseče kamen iza tebe. Drugi put ne promaši potpuno. Krv ti ispuni usta.
+
+Ali ostaješ unutra, ispod njega, tamo gde njegova snaga nema prostora.
+
+Kada se sruši, zemlja se pomeri.
+
+Ležiš pored njega dugo.
+
+Ne zato što si pobedio.
+
+Nego zato što telo pokušava da odluči da li sme da preživi pobedu.
+
+Kada najzad ustaneš, šuma ponovo počne da diše.
+
+**Efekti**
+
+- `bear_killed = true`
+- +CNV large
+- +AWR small, jer MP shvata da njegovo telo nije “normalno” posle napitka i zavijanja.
+- -HP small čak i u uspehu, ali ne fatalno.
+- `crude_armor_damaged = true`
+- Otključava se kasniji reputacioni mit: “čovek koji je izašao iz groba i ubio starog medveda”.
+
+#### Fail output - nije savršeno stanje
+
+**Predloženi ARB: `sceneSixKillBearFailInjuredOutput`**
+
+Kreneš kao da je hrabrost isto što i snaga.
+
+Medved te nauči razliku pre nego što stigneš do drugog koraka.
+
+Prvi udarac ne izgleda brzo. Samo se odjednom desi. Oklop, ako ga imaš, ne stigne da postane zid. Nož, ako ga držiš, ne stigne da postane pretnja. Telo koje je već gubilo krv, već se slamalo, već se krpilo na silu, najzad naiđe na nešto što ne pregovara.
+
+Letiš kroz mokro šiblje i udaraš u koren. Svet ti izađe iz pluća.
+
+Medved ne mora da te pojede.
+
+Dovoljno je da te ostavi ovakvog.
+
+Čuješ ga kako odlazi, teško i ravnodušno. Tek tada shvataš da još dišeš.
+
+To nije milost.
+
+To je uvreda.
+
+**Efekti**
+
+- -HP large
+- Gubiš nasumični manji loot ili deo novca.
+- Ako je Una još u kritičnom stanju, kašnjenje otežava njen oporavak.
+- `bear_wounded_player = true`
+- Ne možeš ponovo pokušati ubistvo medveda.
+
+#### Fail output - smrt
+
+**Predloženi ARB: `sceneSixKillBearDeathOutput`**
+
+Odluka traje duže od borbe.
+
+Medved stigne do tebe kao pad drveta.
+
+Postoji trenutak u kome još veruješ da ćeš pronaći ugao, slabost, čudo. Onda šapa otvori tvoje rame i sve te misli postanu tuđe.
+
+Kamen.
+
+Lišće.
+
+Topla krv u hladnom blatu.
+
+Poslednje što čuješ nije rika.
+
+Samo šuma koja nastavlja bez tebe.
+
+**Efekti**
+
+- Game over.
+- Koristiti ako MP nema stabilizovano telo, nema opremu ili je već izgubio mnogo HP-a.
+
+### Izbor: Iskoristi oklop kao mamac
+
+**Predloženi ARB: `sceneSixUseArmorAsBaitOutput`**
+
+Skidaš ružni oklop iz pećine polako, bez naglih pokreta.
+
+Svaki kaiš koji otpustiš zvuči preglasno.
+
+Bacaš ga u stranu, u trsku gde blato još drži tragove životinjske masti i starog dima iz pećine. Metal udari o kamen. Medvedova glava se okrene.
+
+Ne zato što ga je prevarilo.
+
+Nego zato što mu je dalo razlog da te trenutno ne bira.
+
+Povlačiš se dok njuši tuđi gvožđe, tuđu krv, tuđi znak. Kada potrčiš, potrčiš tek onda kada znaš da te šuma opet čuje.
+
+**Efekti**
+
+- Gubi se `crude_iron_leather_armor`.
+- Medved preživljava.
+- MP izbegava HP gubitak.
+- +AWR small: znak i oklop možda mirišu na nešto što životinja prepoznaje.
+
+## B.2 Scena 7 - proširenje bande u krčmi
+
+### Identitet bande
+
+Banda ne treba da bude samo “tri pijana lika”. Oni su sitni drumski predatori koji žive od haosa epidemije. Nisu veliki zlikovci, ali su opasni jer su dovoljno mali da ih niko ne lovi sistemski.
+
+| **Lik** | **Funkcija** | **Ton** |
+|---|---|---|
+| Bert | Vođa, najmirniji i najopasniji. Ne viče; odlučuje kada neko nestaje. | Pristojno grub, “razuman” nasilnik. |
+| Kele | Pričalica, kockar, nosi tuđi paklc i voli da proverava džepove. | Nasmejan, uvredljiv, brz na nožu. |
+| Radan | Težak čovek kod vrata/ugljare. Spor u govoru, brz u rukama. | Fizička pretnja. |
+| Miloš / Miliša | Njihov mrtvi prijatelj, potencijalno leš kod zida iz Scene 2. | Nikad nije prisutan živ; prisutan kroz nož, pismo i polovinu prstena. |
+
+### Proširena mapa izbora u krčmi
+
+| **Izbor** | **Uslov** | **Predloženi output key** | **Glavni smisao** |
+|---|---|---|---|
+| Razgovaraj sa Bertom | Posle prvog ulaza u krčmu. | `sceneSevenTalkToBertOutput` | Otkriva hijerarhiju bande. |
+| Pitaj ih za put | Neutralan ulaz. | `sceneSevenAskBandAboutRoadOutput` | Daje poluistinu o Dolini i ugljari. |
+| Pij sa njima | Neutralno ili RUT put. | `sceneSevenDrinkWithBandOutput` | Otvara kocku, krađu, bobby pin i pitanje o detetu. |
+| Pitaj za nestalo dete direktno | Jana quest active. | `sceneSevenAskBandAboutMilaDirectOutput` | Rizično: odmah diže sumnju. |
+| Pusti ih da te pretraže | Ako te okruže ili opljačkaju. | `sceneSevenLetBandSearchYouOutput` | Može aktivirati prepoznavanje noža. |
+| Pokušaj da sakriješ nož | Imaš nož iz Scene 2. | `sceneSevenHideKnifeFromBandOutput` | Uspeh zavisi od AWR/CNV. |
+| Ukradi Keleov paklc | AWR medium ili distracted band. | `sceneSevenStealBandBobbyPinOutput` | Alternativni paklc ako ga nemaš. |
+| Dobij paklc na kocki | Piješ sa njima; imaš novac. | `sceneSevenWinBobbyPinGamblingOutput` | Nisko nasilje, visok rizik gubitka novca. |
+| Pristupi njihovom poslu | Low EMP / RUT put. | `sceneSevenJoinBandJobOutput` | Otvara band quest. |
+
+## B.3 Konflikt sa bandom: pljačka, prepoznat nož i optužba
+
+### Triggeri za pljačku
+
+Banda može pokušati da opljačka MP-a ako je ispunjen bar jedan uslov:
+
+- MP je stao u odbranu krčmarice, pa ga sačekaju napolju.
+- MP je previše direktno pitao za Milu.
+- MP je pio sa njima, pa izgubio kontrolu / spustio gard.
+- MP ima nizak CNV ili vidljivo loše HP stanje.
+- MP je neutralan, ali nosi vredan loot iz pećine.
+- MP se priključio bandi, ali je pokušao da ih izda.
+
+### Izbor: Banda te okružuje iza krčme
+
+**Predloženi ARB: `sceneSevenBandAmbushOutput`**
+
+Ne zovu te napolje.
+
+To bi bilo poštenije nego što zaslužuješ.
+
+Samo primetiš da se krčma iza tebe utišala za jedan sto. Vrata se zatvore. Blato iza zgrade proguta zvuk koraka dok ih ne bude tri.
+
+Bert stoji ispred tebe. Kele levo. Radan desno, dovoljno blizu da ne mora da trči.
+
+„Put je uzak”, kaže Bert. „Sećaš se? Rekao sam ti.”
+
+Kele se nasmeje i pokaže dlan.
+
+„Daj šta zvecka. Onda ćemo pričati o tome koliko si hrabar.”
+
+### Izbor: Pokušaj govorom da ih zadržiš
+
+**Predloženi ARB: `sceneSevenTalkDownBandOutput`**
+
+„Ako ste hteli novac, pitali biste unutra.”
+
+Bert nakrivi glavu.
+
+„Da pitamo? U ovakvim vremenima?”
+
+„U ovakvim vremenima ljudi koji prave buku prvi nestanu.”
+
+To ga zaustavi za pola daha.
+
+Ne zato što se uplašio. Nego zato što si rekao nešto što zvuči kao iskustvo, a ne molba.
+
+Kele pogleda Berta, čekajući znak.
+
+Sada znaš da vođa nije onaj koji najviše priča.
+
+**Efekti**
+
+- Ako `CNV >= medium` ili `RUT >= medium`, banda ne napada odmah.
+- Ako `INF seed` od stražarskog priveska ili krčmarice postoji, može se otvoriti pregovor.
+- Ako su statovi niski, prelazi na pljačku.
+
+### Izbor: Pusti ih da te pretraže
+
+**Predloženi ARB: `sceneSevenLetBandSearchYouOutput`**
+
+Podigneš ruke.
+
+Kele uživa u tome više nego što bi smeo. Prsti mu idu kroz tvoje džepove, pojas, košulju. Uzima novac ako ga ima. Dodirne čudan ključ i odmah ga pusti, kao da ga je metal ugrizao.
+
+„Šta je ovo?”
+
+„Ne znaš”, kaže Bert tiho.
+
+Kele ga posluša. To zapamtiš.
+
+Onda nađe nož.
+
+Osmeh mu nestane.
+
+Ne polako.
+
+Odjednom.
+
+„Berte.”
+
+Bert mu ga uzme iz ruke. Okrene ga prema svetlu iz zadnjeg prozora krčme. Palcem pređe preko ogrebotine na dršci: tri zareza, pa jedan plići ispod njih.
+
+„Gde si ovo našao?” pita.
+
+Radan napravi korak bliže.
+
+Kele više ne izgleda kao čovek koji hoće da te opljačka.
+
+Izgleda kao čovek koji je upravo našao grob.
+
+### Izbor: „Našao sam ga kod mrtvog čoveka.”
+
+**Predloženi ARB: `sceneSevenKnifeTruthOutput`**
+
+„Našao sam ga kod mrtvog čoveka.”
+
+Kele te udari pre nego što Bert digne ruku.
+
+Nije dovoljno jako da te obori. Dovoljno da ti usta ispune ukus gvožđa.
+
+„Ime”, kaže Bert.
+
+Ne znaš ga.
+
+I to je najgori mogući odgovor.
+
+Ako imaš polovinu prstena, vadiš je polako.
+
+„Imao je ovo.”
+
+Bertovo lice se ne promeni, ali prsti mu se stegnu oko noža.
+
+„M.”
+
+Kele pljune u blato.
+
+„Miliša.”
+
+Tako ime prvi put dobije telo.
+
+**Efekti**
+
+- Ako igrač ima polovinu prstena ili pročitano pismo: banda ne ubija odmah.
+- Otključava se pitanje: šta se desilo dole?
+- Ako nemaš nikakav dokaz, prelazi u agresivnu optužbu.
+
+### Izbor: Pokaži ljubavno pismo
+
+**Predloženi ARB: `sceneSevenShowLetterToBandOutput`**
+
+Vadiš pismo.
+
+„Ovo je bilo kod njega.”
+
+Kele posegne, ali Bert mu ga istrgne pre nego što ga ovaj izgužva. Čita sporo. Usne mu se pomeraju kod reči koje nisu za drumske ljude.
+
+Ne dolazi ako si bio u redu.
+
+„Budala”, kaže Kele. Glas mu pukne na pola puta. „Rekao sam mu da ne ide za njom.”
+
+Bert presavije pismo pažljivije nego što si očekivao.
+
+„Ako si ga ubio, večeras umireš.”
+
+„Da sam ga ubio, ne bih vam dao ovo.”
+
+To nije dokaz.
+
+Ali je dovoljno velika sumnja da odloži nož.
+
+**Efekti**
+
+- +AWR small
+- `band_suspicion_dead_friend` ostaje, ali banda privremeno ne ubija MP-a.
+- Otključava se mogućnost da banda poveruje da je Miliša ubijen u crkvenoj sobi / zbog reda / zbog bolesti.
+- Ako je RUT visok, možeš koristiti pismo za ucenu.
+
+### Izbor: Slaži da si ga kupio
+
+**Predloženi ARB: `sceneSevenLieBoughtKnifeOutput`**
+
+„Kupio sam ga.”
+
+Kele se nasmeje.
+
+„Od koga?”
+
+Tu bi trebalo da postoji ime.
+
+Ne postoji.
+
+Bert te posmatra bez treptanja.
+
+„Miliša nije prodavao noževe. Prodavao je tuđe ključeve, lažne priče i sebe kada zagusti. Nož nikad.”
+
+Laž ostane između vas kao prosuto ulje.
+
+Jedna iskra biće dovoljna.
+
+**Efekti**
+
+- Uspeva samo ako `CNV high` i `AWR high`: MP može brzo dodati uverljiv detalj, npr. “od žene kod suhog potoka”.
+- Ako fail: banda napada ili te teško prebija.
+- Ako imaš `RUT high`, možeš prebaciti u pretnju umesto odbrane.
+
+### Izbor: Reci da si ga ubio
+
+**Predloženi ARB: `sceneSevenClaimKilledFriendOutput`**
+
+„Ubio sam ga.”
+
+To nije odgovor.
+
+To je kamen bačen u bunar.
+
+Kele prvi krene. Bert ga ne zaustavi. Radan zatvori prostor. Trojica ne napadaju kao stražar. Nema dužnosti u njima. Samo navika.
+
+Ako si hteo da vidiš da li te se plaše, dobijaš odgovor.
+
+Ne dovoljno.
+
+**Efekti**
+
+- Ako MP nema `has_cave_cache_loot` i visoke borbene uslove: smrt.
+- Ako ima oklop/mač i visok RUT/CNV: otvara brutalni duel, ali krčma kasnije vidi MP-a kao ubicu.
+- +RUT large ako preživi.
+- Jana i krčmarica gube poverenje.
+
+### Izbor: Iskoristi Tihi ključ kao zastrašivanje
+
+**Predloženi ARB: `sceneSevenShowStrangeKeyToBandOutput`**
+
+Ne vadiš nož.
+
+Vadiš tamni ključ.
+
+Na trenutak izgleda glupo. Ključ nije oružje.
+
+Onda Bert vidi znak.
+
+Ne prepoznaje ga kao čovek koji zna. Prepoznaje ga kao pas koji oseti staru zamku pod lišćem.
+
+„Skloni to”, kaže.
+
+Kele se nasmeje, pa prestane kada vidi Bertovo lice.
+
+„Šta je?”
+
+Bert ne odgovara njemu.
+
+Tebi kaže:
+
+„Neki dugovi se ne naplaćuju ljudima koji nose takve stvari.”
+
+**Efekti**
+
+- Zahteva `has_strange_key`.
+- +AWR medium: znak ima reputaciju i van MP-jevog sećanja.
+- Banda odustaje od pljačke, ali kasnije možda obaveštava nekoga.
+- `quiet_voice_interest_in_player += 1`
+
+### Neuspeh u razgovoru: banda te ubija
+
+**Predloženi ARB: `sceneSevenBandKillsYouOutput`**
+
+Pokušaš da pronađeš rečenicu koja će te ostaviti živim.
+
+Nađeš samo vazduh.
+
+Bert uzdahne, skoro razočarano.
+
+„Vidiš”, kaže Keleu, „zato se prvo pita, pa onda seče. Nekad ljudi stvarno nemaju ništa korisno.”
+
+Radan te uhvati za rame.
+
+Nož ne vidiš.
+
+Samo osetiš kako se svet iznenada suzi na jedno toplo mesto ispod rebara.
+
+Krčma je blizu. Svetlo je blizu.
+
+Niko ne izlazi.
+
+**Efekti**
+
+- Game over.
+
+## B.4 Alternativni bobby pin / paklc iz bande
+
+Ovo rešava problem ako igrač nije napravio paklc u Sceni 3, a kasnije želi čist način da otvori kovčeg/sanduk. Banda ima svoj alat jer su drumski lopovi, obijači kola i krčmarskih soba.
+
+### Izbor: Ukradi Keleov paklc
+
+**Predloženi ARB: `sceneSevenStealBandBobbyPinOutput`**
+
+Kele priča rukama.
+
+To mu je slabost.
+
+Svaki put kada se nasmeje, kaput mu se otvori dovoljno da vidiš unutrašnji šav. Tamo, u uskoj kožnoj traci, stoji tanak komad metala savijen pod poznatim uglom.
+
+Ne isti kao tvoj.
+
+Bolji.
+
+Čekaš da baci novčić na šank. Svi pogledaju gde pada.
+
+Tvoja ruka ode tamo gde niko ne gleda.
+
+Paklc sklizne iz trake kao kost iz kuvane ribe.
+
+Kele nastavi da se smeje još tri daha.
+
+Onda stane.
+
+Ne zna zašto.
+
+Ti znaš.
+
+**Uslovi**
+
+- `AWR medium` ili `CNV medium`
+- Banda mora biti distracted: pijenje, kocka, svađa sa krčmaricom ili priča o Mili.
+- Ako fail: aktivira se pljačka/tuča.
+
+**Efekti**
+
+- +LOOT: `road_bobby_pin`
+- +AWR small
+- Ako Kele kasnije primeti, `band_suspicion += 1`
+
+### Izbor: Dobij paklc na kocki
+
+**Predloženi ARB: `sceneSevenWinBobbyPinGamblingOutput`**
+
+Kele nema dovoljno srebra da isprati opkladu.
+
+Zato baci nešto drugo.
+
+Tanak paklc, izgreban na vrhu, uvijen u prljavu traku kože.
+
+„Vredi više od novca ako si zaključan tamo gde ne treba da budeš”, kaže.
+
+Bert ga pogleda kao da ga mrzi što je to rekao naglas.
+
+Bacaš.
+
+Kocke se zaustave.
+
+Ovog puta soba ne vara tebe.
+
+**Efekti**
+
+- Gubiš ili dobijaš novac u zavisnosti od RNG/statova.
+- Ako pobediš: +LOOT `road_bobby_pin`
+- Ako izgubiš: gubiš novac ili manji item.
+- Ako imaš visok AWR, možeš primetiti da su kocke opterećene.
+
+### Upotreba alternativnog paklca
+
+`road_bobby_pin` može otvoriti:
+
+- sanduk u pećini iz Scene 6 ako igrač do Scene 6 nema svoj paklc;
+- zaključanu apotekarsku kutiju u proširenom Jana/Mila questu;
+- zadnja vrata krčme ako igrač želi stealth pristup ugljari;
+- bandinu torbu sa ukradenim stvarima ako su te opljačkali.
+
+Ako igrač koristi `road_bobby_pin`, tekst treba da se razlikuje od originalnog paklca:
+
+**Predloženi generic output: `useRoadBobbyPinOutput`**
+
+Ovaj paklc nije tvoj rad.
+
+To se odmah oseti. Bolje leži u bravi, lakše sluša pritisak, kao da je već prošao kroz mnogo tuđih vrata i naučio njihovu sramotu.
+
+Ne znaš ko ga je prvi savio.
+
+Znaš samo da Kele nije bio prvi čovek koji ga je koristio.
+
+## B.5 Jana/Mila quest - detaljna razrada
+
+### Quest overview
+
+**Naziv questa:** `Dete u ugljari`
+
+**Tema:** pomoć nije čista ako prvo moraš da pregovaraš sa svetom koji je navikao da ljudima određuje cenu.
+
+**Osnovni tok:**
+
+1. Ulazak u krčmu.
+2. Prvi odnos prema krčmarici i bandi.
+3. Jana uvodi nestanak Mile.
+4. Istraga: dvorište, štala, krčmarica, banda, plava traka, duvan, crkvene boce.
+5. Otkrivanje ugljare / bandinog skladišta.
+6. Razrešenje: spasavanje, pregovor, izdaja, prodaja, dvostruka igra.
+7. Povratak Jani ili moralni lom.
+
+### Jana - prošireni uvod
+
+**Predloženi ARB: `sceneSevenJanaExtendedIntroOutput`**
+
+Jana ne liči na ženu koja čeka spas.
+
+Liči na ženu koja je već prebrojala sve ljude u sobi i zaključila da joj nijedan ne pripada.
+
+Crveni šal nosi nisko preko ramena. Nije ukras. Previše je pažljivo namešten, kao zastor na prozoru kroz koji ne želiš da neko gleda. Na licu ima boje, ali ne dovoljno da sakrije umor. Oči su joj našminkane tamno, ne da bi bile lepše, nego da bi ljudi teže videli koliko je dugo budna.
+
+„Ako si došao da pitaš koliko koštam, pitaj kad mi dete bude živo”, kaže.
+
+Ne kaže to glasno.
+
+Ne mora.
+
+U krčmi postoje rečenice koje svi čuju i kada se šapuću.
+
+### Razgovor sa Janom - dodatne opcije
+
+| **Izbor** | **Uslov** | **Efekat** |
+|---|---|---|
+| „Kada si je poslednji put videla?” | Quest start. | Otkriva štalu, sumrak, plavu traku. |
+| „Zašto misliš da je nisu samo odvela deca?” | Quest start. | Jana priznaje da se Mila plašila kola sa crkvenim znakom. |
+| „Ko bi imao razlog da je skloni?” | AWR medium. | Jana pogleda bandu pre nego što odgovori. |
+| „Zašto ne tražiš pomoć od krčmarice?” | Ako krčmarica nije ponižena. | Otkriva vezu Jana-krčmarica. |
+| „Zašto ti ne veruju?” | RUT/Neutral. | Jana govori o statusu žene koju svi koriste kao izgovor da joj ne veruju. |
+| „Šta mi nisi rekla?” | CNV medium ili AWR medium. | Jana priznaje da je Mila videla obeležene boce. |
+
+**Predloženi ARB: `sceneSevenAskJanaLastSeenOutput`**
+
+„Kada si je poslednji put videla?”
+
+Jana odmah odgovori. Prebrzo. Kao da tu rečenicu ponavlja u sebi da ne bi pukla.
+
+„Iza štale. Pred sumrak. Nosila je plavu traku u kosi jer je rekla da je tako manje vide ljudi koji gledaju odozgo.”
+
+„Koji ljudi?”
+
+Jana pogleda prema šanku.
+
+„Deca daju čudna imena onome čega se plaše.”
+
+**Predloženi ARB: `sceneSevenAskJanaHiddenTruthOutput`**
+
+„Šta mi nisi rekla?”
+
+Jana dugo ćuti.
+
+Zatim skine pogled sa tvog lica i spusti ga na sto.
+
+„Videla je boce.”
+
+„Kakve boce?”
+
+„One koje niko ne pije pred drugima. Crkveni vosak na grlu. Znak čiste vode. A unutra...” Glas joj se istanji. „Nešto što su prevozili noću.”
+
+Pogleda te ponovo.
+
+„Mila zna da čita samo tri slova. Ali zna da prepozna laž kada odrasli požure da je sakriju.”
+
+### Krčmarica - ako si joj pomogao
+
+**Predloženi ARB: `sceneSevenTalkToTavernkeeperHelpedOutput`**
+
+Krčmarica obriše isti deo šanka tri puta pre nego što progovori.
+
+„Nisi morao da staneš između njih i mene.”
+
+„Znam.”
+
+„To ne znači da ti verujem.”
+
+Spusti krpu. Ispod nje, urezana u drvo, vidi se mala mapa zadnjeg dvorišta: štala, ugljara, stari bunar, bočna kapija.
+
+„Ali znači da ću ti reći gde ne treba da stojiš ako želiš da ostaneš živ.”
+
+Prstom dodirne ugljaru.
+
+„Tamo se vrata zaključavaju spolja. Ako je dete unutra, nećeš ih otvoriti ramenom bez buke. Kele nosi paklc. Bert nosi ključ. Radan nosi dovoljno mesa da ključ možda nije potreban ako ga prvi oboriš.”
+
+**Efekti**
+
+- `tavernkeeper_helped = true`
+- Otključava stealth put do ugljare.
+- Otkriva da Kele ima paklc.
+- Krčmarica može dati stari kuhinjski nož, komad tkanine ili lažni izgovor da odvuče bandu.
+- Ako MP kasnije spasi Milu: +INF seed u krčmi.
+
+### Veći quest od krčmarice
+
+**Naziv questa:** `Dugovi ispod šanka`
+
+Krčmarica ne traži samo da se dete nađe. Ako joj pomogneš, ona vidi priliku da preseče bandin uticaj.
+
+**Predloženi ARB: `sceneSevenTavernkeeperBiggerQuestIntroOutput`**
+
+„Dete je jedno”, kaže krčmarica. „Ne kažem da je malo. Kažem da nije prvo.”
+
+Izvadi tanku knjižicu iz pukotine ispod šanka. Stranice su masne od prstiju i piva.
+
+„Imena. Dugovi. Sobe koje su plaćene za ljude koji nikada nisu prespavali. Kola koja su stajala iza krčme bez robe ujutru.”
+
+Gleda te preko knjižice.
+
+„Ako izvučeš malu, Bert će reći da je to nesporazum. Ako uzmeš ovo i boce iz ugljare, moraće da beži ili da ubija pred svima. To je jedini trenutak kada ovakvi ljudi naprave grešku.”
+
+**Quest grane**
+
+| **Grana** | **Opis** | **Ishod** |
+|---|---|---|
+| Izvuci Milu samo | Najbrži moralni put. | Mila živa, ali banda može ostati aktivna. |
+| Izvuci Milu + ukradi knjižicu dugova | Teži stealth/social put. | Krčmarica može kasnije širiti istinu. |
+| Izvuci Milu + ukradi obeležene boce | AWR/lore put. | Povezuje krčmu sa bolešću i crkvenim transportom. |
+| Namesti bandu pred gostima | Visok CNV/INF. | Banda gubi kontrolu nad krčmom bez direktne borbe. |
+| Spali dokaze | RUT/pragmatično. | Banda slabi, ali istina o bolesti se gubi. |
+
+### Potraga za Milom - istražni čvorovi
+
+#### Čvor 1: dvorište
+
+Postojeći ARB već ima dečji otisak, pepeo duvana i plavu traku. Proširenje dodaje više grananja.
+
+**Predloženi ARB: `sceneSevenInspectBlueRibbonOutput`**
+
+Plava traka je zakačena za ekser toliko visoko da dete nije moglo slučajno da je ostavi.
+
+Neko ju je skinuo iz kose.
+
+Nežno ili grubo, to ne znaš.
+
+Ali znaš da je ostavljena tamo gde bi majka mogla da je pronađe ako bude dovoljno očajna da traži u blatu.
+
+**Predloženi ARB: `sceneSevenInspectPipeAshOutput`**
+
+Pepeo nije iz ognjišta.
+
+Previše je sitan i siv. Duvan za lulu, jeftin, pomešan sa nečim slatkastim da prekrije vlagu.
+
+Isti miris ima Keleov rukav kada ti je prišao za šankom.
+
+**Predloženi ARB: `sceneSevenInspectCartTracksOutput`**
+
+Tragovi kola nisu duboki kao kod punog tereta.
+
+To znači da su došla teška, otišla lakša.
+
+Ili su došla prazna, pa odvezla nešto što ne zauzima mnogo mesta.
+
+Dete, recimo.
+
+Ili sanduk pun boca.
+
+#### Čvor 2: štala
+
+**Predloženi ARB: `sceneSevenSearchStableOutput`**
+
+Štala miriše na mokru slamu i životinje koje su odavno odvedene ili pojedene.
+
+U uglu, iza polomljenog sedla, vidiš tri kratke ogrebotine u drvetu. Nisu duboke. Dete ih je moglo napraviti kopčom, noktom ili zubom nečega što je nosilo oko vrata.
+
+Ispod ogrebotina je jedna reč, više pritisnuta nego napisana:
+
+MAMA
+
+Slova nisu ravna.
+
+Ali su živa.
+
+**Efekti**
+
+- +EMP
+- +AWR
+- Potvrđuje da je Mila bila živa u štali posle nestanka.
+
+#### Čvor 3: zadnja vrata / zaključana ugljara
+
+Ako igrač ima paklc:
+
+**Predloženi ARB: `sceneSevenUnlockCoalShedWithBobbyPinOutput`**
+
+Paklc uđe u bravu kao igla u staru ranu.
+
+Brava je jeftina, ali nervozna. Neko ju je skoro menjao. Ne da čuva ugalj. Ugalj ne beži.
+
+Treći pritisak na zubac donese tihi klik.
+
+Iza vrata neko zadrži dah.
+
+Ako igrač nema paklc, ali ima krčmaričin ključ:
+
+**Predloženi ARB: `sceneSevenUnlockCoalShedWithTavernKeyOutput`**
+
+Krčmaričin ključ ne ide glatko.
+
+To ti odmah kaže da brava nije njena.
+
+Ipak, stara vrata poznaju staru vlast bolje nego novi metal. Uz dovoljno pritiska, ključ uhvati ivicu mehanizma i otvori ono što nije trebalo da otvori.
+
+Ako igrač nema ništa:
+
+**Predloženi ARB: `sceneSevenForceCoalShedDoorOutput`**
+
+Nasloniš rame na vrata.
+
+Odmah znaš da će biti buke.
+
+Drvo je suvo, ne kao crkvena vrata. Popustiće.
+
+Ali sve u krčmi će čuti kako popušta.
+
+**Efekti**
+
+- Otvara direktni sukob sa bandom.
+- Ako HP nije stabilan: -HP small.
+
+### Mila - pronalazak
+
+**Predloženi ARB: `sceneSevenFindMilaExtendedOutput`**
+
+Mila sedi iza džakova uglja, vezana konopcem koji joj je prevelik za zglobove, ali dovoljno čvrst da joj kožu ostavi crvenom.
+
+Ne plače.
+
+To te pogodi više nego da plače.
+
+Deca prestanu da plaču onda kada shvate da zvuk ne menja odrasle.
+
+Kada te vidi, ne pita da li si došao po nju.
+
+Pita:
+
+„Da li mama zna da nisam pobegla?”
+
+To je prvo što joj je važno.
+
+Ne da li će živeti.
+
+Nego da li je majka mislila da je ostavljena namerno.
+
+**Izbori kod Mile**
+
+| **Izbor** | **Efekat** |
+|---|---|
+| „Zna. Traži te.” | +EMP, Mila stiče poverenje. |
+| „Ćuti ako hoćeš da preživiš.” | +CNV/+RUT, Mila sluša, ali se plaši. |
+| „Šta si videla?” | +AWR, otkriva boce i čoveka sa čistim čizmama. |
+| Odveži je odmah | Human put, ali može izazvati buku. |
+| Prvo pogledaj vrata | AWR put, primećuje zasedu. |
+| Ostavi je vezanu dok smisliš plan | RUT/pragmatično; Mila gubi poverenje. |
+
+**Predloženi ARB: `sceneSevenAskMilaWhatSheSawOutput`**
+
+„Šta si videla?”
+
+Mila pogleda ka vratima.
+
+Tek kada si siguran da neće odgovoriti, šapne:
+
+„Boce.”
+
+„Kakve boce?”
+
+„One za blagoslov. Ali nisu ih nosili sveštenici.”
+
+Proguta knedlu.
+
+„Jedan čovek je imao čiste čizme. Svi ovde imaju blato. On nije.”
+
+Rečenica ti ostane u glavi.
+
+Ljudi sa čistim čizmama koriste glavno kamenje.
+
+Mara je to rekla.
+
+Ili će tek reći.
+
+Nekako sećanje zna redosled bolje od tebe.
+
+### Rescue putevi
+
+#### Put A: direktna borba
+
+Zahteva solidan HP, nož ili bolju opremu.
+
+**Predloženi ARB: `sceneSevenRescueMilaFightExtendedOutput`**
+
+Ne čekaš da se vrata otvore do kraja.
+
+Prvi uđe Kele, sa osmehom već spremnim. Osmeh mu nestane kada mu čelo udari u ivicu police.
+
+Radan dolazi drugi. Za njega nema lepog rešenja. Samo ružno dovoljno brzo. Udarite u džakove, ugalj eksplodira u crn oblak, Mila nestane iza kašlja i prašine.
+
+„Dole!”, vikneš.
+
+Ovog puta dete posluša pre nego što razume.
+
+Bert ostaje na vratima.
+
+Naravno da vođa ostaje tamo gde se može odlučiti da li je borba vredna gubitka.
+
+„Zbog tuđeg deteta?” pita.
+
+Ne odgovaraš.
+
+To je odgovor koji ga najviše vređa.
+
+#### Put B: stealth / paklc
+
+Zahteva bobby pin/road_bobby_pin ili krčmaričinu pomoć.
+
+**Predloženi ARB: `sceneSevenRescueMilaStealthOutput`**
+
+Vrata se otvore bez zvuka dovoljno velikog da postane događaj.
+
+Mila te vidi i odmah stavi obe ruke preko usta.
+
+Pametno dete.
+
+Konopac presečeš polako, vlakno po vlakno, da ne pukne naglo. Napolju Kele priča neku priču o čoveku koji je sam sebi prodao čizme. Svi se smeju.
+
+Taj smeh vas pokriva.
+
+Vodiš Milu iza drva, ispod prozora, kroz prolaz koji ti je krčmarica pokazala prstom po šanku.
+
+Tek kada krčma zatvori vrata za vama, Mila počne da drhti.
+
+#### Put C: prevara
+
+Zahteva CNV/AWR, može i RUT.
+
+**Predloženi ARB: `sceneSevenRescueMilaDeceptionOutput`**
+
+„Kupac je stigao”, kažeš.
+
+Bert te pogleda dovoljno dugo da shvatiš da će te ubiti ako trepneš pogrešno.
+
+„Koji kupac?”
+
+„Čiste čizme. Glavno kamenje. Rekao je da ne plaća robu koju su dirale pijane ruke.”
+
+Kele opsuje.
+
+Radan pogleda u svoje čizme kao da su ga upravo optužile.
+
+Bert ne veruje potpuno.
+
+Ali dovoljno ljudi u sobi zna dovoljno delova priče da laž dobije noge.
+
+„Gde?”
+
+Pokazuješ pogrešan izlaz.
+
+Kada odu da provere, imaš manje od minuta.
+
+Mila ima manje od života.
+
+#### Put D: pregovor
+
+Rizičan, nisko EMP ili pragmatičan.
+
+**Predloženi ARB: `sceneSevenRescueMilaBargainOutput`**
+
+„Dete je problem”, kažeš. „Živo dete koje vrišti je veći problem.”
+
+Bert te prvi put pogleda kao ravnog sagovornika.
+
+To ne prija.
+
+„Imaš bolju cenu?”
+
+„Imam tišinu. I imam ženu koja će prestati da pita ako joj se dete vrati previše uplašeno da govori.”
+
+Kele se nasmeje.
+
+Bert ne.
+
+„A ako progovori?”
+
+Pogledaš Milu.
+
+Vidiš da te razume.
+
+To će te kasnije možda koštati sna.
+
+**Efekti**
+
+- Mila preživljava, ali traumatizovana.
+- Jana zna da je nešto dogovoreno.
+- +RUT medium, -EMP small/medium.
+- Banda ostaje aktivna.
+
+#### Put E: izdaja / ostani uz bandu
+
+Postojeći ARB ima osnovu; proširenje daje dug quest.
+
+## B.6 Quest ako staneš na stranu bande
+
+### Unlock
+
+Quest se otključava ako:
+
+- `low_empathy_band_path_unlocked == true`, ili
+- MP se pridružio muškarcima u ponižavanju krčmarice, ili
+- MP je pomogao stražaru / pustio Unu da umre, ili
+- MP je pitao Janu za “više od novca”, ili
+- MP je već izdao Milu u ugljari.
+
+### Naziv questa: `Čist tovar`
+
+Banda ne traži samo da ćutiš. Ako vidi da si koristan, nudi ti posao.
+
+**Predloženi ARB: `sceneSevenBandQuestIntroOutput`**
+
+Bert ne slavi kada shvati da nećeš pomoći detetu.
+
+To ga čini opasnijim.
+
+Ljudi koji uživaju u zlu često pogreše od uzbuđenja. Bert samo računa.
+
+„Dobro”, kaže. „Onda možda nisi još jedan čovek koji hoće da izgleda čist dok gazi po blatu.”
+
+Kele ti pruži čašu.
+
+„Imamo posao.”
+
+Radan zatvori vrata krčme ramenom.
+
+Ne naglo.
+
+Samo dovoljno da znaš da je izbor već postao manji.
+
+Bert nastavi:
+
+„Devojčica je videla tovar. Krčmarica ima knjižicu. Jana ima usta. Ti imaš lice čoveka koji je izašao iz sela gde ljudi više ne proveravaju grobove.”
+
+Nagne se bliže.
+
+„Takva lica se plaćaju.”
+
+### Ciljevi quest-a
+
+| **Cilj** | **Opis** | **Moralna cena** |
+|---|---|---|
+| Ućutkaj Janu | Ubedi je, zaplaši je, plati joj ili je slomi da ne traži Milu. | -EMP, +RUT |
+| Uzmi krčmaričinu knjižicu | Ukradi ili uništi evidenciju dugova i nestalih ljudi. | Gubi se dokaz protiv bande. |
+| Premesti obeležene boce | Pomeri sanduke sa crkvenim voskom pre dolaska kupca. | Povezuje MP-a sa epidemijskim tragom. |
+| Reši se Mile | Predaj je kupcu, pusti bandu da je odvede, ili izdaj bandu u poslednjem trenutku. | Najveća grana. |
+| Lažiraj krivicu | Namesti krčmarici ili Jani da su izmislile priču zbog novca. | Dugoročna reputaciona šteta. |
+
+### Grana 1: stvarno staješ uz bandu
+
+**Predloženi ARB: `sceneSevenBandQuestCommitOutput`**
+
+„Šta dobijam?”
+
+Bert se nasmeje prvi put otkako ga znaš.
+
+„Eto. To je pitanje odraslog čoveka.”
+
+Izvadi mali kožni smotuljak: dva srebrnjaka, paklc, komad voska sa crkvenim pečatom i drveni žeton sa urezanim znakom puta.
+
+„Novac za sada. Alat za večeras. I znak da te naši ljudi ne oderu pre nego što pitaju ko si.”
+
+Kele digne čašu.
+
+„Za novog prijatelja.”
+
+Krčmarica na drugom kraju sobe okrene glavu.
+
+Ne vidiš joj lice.
+
+Možda je bolje.
+
+**Efekti**
+
+- +LOOT: `road_bobby_pin`
+- +LOOT: band token
+- +RUT large
+- -EMP medium
+- Otključava se band network kasnije u Dolini.
+- Jana/Mila quest prelazi u mračnu granu.
+
+### Grana 2: prihvati posao da bi ih izdao
+
+**Predloženi ARB: `sceneSevenBandQuestDoubleAgentOutput`**
+
+Uzimaš čašu.
+
+Ne piješ odmah.
+
+Bert to primeti, ali ne kaže ništa.
+
+„Dobro”, kažeš. „Pokažite mi tovar.”
+
+Kele se nasmeje. Radan izgubi interesovanje. Bert ostane na tebi još jedan trenutak.
+
+Možda zna.
+
+Možda samo dovoljno dugo živi sa izdajnicima da mu svako lice liči na budući problem.
+
+Ali vrata se otvore.
+
+A iza vrata je put do Mile.
+
+**Efekti**
+
+- +CNV medium
+- `band_infiltration_active = true`
+- Ako uspeš: možeš spasiti Milu i uzeti dokaze.
+- Ako fail: banda te ubija ili teško ranjava.
+
+### Grana 3: izdaj i Janu i bandu
+
+**Predloženi ARB: `sceneSevenRobEveryoneOutput`**
+
+U haosu je najlakše biti principijelan čovek.
+
+Drugi najlakši izbor je biti brži od svih.
+
+Uzimaš bandin smotuljak. Uzimaš krčmaričinu knjižicu. Iz ugljare uzimaš ono što zvecka i ono što otvara brave.
+
+Milu ostavljaš tamo gde je još diše.
+
+Janu ostavljaš tamo gde još veruje da neko može da se vrati.
+
+Bert će misliti da ga je izdala krčmarica. Krčmarica će misliti da je Jana progovorila. Jana će znati samo da se vrata nisu otvorila.
+
+Dok izlaziš na zadnji put, shvataš da ti je torba teža.
+
+A ti lakši.
+
+To je znak da si izgubio nešto što nije imalo težinu.
+
+**Efekti**
+
+- +RUT very large
+- -EMP very large
+- +LOOT: novac, paklc, možda dokument.
+- Mila ostaje izgubljena / kasnije mrtva.
+- Dugoročno: Jana ili krčmarica mogu poslati nekoga za tobom ako prežive.
+
+### Grana 4: predaja Mile kupcu
+
+Ovo je najtamniji put i treba ga koristiti pažljivo. Ne opisivati eksploataciju deteta. Fokus je na moralnom užasu odluke, ne na senzacionalizmu.
+
+**Predloženi ARB: `sceneSevenHandMilaToBuyerOutput`**
+
+Kupac ne izgleda kao čudovište.
+
+To je najgore.
+
+Čizme su mu čiste. Nokti uredni. Kaput suv iako kiša još pada po krovu ugljare. Kada pogleda Milu, ne pogleda dete.
+
+Pogleda problem koji menja vlasnika.
+
+Bert primi novac.
+
+Kele ne priča.
+
+Radan drži vrata.
+
+Mila te gleda samo jednom.
+
+Ne moli.
+
+Već je naučila da molbe traže ljude, a u ovoj sobi ih nema dovoljno.
+
+Kupac kaže:
+
+„Pametno. Svedoci su skupi dok su živi.”
+
+Tada shvatiš da nikada nećeš znati da li je to bila pohvala ili pretnja.
+
+**Efekti**
+
+- +RUT extreme
+- -EMP extreme
+- +money large
+- `mila_sold_or_abandoned = true`
+- Jana quest trajno korumpiran.
+- Kasniji flešbek može biti o “deci koju su vodili čisti ljudi”.
+
+## B.7 Razgovor sa krčmaricom ako si pomogao bandi da je ponižava
+
+Ako je MP ponizio krčmaricu, ona ne sme samo “oprostiti” jer quest treba da postoji. Može dati quest, ali iz pozicije mržnje i ucene.
+
+**Predloženi ARB: `sceneSevenTavernkeeperAfterHumiliationOutput`**
+
+Krčmarica te pogleda tek kada muškarci odu dovoljno daleko da mogu da se prave da nisu slušali.
+
+„Treba ti soba?” pita.
+
+Glas joj je ravan.
+
+„Informacija.”
+
+„Onda si već platio pogrešnim ljudima.”
+
+Okrene se da ode, pa stane.
+
+„Ali možda si baš zato koristan.”
+
+Pogleda Janu u crvenom šalu, zatim zadnja vrata.
+
+„Njeno dete je videlo nešto. Banda hoće da nestane. Ja hoću da znam šta je videlo pre nego što ga prodaju, zakopaju ili vrate dovoljno uplašeno da ćuti.”
+
+„Zašto bih ti pomogao?”
+
+„Ne bi meni.”
+
+Njene oči se najzad vrate na tvoje.
+
+„Pomogao bi sebi da saznaš zašto ljudi sa crkvenim voskom plaćaju drumskim psima.”
+
+**Efekti**
+
+- Quest se otvara bez poverenja.
+- Krčmarica ne daje pomoć besplatno.
+- Može tražiti da MP prvo vrati ukradene novčiće ili javno ponizi Kelea.
+- Ako MP uspe: ona ostaje hladna, ali korisna.
+
+## B.8 Zamena / proširenje scene “Traži više od novca” - tetovaža, flešbek i post-nut clarity
+
+Ovaj deo ostaje **mračan, odrasli i ne-grafički**. Ne opisuje eksplicitno seksualni čin. Fokus je na moralnoj ceni, tetovaži, flešbeku i psihološkoj jasnoći posle telesnog čina. Jana je odrasla osoba, ali put “traži više od novca” treba da bude jasno prikazan kao ružan i moralno skup, pogotovo ako je motiv ucena/dug.
+
+### Varijanta A: mračni RUT put - traži intimnu naplatu
+
+**Predloženi ARB: `sceneSevenDemandIntimatePaymentExpandedOutput`**
+
+Pustiš da srebro ostane između vas.
+
+„Više od novca.”
+
+Jana se ukoči.
+
+Nije iznenađena.
+
+To je gore.
+
+Iznenađenje bi značilo da svet još nije uspeo da joj objasni sve načine na koje pomoć postaje dug. Ovako samo spusti pogled na Milu, koja je zaspala sklupčana pored ognjišta, jednom rukom stežući Janin šal kao da je konopac nazad iz noćne more.
+
+„Kad ona zaspi dublje”, kaže Jana.
+
+U tome nema poziva.
+
+Samo zatvaranje unutrašnjih vrata.
+
+Kasnije, soba iznad krčme miriše na dim, mokru vunu i jeftin sapun. Sveća gori nisko, pa se senke pomeraju preko zidova kao ljudi koji ne žele da budu viđeni. Jana skida crveni šal poslednji, ne zato što joj treba, nego zato što je jedini deo nje koji još liči na izbor.
+
+Ne govori mnogo.
+
+Ni ti.
+
+Postoje trenuci kada telo pokušava da bude glasnije od savesti. Toplina, blizina, dah koji se lomi o vrat, prsti koji traže oslonac u nečemu što nije nežnost. Sve je stvarno, i baš zato ne uspeva da postane uteha.
+
+Nežnost ne dolazi. Ne na način na koji bi mogla da spase bilo šta. Dolazi samo ritam, sve brži i sve tvrđi, kao da oboje pokušavate da pobegnete iz sopstvene kože i nalazite samo tuđu.
+
+Onda, u trenutku kada telo hoće da potopi misao, vidiš znak.
+
+Visoko na njenom kuku, napola skriven starim ožiljkom i ivicom tkanine: krug presečen tankom linijom.
+
+Nije ukras.
+
+Nije slučajnost.
+
+Svet se izoštri tako naglo da ti se želudac okrene.
+
+Fizički nadražaj i psihički udar sudare se u istoj milisekundi. Telo ti se zgrči u brutalnom spazmu, ali um ne ode za njim. Um ostane zakucan za znak.
+
+U tačno onom trenutku kada provaljena brana zaborava puca i hladna sećanja počinju nasilno da ti se ubrizgavaju u svest, tvoje telo odgovara sopstvenom provalom — slepom, životinjskom, ponižavajuće živom.
+
+Dve erupcije u istom dahu – dok ti u glavi odzvanja jeziva zakletva tvog reda, ti se grčevito prazniš u njenom mesu, razapet između apsolutnog terora i sirove ekstaze.
+
+Flešbek ne dođe kao slika.
+
+Dođe kao komanda.
+
+Crveni šal na podu.
+
+Pepeo u plitkoj činiji.
+
+Ženski glas, mlađi od Janinog, ali sa istim umorom u kostima:
+
+„Ne odgovaraj kada šapuće.”
+
+Tvoja ruka crta presečeni krug u pepelu. Ne kao neko ko uči znak. Kao neko ko ga ponavlja po hiljaditi put.
+
+Druga ruka - nije tvoja, ili jeste - zatvara ti šaku preko pepela.
+
+„Ako se setiš pre vremena, vratiće te nazad.”
+
+Onda sećanje pukne.
+
+Soba se vrati.
+
+Jana te gleda bez pitanja. To je najgore od svega. Ne zato što ne vidi da si se promenio, nego zato što je naučila da muškarci često donesu svoje duhove u njen krevet i ostave ih njoj da ćuti pored njih.
+
+Posle svega, jasnoća dođe hladna.
+
+Ne kao krivica. Krivica je previše ljudska.
+
+Ovo je praznina u kojoj odjednom vidiš red stvari: znak na ključu, znak na tkanini kod pećine, znak na njenoj koži. Neko nije samo prolazio kroz ova mesta. Neko ih je obeležavao ljudima.
+
+A ti si možda bio jedan od njih.
+
+Jana navuče šal nazad preko ramena.
+
+„Videla sam taj izraz i ranije”, kaže.
+
+„Gde?”
+
+„Na ljudima koji shvate da nisu prvi put uradili nešto što mrze.”
+
+**Efekti**
+
+- +AWR large
+- +RUT medium/large
+- -EMP medium
+- `jana_tattoo_seen = true`
+- `jana_flashback_unlocked = true`
+- Jana ne stiče poverenje; odnos je hladan ili trajno oštećen.
+- Otključava kasnije pitanje: zašto Jana ima znak presečenog kruga?
+- Ako je Mila spasena bez traženja nagrade pre toga, ova opcija treba da deluje kao namerni pad igrača, ne kao “nagrada”.
+
+### Varijanta B: manje mračna, uslovno uzajamna bliskost
+
+Ovo postoji samo ako:
+- MP je spasao Milu;
+- odbio novac;
+- nije ponižavao Janu;
+- nije pomagao bandi;
+- EMP je visok;
+- Jana sama otvara razgovor kasnije, ne kao dug.
+
+**Predloženi ARB: `sceneSevenJanaConsensualIntimacyOutput`**
+
+Ne tražiš ništa.
+
+Zato te Jana kasnije pronađe dok krčma spava.
+
+„Ne mogu da zaspim”, kaže.
+
+„Ni ja.”
+
+„Nisam pitala za pomoć.”
+
+„Znam.”
+
+Stoji na vratima dovoljno dugo da oboje možete da promenite smisao trenutka. Kada uđe, ne zatvara vrata odmah. To uradi tek kada vidi da se ne pomeraš prema njoj kao čovek koji misli da mu se nešto duguje.
+
+Bliskost koja dođe posle nije čista.
+
+Ništa večeras nije čisto.
+
+Ali nije računica. Nije nagrada. Nije cena za dete koje diše ispod ćebeta u susednoj sobi. To je dvoje odraslih ljudi koji na kratko pokušavaju da ne budu samo ono što im je svet uradio.
+
+Kasnije, dok sveća pada niže, vidiš znak na njenom kuku.
+
+Krug presečen linijom.
+
+Dah ti stane.
+
+Jana to oseti.
+
+„Znaš ga”, kaže.
+
+Ne pita.
+
+Flešbek se otvori mekše nego prošli put, ali dublje.
+
+Crveni šal. Pepeo. Glas koji govori da se na šapat ne odgovara. Tvoja ruka crta znak, pa ga briše pre nego što neko uđe.
+
+Kada se vratiš u sobu, Jana sedi pored tebe i gleda u pod.
+
+„Nisam ga birala”, kaže.
+
+„Ko ti ga je dao?”
+
+„Ljudi koji su mislili da telo lakše pamti od jezika.”
+
+**Efekti**
+
+- +AWR large
+- +EMP small ili neutral
+- Jana može postati informator o ljudima sa presečenim krugom.
+- Otključava se neeksploatativni lore put.
+- Ne koristiti ako je MP prethodno tražio “više od novca”.
+
+## B.9 Novi završeci Jana/Mila questa
+
+### Ending 1: Mila spasena, novac odbijen, krčmarica pomognuta
+
+**Predloženi ARB: `sceneSevenBestMilaEndingOutput`**
+
+Mila zaspi sa licem u Janinom krilu.
+
+Jana ne spava.
+
+Krčmarica spusti činiju supe na sto bez reči, zatim još jednu ispred tebe. To je prva stvar u ovoj krčmi koju ti niko nije naplatio.
+
+„Bert neće zaboraviti”, kaže ona.
+
+„Ni ja.”
+
+„Dobro. Onda ste isti u jednoj korisnoj stvari.”
+
+Jana pogleda knjižicu dugova, plavu traku i dete koje diše.
+
+„Šta sad?”
+
+Krčmarica zaključa vrata.
+
+„Sad čekamo da ljudi koji misle da poseduju put shvate da put ima i drugu stranu.”
+
+**Efekti**
+
+- +EMP large
+- +INF seed
+- Krčmarica i Jana mogu postati saveznice.
+- Otključava se kasniji quest protiv mreže obeleženih boca.
+
+### Ending 2: Mila spasena, ali banda ostaje
+
+**Predloženi ARB: `sceneSevenMilaSavedBandSurvivesOutput`**
+
+Mila je živa.
+
+To je dovoljno za Janu.
+
+Nije dovoljno za sobu.
+
+Bert više nije za šankom. Keleov smeh je nestao iz krčme. Radanova stolica ostala je prevrnuta, kao obećanje da će se neko vratiti da je ispravi tuđom glavom.
+
+Krčmarica ne kaže da si uradio pravu stvar.
+
+Kaže:
+
+„Zaključaj vrata kad spavaš.”
+
+U ovakvom mestu to je skoro isto.
+
+### Ending 3: Mila živa, ali MP je ucenio Janu
+
+**Predloženi ARB: `sceneSevenMilaReturnedCorruptRewardOutput`**
+
+Mila spava.
+
+Jana ne.
+
+Novac je i dalje na stolu, netaknut. Izgleda sitno u poređenju sa onim što si tražio umesto njega.
+
+„Ljudi vole da misle da se zlo prepoznaje”, kaže Jana tiho. „Rogovi. Smrad. Crne oči.”
+
+Pogleda te.
+
+„Lakše bi bilo da je tako.”
+
+Ne odgovaraš.
+
+Nema odgovora koji ne traži da budeš bolji nego što si bio.
+
+### Ending 4: MP se pridružio bandi
+
+**Predloženi ARB: `sceneSevenBandEndingOutput`**
+
+Krčma ostane iza tebe osvetljena i mala.
+
+U torbi imaš novac. U rukavu paklc. U džepu žeton puta.
+
+Iza jednog zida Jana uči kako zvuči tišina posle poslednje nade.
+
+Iza drugog, krčmarica broji šta joj je ostalo od mesta koje je nekad bilo njeno.
+
+Bert hoda pored tebe kao čovek koji ne žuri jer zna da će put čekati.
+
+„Prvo pravilo”, kaže. „Ne nosi tuđu krivicu ako možeš nekome da je prodaš.”
+
+Kele se nasmeje.
+
+Ti ne.
+
+Još uvek.
+
+**Efekti**
+
+- +RUT large
+- Band network opens.
+- Jana/Mila humanitarian path closes.
+- Later guilt/AWR event possible if MP finds child-related evidence.
+
+## B.10 Predloženi novi ARB key spisak
+
+Ovo nije kompletna lokalizacija, nego radni spisak za budući `app_sr.arb`.
+
+| **Predloženi key** | **Namena** |
+|---|---|
+| `sceneSixSecondBearEncounterOutput` | Drugi susret sa medvedom nakon pećine. |
+| `sceneSixChoiceKillBear` | Izbor: pokušaj ubistva medveda. |
+| `sceneSixKillBearSuccessOutput` | Uspešan ekstremni kill. |
+| `sceneSixKillBearFailInjuredOutput` | Neuspeh bez game over-a. |
+| `sceneSixKillBearDeathOutput` | Neuspeh sa smrću. |
+| `sceneSixUseArmorAsBaitOutput` | Alternativno žrtvovanje oklopa. |
+| `sceneSevenTalkToBertOutput` | Razgovor sa vođom bande. |
+| `sceneSevenBandAmbushOutput` | Banda okružuje MP-a. |
+| `sceneSevenLetBandSearchYouOutput` | Pljačka i pretres. |
+| `sceneSevenKnifeTruthOutput` | MP kaže da je našao nož kod mrtvog. |
+| `sceneSevenShowLetterToBandOutput` | Pismo kao dokaz. |
+| `sceneSevenLieBoughtKnifeOutput` | Laž o poreklu noža. |
+| `sceneSevenClaimKilledFriendOutput` | Provokacija da je MP ubio njihovog prijatelja. |
+| `sceneSevenShowStrangeKeyToBandOutput` | Tihi ključ kao zastrašivanje. |
+| `sceneSevenBandKillsYouOutput` | Game over od bande. |
+| `sceneSevenStealBandBobbyPinOutput` | Krađa paklca od Kelea. |
+| `sceneSevenWinBobbyPinGamblingOutput` | Dobijanje paklca na kocki. |
+| `useRoadBobbyPinOutput` | Generički tekst za upotrebu alternativnog paklca. |
+| `sceneSevenJanaExtendedIntroOutput` | Proširen Janin uvod. |
+| `sceneSevenAskJanaLastSeenOutput` | Jana opisuje kada je poslednji put videla Milu. |
+| `sceneSevenAskJanaHiddenTruthOutput` | Jana otkriva da je Mila videla boce. |
+| `sceneSevenTalkToTavernkeeperHelpedOutput` | Krčmarica pomaže ako si je branio. |
+| `sceneSevenTavernkeeperBiggerQuestIntroOutput` | Veći quest krčmarice. |
+| `sceneSevenInspectBlueRibbonOutput` | Plava traka kao trag. |
+| `sceneSevenInspectPipeAshOutput` | Duvan povezuje Kelea. |
+| `sceneSevenInspectCartTracksOutput` | Tragovi kola. |
+| `sceneSevenSearchStableOutput` | Štala i Milin trag. |
+| `sceneSevenUnlockCoalShedWithBobbyPinOutput` | Stealth otvaranje ugljare. |
+| `sceneSevenUnlockCoalShedWithTavernKeyOutput` | Otvaranje krčmaričinim ključem. |
+| `sceneSevenForceCoalShedDoorOutput` | Bučno razvaljivanje vrata. |
+| `sceneSevenFindMilaExtendedOutput` | Proširen pronalazak Mile. |
+| `sceneSevenAskMilaWhatSheSawOutput` | Mila govori o bocama i čistim čizmama. |
+| `sceneSevenRescueMilaFightExtendedOutput` | Borbeni rescue. |
+| `sceneSevenRescueMilaStealthOutput` | Stealth rescue. |
+| `sceneSevenRescueMilaDeceptionOutput` | Rescue prevarom. |
+| `sceneSevenRescueMilaBargainOutput` | Rescue pregovorom. |
+| `sceneSevenBandQuestIntroOutput` | Quest ako staneš uz bandu. |
+| `sceneSevenBandQuestCommitOutput` | Prava band ruta. |
+| `sceneSevenBandQuestDoubleAgentOutput` | Double-agent ruta. |
+| `sceneSevenRobEveryoneOutput` | Izdaja svih. |
+| `sceneSevenHandMilaToBuyerOutput` | Najmračniji band ending. |
+| `sceneSevenTavernkeeperAfterHumiliationOutput` | Krčmarica posle poniženja. |
+| `sceneSevenDemandIntimatePaymentExpandedOutput` | Mračna ne-grafička intimna scena sa tetovažom. |
+| `sceneSevenJanaConsensualIntimacyOutput` | Uslovno uzajamna, neeksploatativna varijanta. |
+| `sceneSevenBestMilaEndingOutput` | Najbolji Jana/Mila ending. |
+| `sceneSevenMilaSavedBandSurvivesOutput` | Mila spasena, banda preživela. |
+| `sceneSevenMilaReturnedCorruptRewardOutput` | Mila vraćena, ali MP ucenjuje Janu. |
+| `sceneSevenBandEndingOutput` | MP izlazi kao bandin saveznik. |
+
+
+# Dodatak A - Pokrivenost postojećih ARB narativnih ključeva
 
 Uključeno story ključeva: 270 / 270.
 
 Svi MP narativni ključevi iz opsega introScene + sceneOne–sceneSeven uključeni su u dokument.
+
+Napomena: Dodatak B nije uračunat u 270/270 jer predstavlja predlog novih scena, flagova i ARB ključeva koji još nisu deo trenutnog `app_sr.arb`.
 
 | **Prefix** | **Uključeno** | **Ukupno u ARB-u** |
 |------------|---------------|--------------------|

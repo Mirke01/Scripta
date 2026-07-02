@@ -100,13 +100,13 @@ abstract class AppLocalizations {
     Locale('sr'),
   ];
 
-  /// The conventional newborn programmer greeting
+  /// No description provided for @helloWorld.
   ///
   /// In en, this message translates to:
   /// **'Hello World!'**
   String get helloWorld;
 
-  /// App bar title and main button text for the login screen
+  /// No description provided for @login.
   ///
   /// In en, this message translates to:
   /// **'Login'**
@@ -388,13 +388,13 @@ abstract class AppLocalizations {
   /// **'Start or load a game slot first.'**
   String get startOrLoadGameSlotFirst;
 
-  /// Label for the button that saves the current chapter route and progress locally
+  /// No description provided for @saveGameButton.
   ///
   /// In en, this message translates to:
   /// **'Save Game'**
   String get saveGameButton;
 
-  /// Snackbar message shown after the current game progress is saved
+  /// No description provided for @saveGameSuccessMessage.
   ///
   /// In en, this message translates to:
   /// **'Game saved successfully!'**
@@ -2155,22 +2155,22 @@ abstract class AppLocalizations {
   /// No description provided for @sceneSevenDemandSexualPaymentOutput.
   ///
   /// In en, this message translates to:
-  /// **'You let the silver sit between you.\n\"More than coin,\" you say.\nJana goes still.\nNot surprised. That is worse.\nFor a moment you see how tired a person can become before they stop fighting every insult by name.\n\"After she sleeps,\" Jana says.\nThere is no softness in it. No desire. Only calculation and a door closing somewhere inside her.\nLater, when the room is dark and the matter is over without tenderness, you see the mark high on her thigh: a circle split by a thin line.\nYour stomach turns.\nA flash of memory breaks open.\nA red shawl on a floor. A woman\'s voice saying, \"Do not answer it when it whispers.\"\nYour own hand, younger or only cleaner, drawing the same divided circle in ash.\nThen the memory folds shut.\nJana does not ask what you saw.\nShe has already paid too much.'**
+  /// **'You leave the silver between you.\n\"More than money,\" you say.\nJana goes still.\nShe is not surprised. That is worse.\nFor a moment, you see how tired a person can become before they stop calling every insult by its name.\n\"When she falls asleep,\" Jana says.\nThere is no tenderness in it. No desire. Only calculation and a door closing somewhere inside her.\nLater, when the room is dark and it ends without tenderness, you see the mark high on her thigh: a circle cut by a thin line.\nYour stomach turns.\nA fragment of memory opens.\nA red shawl on the floor. A woman\'s voice saying, \"Do not answer when it whispers.\"\nYour hand, younger or merely cleaner, draws the same divided circle in ash.\nThen the memory folds shut.\nJana does not ask what you saw.\nShe has already paid too much.'**
   String get sceneSevenDemandSexualPaymentOutput;
 
-  /// Title for the chapter selection screen
+  /// No description provided for @chapterSelectTitle.
   ///
   /// In en, this message translates to:
   /// **'Chapter Select'**
   String get chapterSelectTitle;
 
-  /// Label for the back button to return to the main menu
+  /// No description provided for @backToMenuButton.
   ///
   /// In en, this message translates to:
   /// **'Back to Menu'**
   String get backToMenuButton;
 
-  /// Title for Male Protagonist Chapter 1
+  /// No description provided for @chapterMpCh1Title.
   ///
   /// In en, this message translates to:
   /// **'Who am I?'**
@@ -2505,6 +2505,588 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading Ad...'**
   String get menuSupportLoading;
+
+  /// No description provided for @sceneSixSecondBearEncounterOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You return from the cave with someone else\'s iron on you and someone else\'s sign cold in your pocket.\n\nThe forest lets you go ten steps.\n\nThen it stops.\n\nThe birds fell silent in the same order as the first time. First the far ones. Then the closer ones. Then the leaves, as if they too know not to move.\n\nThe bear comes out of the reed without haste.\n\nOld, broad, without one ear. The mud on his muzzle dried into a dark mask. His look is not angry. That\'s worse. He looks at you like a thing that should have understood the limit once before.\n\nThis time there is no standing between you and the cave.\n\nIt stands between you and the return.'**
+  String get sceneSixSecondBearEncounterOutput;
+
+  /// No description provided for @sceneSixChoiceKillBear.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempt to kill the bear'**
+  String get sceneSixChoiceKillBear;
+
+  /// No description provided for @sceneSixKillBearSuccessOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t think you\'re stronger than him.\n\nThat would be death.\n\nYou just think that this one day you\'re less broken than you should be.\n\nThe potion still keeps the world peaceful. A bandage keeps the hip closed. The armor from the cave reeks of damp and old blood, but takes the first hit instead of your skin. The short sword in the right hand is not pretty. The knife on the left is not fair. Nothing here calls for honesty.\n\nThe bear rushes.\n\nYou don\'t welcome him like a warrior. You welcome him like a man who has already learned that doors don\'t break where they are hardest.\n\nThe first blow brings you to your knees. The armor is dented. For a moment, your ribs forget how they spread. But you don\'t crack.\n\nWhen it rises above you, you see the old wound under the neck, the place where the hair no longer grows. You don\'t hit hard there.\n\nYou hit it right there.\n\nThe sword goes in short, too shallow. The knife finishes what the sword could not.\n\nThe bear roared so that the forest became only that sound for a moment. A paw goes past your face and cuts into the rock behind you. Don\'t miss it completely the second time. Blood filled your mouth.\n\nBut you stay inside, under him, where his power has no room.\n\nWhen it collapses, the earth moves.\n\nYou lie next to him for a long time.\n\nNot because you won.\n\nBut because the body is trying to decide whether it can survive the victory.\n\nWhen you finally get up, the forest starts breathing again.'**
+  String get sceneSixKillBearSuccessOutput;
+
+  /// No description provided for @sceneSixKillBearFailInjuredOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You act as if courage is the same as strength.\n\nThe bear teaches you the difference before you get to the second step.\n\nThe first shot doesn\'t seem fast. It just happens all of a sudden. Armor, if you have it, doesn\'t get to become a wall. A knife, if you hold it, does not become a threat. The body, which was already losing blood, was already breaking, was already being patched up by force, finally encountered something that does not negotiate.\n\nYou fly through wet bushes and hit a root. The world is out of your lungs.\n\nThe bear doesn\'t have to eat you.\n\nIt\'s enough to leave you like this.\n\nYou hear him leave, heavy and indifferent. Only then do you realize you\'re still breathing.\n\nThat is not mercy.\n\nThat\'s an insult.'**
+  String get sceneSixKillBearFailInjuredOutput;
+
+  /// No description provided for @sceneSixKillBearDeathOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The decision lasts longer than the fight.\n\nThe bear reaches you like a tree falling.\n\nThere is a moment in which you still believe that you will find an angle, a weakness, a miracle. Then a paw opens your shoulder and all those thoughts become someone else\'s.\n\nA stone.\n\nLeaves.\n\nWarm blood in cold mud.\n\nThe last thing you hear is not a roar.\n\nJust a forest that goes on without you.'**
+  String get sceneSixKillBearDeathOutput;
+
+  /// No description provided for @sceneSixUseArmorAsBaitOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You remove the ugly armor from the cave slowly, without sudden movements.\n\nEvery belt you release sounds too loud.\n\nYou throw it aside, into the reeds where the mud still holds traces of animal fat and old smoke from the cave. Metal hits stone. The bear\'s head turned.\n\nNot because it tricked him.\n\nBut because it gave him a reason not to choose you right now.\n\nYou retreat while smelling someone else\'s iron, someone else\'s blood, someone else\'s mark. When you run, you only run when you know that the forest can hear you again.'**
+  String get sceneSixUseArmorAsBaitOutput;
+
+  /// No description provided for @sceneSevenBandAmbushOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'They don\'t call you out.\n\nThat would be fairer than you deserve.\n\nYou just notice that the pub behind you has quieted down by one table. The door closes. The mud behind the building drowns out the sound of footsteps until there are three of them.\n\nBert is standing in front of you. Cabbage on the left. Radan on the right, close enough that he doesn\'t have to run.\n\n\"The road is narrow,\" says Bert. \"Remember? I told you.\"\n\nKele smiled and showed her palm.\n\n\"Give it a rattle. Then we\'ll talk about how brave you are.\"'**
+  String get sceneSevenBandAmbushOutput;
+
+  /// No description provided for @sceneSevenTalkDownBandOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"If you wanted money, you\'d ask inside.\"\n\nBert cocked his head.\n\n\"Should we ask? In times like these?\"\n\n\"In times like these, the people who make noise are the first to disappear.\"\n\nThat stopped him in half a breath.\n\nNot because he was scared. But because you said something that sounds like an experience, not a request.\n\nKele looked at Bert, waiting for a sign.\n\nNow you know that a leader is not the one who talks the most.'**
+  String get sceneSevenTalkDownBandOutput;
+
+  /// No description provided for @sceneSevenLetBandSearchYouOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You raise your hands.\n\nKele enjoys it more than he should. His fingers go through your pockets, your belt, your shirt. He takes the money if he has it. He touched the strange key and immediately let go, as if bitten by metal.\n\n\"What is this?\"\n\n\"You don\'t know,\" Bert says quietly.\n\nKele listens to him. You remember that.\n\nThen he finds a knife.\n\nHis smile disappears.\n\nNot slowly.\n\nSuddenly.\n\n\"Berte.\"\n\nBert took it from his hand. He turned it toward the light from the back window of the inn. He ran his thumb over the scratch on the handle: three notches, then one shallower below them.\n\n\"Where did you find this?\" asks.\n\nRadan took a step closer.\n\nKele no longer looks like a man who wants to rob you.\n\nHe looks like a man who just found a grave.'**
+  String get sceneSevenLetBandSearchYouOutput;
+
+  /// No description provided for @sceneSevenKnifeTruthOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I found it with a dead man.\"\n\nKele hits you before Burt can raise his hand.\n\nNot strong enough to knock you down. Enough to fill your mouth with the taste of iron.\n\n\"The name,\" says Bert.\n\nYou don\'t know him.\n\nAnd that is the worst possible answer.\n\nIf you have half a ring, take it out slowly.\n\n\"He had this.\"\n\nBert\'s face didn\'t change, but his fingers tightened around the knife.\n\n\"M.\"\n\nKale spits in the mud.\n\n\"Milicia.\"\n\nThat\'s how the name first got a body.'**
+  String get sceneSevenKnifeTruthOutput;
+
+  /// No description provided for @sceneSevenShowLetterToBandOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You take out the letter.\n\n\"This was at his place.\"\n\nKele reaches out, but Burt rips it away from him before he crumples it. He reads slowly. His lips move at words that are not for road people.\n\nDon\'t come if you were fine.\n\n\"Fool,\" says Kele. His voice breaks halfway through. \"I told him not to go after her.\"\n\nBert folded the letter more carefully than you expected.\n\n\"If you killed him, you die tonight.\"\n\n\"If I had killed him, I wouldn\'t have given you this.\"\n\nThat\'s not proof.\n\nBut the doubt is strong enough to put the knife away.'**
+  String get sceneSevenShowLetterToBandOutput;
+
+  /// No description provided for @sceneSevenLieBoughtKnifeOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I bought it.\"\n\nKele laughed.\n\n\"From whom?\"\n\nThere should be a name there.\n\nIt doesn\'t exist.\n\nBert watches you unblinkingly.\n\n\"Miliša didn\'t sell knives. He sold other people\'s keys, false stories and himself when he got bored. Never a knife.\"\n\nA lie stays between you like spilled oil.\n\nOne spark will be enough.'**
+  String get sceneSevenLieBoughtKnifeOutput;
+
+  /// No description provided for @sceneSevenClaimKilledFriendOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I killed him.\"\n\nThat\'s not the answer.\n\nIt is a stone thrown into a well.\n\nKele goes first. Bert didn\'t stop him. Radan closed the space. Three do not attack as a guard. There is no duty in them. Just a habit.\n\nIf you wanted to see if they were afraid of you, you got an answer.\n\nNot enough.'**
+  String get sceneSevenClaimKilledFriendOutput;
+
+  /// No description provided for @sceneSevenShowStrangeKeyToBandOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t take out the knife.\n\nYou take out the dark key.\n\nIt looks silly for a moment. The key is not a weapon.\n\nThen Bert sees a sign.\n\nHe does not recognize him as a man who knows. He recognizes it as a dog that senses an old trap under the leaves.\n\n\"Put it away,\" he says.\n\nKele laughed, then stopped when she saw Burt\'s face.\n\n\"What is it?\"\n\nBert doesn\'t answer him.\n\nHe says to you:\n\n\"Some debts are not paid to people who wear such things.\"'**
+  String get sceneSevenShowStrangeKeyToBandOutput;
+
+  /// No description provided for @sceneSevenBandKillsYouOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You try to find a sentence that will keep you alive.\n\nYou find only air.\n\nBert sighed, almost disappointed.\n\n\"You see,\" Keleu says, \"that\'s why you ask first, then you cut. Sometimes people really don\'t have anything useful.\"\n\nRadan grabs your shoulder.\n\nYou can\'t see the knife.\n\nYou just feel the world suddenly shrinking to a warm place under your ribs.\n\nThe inn is close. The light is near.\n\nNobody comes out.'**
+  String get sceneSevenBandKillsYouOutput;
+
+  /// No description provided for @sceneSevenStealBandBobbyPinOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Kele talks with her hands.\n\nThat is his weakness.\n\nEvery time he smiles, his coat opens up enough to see the inside seam. There, in a narrow strip of leather, is a thin piece of metal bent at a familiar angle.\n\nNot the same as yours.\n\nBetter.\n\nYou wait for him to throw a coin on the counter. Everyone looks where it falls.\n\nYour hand goes where no one is looking.\n\nThe package slides out of the tape like a bone from a boiled fish.\n\nKele continued to laugh for three more breaths.\n\nThen it stops.\n\nHe doesn\'t know why.\n\nYou know.'**
+  String get sceneSevenStealBandBobbyPinOutput;
+
+  /// No description provided for @sceneSevenWinBobbyPinGamblingOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Kele doesn\'t have enough silver to pay off the bet.\n\nSo throw something else.\n\nA thin pack, scratched at the top, wrapped in a dirty strip of leather.\n\n\"It\'s worth more than money if you\'re locked up where you shouldn\'t be,\" he says.\n\nBurt looked at him like he hated him for saying that out loud.\n\nYou throw.\n\nThe dice stop.\n\nThis time the room is not deceiving you.'**
+  String get sceneSevenWinBobbyPinGamblingOutput;
+
+  /// No description provided for @sceneSevenAskJanaLastSeenOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"When did you last see her?\" Jana answers too quickly. \"Behind the stable, near dusk. She wore a blue ribbon.\" She looks toward the bar. \"Children give strange names to what frightens them.\"'**
+  String get sceneSevenAskJanaLastSeenOutput;
+
+  /// No description provided for @sceneSevenAskJanaHiddenTruthOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"What have you not told me?\" Jana is silent. \"She saw the bottles: church wax, the mark of clean water, and something inside that they moved at night. Mila knows a lie when adults hurry to hide it.\"'**
+  String get sceneSevenAskJanaHiddenTruthOutput;
+
+  /// No description provided for @sceneSevenTalkToTavernkeeperHelpedOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The tavernkeeper wipes the same patch of bar three times. Beneath her cloth is a map: stable, charcoal shed, well, side gate. \"The shed locks from outside. Kele carries a pick. Bert carries a key. Radan carries enough flesh that you may need neither if you drop him first.\"'**
+  String get sceneSevenTalkToTavernkeeperHelpedOutput;
+
+  /// No description provided for @sceneSevenTavernkeeperBiggerQuestIntroOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"The child is one,\" the tavernkeeper says. \"Not a small thing - just not the first.\" She produces a thin ledger: names, debts, rooms paid for people who never slept in them, carts that left without cargo. \"Rescue the girl and Bert calls it a misunderstanding. Take this ledger and the marked bottles too, and he must run or kill in front of witnesses. That is when men like him make mistakes.\"'**
+  String get sceneSevenTavernkeeperBiggerQuestIntroOutput;
+
+  /// No description provided for @sceneSevenInspectBlueRibbonOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The blue ribbon is caught on a nail too high for a child to have left by accident. Someone took it from her hair and left it where a desperate mother might find it in the mud.'**
+  String get sceneSevenInspectBlueRibbonOutput;
+
+  /// No description provided for @sceneSevenInspectPipeAshOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The ash is too fine and grey for the hearth: cheap pipe tobacco mixed with something sweet. Kele\'s sleeve carries the same smell.'**
+  String get sceneSevenInspectPipeAshOutput;
+
+  /// No description provided for @sceneSevenInspectCartTracksOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The ruts are not deep enough for a full load. The cart arrived heavy and left lighter - or arrived empty and carried away something small. A child, perhaps. Or a crate of bottles.'**
+  String get sceneSevenInspectCartTracksOutput;
+
+  /// No description provided for @sceneSevenSearchStableOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Behind a broken saddle are three shallow scratches. Beneath them, one crooked word has been pressed into the wood: MOTHER. The letters are crooked. But they are alive.'**
+  String get sceneSevenSearchStableOutput;
+
+  /// No description provided for @sceneSevenUnlockCoalShedWithBobbyPinOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The pick enters the lock like a needle into an old wound. Someone changed this lock recently - not to guard coal. Coal does not run. The third pin yields with a quiet click. Behind the door, someone holds their breath.'**
+  String get sceneSevenUnlockCoalShedWithBobbyPinOutput;
+
+  /// No description provided for @sceneSevenUnlockCoalShedWithTavernKeyOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The tavernkeeper\'s key does not turn smoothly. The lock is not hers, but the old door remembers old authority. With enough pressure, it catches and opens what it was never meant to open.'**
+  String get sceneSevenUnlockCoalShedWithTavernKeyOutput;
+
+  /// No description provided for @sceneSevenForceCoalShedDoorOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You put your shoulder to the door. The dry wood will give, but everyone in the tavern will hear it.'**
+  String get sceneSevenForceCoalShedDoorOutput;
+
+  /// No description provided for @sceneSevenFindMilaExtendedOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mila sits behind the coal sacks, bound with rope too large for her wrists but tight enough to redden the skin. She does not cry. Children stop crying when they learn sound cannot change adults. When she sees you, she asks only: \"Does Mama know I did not run away?\"'**
+  String get sceneSevenFindMilaExtendedOutput;
+
+  /// No description provided for @sceneSevenAskMilaWhatSheSawOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"What did you see?\" Mila looks toward the door, then whispers: \"Blessing bottles. But priests were not carrying them. One man had clean boots.\" The words stay with you. Somehow memory knows their order better than you.'**
+  String get sceneSevenAskMilaWhatSheSawOutput;
+
+  /// No description provided for @sceneSevenRescueMilaFightExtendedOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t wait for the door to open all the way.\n\nKele entered first, with a smile ready. His smile disappears as his forehead hits the edge of the shelf.\n\nRadan comes second. There is no nice solution for him. Just ugly fast enough. Hit the sacks, the coal explodes into a black cloud, Mila disappears behind the cough and dust.\n\n\"Down!\" you shout.\n\nThis time the child obeys before he understands.\n\nBert stays at the door.\n\nOf course the leader remains where it can be decided whether the fight is worth losing.\n\n\"Because of someone else\'s child?\" asks.\n\nYou don\'t answer.\n\nThat\'s the answer that offends him the most.'**
+  String get sceneSevenRescueMilaFightExtendedOutput;
+
+  /// No description provided for @sceneSevenRescueMilaStealthOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The door swung open without a sound big enough to be an event.\n\nMila sees you and immediately puts both hands over her mouth.\n\nSmart kid.\n\nYou cut the rope slowly, fiber by fiber, so that it does not break suddenly. Outside, Kele tells a story about a man who sold himself boots. Everyone laughs.\n\nThat laugh covers you.\n\nYou lead Mila behind the wood, under the window, through the passage that the innkeeper showed you with her finger on the bar.\n\nIt\'s only when the inn closes the door behind you that Mila begins to tremble.'**
+  String get sceneSevenRescueMilaStealthOutput;
+
+  /// No description provided for @sceneSevenRescueMilaDeceptionOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"The customer has arrived,\" you say.\n\nBurt looked at you long enough for you to realize that if you blinked wrong, he was going to kill you.\n\n\"Which customer?\"\n\n\"Clean boots. Headstones. He said he wouldn\'t pay for goods touched by drunken hands.\"\n\nKele curses.\n\nRadan looked at his boots as if they had just accused him.\n\nBert doesn\'t quite believe it.\n\nBut enough people in the room know enough pieces of the story for the lie to gain legs.\n\n\"Where?\"\n\nYou are showing the wrong exit.\n\nWhen they go to check, you have less than a minute.\n\nThere is less love than life.'**
+  String get sceneSevenRescueMilaDeceptionOutput;
+
+  /// No description provided for @sceneSevenRescueMilaBargainOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"The child is a problem,\" you say. \"A live, screaming child is a bigger problem.\"\n\nBert looked at you for the first time as an equal interlocutor.\n\nThat\'s not nice.\n\n\"Got a better price?\"\n\n\"I have silence. And I have a wife who will stop asking if her child comes back too scared to speak.\"\n\nKele laughed.\n\nBert doesn\'t.\n\n\"And if he speaks?\"\n\nYou look at Mila.\n\nYou see that he understands you.\n\nIt may cost you sleep later.'**
+  String get sceneSevenRescueMilaBargainOutput;
+
+  /// No description provided for @sceneSevenBandQuestIntroOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Bert doesn\'t celebrate when he realizes you won\'t help the child.\n\nThat makes him more dangerous.\n\nPeople who enjoy evil often make mistakes out of excitement. Bert just counts.\n\n\"Good,\" he says. \"Then maybe you\'re not another man who wants to look clean while stomping in the mud.\"\n\nKele handed you a glass.\n\n\"We have work to do.\"\n\nRadan closed the door of the inn with his shoulder.\n\nNot suddenly.\n\nJust enough to know that the choice has already become smaller.\n\nBurt continued:\n\n\"The girl saw the load. The innkeeper has a book. Jana has a mouth. You have the face of a man who came out of the village where people no longer check graves.\"\n\nHe leaned closer.\n\n\"Such persons are paid.\"'**
+  String get sceneSevenBandQuestIntroOutput;
+
+  /// No description provided for @sceneSevenBandQuestCommitOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"What do I get?\"\n\nBert smiles for the first time since you\'ve known him.\n\n\"There. That\'s a grown man\'s question.\"\n\nHe took out a small leather roll: two silver coins, a paklc, a piece of wax with a church seal, and a wooden token with a road sign engraved on it.\n\n\"Money for now. Tools for tonight. And a sign that our men don\'t skin you before they ask who you are.\"\n\nKele raised his glass.\n\n\"For a new friend.\"\n\nThe innkeeper at the other end of the room turned her head.\n\nYou can\'t see her face.\n\nMaybe it\'s better.'**
+  String get sceneSevenBandQuestCommitOutput;
+
+  /// No description provided for @sceneSevenBandQuestDoubleAgentOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You take the glass.\n\nYou don\'t drink right away.\n\nBert notices this but says nothing.\n\n\"Good,\" you say. \"Show me the load.\"\n\nKele laughed. Radan lost interest. Bert stays on you for another moment.\n\nMaybe he knows.\n\nMaybe he\'s just been living with traitors long enough that every face looks like a future problem.\n\nBut the door opened.\n\nAnd behind the door is the road to Mila.'**
+  String get sceneSevenBandQuestDoubleAgentOutput;
+
+  /// No description provided for @sceneSevenRobEveryoneOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'In chaos, it is easiest to be a principled person.\n\nThe second easiest choice is to be faster than everyone else.\n\nYou take the gang roll. You take the innkeeper\'s book. From the coal mine you take what rattles and what opens locks.\n\nYou leave Mila where she is still breathing.\n\nYou leave Jana where she still believes that someone can return.\n\nBert will think he\'s been betrayed by the innkeeper. The innkeeper will think that Jana has spoken. Jana will only know that the door did not open.\n\nAs you take the last road, you realize that your bag is heavier.\n\nAnd you are lighter.\n\nIt is a sign that you lost something that had no weight.'**
+  String get sceneSevenRobEveryoneOutput;
+
+  /// No description provided for @sceneSevenHandMilaToBuyerOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer does not look like a monster.\n\nThat\'s the worst.\n\nHis boots are clean. Nails neat. The coat is dry even though the rain is still falling on the roof of the coal mine. When he looks at Mila, he doesn\'t look at the child.\n\nHe looks at a problem that changes hands.\n\nBert received the money.\n\nKele doesn\'t talk.\n\nRadan holds the door.\n\nMila only looks at you once.\n\nDon\'t beg.\n\nShe had already learned that requests ask for people, and there aren\'t enough of them in this room.\n\nCustomer says:\n\n\"Smart. Witnesses are expensive while they live.\"\n\nThen you realize that you will never know if it was a compliment or a threat.'**
+  String get sceneSevenHandMilaToBuyerOutput;
+
+  /// No description provided for @sceneSevenTavernkeeperAfterHumiliationOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The innkeeper only looks at you when the men are far enough away that they can pretend they weren\'t listening.\n\n\"Do you need a room?\" asks.\n\nHer voice is flat.\n\n\"Information.\"\n\n\"Then you\'ve already paid the wrong people.\"\n\nHe turns to leave, then stops.\n\n\"But maybe that\'s why you\'re useful.\"\n\nHe looked at Jana in the red scarf, then at the back door.\n\n\"Her child saw something. The gang wants him gone. I want to know what he saw before they sell him, bury him, or bring him back scared enough to keep quiet.\"\n\n\"Why should I help you?\"\n\n\"I wouldn\'t.\"\n\nHer eyes finally returned to yours.\n\n\"You would help yourself to find out why people with church wax pay street dogs.\"'**
+  String get sceneSevenTavernkeeperAfterHumiliationOutput;
+
+  /// No description provided for @sceneSevenDemandIntimatePaymentExpandedOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You leave the silver between you.\n\n\"More than money.\"\n\nJana stiffens.\n\nShe is not surprised.\n\nThat is worse.\n\nSurprise would mean the world had not yet managed to teach her every way in which help becomes a debt. Instead, she merely lowers her gaze to Mila, asleep and curled beside the hearth, one hand clutching Jana\'s shawl like a rope leading back from a nightmare.\n\n\"When she is sleeping more deeply,\" Jana says.\n\nThere is no invitation in it.\n\nOnly an inner door closing.\n\nLater, the room above the tavern smells of smoke, wet wool, and cheap soap. The candle burns low, making the shadows move across the walls like people who do not wish to be seen. Jana removes the red shawl last, not because she needs it, but because it is the only part of her that still resembles a choice.\n\nShe does not say much.\n\nNeither do you.\n\nThere are moments when the body tries to speak louder than conscience. Warmth, closeness, breath breaking against a neck, fingers seeking purchase in something that is not tenderness. All of it is real, and that is precisely why it cannot become comfort.\n\nTenderness does not come. Not in any way that might save something. There is only a rhythm, faster and harsher, as if both of you were trying to escape your own skin and finding only someone else\'s.\n\nThen, at the moment when the body tries to drown thought, you see the mark.\n\nHigh on her hip, half hidden by an old scar and the edge of the cloth: a circle cut by a thin line.\n\nIt is not decoration.\n\nIt is not an accident.\n\nThe world sharpens so suddenly that your stomach turns.\n\nPhysical sensation and psychic shock collide in the same millisecond. Your body seizes in a brutal spasm, but your mind does not follow it. Your mind remains nailed to the mark.\n\nAt the exact moment when the breached dam of forgetting breaks and cold memories begin to force themselves into your consciousness, your body answers with a breach of its own - blind, animal, humiliatingly alive.\n\nTwo eruptions in the same breath: while the dreadful oath of your order echoes through your head, you empty yourself convulsively into her flesh, stretched between absolute terror and raw ecstasy.\n\nThe flashback does not arrive as an image.\n\nIt arrives as a command.\n\nThe red shawl on the floor.\n\nAsh in a shallow bowl.\n\nA woman\'s voice, younger than Jana\'s but carrying the same weariness in its bones:\n\n\"Do not answer when it whispers.\"\n\nYour hand draws the divided circle in the ash. Not like someone learning the sign. Like someone repeating it for the thousandth time.\n\nAnother hand - not yours, or perhaps it is - closes your fist over the ash.\n\n\"If you remember too soon, they will take you back.\"\n\nThen the memory breaks.\n\nThe room returns.\n\nJana watches you without asking. That is the worst of it. Not because she fails to see that you have changed, but because she has learned that men often bring their ghosts into her bed and leave them beside her in silence.\n\nAfterward, clarity comes cold.\n\nNot as guilt. Guilt is too human.\n\nThis is an emptiness in which you suddenly see the order of things: the mark on the key, the mark on the cloth by the cave, the mark on her skin. Someone did not merely pass through these places. Someone marked them with people.\n\nAnd you may have been one of them.\n\nJana pulls the shawl back over her shoulder.\n\n\"I have seen that expression before,\" she says.\n\n\"Where?\"\n\n\"On people who realize this is not the first time they have done something they hate.\"'**
+  String get sceneSevenDemandIntimatePaymentExpandedOutput;
+
+  /// No description provided for @sceneSevenJanaConsensualIntimacyOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not asking for anything.\n\nThat\'s why Jana later finds you while the inn is sleeping.\n\n\"I can\'t sleep,\" he says.\n\n\"Me neither.\"\n\n\"I didn\'t ask for help.\"\n\n\"I know.\"\n\nHe stands at the door long enough for you both to change the meaning of the moment. When he comes in, he doesn\'t close the door right away. She only does that when she sees that you\'re not moving towards her like a man who thinks he\'s owed something.\n\nThe closeness that comes after is not pure.\n\nNothing is clean tonight.\n\nBut it\'s not a calculation. It\'s not a prize. Not the price for a child breathing under a blanket in the next room. These are two grown people who try for a short time not to be just what the world has done to them.\n\nLater, as the candle falls lower, you see a mark on her hip.\n\nA circle cut by a line.\n\nYour breath stops.\n\nJana felt it.\n\n\"You know him,\" he says.\n\nHe doesn\'t ask.\n\nThe flashback opens softer than last time, but deeper.\n\nRed scarf. Ashes. A voice that says whispers are not answered. Your hand draws a sign, then erases it before anyone enters.\n\nWhen you return to the room, Jana is sitting next to you and looking at the floor.\n\n\"I didn\'t choose him,\" she says.\n\n\"Who gave it to you?\"\n\n\"People who thought that the body remembers more easily than the tongue.\"'**
+  String get sceneSevenJanaConsensualIntimacyOutput;
+
+  /// No description provided for @sceneSevenBestMilaEndingOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mila falls asleep with her face in Jana\'s lap.\n\nJana does not sleep.\n\nThe innkeeper put a bowl of soup down on the table without a word, then another in front of you. It\'s the first thing in this inn that no one has charged you for.\n\n\"Bert won\'t forget,\" she says.\n\n\"Me neither.\"\n\n\"Good. Then you are alike in one useful thing.\"\n\nJana looked at the debt book, the blue ribbon and the breathing child.\n\n\"Now what?\"\n\nThe innkeeper locked the door.\n\n\"Now we are waiting for the people who think they own the road to realize that there is another side to the road.\"'**
+  String get sceneSevenBestMilaEndingOutput;
+
+  /// No description provided for @sceneSevenMilaSavedBandSurvivesOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mila is alive.\n\nThat\'s enough for Jana.\n\nNot enough for a room.\n\nBert is no longer at the bar. Kele\'s laughter faded from the inn. Radan\'s chair remained overturned, as a promise that someone would return to straighten it with someone else\'s head.\n\nThe innkeeper doesn\'t say you did the right thing.\n\nIt says:\n\n\"Lock the door when you sleep.\"\n\nIn a place like this, it\'s almost the same.'**
+  String get sceneSevenMilaSavedBandSurvivesOutput;
+
+  /// No description provided for @sceneSevenMilaReturnedCorruptRewardOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mila is sleeping.\n\nJana doesn\'t.\n\nThe money is still on the table, untouched. It seems small compared to what you asked for instead.\n\n\"People like to think that evil is recognized,\" says Jana quietly. \"Horns. Stench. Black eyes.\"\n\nHe looked at you.\n\n\"It would be easier if that were the case.\"\n\nYou don\'t answer.\n\nThere is no answer that doesn\'t ask you to be better than you were.'**
+  String get sceneSevenMilaReturnedCorruptRewardOutput;
+
+  /// No description provided for @sceneSevenBandEndingOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The inn remains lit and small behind you.\n\nYou have money in your bag. In the sleeve paklc. Road token in pocket.\n\nBehind a wall, Jana learns what silence sounds like after the last hope.\n\nBehind the other, the innkeeper counts what is left of the place that was once hers.\n\nBert walks beside you like a man who doesn\'t hurry because he knows the road will wait.\n\n\"The first rule,\" he says. \"Don\'t carry someone else\'s guilt if you can sell it to someone.\"\n\nKele laughed.\n\nYou don\'t.\n\nStill.'**
+  String get sceneSevenBandEndingOutput;
+
+  /// No description provided for @sceneSixChoiceBackDownSecondBear.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand still and let it pass'**
+  String get sceneSixChoiceBackDownSecondBear;
+
+  /// No description provided for @sceneSixSecondBearBackDownOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not reach for a weapon. The bear measures you, then passes close enough for you to feel its breath. The forest takes it back and leaves you alive.'**
+  String get sceneSixSecondBearBackDownOutput;
+
+  /// No description provided for @sceneSixChoiceUseArmorAsBait.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the armor as bait'**
+  String get sceneSixChoiceUseArmorAsBait;
+
+  /// No description provided for @sceneSevenChoiceTalkToBert.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to Bert'**
+  String get sceneSevenChoiceTalkToBert;
+
+  /// No description provided for @sceneSevenTalkToBertOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Bert speaks more quietly than the others. Kele laughs for him, while Radan guards the door. Nobody needs to explain who decides when a man disappears.'**
+  String get sceneSevenTalkToBertOutput;
+
+  /// No description provided for @sceneSevenChoiceAskBandAboutRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the band about the road'**
+  String get sceneSevenChoiceAskBandAboutRoad;
+
+  /// No description provided for @sceneSevenAskBandAboutRoadOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Bert says the Valley road still exists, but omits who charges for it. Kele mentions the charcoal shed, then quickly returns to his cup. Even a half-truth is a clue.'**
+  String get sceneSevenAskBandAboutRoadOutput;
+
+  /// No description provided for @sceneSevenChoiceDrinkWithBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink with them'**
+  String get sceneSevenChoiceDrinkWithBand;
+
+  /// No description provided for @sceneSevenDrinkWithBandOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink loosens Kele\'s tongue and his pockets. He talks about dice, locks, and a child who saw the wrong cart. Bert remembers how much you drink.'**
+  String get sceneSevenDrinkWithBandOutput;
+
+  /// No description provided for @sceneSevenChoiceAskBandAboutMila.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask them directly about Mila'**
+  String get sceneSevenChoiceAskBandAboutMila;
+
+  /// No description provided for @sceneSevenAskBandAboutMilaDirectOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Kele\'s smile remains too long. Bert says he knows no child, while Radan is already looking toward the back door. The question gave you an answer and made you a target.'**
+  String get sceneSevenAskBandAboutMilaDirectOutput;
+
+  /// No description provided for @sceneSevenChoiceTalkDownBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk them down'**
+  String get sceneSevenChoiceTalkDownBand;
+
+  /// No description provided for @sceneSevenChoiceLetBandSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Let them search you'**
+  String get sceneSevenChoiceLetBandSearch;
+
+  /// No description provided for @sceneSevenChoiceHideKnife.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the knife from them'**
+  String get sceneSevenChoiceHideKnife;
+
+  /// No description provided for @sceneSevenHideKnifeFromBandOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You cover the hilt before Kele approaches. One step, one lie, and the right angle are enough to send his gaze elsewhere. The knife remains yours, and Milisa\'s name still has no body.'**
+  String get sceneSevenHideKnifeFromBandOutput;
+
+  /// No description provided for @sceneSevenChoiceKnifeTruth.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I found it on a dead man.\"'**
+  String get sceneSevenChoiceKnifeTruth;
+
+  /// No description provided for @sceneSevenChoiceShowLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the love letter'**
+  String get sceneSevenChoiceShowLetter;
+
+  /// No description provided for @sceneSevenChoiceLieBoughtKnife.
+  ///
+  /// In en, this message translates to:
+  /// **'Lie that you bought the knife'**
+  String get sceneSevenChoiceLieBoughtKnife;
+
+  /// No description provided for @sceneSevenChoiceClaimKilledFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Say you killed him'**
+  String get sceneSevenChoiceClaimKilledFriend;
+
+  /// No description provided for @sceneSevenChoiceShowStrangeKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the dark key'**
+  String get sceneSevenChoiceShowStrangeKey;
+
+  /// No description provided for @sceneSevenChoiceStealBobbyPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Steal Kele\'s lockpick'**
+  String get sceneSevenChoiceStealBobbyPin;
+
+  /// No description provided for @sceneSevenChoiceGambleBobbyPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the lockpick at dice'**
+  String get sceneSevenChoiceGambleBobbyPin;
+
+  /// No description provided for @useRoadBobbyPinOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The borrowed lockpick works more cleanly than your own tool. It is not your craft, but the lock cannot tell the difference.'**
+  String get useRoadBobbyPinOutput;
+
+  /// No description provided for @sceneSevenChoiceAskJanaLastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask when she last saw Mila'**
+  String get sceneSevenChoiceAskJanaLastSeen;
+
+  /// No description provided for @sceneSevenChoiceAskJanaTruth.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask what she has not told you'**
+  String get sceneSevenChoiceAskJanaTruth;
+
+  /// No description provided for @sceneSevenChoiceTalkTavernkeeper.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to the tavernkeeper'**
+  String get sceneSevenChoiceTalkTavernkeeper;
+
+  /// No description provided for @sceneSevenChoiceAcceptTavernkeeperQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the ledger and expose the network'**
+  String get sceneSevenChoiceAcceptTavernkeeperQuest;
+
+  /// No description provided for @sceneSevenChoiceInspectRibbon.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the blue ribbon'**
+  String get sceneSevenChoiceInspectRibbon;
+
+  /// No description provided for @sceneSevenChoiceInspectAsh.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the pipe ash'**
+  String get sceneSevenChoiceInspectAsh;
+
+  /// No description provided for @sceneSevenChoiceInspectTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the cart tracks'**
+  String get sceneSevenChoiceInspectTracks;
+
+  /// No description provided for @sceneSevenChoiceSearchStable.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the stable'**
+  String get sceneSevenChoiceSearchStable;
+
+  /// No description provided for @sceneSevenChoiceUnlockShedBobbyPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the charcoal-shed lock'**
+  String get sceneSevenChoiceUnlockShedBobbyPin;
+
+  /// No description provided for @sceneSevenChoiceUnlockShedKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the shed with the tavernkeeper\'s key'**
+  String get sceneSevenChoiceUnlockShedKey;
+
+  /// No description provided for @sceneSevenChoiceForceShed.
+  ///
+  /// In en, this message translates to:
+  /// **'Force the charcoal-shed door'**
+  String get sceneSevenChoiceForceShed;
+
+  /// No description provided for @sceneSevenChoiceTellMilaMotherKnows.
+  ///
+  /// In en, this message translates to:
+  /// **'\"She knows. She is looking for you.\"'**
+  String get sceneSevenChoiceTellMilaMotherKnows;
+
+  /// No description provided for @sceneSevenTellMilaMotherKnowsOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"She knows. She is looking for you.\" Only then does Mila allow herself one short sob. She trusts you enough to stand.'**
+  String get sceneSevenTellMilaMotherKnowsOutput;
+
+  /// No description provided for @sceneSevenChoiceWarnMila.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Stay quiet if you want to live.\"'**
+  String get sceneSevenChoiceWarnMila;
+
+  /// No description provided for @sceneSevenWarnMilaOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mila nods without question. She will obey, but now she fears you almost as much as the people behind the door.'**
+  String get sceneSevenWarnMilaOutput;
+
+  /// No description provided for @sceneSevenChoiceAskMilaSaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Mila what she saw'**
+  String get sceneSevenChoiceAskMilaSaw;
+
+  /// No description provided for @sceneSevenChoiceRescueFight.
+  ///
+  /// In en, this message translates to:
+  /// **'Fight your way out with Mila'**
+  String get sceneSevenChoiceRescueFight;
+
+  /// No description provided for @sceneSevenChoiceRescueStealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Mila out unseen'**
+  String get sceneSevenChoiceRescueStealth;
+
+  /// No description provided for @sceneSevenChoiceRescueDeception.
+  ///
+  /// In en, this message translates to:
+  /// **'Deceive the band about the buyer'**
+  String get sceneSevenChoiceRescueDeception;
+
+  /// No description provided for @sceneSevenChoiceRescueBargain.
+  ///
+  /// In en, this message translates to:
+  /// **'Bargain for Mila\'s life'**
+  String get sceneSevenChoiceRescueBargain;
+
+  /// No description provided for @sceneSevenChoiceJoinBandJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept Bert\'s job'**
+  String get sceneSevenChoiceJoinBandJob;
+
+  /// No description provided for @sceneSevenChoiceBandCommit.
+  ///
+  /// In en, this message translates to:
+  /// **'Commit to the band'**
+  String get sceneSevenChoiceBandCommit;
+
+  /// No description provided for @sceneSevenChoiceBandDoubleAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the job to betray them'**
+  String get sceneSevenChoiceBandDoubleAgent;
+
+  /// No description provided for @sceneSevenChoiceRobEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Betray Jana and the band'**
+  String get sceneSevenChoiceRobEveryone;
+
+  /// No description provided for @sceneSevenChoiceHandMilaBuyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand Mila to the buyer'**
+  String get sceneSevenChoiceHandMilaBuyer;
+
+  /// No description provided for @sceneSevenChoiceConsensualIntimacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay when Jana comes to you'**
+  String get sceneSevenChoiceConsensualIntimacy;
+
+  /// No description provided for @sceneSevenJanaExtendedIntroOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Jana does not look like a woman waiting for rescue. She looks like a woman who has counted every person in the room and decided none belongs to her. The red shawl lies low across her shoulder, arranged like a curtain over a window. If you came to ask my price, ask when my child is alive, she says softly. In this tavern, some sentences are heard even when whispered.'**
+  String get sceneSevenJanaExtendedIntroOutput;
+
+  /// No description provided for @sceneSevenBandArrivesAtCoalShedOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The conversation ends when wet gravel grinds outside the charcoal shed. One pair of footsteps stops at the door. Another moves beneath the window. A third remains farther back, where a man can watch both exits. Kele\'s voice comes through the wood: \"Long talk for someone who only came for coal.\" Bert tells him to be quiet. The handle begins to turn. They have come for Mila.'**
+  String get sceneSevenBandArrivesAtCoalShedOutput;
 }
 
 class _AppLocalizationsDelegate

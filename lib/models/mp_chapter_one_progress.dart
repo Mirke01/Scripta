@@ -1,6 +1,7 @@
 import 'package:scripta/models/game_state.dart';
+import 'package:scripta/views/mp_chapter1_views/mp_story_flags.dart';
 
-const _mpChapterOneProgressStepCount = 80;
+const _mpChapterOneProgressStepCount = 101;
 
 double calculateMpChapterOneProgress(GameState gameState) {
   var completedSteps = 0;
@@ -104,6 +105,51 @@ double calculateMpChapterOneProgress(GameState gameState) {
   if (gameState.sceneSevenRefusedReward) completedSteps++;
   if (gameState.sceneSevenTookReward) completedSteps++;
   if (gameState.sceneSevenDemandedSexualPayment) completedSteps++;
+  if (gameState.hasStoryFlag(MpStoryFlags.secondBearEncountered)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.secondBearResolved)) completedSteps++;
+  if (gameState.hasStoryFlag(MpStoryFlags.bearKilled)) completedSteps++;
+  if (gameState.hasStoryFlag(MpStoryFlags.bandTalkedToBert)) completedSteps++;
+  if (gameState.hasStoryFlag(MpStoryFlags.bandAmbushResolved)) completedSteps++;
+  if (gameState.hasInventoryFlag(MpInventoryFlags.roadBobbyPin)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.janaAskedLastSeen)) completedSteps++;
+  if (gameState.hasStoryFlag(MpStoryFlags.janaHiddenTruthKnown)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.tavernkeeperBriefed)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.tavernkeeperQuestActive)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.blueRibbonInspected)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.pipeAshInspected)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.cartTracksInspected)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.stableSearched)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.coalShedUnlocked)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.milaFound)) completedSteps++;
+  if (gameState.hasStoryFlag(MpStoryFlags.milaQuestioned)) completedSteps++;
+  if (gameState.hasStoryFlag(MpStoryFlags.bandQuestActive)) completedSteps++;
+  if (gameState.hasStoryFlag(MpStoryFlags.bandQuestDecisionMade)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.janaTattooSeen)) completedSteps++;
+  if (gameState.hasStoryFlag(MpStoryFlags.janaFlashbackUnlocked)) {
+    completedSteps++;
+  }
 
   return (completedSteps / _mpChapterOneProgressStepCount).clamp(0.0, 1.0);
 }
