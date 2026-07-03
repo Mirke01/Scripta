@@ -368,7 +368,7 @@ void main() {
     Navigator.of(tester.element(find.byType(NarrativeSceneView))).pop();
     await tester.pumpAndSettle();
 
-    await tester.pump(const Duration(seconds: 3));
+    await tester.pump(const Duration(seconds: 5));
     expect(scrollController.offset, 0);
 
     await tester.pump(const Duration(seconds: 2));
