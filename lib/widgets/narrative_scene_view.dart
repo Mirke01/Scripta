@@ -11,8 +11,8 @@ import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/narrative_choice_history_group.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 
-const _narrativeScrollPixelsPerSecond = 18.0;
-const _narrativeScrollStartDelay = Duration(seconds: 4);
+const _narrativeScrollPixelsPerSecond = 10.0;
+const _narrativeScrollStartDelay = Duration(seconds: 6);
 const _newBodyStartIndicatorDuration = Duration(seconds: 2);
 const _newBodyStartIndicatorFadeDuration = Duration(milliseconds: 350);
 const _newBodyStartIndicatorGap = 8.0;
