@@ -12,14 +12,14 @@ Ova verzija zamenjuje zastarele delove iz dokumenta „MP prica.docx” i kao iz
 |-----------------------------|-------------------------------------------------------------------------------------------|
 | Izvor istine                | app_sr.arb                                                                                |
 | Uključeni story opseg       | introScene + sceneOne–sceneSeven                                                          |
-| Broj uključenih MP ključeva | 270                                                                                       |
+| Broj trenutnih MP ključeva u app_sr.arb | 366 za introScene + sceneOne–sceneSeven                                                    |
 | Stari dokument              | Korišćen kao kontekst za mehaniku, terminologiju i ton, ali je narativ prepisan po ARB-u. |
 | Jezik/stil                  | Srpski, ekavica, tamna low-fantasy atmosfera, Tihi glas ostaje diskretan.                 |
 
 
 **Napomena o proširenju**
 
-Ova verzija sadrži i **Dodatak B - predložena proširenja van trenutnog ARB-a**. Postojeći ARB narativni ključevi ostaju netaknuti i pokriveni 270/270; novi delovi su story-design draft za buduće ARB ključeve, pogotovo za Scenu 6 i Scenu 7.
+Ova verzija sadrži i **Dodatak B - proširenja i implementirane dopune**. Deo Dodatka B je još uvek story-design draft, ali proširenja za Scenu 6 i posebno Scenu 7 sada su već delom u `app_sr.arb` i u Flutter logici. Zbog toga Dodatak B više ne treba čitati kao isključivo budući materijal, nego kao kombinaciju implementiranih grana, dodatnih dizajn beleški i kandidata za kasnije proširenje.
 
 # 1.0 Mehanika i narativna pravila
 
@@ -64,7 +64,7 @@ Ovaj deo je usklađen sa trenutnom strukturom priče u ARB-u i prethodnim pravil
 
 8.  Scena 7 - Krčma kraj puta
 
-9.  Dodatak B - Proširenja van trenutnog ARB-a: banda, Jana/Mila, bobby pin, medved i tetovaža
+9.  Dodatak B - Proširenja i implementirane dopune: banda, Jana/Mila, bobby pin, medved i tetovaža
 
 # Prolog
 
@@ -2359,6 +2359,8 @@ Iza ognjišta, žena u crvenom šalu sedi sama. Našminkane oči. Umorne ruke. O
 
 ## Mapa izbora i uslova
 
+**Napomena o trenutnoj app logici:** Scena 7 sada koristi prošireni Jana/Mila quest iz Dodatka B kao glavnu implementaciju. Čim Jana pokrene quest, MP može direktno da pita bandu za Milu; to ne zavisi od plave trake. “Pretraži dvorište krčme” je obavezni reveal korak za fizičke tragove i objašnjava odakle dolaze plava traka, pepeo i tragovi kola. Direktno suočavanje kod ugljare ostaje korisno kao stariji/kompaktni ARB tekst, ali trenutni tok u aplikaciji ne sme da preskoči istragu: igrač prvo mora da dobije Janinu verziju događaja, zatim da pretraži dvorište (`tavern_yard_searched`), zatim da pronađe najmanje **2 od 3 uvodna traga** (`blue_ribbon_inspected`, `pipe_ash_inspected`, `cart_tracks_inspected`), tek onda može da pretraži štalu (`stable_searched`), a tek posle štale se otvara pristup ugljari. Svi ne-smrtni završeci scene završavaju se izborom puta ka Dolini preko `mpTravelChoiceValley` / `mpTravelValleyOutput`.
+
 | **Izbor**                          | **Uslov / status**         | **Glavni output key**                   | **Napomena**                                                               |
 |------------------------------------|----------------------------|-----------------------------------------|----------------------------------------------------------------------------|
 | Stani u odbranu krčmarice          | Početni izbor u krčmi.     | sceneSevenDefendTavernkeeperOutput      | +EMP/+CNV; staješ između nasilnika i krčmarice.                            |
@@ -2370,8 +2372,11 @@ Iza ognjišta, žena u crvenom šalu sedi sama. Našminkane oči. Umorne ruke. O
 | „Ne mogu da ti pomognem.”          | Jana traži pomoć.          | sceneSevenRefuseChildQuestOutput        | Odbijanje quest-a.                                                         |
 | Pretraži dvorište krčme            | Istraga.                   | sceneSevenSearchTavernYardOutput        | +AWR; trag ka ugljari.                                                     |
 | Suoči se sa muškarcima kod ugljare | Nakon tragova/informacija. | sceneSevenConfrontBulliesOutput         | Sukob kod ugljare.                                                         |
-| Vrati dete i odbij novac           | Mila spasena.              | sceneSevenReturnChildRefuseRewardOutput | +EMP/+INF seed.                                                            |
-| Vrati dete i uzmi novac            | Mila spasena.              | sceneSevenReturnChildTakeRewardOutput   | Pragmatična nagrada.                                                       |
+| Odvedi Milu nazad Jani             | Mila spasena.              | sceneSevenBringMilaToJanaOutput         | Fiksni korak pre reward izbora.                                            |
+| Prodaj Milu nazad Bertu            | Mila spasena, pre Jane.    | sceneSevenSellMilaAfterRescueOutput     | Ultra loša karma; Jana dobija laž.                                         |
+| Postaraj se da Mila nikome ne kaže | Mila spasena, pre Jane.    | sceneSevenKillMilaOutput                | Najmračniji lični pad; reputaciona šteta kasnije.                          |
+| Vrati dete i odbij novac           | Mila vraćena Jani.         | sceneSevenReturnChildRefuseRewardOutput | +EMP/+INF seed.                                                            |
+| Vrati dete i uzmi novac            | Mila vraćena Jani.         | sceneSevenReturnChildTakeRewardOutput   | Pragmatična nagrada.                                                       |
 | Traži više od novca                | Moralno najgori put.       | sceneSevenDemandSexualPaymentOutput     | +RUT; dobija se uznemirujući fragment sećanja, ali uz veliku moralnu cenu. |
 
 ## Tekstovi izbora i ishoda
@@ -2668,9 +2673,18 @@ Ovaj dodatak proširuje postojeće Scene 6 i 7 bez brisanja trenutnih ARB teksto
 | `tavernkeeper_helped` | MP je stao u odbranu krčmarice. |
 | `tavernkeeper_humiliated` | MP se pridružio muškarcima i učestvovao u ponižavanju krčmarice. |
 | `jana_child_quest_active` | Jana/Mila quest je prihvaćen. |
+| `tavern_yard_searched` | MP je pregledao dvorište krčme; tek posle ovoga pojedinačni tragovi imaju fizički kontekst. |
 | `mila_found` | Mila je pronađena. |
 | `mila_rescued` | Mila je izvedena iz ugljare živa. |
 | `mila_sold_or_abandoned` | MP je svesno ostavio ili prodao Milu. |
+| `mila_returned_to_jana` | MP je posle spasavanja stvarno doveo Milu do Jane; tek tada se otvaraju reward izbori. |
+| `mila_sold_after_rescue` | MP je spasenu Milu naknadno prodao/vratio Bertu za veću cenu. |
+| `mila_sold_to_band` | MP je tokom pregovora prodao Milu Bertu umesto da je spasi. |
+| `mila_killed_by_player` | MP je posle spasavanja sam uklonio Milu da ne svedoči. |
+| `mila_rescued_by_deception` | MP je izvukao Milu lažju da je kupac stigao; Jana zatim mora da beži iz krčme. |
+| `mila_ransomed_from_band` | MP je otkupio Milu kompletnim vrednim lootom. |
+| `jana_lied_to_about_mila` | MP se pred Janom pravi da ne zna šta se desilo sa Milom. |
+| `jana_hideout_reached` | Jana, Mila i MP su prešli u Janino skrovište; reward/intimne grane se dešavaju tamo, ne u krčmi. |
 | `low_empathy_band_path_unlocked` | Otključava se ako je EMP vrlo nizak ili ako je MP ranije pomogao stražaru da ubije Unu, pustio Unu da umre, pridružio se bandi ili tražio ponižavajuću cenu od Jane. |
 | `jana_tattoo_seen` | MP je video tetovažu presečenog kruga na Janinom telu. |
 | `jana_flashback_unlocked` | Tetovaža je izazvala flešbek povezan sa Tihim glasom. |
@@ -2882,12 +2896,12 @@ Banda ne treba da bude samo “tri pijana lika”. Oni su sitni drumski predator
 | Razgovaraj sa Bertom | Posle prvog ulaza u krčmu. | `sceneSevenTalkToBertOutput` | Otkriva hijerarhiju bande. |
 | Pitaj ih za put | Neutralan ulaz. | `sceneSevenAskBandAboutRoadOutput` | Daje poluistinu o Dolini i ugljari. |
 | Pij sa njima | Neutralno ili RUT put. | `sceneSevenDrinkWithBandOutput` | Otvara kocku, krađu, bobby pin i pitanje o detetu. |
-| Pitaj za nestalo dete direktno | Jana quest active. | `sceneSevenAskBandAboutMilaDirectOutput` | Rizično: odmah diže sumnju. |
+| Pitaj bandu direktno za Milu | Jana quest active. | `sceneSevenAskBandAboutMilaDirectOutput` | Rizično: odmah diže sumnju. |
 | Pusti ih da te pretraže | Ako te okruže ili opljačkaju. | `sceneSevenLetBandSearchYouOutput` | Može aktivirati prepoznavanje noža. |
 | Pokušaj da sakriješ nož | Imaš nož iz Scene 2. | `sceneSevenHideKnifeFromBandOutput` | Uspeh zavisi od AWR/CNV. |
 | Ukradi Keleov paklc | AWR medium ili distracted band. | `sceneSevenStealBandBobbyPinOutput` | Alternativni paklc ako ga nemaš. |
 | Dobij paklc na kocki | Piješ sa njima; imaš novac. | `sceneSevenWinBobbyPinGamblingOutput` | Nisko nasilje, visok rizik gubitka novca. |
-| Pristupi njihovom poslu | Low EMP / RUT put. | `sceneSevenJoinBandJobOutput` | Otvara band quest. |
+| Razgovaraj sa Bertom o poslu | Posle pijenja sa bandom, pre skupljenih tragova, low EMP / RUT put. | `sceneSevenBandQuestIntroOutput` | Bert tek tada nudi posao i otvara band quest. |
 
 ## B.3 Konflikt sa bandom: pljačka, prepoznat nož i optužba
 
@@ -2924,21 +2938,21 @@ Kele se nasmeje i pokaže dlan.
 
 **Predloženi ARB: `sceneSevenTalkDownBandOutput`**
 
-„Ako ste hteli novac, pitali biste unutra.”
+„Da vam je stalo samo do moje kese, Kele bi je već digao dok sam pio. Izveli ste me napolje jer hoćete da znate šta znam.”
 
-Bert nakrivi glavu.
+Bertove oči se suze.
 
-„Da pitamo? U ovakvim vremenima?”
+Nastaviš pre nego što Kele stigne da uživa u tišini.
 
-„U ovakvim vremenima ljudi koji prave buku prvi nestanu.”
+„Nestala devojčica. Obeležene boce. Mrtav čovek čiji nož šeta na mom pojasu. Opljačkajte me i nećete saznati ništa. Pustite me da odem i možda postanem koristan.”
 
-To ga zaustavi za pola daha.
+Radan premesti težinu. Kele pogleda Berta, čekajući dozvolu da bude glup.
 
-Ne zato što se uplašio. Nego zato što si rekao nešto što zvuči kao iskustvo, a ne molba.
+Bert mu je ne da.
 
-Kele pogleda Berta, čekajući znak.
+„Još jedno pitanje o devojčici”, kaže, „i korisnost prestaje.”
 
-Sada znaš da vođa nije onaj koji najviše priča.
+Puste te zato što ih nisi uplašio. Samo si na trenutak postao vredniji čitav.
 
 **Efekti**
 
@@ -3262,10 +3276,17 @@ Znaš samo da Kele nije bio prvi čovek koji ga je koristio.
 1. Ulazak u krčmu.
 2. Prvi odnos prema krčmarici i bandi.
 3. Jana uvodi nestanak Mile.
-4. Istraga: dvorište, štala, krčmarica, banda, plava traka, duvan, crkvene boce.
-5. Otkrivanje ugljare / bandinog skladišta.
-6. Razrešenje: spasavanje, pregovor, izdaja, prodaja, dvostruka igra.
-7. Povratak Jani ili moralni lom.
+4. Jana daje osnovni okvir: Mila je poslednji put viđena iza štale, ali nešto krije.
+5. Igrač izvlači Janinu skrivenu istinu: Mila je videla obeležene boce.
+6. Igrač prvo pretražuje dvorište krčme (`tavern_yard_searched`), čime se na sceni uvode plava traka, pepeo duvana i tragovi kola.
+7. Istraga zatim skuplja uvodne tragove: plava traka, pepeo duvana, tragovi kola. Redosled nije strogo linearan.
+8. Kada igrač ima najmanje 2 od 3 uvodna traga, otvara se štala kao završni dokaz da je Mila živa odvedena ka ugljari.
+9. Posle štale otvara se zaključana ugljara / bandino skladište.
+10. Razrešenje: spasavanje, pregovor, izdaja, prodaja, dvostruka igra.
+11. Povratak Jani ili moralni lom.
+12. Wrap-up: svaki ne-smrtni scenario dobija izlaz ka Dolini.
+
+**Implementaciono pravilo za trenutni build:** `sceneSevenAcceptedChildQuest` pokreće istragu i odmah dozvoljava direktno pitanje bandi za Milu, jer za to MP-u nije potreban fizički trag. Fizički tragovi se ne prikazuju dok igrač ne pretraži dvorište (`tavern_yard_searched`), pošto dvorište daje kontekst za plavu traku, pepeo duvana i tragove kola. Štala (`stable_searched`) je zaključana dok nema bar dva od tri uvodna traga (`blue_ribbon_inspected`, `pipe_ash_inspected`, `cart_tracks_inspected`). Ugljara se otvara tek posle štale, zato što štala daje poslednji emocionalni i logički dokaz da Mila nije samo “negde nestala”, nego je živa pomerena u zadnji deo krčme.
 
 ### Jana - prošireni uvod
 
@@ -3348,11 +3369,16 @@ Prstom dodirne ugljaru.
 
 „Tamo se vrata zaključavaju spolja. Ako je dete unutra, nećeš ih otvoriti ramenom bez buke. Kele nosi paklc. Bert nosi ključ. Radan nosi dovoljno mesa da ključ možda nije potreban ako ga prvi oboriš.”
 
+Pogleda ka pukotini ispod šanka.
+
+„A ako misliš da se ovo završava na jednom detetu, još si bolji nego što ova soba zaslužuje. Vodim knjižicu jer ljudi kao Bert uvek ostave brojeve pre nego što ostave tela. Imena, sobe, kola, dugovi. Dovoljno da pokaže da iza njih postoji put, a ne samo tri pijanca za šankom.”
+
 **Efekti**
 
 - `tavernkeeper_helped = true`
 - Otključava stealth put do ugljare.
 - Otkriva da Kele ima paklc.
+- Uvodi knjižicu dugova pre nego što se pojavi izbor da je MP uzme kao dokaz.
 - Krčmarica može dati stari kuhinjski nož, komad tkanine ili lažni izgovor da odvuče bandu.
 - Ako MP kasnije spasi Milu: +INF seed u krčmi.
 
@@ -3366,7 +3392,7 @@ Krčmarica ne traži samo da se dete nađe. Ako joj pomogneš, ona vidi priliku 
 
 „Dete je jedno”, kaže krčmarica. „Ne kažem da je malo. Kažem da nije prvo.”
 
-Izvadi tanku knjižicu iz pukotine ispod šanka. Stranice su masne od prstiju i piva.
+Krčmarica izvadi tanku knjižicu iz pukotine ispod šanka. Stranice su masne od prstiju i piva.
 
 „Imena. Dugovi. Sobe koje su plaćene za ljude koji nikada nisu prespavali. Kola koja su stajala iza krčme bez robe ujutru.”
 
@@ -3378,7 +3404,7 @@ Gleda te preko knjižice.
 
 | **Grana** | **Opis** | **Ishod** |
 |---|---|---|
-| Izvuci Milu samo | Najbrži moralni put. | Mila živa, ali banda može ostati aktivna. |
+| Izvuci Milu i odvedi je Jani | Najbrži moralni put. | Mila živa, ali banda može ostati aktivna. |
 | Izvuci Milu + ukradi knjižicu dugova | Teži stealth/social put. | Krčmarica može kasnije širiti istinu. |
 | Izvuci Milu + ukradi obeležene boce | AWR/lore put. | Povezuje krčmu sa bolešću i crkvenim transportom. |
 | Namesti bandu pred gostima | Visok CNV/INF. | Banda gubi kontrolu nad krčmom bez direktne borbe. |
@@ -3386,9 +3412,17 @@ Gleda te preko knjižice.
 
 ### Potraga za Milom - istražni čvorovi
 
+Trenutna app verzija tretira potragu kao mali istražni čvor, ne kao jednosmerni niz. Prvi korak nije pojedinačni trag, nego pregled dvorišta (`tavern_yard_searched`). Tek taj output postavlja fizički prostor: vrata štale, dečji otisak, plavu traku, pepeo kod vrata i tragove kola u blatu. Posle toga uvodni tragovi su:
+
+- plava traka (`blue_ribbon_inspected`);
+- pepeo duvana (`pipe_ash_inspected`);
+- tragovi kola (`cart_tracks_inspected`).
+
+Igrač treba da poveže najmanje **2 od 3** pre nego što opcija štale postane dostupna. To daje dovoljno dokaza da se ne skoči direktno na ugljaru, ali ne traži savršeno čišćenje ekrana. Štala je završni dokaz i zato je obavezna pre otvaranja ugljare.
+
 #### Čvor 1: dvorište
 
-Postojeći ARB već ima dečji otisak, pepeo duvana i plavu traku. Proširenje dodaje više grananja.
+Postojeći ARB već ima dečji otisak, pepeo duvana i plavu traku. U trenutnoj implementaciji taj tekst se koristi kao reveal dvorišta pre nego što se prikažu pojedinačne opcije za plavu traku, pepeo i tragove kola.
 
 **Predloženi ARB: `sceneSevenInspectBlueRibbonOutput`**
 
@@ -3441,6 +3475,7 @@ Ali su živa.
 - +EMP
 - +AWR
 - Potvrđuje da je Mila bila živa u štali posle nestanka.
+- U trenutnoj app logici otključava sledeću fazu: pristup ugljari (`coal_shed_unlocked` tek nakon izbora otvaranja/razvaljivanja vrata).
 
 #### Čvor 3: zadnja vrata / zaključana ugljara
 
@@ -3550,7 +3585,9 @@ Nekako sećanje zna redosled bolje od tebe.
 
 #### Put A: direktna borba
 
-Zahteva solidan HP, nož ili bolju opremu.
+Trenutna app logika: direktna borba protiv cele krčmarske bande je fatalna. Opcija može da postoji kao loš, impulsivan izbor, ali ne sme da bude put kojim MP “pobije sve” i herojski iznese Milu. Bert, Kele i Radan imaju prednost prostora, broja, iskustva i pripremljenosti; ako igrač pokuša frontalni obračun, scena ide na `GameOverView` kroz `sceneSevenBandKillsYouOutput`.
+
+Stari tekst `sceneSevenRescueMilaFightExtendedOutput` ostaje u ARB-u kao raniji/draft rescue tekst, ali nije trenutni uspešan put u aplikaciji.
 
 **Predloženi ARB: `sceneSevenRescueMilaFightExtendedOutput`**
 
@@ -3606,7 +3643,7 @@ Bert te pogleda dovoljno dugo da shvatiš da će te ubiti ako trepneš pogrešno
 
 „Koji kupac?”
 
-„Čiste čizme. Glavno kamenje. Rekao je da ne plaća robu koju su dirale pijane ruke.”
+„Čiste čizme. Stojeći kamen. Rekao je da ne plaća robu koju su dirale pijane ruke.”
 
 Kele opsuje.
 
@@ -3622,46 +3659,82 @@ Pokazuješ pogrešan izlaz.
 
 Kada odu da provere, imaš manje od minuta.
 
-Mila ima manje od života.
+Presečeš Mili konopac i šapneš pre nego što potrči:
 
-#### Put D: pregovor
+„Ne idi ka ognjištu. Reci Jani da je krčma izgubljena. Mora da te uzme i beži.”
 
-Rizičan, nisko EMP ili pragmatičan.
+#### Put D: otkup ili prodaja
 
-**Predloženi ARB: `sceneSevenRescueMilaBargainOutput`**
+Stari “pregovaraj za Milin život” je preširok i moralno nejasan. U app logici sada postoje dve odvojene opcije.
 
-„Dete je problem”, kažeš. „Živo dete koje vrišti je veći problem.”
+**Implementirani ARB: `sceneSevenPayBandForMilaOutput`**
 
-Bert te prvi put pogleda kao ravnog sagovornika.
-
-To ne prija.
-
-„Imaš bolju cenu?”
-
-„Imam tišinu. I imam ženu koja će prestati da pita ako joj se dete vrati previše uplašeno da govori.”
-
-Kele se nasmeje.
-
-Bert ne.
-
-„A ako progovori?”
-
-Pogledaš Milu.
-
-Vidiš da te razume.
-
-To će te kasnije možda koštati sna.
+Ako je MP bio maksimalno štedljiv i lootovao kovčeg kod medveda, može da ponudi praktično sve što nosi: sitan novac, tanak prsten, čudan novčić, rđavi mač i stari oklop. Bert prihvata jer mu se odjednom više isplati da proda problem nego da ga čuva.
 
 **Efekti**
 
-- Mila preživljava, ali traumatizovana.
-- Jana zna da je nešto dogovoreno.
-- +RUT medium, -EMP small/medium.
-- Banda ostaje aktivna.
+- `mila_ransomed_from_band = true`
+- Mila preživljava.
+- MP gubi ozbiljan loot.
+- Banda ostaje aktivna i može kasnije tražiti još ako Mila progovori.
+
+**Implementirani ARB: `sceneSevenSellMilaToBandOutput`**
+
+Ako MP ide mračnim putem, pregovor nije “daj mi dete živo”, nego “plati me ili ću je ubiti i niko neće imati svedoka”. Bert plaća jer kupuje kontrolu nad grehom.
+
+**Efekti**
+
+- `mila_sold_to_band = true`
+- `mila_sold_or_abandoned = true`
+- `jana_lied_to_about_mila = true`
+- EMP veliki pad, RUT veliki rast.
+- Ovo je band/dark ending, ne rescue.
+
+#### Put D2: prevara vodi u Janino skrovište
+
+Ako MP slaže da je kupac stigao, to može da radi kao bekstvo, ali onda nema smisla da se odmah posle toga prodaje Mila Bertu. U tom putu MP mora reći Mili da Jana ne sme da ostane u krčmi. Jana beži sa Milom do svog skrovišta, i tek tamo se razmiruju dugovi.
+
+**Implementirani ARB: `sceneSevenBringMilaToHideoutOutput`**
+
+Skrovište je podrum ispod izgorele bačvarske šupe. Tu reward izbori i intimna grana mogu da se dogode umesto u krčmi.
+
+**Implementirani ARB: `sceneSevenDemandIntimatePaymentHideoutOutput`**
+
+Mračna varijanta “više od novca” se dešava u skrovištu, bez grafičkog opisa i bez Mile kao neposrednog svedoka. Fokus ostaje na ceni, tišini i flešbeku.
+
+**Implementirani ARB: `sceneSevenJanaConsensualHideoutOutput`**
+
+Ako je put neeksploatativan, uzajamna intimna scena se takođe seli u skrovište.
 
 #### Put E: izdaja / ostani uz bandu
 
 Postojeći ARB ima osnovu; proširenje daje dug quest.
+
+### Obavezna odluka posle spasavanja Mile
+
+Kada MP uspešno izvuče Milu iz ugljare, scena ne sme odmah da skoči na reward kod Jane. Spasavanje je fizički uspeh, ali moralni ishod još nije zaključen. Zato trenutna app logika ubacuje fiksni međukorak: šta MP radi sa detetom dok ga niko još nije video sa Janom.
+
+| **Izbor** | **Uslov** | **Efekat** |
+|---|---|---|
+| Odvedi Milu nazad Jani | `mila_rescued == true`, `mila_returned_to_jana == false` | `mila_returned_to_jana = true`; tek posle ovoga se otvaraju reward izbori kod Jane. |
+| Prodaj Milu nazad Bertu | Mila je spasena, ali još nije vraćena Jani; nije dostupno ako je rescue bio laž o kupcu. | `mila_sold_after_rescue = true`, `mila_sold_or_abandoned = true`, `jana_lied_to_about_mila = true`; EMP veliki pad, RUT veliki rast, INF/reputacija pada. |
+| Postaraj se da Mila nikome ne kaže | Mila je spasena, ali još nije vraćena Jani; nije dostupno ako je rescue bio laž o kupcu, jer je MP već rekao Mili da pošalje Janu u bekstvo. | `mila_killed_by_player = true`, `mila_sold_or_abandoned = true`, `jana_lied_to_about_mila = true`; ekstreman pad EMP i trajna moralna posledica. |
+
+#### Posle-spasavanja prodaja Bertu
+
+**Implementirani ARB: `sceneSevenSellMilaAfterRescueOutput`**
+
+Ovo nije isto kao band ruta gde MP nikad nije ni pokušao da spasi dete. Ovde je gori pad: MP je već zadobio Milino poverenje, izveo je iz užeta i onda odlučio da je samo promenio cenu.
+
+Jana posle toga može da pita šta se desilo sa Milom. MP se pravi da ne zna: dvorište je bilo prazno, tragovi isprani, noć puna laži. Ovaj izbor treba da ostavi posledicu u naredne dve lokacije: ljudi pamte lice putnika koji je pitao za nestalo dete, pa zatim otišao sa novcem i praznim rukama.
+
+#### Posle-spasavanja ubistvo Mile
+
+**Implementirani ARB: `sceneSevenKillMilaOutput`**
+
+Ovo je najmračnija lična grana, jer MP ne prodaje dete sistemu nego sam uklanja svedoka. Tekst mora ostati ne-grafički. Fokus je na odluci, tišini i tome da Jana dobija laž umesto tela ili istine.
+
+Efekat treba da bude “ultra loša karma”: EMP ekstremno dole, RUT ekstremno gore, reputaciona šteta u naredne dve lokacije, i moguć kasniji flashback ili guilt trigger kada se pomene nestalo dete.
 
 ## B.6 Quest ako staneš na stranu bande
 
@@ -3669,11 +3742,12 @@ Postojeći ARB ima osnovu; proširenje daje dug quest.
 
 Quest se otključava ako:
 
-- `low_empathy_band_path_unlocked == true`, ili
-- MP se pridružio muškarcima u ponižavanju krčmarice, ili
-- MP je pomogao stražaru / pustio Unu da umre, ili
-- MP je pitao Janu za “više od novca”, ili
-- MP je već izdao Milu u ugljari.
+- MP je pio sa bandom (`band_drank_with == true`),
+- MP još nije skupio istražne tragove u dvorištu/štali (`investigationClueCount == 0`),
+- Jana/Mila quest je aktivan, ali band quest još nije,
+- `low_empathy_band_path_unlocked == true` ili je MP već pokazao da mu banda moralno nije problem: pridružio se ponižavanju krčmarice, pomogao stražaru, pustio Unu da umre, tražio od Jane “više od novca” ili ranije izdao Milu.
+
+U app verziji ovo se ne prikazuje kao “Prihvati Bertov posao”, jer taj tekst zvuči kao da posao već postoji. Prvo se pojavljuje fiksniji izbor `Razgovaraj sa Bertom`; tek posle `sceneSevenBandQuestIntroOutput` igrač vidi konkretne grane: prihvati posao, prihvati da bi ih izdao ili opljačkaj sve.
 
 ### Naziv questa: `Čist tovar`
 
@@ -3681,13 +3755,13 @@ Banda ne traži samo da ćutiš. Ako vidi da si koristan, nudi ti posao.
 
 **Predloženi ARB: `sceneSevenBandQuestIntroOutput`**
 
-Bert ne slavi kada shvati da nećeš pomoći detetu.
+Bert ne slavi kada shvati da ćeš pomoći detetu.
 
 To ga čini opasnijim.
 
 Ljudi koji uživaju u zlu često pogreše od uzbuđenja. Bert samo računa.
 
-„Dobro”, kaže. „Onda možda nisi još jedan čovek koji hoće da izgleda čist dok gazi po blatu.”
+„Dobro”, kaže. „Onda možda nisi sentimentalan. Možda samo hoćeš da znaš ko plaća bolje.”
 
 Kele ti pruži čašu.
 
@@ -3749,6 +3823,7 @@ Možda je bolje.
 - -EMP medium
 - Otključava se band network kasnije u Dolini.
 - Jana/Mila quest prelazi u mračnu granu.
+- Trenutna app logika ne vraća igrača u generičku sekvencu “pričaj sa Milom, banda prilazi, izvuci se”. Banda je već dovela MP-a do Mile i zna da je tu. Posle ove grane jedini smisleni neposredni izbor je `sceneSevenChoiceHandMilaBuyer`.
 
 ### Grana 2: prihvati posao da bi ih izdao
 
@@ -3772,11 +3847,27 @@ Ali vrata se otvore.
 
 A iza vrata je put do Mile.
 
+**Implementirani ARB: `sceneSevenDoubleAgentRescueMilaOutput`**
+
+Dovedu te do Mile zato što misle da si već kupljen.
+
+Samo zato ovo uopšte može da uspe.
+
+Bert se okrene ka sanducima. Kele gleda tvoje ruke, ne dete. Radan čuva vrata jer je čuvanje vrata onaj deo razmišljanja koji razume.
+
+Izdaju napraviš tako da liči na poslušnost: podigneš jednu obeleženu bocu, pustiš je da sklizne, i dok Kele psuje zbog prosutog, presečeš Mili konopac iza reda džakova.
+
+„Bočna kapija”, šapneš. „Ne ognjište. Ne glavna soba. Trči kad se pomerim.”
+
+Onda se pomeriš.
+
+Ne herojski. Ne čisto. Samo dovoljno rano da njihov plan zakasni za jedan dah.
+
 **Efekti**
 
 - +CNV medium
 - `band_infiltration_active = true`
-- Ako uspeš: možeš spasiti Milu i uzeti dokaze.
+- Ako uspeš: specifičan double-agent rescue, bez generičkog “banda prilazi” čvora.
 - Ako fail: banda te ubija ili teško ranjava.
 
 ### Grana 3: izdaj i Janu i bandu
@@ -4058,6 +4149,8 @@ Kada se vratiš u sobu, Jana sedi pored tebe i gleda u pod.
 
 ## B.9 Novi završeci Jana/Mila questa
 
+**Wrap-up pravilo:** Posle svakog ne-smrtnog završetka Scene 7 igrač mora dobiti izlaz ka sledećoj lokaciji. Trenutna implementacija koristi postojeći travel ekran: izbor `mpTravelChoiceValley` vodi na `mpTravelRoute`, upisuje `mpTravelValleyOutput` u istoriju i postavlja `mpTravelDestinationChosen = true`. Ovo važi za odbijanje Janinog questa, za dobre reward ishode, za band quest, kao i za mračne ishode u kojima MP proda ili ubije Milu i zatim laže Janu da ne zna šta se desilo. Krčma se uvek zatvara pre puta ka Dolini.
+
 ### Ending 1: Mila spasena, novac odbijen, krčmarica pomognuta
 
 **Predloženi ARB: `sceneSevenBestMilaEndingOutput`**
@@ -4108,6 +4201,8 @@ Kaže:
 „Zaključaj vrata kad spavaš.”
 
 U ovakvom mestu to je skoro isto.
+
+**Napomena za pragmatični reward put:** Ako MP vrati Milu i uzme novac, trenutna app verzija prikazuje `sceneSevenReturnChildTakeRewardOutput`, zatim dodaje opšti završni tekst `sceneSevenMilaSavedBandSurvivesOutput`, da i ovaj ishod ima posledicu u sobi pre odlaska ka Dolini.
 
 ### Ending 3: Mila živa, ali MP je ucenio Janu
 
@@ -4196,39 +4291,51 @@ Ovo nije kompletna lokalizacija, nego radni spisak za budući `app_sr.arb`.
 | `sceneSevenForceCoalShedDoorOutput` | Bučno razvaljivanje vrata. |
 | `sceneSevenFindMilaExtendedOutput` | Proširen pronalazak Mile. |
 | `sceneSevenAskMilaWhatSheSawOutput` | Mila govori o bocama i čistim čizmama. |
-| `sceneSevenRescueMilaFightExtendedOutput` | Borbeni rescue. |
+| `sceneSevenRescueMilaFightExtendedOutput` | Stari/draft borbeni rescue tekst; trenutna app logika frontalnu borbu sa bandom tretira kao fatalnu. |
 | `sceneSevenRescueMilaStealthOutput` | Stealth rescue. |
 | `sceneSevenRescueMilaDeceptionOutput` | Rescue prevarom. |
-| `sceneSevenRescueMilaBargainOutput` | Rescue pregovorom. |
+| `sceneSevenChoicePayBandForMila` | Otkup Mile kompletnim vrednim lootom. |
+| `sceneSevenPayBandForMilaOutput` | Banda prihvata loot i pušta Milu. |
+| `sceneSevenChoiceSellMilaToBand` | Mračan pregovor: prodaj Milu Bertu. |
+| `sceneSevenSellMilaToBandOutput` | MP preti da će ubiti svedoka i prodaje kontrolu Bertu. |
+| `sceneSevenChoiceBringMilaToJana` | Posle rescue-a: odvedi Milu nazad Jani. |
+| `sceneSevenBringMilaToJanaOutput` | Međukorak pre reward izbora kod Jane. |
+| `sceneSevenBringMilaToHideoutOutput` | Posle deception rescue-a Jana mora da beži sa Milom u skrovište. |
+| `sceneSevenChoiceSellMilaAfterRescue` | Posle rescue-a: prodaj Milu nazad Bertu. |
+| `sceneSevenSellMilaAfterRescueOutput` | MP menja cenu, dobija novac i laže Janu. |
+| `sceneSevenChoiceKillMila` | Posle rescue-a: ukloni Milu kao svedoka. |
+| `sceneSevenKillMilaOutput` | Najmračniji ne-grafički ishod sa reputacionom posledicom. |
 | `sceneSevenBandQuestIntroOutput` | Quest ako staneš uz bandu. |
 | `sceneSevenBandQuestCommitOutput` | Prava band ruta. |
 | `sceneSevenBandQuestDoubleAgentOutput` | Double-agent ruta. |
+| `sceneSevenChoiceDoubleAgentRescueMila` | Poseban izbor za izdaju bande iznutra. |
+| `sceneSevenDoubleAgentRescueMilaOutput` | Rescue iz band-job grane bez generičkog prilaska bande. |
 | `sceneSevenRobEveryoneOutput` | Izdaja svih. |
 | `sceneSevenHandMilaToBuyerOutput` | Najmračniji band ending. |
 | `sceneSevenTavernkeeperAfterHumiliationOutput` | Krčmarica posle poniženja. |
 | `sceneSevenDemandIntimatePaymentExpandedOutput` | Mračna ne-grafička intimna scena sa tetovažom. |
+| `sceneSevenDemandIntimatePaymentHideoutOutput` | Mračna ne-grafička intimna scena u Janinom skrovištu. |
 | `sceneSevenJanaConsensualIntimacyOutput` | Uslovno uzajamna, neeksploatativna varijanta. |
+| `sceneSevenJanaConsensualHideoutOutput` | Uslovno uzajamna varijanta u Janinom skrovištu. |
 | `sceneSevenBestMilaEndingOutput` | Najbolji Jana/Mila ending. |
 | `sceneSevenMilaSavedBandSurvivesOutput` | Mila spasena, banda preživela. |
 | `sceneSevenMilaReturnedCorruptRewardOutput` | Mila vraćena, ali MP ucenjuje Janu. |
 | `sceneSevenBandEndingOutput` | MP izlazi kao bandin saveznik. |
 
 
-# Dodatak A - Pokrivenost postojećih ARB narativnih ključeva
+# Dodatak A - Snapshot postojećih ARB narativnih ključeva
 
-Uključeno story ključeva: 270 / 270.
+Trenutni broj MP story ključeva u `app_sr.arb`: 378 za opseg `introScene` + `sceneOne`–`sceneSeven`.
 
-Svi MP narativni ključevi iz opsega introScene + sceneOne–sceneSeven uključeni su u dokument.
+Ovaj dodatak je snapshot stanja lokalizacije, ne zaključavanje dizajna. Deo ranijih “predloženih” ključeva iz Dodatka B sada je implementiran u ARB fajlovima i u app logici, naročito za Scenu 6 i Scenu 7.
 
-Napomena: Dodatak B nije uračunat u 270/270 jer predstavlja predlog novih scena, flagova i ARB ključeva koji još nisu deo trenutnog `app_sr.arb`.
-
-| **Prefix** | **Uključeno** | **Ukupno u ARB-u** |
-|------------|---------------|--------------------|
-| introScene | 3             | 3                  |
-| sceneOne   | 29            | 29                 |
-| sceneTwo   | 15            | 15                 |
-| sceneThree | 19            | 19                 |
-| sceneFour  | 21            | 21                 |
-| sceneFive  | 81            | 81                 |
-| sceneSix   | 68            | 68                 |
-| sceneSeven | 34            | 34                 |
+| **Prefix** | **Ukupno u app_sr.arb** |
+|------------|-------------------------|
+| introScene | 3                       |
+| sceneOne   | 29                      |
+| sceneTwo   | 15                      |
+| sceneThree | 19                      |
+| sceneFour  | 21                      |
+| sceneFive  | 81                      |
+| sceneSix   | 77                      |
+| sceneSeven | 121                     |

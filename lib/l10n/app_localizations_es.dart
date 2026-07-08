@@ -1173,6 +1173,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sceneSevenChoiceDemandSexualPayment => 'Exigir mas que moneda';
 
   @override
+  String get sceneSevenChoiceBringMilaToJana =>
+      'Llevar a Mila de vuelta con Jana';
+
+  @override
+  String get sceneSevenChoiceSellMilaAfterRescue =>
+      'Vender a Mila de vuelta a Bert';
+
+  @override
+  String get sceneSevenChoiceKillMila => 'Asegurarte de que Mila no hable';
+
+  @override
   String get sceneSevenDefendTavernkeeperOutput =>
       'Te colocas entre los hombres y la barra antes de decidir si es sensato.\nLa sala se estrecha alrededor del movimiento.\n«Pagadle», dices.\nEl hombre de las monedas te mira de arriba abajo. Ve el camino en ti. Tal vez el molino. Tal vez algo peor.\nSu sonrisa falla primero.\nLa tabernera no te da las gracias. Todavia no. Solo toma las monedas mientras los hombres fingen que iban a irse de todos modos.\nAl pasar, uno te roza el hombro.\n«El camino es estrecho fuera», murmura.\nUna promesa. O una invitacion.';
 
@@ -1231,6 +1242,22 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sceneSevenReturnChildTakeRewardOutput =>
       'Jana sostiene a Mila con un brazo y te paga con el otro.\nTres piezas de plata. Calientes por su palma.\n«Dije que pagaria», dice.\nLas tomas porque las promesas son una de las pocas monedas que este lugar aun entiende.\nMila mira como las monedas desaparecen en tu mano y no dice nada.';
+
+  @override
+  String get sceneSevenBringMilaToJanaOutput =>
+      'Mila mantiene una mano en tu manga durante todo el camino de regreso a la taberna. En el umbral se detiene, no porque quiera huir, sino porque la esperanza se ha convertido en otra cosa que puede doler.\nAl otro lado de la sala, Jana se levanta antes de que nadie diga su nombre.\nTodavia hay tiempo para decidir que clase de deuda sera esto.';
+
+  @override
+  String get sceneSevenBringMilaToHideoutOutput =>
+      'No llevas a Mila por la sala principal.\n«Dile a tu madre que el comprador llego temprano», susurras. «Dile que Bert buscara primero en la taberna. Tiene que huir ahora.»\nMila entiende la forma del peligro demasiado rapido para una nina.\nJana te espera detras del establo con un fardo ya atado bajo el chal. No gasta aire preguntando si la mentira aguantara.\n«Por aqui.»\nSu escondite es un sotano bajo un cobertizo de toneles quemado, tan bajo que todos deben arrodillarse para entrar. Solo alli, con Mila envuelta en una manta y la trampilla cerrada sobre vosotros, Jana deja la plata sobre una caja volcada.\n«Primero la deuda», dice. «Luego decidimos si la manana puede encontrarnos.»';
+
+  @override
+  String get sceneSevenSellMilaAfterRescueOutput =>
+      'No llevas a Mila por la sala principal.\nBert espera junto a la puerta lateral como si supiera que todos los caminos dentro de ti acabarian doblandose hacia un precio.\n«Cambiaste de idea?», pregunta.\n«Cambie el precio.»\nEl dinero que te da pesa mas que la plata de Jana y esta mas frio que la lluvia. Mila lo entiende antes de que nadie se lo explique. Esa es la parte que te seguira.\nMas tarde, Jana pregunta si encontraste algo.\nLe dices que el patio estaba vacio, las huellas lavadas, la noche demasiado llena de mentiras.\nCree la ultima parte.';
+
+  @override
+  String get sceneSevenKillMilaOutput =>
+      'Llevas a Mila lejos de la luz.\nHay elecciones que el mundo no puede malinterpretar, aunque nadie las vea ocurrir. Esta es una de ellas.\nCuando vuelves, tus manos estan lo bastante limpias para una sala que no quiere saber cosas.\nJana se planta ante ti antes de que llegues al hogar.\n«La encontraste?»\nDejas que el silencio haga parte del trabajo, luego niegas con la cabeza.\n«No.»\nDurante los proximos dos caminos, cada rumor sobre una nina desaparecida encontrara tu rostro antes que tu nombre.';
 
   @override
   String get sceneSevenDemandSexualPaymentOutput =>
@@ -1457,7 +1484,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneSevenTalkDownBandOutput =>
-      '\"Si quisieras dinero, lo preguntarías adentro\".\n\nBert ladeó la cabeza.\n\n\"¿Deberíamos preguntar? ¿En tiempos como estos?\"\n\n\"En tiempos como estos, la gente que hace ruido es la primera en desaparecer\".\n\nEso lo detuvo en medio suspiro.\n\nNo porque tuviera miedo. Pero porque dijiste algo que suena como una experiencia, no como una solicitud.\n\nKele miró a Bert, esperando una señal.\n\nAhora ya sabes que un líder no es el que más habla.';
+      '«Si solo quisierais mi bolsa, Kele ya la habria levantado mientras bebia. Me trajisteis fuera porque quereis saber que se.»\n\nLos ojos de Bert se estrechan.\n\nSigues hablando antes de que Kele pueda disfrutar del silencio.\n\n«Una nina desaparecida. Botellas marcadas. Un muerto cuyo cuchillo camina en mi cinturon. Robadme y no aprendeis nada. Dejadme caminar y quiza sea util.»\n\nRadan cambia el peso. Kele mira a Bert pidiendo permiso para ser estupido.\n\nBert no se lo da.\n\n«Otra pregunta sobre la nina», dice, «y la utilidad termina.»\n\nTe dejan pasar porque no los asustaste. Te volviste, por un momento, mas valioso entero.';
 
   @override
   String get sceneSevenLetBandSearchYouOutput =>
@@ -1505,11 +1532,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneSevenTalkToTavernkeeperHelpedOutput =>
-      'El posadero limpia tres veces la misma zona de la barra antes de hablar.\n\n\"No tenías que interponerte entre ellos y yo\".\n\n\"Lo sé.\"\n\n\"Eso no significa que te crea.\"\n\nDeja la tela. Debajo, tallado en la madera, se puede ver un pequeño mapa del patio trasero: granero, carbonera, viejo pozo, puerta lateral.\n\n\"Pero significa que te diré dónde no debes pararte si quieres seguir con vida\".\n\nTocó el carbón con el dedo.\n\n\"Allí, la puerta se cierra desde afuera. Si hay un niño allí, no lo cargarás sin hacer ruido. Kele lleva una mochila. Bert lleva una llave. Radan lleva suficiente carne como para que la llave no sea necesaria si lo derribas primero\".';
+      'La tabernera limpia tres veces el mismo trozo de barra antes de hablar.\n\n«No tenias que ponerte entre ellos y yo.»\n\n«Lo se.»\n\n«Eso no significa que confie en ti.»\n\nBaja el trapo. Debajo, tallado en la madera, hay un pequeno mapa del patio: establo, carbonera, pozo viejo, puerta lateral.\n\n«Pero significa que te dire donde no debes estar si quieres seguir vivo.»\n\nToca la carbonera con un dedo.\n\n«Alli la puerta se cierra desde fuera. Si la nina esta dentro, no la abriras con el hombro sin ruido. Kele lleva una ganzua. Bert lleva una llave. Radan lleva suficiente carne para que quiza no necesites la llave si lo derribas primero.»\n\nMira hacia una grieta bajo la barra.\n\n«Y si crees que esto termina con una nina, aun eres mas amable de lo que esta sala merece. Llevo un libro porque hombres como Bert siempre dejan numeros antes que cuerpos. Nombres, cuartos, carros, deudas. Suficiente para mostrar que detras de ellos hay un camino, no solo tres borrachos en una barra.»';
 
   @override
   String get sceneSevenTavernkeeperBiggerQuestIntroOutput =>
-      '«La niña es una», dice la tabernera. «No es poca cosa; simplemente no es la primera.» Saca un libro: nombres, deudas, habitaciones pagadas para gente que nunca durmió allí y carros que partieron sin carga. «Rescata a la niña y Bert lo llamará un malentendido. Llévate también el libro y las botellas marcadas, y tendrá que huir o matar ante testigos. Ahí es cuando hombres como él se equivocan.»';
+      '«La niña es una», dice la tabernera. «No es poca cosa; simplemente no es la primera.» La tabernera saca un libro fino de una grieta bajo la barra: nombres, deudas, habitaciones pagadas para gente que nunca durmió allí y carros que partieron sin carga. «Rescata a la niña y Bert lo llamará un malentendido. Llévate también el libro y las botellas marcadas, y tendrá que huir o matar ante testigos. Ahí es cuando hombres como él se equivocan.»';
 
   @override
   String get sceneSevenInspectBlueRibbonOutput =>
@@ -1557,15 +1584,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneSevenRescueMilaDeceptionOutput =>
-      '\"El cliente ha llegado\", dices.\n\nBurt te miró el tiempo suficiente para que te dieras cuenta de que si parpadeabas mal, te iba a matar.\n\n\"¿Qué cliente?\"\n\n\"Botas limpias. Lápidas. Dijo que no pagaría por bienes tocados por manos de borrachos\".\n\nKele maldice.\n\nRadan miró sus botas como si acabaran de acusarlo.\n\nBert no lo cree del todo.\n\nPero suficientes personas en la sala conocen suficientes partes de la historia como para que la mentira gane fuerza.\n\n\"¿Dónde?\"\n\nEstás mostrando la salida equivocada.\n\nCuando van a comprobarlo, tienes menos de un minuto.\n\nHay menos amor que vida.';
+      '«El comprador ha llegado», dices.\n\nBert te mira el tiempo suficiente para que entiendas que te matara si parpadeas mal.\n\n«Que comprador?»\n\n«Botas limpias. Piedra en pie. Dijo que no pagara mercancia tocada por manos borrachas.»\n\nKele maldice.\n\nRadan mira sus botas como si acabaran de acusarlo.\n\nBert no lo cree del todo.\n\nPero bastante gente en la sala conoce bastantes partes de la historia para que la mentira camine.\n\n«Donde?»\n\nSenalas la salida equivocada.\n\nCuando van a comprobarlo, tienes menos de un minuto.\n\nCortas la cuerda de Mila y susurras antes de que corra: «No vayas al hogar. Dile a Jana que la taberna esta perdida. Tiene que llevarte y huir.»';
 
   @override
-  String get sceneSevenRescueMilaBargainOutput =>
-      '\"El niño es un problema\", dices. \"Un niño vivo que grita es un problema mayor\".\n\nBert te miró por primera vez como a un interlocutor igual.\n\nEso no es agradable.\n\n\"¿Tienes un mejor precio?\"\n\n\"Tengo silencio. Y tengo una esposa que dejará de preguntar si su hijo regresa demasiado asustado para hablar\".\n\nKele se rió.\n\nBert no lo hace.\n\n\"¿Y si habla?\"\n\nMiras a Mila.\n\nYa ves que te entiende.\n\nPuede que te cueste dormir más tarde.';
+  String get sceneSevenPayBandForMilaOutput =>
+      '«Di el precio», dices.\n\nBert nombra demasiado a proposito.\n\nAsi que vacias todo lo que hacia soportable el camino: las monedas pequenas, el anillo fino, la moneda extrana sin rostro de rey, la espada oxidada, la armadura fea sacada de la cueva como un mal presagio.\n\nKele rie hasta que ve que Bert cuenta.\n\n«Todo eso por una nina?»\n\n«Todo eso por una testigo a la que ya no teneis que alimentar, esconder ni vender antes del amanecer», dices.\n\nBert mira el monton, luego a Mila.\n\n«Llevatela. Si habla, cobro el doble.»\n\nCortas la cuerda con manos que de pronto parecen ligeras e inutiles.';
+
+  @override
+  String get sceneSevenSellMilaToBandOutput =>
+      '«La nina es un problema», dices. «Una testigo que todavia puede convertirse en cadaver.»\n\nMila deja de respirar por un pequeno segundo.\n\nBert te mira como si por fin hubiera encontrado la puerta dentro de tu cara.\n\n«Amenazas u ofreces?»\n\n«Ambas cosas. Pagadme y sigue siendo util para vosotros. Negadlo y nadie poseera lo que vio.»\n\nLa sonrisa de Kele se apaga. Incluso el entiende la forma de esa frase.\n\nBert paga porque los hombres como el prefieren comprar un pecado antes que compartir su control.\n\nCuando Jana pregunta mas tarde si encontraste a su hija, dices que las huellas terminaron en la lluvia.';
 
   @override
   String get sceneSevenBandQuestIntroOutput =>
-      'Bert no celebra cuando se da cuenta de que no ayudarás al niño.\n\nEso lo hace más peligroso.\n\nLas personas que disfrutan del mal a menudo cometen errores por emoción. Bert simplemente cuenta.\n\n\"Bien\", dice. \"Entonces tal vez no seas otro hombre que quiere parecer limpio mientras pisotea el barro\".\n\nKele te entregó un vaso.\n\n\"Tenemos trabajo que hacer\".\n\nRadan cerró la puerta de la posada con el hombro.\n\nNo de repente.\n\nLo suficiente para saber que la elección ya se ha reducido.\n\nBurt continuó:\n\n\"La chica vio la carga. El posadero tiene un libro. Jana tiene boca. Tienes la cara de un hombre que salió de un pueblo donde la gente ya no revisa las tumbas\".\n\nSe acercó más.\n\n\"A estas personas se les paga\".';
+      'Bert no celebra cuando entiende que ayudaras a la nina.\n\nEso lo hace mas peligroso.\n\nLas personas que disfrutan del mal suelen equivocarse por entusiasmo. Bert solo cuenta.\n\n«Bien», dice. «Entonces quiza no seas sentimental. Quiza solo quieres saber quien paga mejor.»\n\nKele te entrega un vaso.\n\n«Tenemos trabajo.»\n\nRadan cierra la puerta de la taberna con el hombro.\n\nNo de golpe.\n\nSolo lo suficiente para que sepas que la eleccion ya se ha hecho mas pequena.\n\nBert continua:\n\n«La nina vio la carga. La tabernera tiene un libro. Jana tiene boca. Tu tienes la cara de un hombre que salio de un pueblo donde la gente ya no revisa tumbas.»\n\nSe inclina mas cerca.\n\n«Esas caras se pagan.»';
 
   @override
   String get sceneSevenBandQuestCommitOutput =>
@@ -1574,6 +1605,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sceneSevenBandQuestDoubleAgentOutput =>
       'Tomas el vaso.\n\nNo bebes de inmediato.\n\nBert se da cuenta de esto pero no dice nada.\n\n\"Bien\", dices. \"Muéstrame la carga\".\n\nKele se rió. Radan perdió el interés. Bert se queda contigo un momento más.\n\nQuizás él lo sepa.\n\nTal vez haya estado viviendo con traidores el tiempo suficiente como para que cada rostro parezca un problema futuro.\n\nPero la puerta se abrió.\n\nY detrás de la puerta está el camino a Mila.';
+
+  @override
+  String get sceneSevenDoubleAgentRescueMilaOutput =>
+      'Te llevan hasta Mila porque creen que ya estas comprado.\n\nSolo por eso funciona.\n\nBert se vuelve hacia las cajas. Kele mira tus manos, no a la nina. Radan bloquea la puerta porque bloquear puertas es la parte de pensar que entiende.\n\nHaces que la traicion parezca obediencia: levantas una botella marcada, dejas que resbale, y mientras Kele maldice el derrame cortas la cuerda de Mila detras de los sacos.\n\n«Puerta lateral», susurras. «Ni hogar ni sala principal. Corre cuando me mueva.»\n\nEntonces te mueves.\n\nNo heroicamente. No limpio. Solo lo bastante pronto para que su plan llegue un aliento tarde.';
 
   @override
   String get sceneSevenRobEveryoneOutput =>
@@ -1592,8 +1627,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Dejas la plata entre vosotros.\n\n«Más que dinero.»\n\nJana se pone rígida.\n\nNo está sorprendida.\n\nEso es peor.\n\nLa sorpresa significaría que el mundo todavía no ha logrado enseñarle todas las formas en que la ayuda se convierte en deuda. En cambio, simplemente baja la mirada hacia Mila, dormida y acurrucada junto al hogar, con una mano aferrada al chal de Jana como si fuera una cuerda para volver de una pesadilla.\n\n«Cuando esté profundamente dormida», dice Jana.\n\nNo hay ninguna invitación en sus palabras.\n\nSolo una puerta interior que se cierra.\n\nMás tarde, la habitación sobre la taberna huele a humo, lana mojada y jabón barato. La vela arde baja y las sombras se mueven por las paredes como personas que no quieren ser vistas. Jana se quita el chal rojo al final, no porque lo necesite, sino porque es la única parte de ella que todavía se parece a una elección.\n\nNo dice mucho.\n\nTú tampoco.\n\nHay momentos en que el cuerpo intenta hablar más alto que la conciencia. Calor, cercanía, aliento que se quiebra contra un cuello, dedos que buscan apoyo en algo que no es ternura. Todo es real, y precisamente por eso no consigue convertirse en consuelo.\n\nLa ternura no llega. No de una forma capaz de salvar nada. Solo llega un ritmo, cada vez más rápido y más duro, como si ambos intentarais escapar de vuestra propia piel y solo encontrarais la del otro.\n\nEntonces, en el momento en que el cuerpo intenta ahogar el pensamiento, ves la marca.\n\nEn lo alto de su cadera, medio oculta por una vieja cicatriz y el borde de la tela: un círculo atravesado por una línea fina.\n\nNo es un adorno.\n\nNo es una casualidad.\n\nEl mundo se vuelve nítido con tanta brusquedad que se te revuelve el estómago.\n\nLa sensación física y el golpe psíquico chocan en el mismo milisegundo. Tu cuerpo se contrae en un espasmo brutal, pero tu mente no lo sigue. Tu mente permanece clavada en la marca.\n\nEn el instante exacto en que se rompe el dique agrietado del olvido y los recuerdos fríos empiezan a inyectarse violentamente en tu conciencia, tu cuerpo responde con su propia ruptura: ciega, animal, humillantemente viva.\n\nDos erupciones en el mismo aliento: mientras el juramento aterrador de tu orden resuena en tu cabeza, te vacías convulsivamente en su carne, suspendido entre el terror absoluto y el éxtasis crudo.\n\nEl recuerdo no llega como una imagen.\n\nLlega como una orden.\n\nEl chal rojo en el suelo.\n\nCeniza en un cuenco poco profundo.\n\nUna voz de mujer, más joven que la de Jana pero con el mismo cansancio en los huesos:\n\n«No respondas cuando susurre.»\n\nTu mano dibuja el círculo dividido en la ceniza. No como alguien que está aprendiendo el signo. Como alguien que lo repite por milésima vez.\n\nOtra mano, que no es la tuya, o quizá sí, cierra tu puño sobre la ceniza.\n\n«Si recuerdas antes de tiempo, te llevarán de vuelta.»\n\nEntonces el recuerdo se rompe.\n\nLa habitación regresa.\n\nJana te mira sin preguntar. Eso es lo peor. No porque no vea que has cambiado, sino porque ha aprendido que los hombres suelen llevar sus fantasmas a su cama y dejarlos a su lado en silencio.\n\nDespués, la claridad llega fría.\n\nNo como culpa. La culpa es demasiado humana.\n\nEste es un vacío en el que de pronto ves el orden de las cosas: la marca en la llave, la marca en la tela junto a la cueva, la marca en su piel. Alguien no se limitó a pasar por estos lugares. Alguien los marcaba con personas.\n\nY quizá tú eras una de ellas.\n\nJana vuelve a colocarse el chal sobre el hombro.\n\n«Ya he visto esa expresión», dice.\n\n«¿Dónde?»\n\n«En personas que comprenden que no es la primera vez que hacen algo que odian.»';
 
   @override
+  String get sceneSevenDemandIntimatePaymentHideoutOutput =>
+      'El escondite vuelve pequenos todos los sonidos.\n\nMila duerme tras unos aros de barril con el chal de Jana bajo la mejilla. La plata espera sobre la caja entre vosotros.\n\n«Mas que dinero», dices.\n\nJana mira primero la trampilla, luego a su hija, midiendo que peligro aun puede sobrevivirse.\n\n«Aqui no», dice. «No donde pueda despertarse y aprender otro precio.»\n\nHay un rincón cubierto por una cortina junto a la vieja prensa. No hay cama. Solo mantas, polvo y la lluvia raspando sobre el cobertizo quemado.\n\nNada parece victoria. Cuando termina, Jana permanece quieta hasta que cambia tu respiracion, luego toca la marca alta en su cadera como si supiera que tus ojos la encontrarian.\n\nUn circulo cortado por una linea.\n\nEl recuerdo se abre en la oscuridad bajo el camino: chal rojo, ceniza en un cuenco bajo, una voz que advierte que no respondas cuando susurre.\n\nJana no pregunta que recordaste.\n\nEn este lugar las deudas se saldan en silencio, porque el ruido es como el camino encuentra a la gente.';
+
+  @override
   String get sceneSevenJanaConsensualIntimacyOutput =>
       'No estás pidiendo nada.\n\nPor eso Jana te encuentra más tarde mientras la posada duerme.\n\n\"No puedo dormir\", dice.\n\n\"Yo tampoco.\"\n\n\"No pedí ayuda\".\n\n\"Lo sé.\"\n\nÉl se queda en la puerta el tiempo suficiente para que ambos cambien el significado del momento. Cuando entra, no cierra la puerta de inmediato. Sólo hace eso cuando ve que no te acercas a ella como un hombre que cree que le deben algo.\n\nLa cercanía que viene después no es pura.\n\nEsta noche no hay nada limpio.\n\nPero no es un cálculo. No es un premio. No es el precio por un niño respirando bajo una manta en la habitación de al lado. Se trata de dos personas adultas que intentan por un corto tiempo no ser sólo lo que el mundo les ha hecho.\n\nMás tarde, a medida que la vela cae más, ves una marca en su cadera.\n\nUn círculo cortado por una línea.\n\nTu respiración se detiene.\n\nJana lo sintió.\n\n\"Lo conoces\", dice.\n\nÉl no pregunta.\n\nEl flashback comienza más suave que la última vez, pero más profundo.\n\nPañuelo rojo. Cenizas. Una voz que dice que los susurros no tienen respuesta. Tu mano dibuja un cartel y luego lo borra antes de que alguien entre.\n\nCuando regresas a la habitación, Jana está sentada a tu lado y mirando al suelo.\n\n\"Yo no lo elegí\", dice.\n\n\"¿Quién te lo dio?\"\n\n\"La gente que pensaba que el cuerpo recuerda más fácilmente que la lengua\".';
+
+  @override
+  String get sceneSevenJanaConsensualHideoutOutput =>
+      'No pides nada.\n\nPor eso Jana te encuentra mas tarde en el rincon lejano del sotano, cuando Mila por fin deja de sobresaltarse con cada paso encima.\n\n«No puedo dormir», dice Jana.\n\n«Yo tampoco.»\n\nEl escondite no tiene espacio para fingir que esto es limpio. Solo tiene espacio para la honestidad, si ambos hablais bajo.\n\nCuando se acerca, no es pago. No es gratitud. No es seguridad. Son dos personas tomando prestado calor en un lugar hecho para huir.\n\nMas tarde, bajo las vigas bajas, ves la marca en su cadera.\n\nUn circulo cortado por una linea.\n\nJana siente que te detienes.\n\n«La conoces», dice.\n\nEl recuerdo se abre con olor a ceniza y lana mojada. Un chal rojo en el suelo. Una mano cerrando la tuya alrededor del signo antes de que puedas borrarlo.\n\nCuando vuelves a ti, Jana sigue a tu lado.\n\n«La gente se esconde en sotanos», dice. «Las marcas se esconden bajo la piel. Ninguna de las dos cosas significa que se hayan ido.»';
 
   @override
   String get sceneSevenBestMilaEndingOutput =>
@@ -1646,7 +1689,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneSevenChoiceAskBandAboutMila =>
-      'Pregúntales directamente por Mila';
+      'Pregunta directamente a la banda por Mila';
 
   @override
   String get sceneSevenAskBandAboutMilaDirectOutput =>
@@ -1692,7 +1735,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneSevenChoiceAskJanaLastSeen =>
-      'Pregunta cuándo vio a Mila por última vez';
+      'Pregunta a Jana cuándo vio a Mila por última vez';
 
   @override
   String get sceneSevenChoiceAskJanaTruth => 'Pregunta qué no te ha contado';
@@ -1702,7 +1745,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sceneSevenChoiceAcceptTavernkeeperQuest =>
-      'Toma el libro y expón la red';
+      'Saca el libro de deudas como prueba';
 
   @override
   String get sceneSevenChoiceInspectRibbon => 'Examina la cinta azul';
@@ -1756,10 +1799,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Engaña a la banda con el comprador';
 
   @override
-  String get sceneSevenChoiceRescueBargain => 'Negocia por la vida de Mila';
+  String get sceneSevenChoicePayBandForMila => 'Paga a la banda por Mila';
 
   @override
-  String get sceneSevenChoiceJoinBandJob => 'Acepta el trabajo de Bert';
+  String get sceneSevenChoiceSellMilaToBand => 'Vende a Mila a Bert';
+
+  @override
+  String get sceneSevenChoiceDoubleAgentRescueMila =>
+      'Traiciona a la banda y saca a Mila';
 
   @override
   String get sceneSevenChoiceBandCommit => 'Únete de verdad a la banda';

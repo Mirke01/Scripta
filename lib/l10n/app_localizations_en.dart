@@ -1160,6 +1160,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sceneSevenChoiceDemandSexualPayment => 'Demand more than coin';
 
   @override
+  String get sceneSevenChoiceBringMilaToJana => 'Take Mila back to Jana';
+
+  @override
+  String get sceneSevenChoiceSellMilaAfterRescue => 'Sell Mila back to Bert';
+
+  @override
+  String get sceneSevenChoiceKillMila => 'Make sure Mila tells no one';
+
+  @override
   String get sceneSevenDefendTavernkeeperOutput =>
       'You step between the men and the counter before you decide whether that is wise.\nThe room thins around the movement.\n\"Pay her,\" you say.\nThe man with the coins looks you over. He sees the road on you. Maybe the mill. Maybe something worse.\nHis smile falters first.\nThe tavernkeeper does not thank you. Not yet. She only takes the coins while the men pretend they meant to leave anyway.\nWhen they pass, one brushes your shoulder.\n\"Road\'s narrow outside,\" he murmurs.\nA promise. Or an invitation.';
 
@@ -1218,6 +1227,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sceneSevenReturnChildTakeRewardOutput =>
       'Jana holds Mila with one arm and pays you with the other.\nThree silver bits. Warm from her palm.\n\"I said I would pay,\" she says.\nYou take them because promises are one of the few currencies this place still understands.\nMila watches the coins vanish into your hand and says nothing.';
+
+  @override
+  String get sceneSevenBringMilaToJanaOutput =>
+      'Mila keeps one hand on your sleeve all the way back to the tavern. At the threshold she stops, not because she wants to run, but because hope has become another thing that might hurt.\nAcross the room Jana rises before anyone says her name.\nThere is still time to decide what kind of debt this becomes.';
+
+  @override
+  String get sceneSevenBringMilaToHideoutOutput =>
+      'You do not take Mila through the front room.\n\"Tell your mother the buyer came early,\" you whisper. \"Tell her Bert will search the tavern first. She has to run now.\"\nMila understands the shape of danger faster than any child should.\nJana meets you behind the stable with a bundle already tied under her shawl. She does not waste breath asking whether the lie will hold.\n\"This way.\"\nHer hiding place is a cellar under a burned cooper\'s shed, low enough that everyone has to kneel before entering. Only there, with Mila wrapped in a blanket and the trapdoor barred above you, does Jana put the silver on an overturned crate.\n\"Debt first,\" she says. \"Then we decide whether morning finds us.\"';
+
+  @override
+  String get sceneSevenSellMilaAfterRescueOutput =>
+      'You do not take Mila through the front room.\nBert waits near the side door as if he knew every road in you would eventually bend toward price.\n\"Changed your mind?\" he asks.\n\"Changed the cost.\"\nThe money he gives you is heavier than Jana\'s silver and colder than rain. Mila understands before anyone explains. That is the part that will follow you.\nLater, Jana asks whether you found anything.\nYou tell her the yard was empty, the tracks washed thin, the night too crowded with lies.\nShe believes the last part.';
+
+  @override
+  String get sceneSevenKillMilaOutput =>
+      'You take Mila away from the light.\nThere are choices the world cannot misunderstand, even if nobody sees them happen. This is one of them.\nWhen you return, your hands are clean enough for a room that does not want to know things.\nJana stands before you before you reach the hearth.\n\"Did you find her?\"\nYou let the silence do some of the work, then shake your head.\n\"No.\"\nFor the next two roads, every rumor about a missing child will find your face before it finds your name.';
 
   @override
   String get sceneSevenDemandSexualPaymentOutput =>
@@ -1444,7 +1469,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenTalkDownBandOutput =>
-      '\"If you wanted money, you\'d ask inside.\"\n\nBert cocked his head.\n\n\"Should we ask? In times like these?\"\n\n\"In times like these, the people who make noise are the first to disappear.\"\n\nThat stopped him in half a breath.\n\nNot because he was scared. But because you said something that sounds like an experience, not a request.\n\nKele looked at Bert, waiting for a sign.\n\nNow you know that a leader is not the one who talks the most.';
+      '\"If this was only about my purse, Kele would have lifted it while I was drinking. You brought me outside because you want to know what I know.\"\n\nBert\'s eyes narrow.\n\nYou keep talking before Kele can enjoy the silence.\n\n\"A missing girl. Marked bottles. A dead man whose knife is walking around on my belt. Rob me and you learn nothing. Let me walk and maybe I become useful.\"\n\nRadan shifts his weight. Kele looks to Bert for permission to be stupid.\n\nBert does not give it.\n\n\"One more question about the girl,\" he says, \"and usefulness ends.\"\n\nThey let you pass because you have not frightened them. You have made yourself briefly more valuable unbroken.';
 
   @override
   String get sceneSevenLetBandSearchYouOutput =>
@@ -1492,11 +1517,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenTalkToTavernkeeperHelpedOutput =>
-      'The tavernkeeper wipes the same patch of bar three times. Beneath her cloth is a map: stable, charcoal shed, well, side gate. \"The shed locks from outside. Kele carries a pick. Bert carries a key. Radan carries enough flesh that you may need neither if you drop him first.\"';
+      'The tavernkeeper wipes the same patch of bar three times. Beneath her cloth is a map: stable, charcoal shed, well, side gate.\n\n\"The shed locks from outside. Kele carries a pick. Bert carries a key. Radan carries enough flesh that you may need neither if you drop him first.\"\n\nShe glances toward a crack below the counter.\n\n\"And if you think this ends with one child, you are still kinder than this room deserves. I keep a ledger because men like Bert always leave numbers before they leave bodies. Names, rooms, carts, debts. Enough to show there is a road behind them, not just three drunks at a bar.\"';
 
   @override
   String get sceneSevenTavernkeeperBiggerQuestIntroOutput =>
-      '\"The child is one,\" the tavernkeeper says. \"Not a small thing - just not the first.\" She produces a thin ledger: names, debts, rooms paid for people who never slept in them, carts that left without cargo. \"Rescue the girl and Bert calls it a misunderstanding. Take this ledger and the marked bottles too, and he must run or kill in front of witnesses. That is when men like him make mistakes.\"';
+      '\"The child is one,\" the tavernkeeper says. \"Not a small thing - just not the first.\" The tavernkeeper pulls a thin ledger from a crack beneath the counter: names, debts, rooms paid for people who never slept in them, carts that left without cargo. \"Rescue the girl and Bert calls it a misunderstanding. Take this ledger and the marked bottles too, and he must run or kill in front of witnesses. That is when men like him make mistakes.\"';
 
   @override
   String get sceneSevenInspectBlueRibbonOutput =>
@@ -1544,15 +1569,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenRescueMilaDeceptionOutput =>
-      '\"The customer has arrived,\" you say.\n\nBurt looked at you long enough for you to realize that if you blinked wrong, he was going to kill you.\n\n\"Which customer?\"\n\n\"Clean boots. Headstones. He said he wouldn\'t pay for goods touched by drunken hands.\"\n\nKele curses.\n\nRadan looked at his boots as if they had just accused him.\n\nBert doesn\'t quite believe it.\n\nBut enough people in the room know enough pieces of the story for the lie to gain legs.\n\n\"Where?\"\n\nYou are showing the wrong exit.\n\nWhen they go to check, you have less than a minute.\n\nThere is less love than life.';
+      '\"The buyer has arrived,\" you say.\n\nBert looks at you long enough for you to understand he will kill you if you blink wrong.\n\n\"Which buyer?\"\n\n\"Clean boots. Standing stone. He said he will not pay for goods touched by drunk hands.\"\n\nKele curses.\n\nRadan looks at his boots as if they have just accused him.\n\nBert does not quite believe it.\n\nBut enough people in the room know enough pieces of the story for the lie to gain legs.\n\n\"Where?\"\n\nYou point to the wrong exit.\n\nWhen they go to check, you have less than a minute.\n\nYou cut Mila loose and whisper before she can run: \"Do not go to the hearth. Tell Jana the tavern is lost. She has to take you and flee.\"';
 
   @override
-  String get sceneSevenRescueMilaBargainOutput =>
-      '\"The child is a problem,\" you say. \"A live, screaming child is a bigger problem.\"\n\nBert looked at you for the first time as an equal interlocutor.\n\nThat\'s not nice.\n\n\"Got a better price?\"\n\n\"I have silence. And I have a wife who will stop asking if her child comes back too scared to speak.\"\n\nKele laughed.\n\nBert doesn\'t.\n\n\"And if he speaks?\"\n\nYou look at Mila.\n\nYou see that he understands you.\n\nIt may cost you sleep later.';
+  String get sceneSevenPayBandForMilaOutput =>
+      '\"Name the price,\" you say.\n\nBert names too much on purpose.\n\nSo you empty yourself of everything that made the road feel survivable: the small coins, the thin ring, the strange coin with no king\'s face, the rusted sword, the ugly armor dragged out of the cave like a bad omen.\n\nKele laughs until he realizes Bert is counting.\n\n\"All that for one child?\"\n\n\"All that for one witness you no longer have to feed, hide, or sell before dawn,\" you say.\n\nBert studies the pile, then Mila.\n\n\"Take her. If she speaks, I collect twice.\"\n\nYou cut the rope with hands that feel suddenly light and useless.';
+
+  @override
+  String get sceneSevenSellMilaToBandOutput =>
+      '\"The child is a problem,\" you say. \"A witness who can still become a corpse.\"\n\nMila stops breathing for one small second.\n\nBert looks at you as if he has finally found the door inside your face.\n\n\"Are you threatening us or offering?\"\n\n\"Both. Pay me, and she stays useful to you. Refuse, and nobody owns what she saw.\"\n\nKele\'s smile fades. Even he understands the shape of that sentence.\n\nBert pays because men like him prefer buying a sin to sharing control of it.\n\nWhen Jana later asks whether you found her daughter, you say the tracks ended in rain.';
 
   @override
   String get sceneSevenBandQuestIntroOutput =>
-      'Bert doesn\'t celebrate when he realizes you won\'t help the child.\n\nThat makes him more dangerous.\n\nPeople who enjoy evil often make mistakes out of excitement. Bert just counts.\n\n\"Good,\" he says. \"Then maybe you\'re not another man who wants to look clean while stomping in the mud.\"\n\nKele handed you a glass.\n\n\"We have work to do.\"\n\nRadan closed the door of the inn with his shoulder.\n\nNot suddenly.\n\nJust enough to know that the choice has already become smaller.\n\nBurt continued:\n\n\"The girl saw the load. The innkeeper has a book. Jana has a mouth. You have the face of a man who came out of the village where people no longer check graves.\"\n\nHe leaned closer.\n\n\"Such persons are paid.\"';
+      'Bert does not celebrate when he realizes you will help the child.\n\nThat makes him more dangerous.\n\nPeople who enjoy evil often make mistakes out of excitement. Bert just counts.\n\n\"Good,\" he says. \"Then maybe you are not sentimental. Maybe you only want to know who pays better.\"\n\nKele hands you a cup.\n\n\"We have work.\"\n\nRadan closes the tavern door with his shoulder.\n\nNot suddenly.\n\nJust enough to let you know the choice has already become smaller.\n\nBert continues:\n\n\"The girl saw the load. The tavernkeeper has a ledger. Jana has a mouth. You have the face of a man who came out of a village where people no longer check graves.\"\n\nHe leans closer.\n\n\"Faces like that get paid.\"';
 
   @override
   String get sceneSevenBandQuestCommitOutput =>
@@ -1561,6 +1590,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sceneSevenBandQuestDoubleAgentOutput =>
       'You take the glass.\n\nYou don\'t drink right away.\n\nBert notices this but says nothing.\n\n\"Good,\" you say. \"Show me the load.\"\n\nKele laughed. Radan lost interest. Bert stays on you for another moment.\n\nMaybe he knows.\n\nMaybe he\'s just been living with traitors long enough that every face looks like a future problem.\n\nBut the door opened.\n\nAnd behind the door is the road to Mila.';
+
+  @override
+  String get sceneSevenDoubleAgentRescueMilaOutput =>
+      'They bring you to Mila because they think you are already bought.\n\nThat is the only reason this works.\n\nBert turns to check the crates. Kele watches your hands, not the child. Radan blocks the door because blocking doors is the part of thinking he understands.\n\nYou make the betrayal look like obedience: lift one marked bottle, let it slip, and when Kele curses at the spill you cut Mila\'s rope behind the sack line.\n\n\"Side gate,\" you whisper. \"No hearth. No front room. Run when I move.\"\n\nThen you move.\n\nNot heroically. Not cleanly. Just early enough that their plan becomes one breath slower than yours.';
 
   @override
   String get sceneSevenRobEveryoneOutput =>
@@ -1579,8 +1612,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'You leave the silver between you.\n\n\"More than money.\"\n\nJana stiffens.\n\nShe is not surprised.\n\nThat is worse.\n\nSurprise would mean the world had not yet managed to teach her every way in which help becomes a debt. Instead, she merely lowers her gaze to Mila, asleep and curled beside the hearth, one hand clutching Jana\'s shawl like a rope leading back from a nightmare.\n\n\"When she is sleeping more deeply,\" Jana says.\n\nThere is no invitation in it.\n\nOnly an inner door closing.\n\nLater, the room above the tavern smells of smoke, wet wool, and cheap soap. The candle burns low, making the shadows move across the walls like people who do not wish to be seen. Jana removes the red shawl last, not because she needs it, but because it is the only part of her that still resembles a choice.\n\nShe does not say much.\n\nNeither do you.\n\nThere are moments when the body tries to speak louder than conscience. Warmth, closeness, breath breaking against a neck, fingers seeking purchase in something that is not tenderness. All of it is real, and that is precisely why it cannot become comfort.\n\nTenderness does not come. Not in any way that might save something. There is only a rhythm, faster and harsher, as if both of you were trying to escape your own skin and finding only someone else\'s.\n\nThen, at the moment when the body tries to drown thought, you see the mark.\n\nHigh on her hip, half hidden by an old scar and the edge of the cloth: a circle cut by a thin line.\n\nIt is not decoration.\n\nIt is not an accident.\n\nThe world sharpens so suddenly that your stomach turns.\n\nPhysical sensation and psychic shock collide in the same millisecond. Your body seizes in a brutal spasm, but your mind does not follow it. Your mind remains nailed to the mark.\n\nAt the exact moment when the breached dam of forgetting breaks and cold memories begin to force themselves into your consciousness, your body answers with a breach of its own - blind, animal, humiliatingly alive.\n\nTwo eruptions in the same breath: while the dreadful oath of your order echoes through your head, you empty yourself convulsively into her flesh, stretched between absolute terror and raw ecstasy.\n\nThe flashback does not arrive as an image.\n\nIt arrives as a command.\n\nThe red shawl on the floor.\n\nAsh in a shallow bowl.\n\nA woman\'s voice, younger than Jana\'s but carrying the same weariness in its bones:\n\n\"Do not answer when it whispers.\"\n\nYour hand draws the divided circle in the ash. Not like someone learning the sign. Like someone repeating it for the thousandth time.\n\nAnother hand - not yours, or perhaps it is - closes your fist over the ash.\n\n\"If you remember too soon, they will take you back.\"\n\nThen the memory breaks.\n\nThe room returns.\n\nJana watches you without asking. That is the worst of it. Not because she fails to see that you have changed, but because she has learned that men often bring their ghosts into her bed and leave them beside her in silence.\n\nAfterward, clarity comes cold.\n\nNot as guilt. Guilt is too human.\n\nThis is an emptiness in which you suddenly see the order of things: the mark on the key, the mark on the cloth by the cave, the mark on her skin. Someone did not merely pass through these places. Someone marked them with people.\n\nAnd you may have been one of them.\n\nJana pulls the shawl back over her shoulder.\n\n\"I have seen that expression before,\" she says.\n\n\"Where?\"\n\n\"On people who realize this is not the first time they have done something they hate.\"';
 
   @override
+  String get sceneSevenDemandIntimatePaymentHideoutOutput =>
+      'The hiding place makes every sound smaller.\n\nMila sleeps behind a stack of barrel hoops with Jana\'s shawl under her cheek. The silver waits on the crate between you.\n\n\"More than money,\" you say.\n\nJana looks toward the trapdoor first, then toward her daughter, as if measuring which danger can still be survived.\n\n\"Not here,\" she says. \"Not where she can wake and learn another price.\"\n\nThere is a curtained recess beyond the old press. No bed. Only blankets, dust, and the low scrape of rain above the burned shed.\n\nNothing about it feels like victory. When it is over, Jana lies still until your breathing changes, then touches the mark high on her hip as if she knew your eyes would find it.\n\nA circle cut by a line.\n\nThe flashback opens in the dark under the road, softer in shape and worse in meaning: red shawl, ash in a shallow bowl, a voice warning you not to answer when it whispers.\n\nJana does not ask what you remembered.\n\nIn this place, debts are settled quietly because noise is how the road finds people.';
+
+  @override
   String get sceneSevenJanaConsensualIntimacyOutput =>
       'You are not asking for anything.\n\nThat\'s why Jana later finds you while the inn is sleeping.\n\n\"I can\'t sleep,\" he says.\n\n\"Me neither.\"\n\n\"I didn\'t ask for help.\"\n\n\"I know.\"\n\nHe stands at the door long enough for you both to change the meaning of the moment. When he comes in, he doesn\'t close the door right away. She only does that when she sees that you\'re not moving towards her like a man who thinks he\'s owed something.\n\nThe closeness that comes after is not pure.\n\nNothing is clean tonight.\n\nBut it\'s not a calculation. It\'s not a prize. Not the price for a child breathing under a blanket in the next room. These are two grown people who try for a short time not to be just what the world has done to them.\n\nLater, as the candle falls lower, you see a mark on her hip.\n\nA circle cut by a line.\n\nYour breath stops.\n\nJana felt it.\n\n\"You know him,\" he says.\n\nHe doesn\'t ask.\n\nThe flashback opens softer than last time, but deeper.\n\nRed scarf. Ashes. A voice that says whispers are not answered. Your hand draws a sign, then erases it before anyone enters.\n\nWhen you return to the room, Jana is sitting next to you and looking at the floor.\n\n\"I didn\'t choose him,\" she says.\n\n\"Who gave it to you?\"\n\n\"People who thought that the body remembers more easily than the tongue.\"';
+
+  @override
+  String get sceneSevenJanaConsensualHideoutOutput =>
+      'You ask for nothing.\n\nThat is why Jana finds you later in the far corner of the cellar, after Mila has finally stopped jerking awake at every footstep overhead.\n\n\"I cannot sleep,\" Jana says.\n\n\"Neither can I.\"\n\nThe hiding place has no room for pretending this is clean. It only has enough room for honesty, if both of you keep your voices low.\n\nWhen she comes closer, it is not payment. Not gratitude. Not safety. It is two people borrowing warmth in a place built for running.\n\nLater, under the low beams, you see the mark on her hip.\n\nA circle cut by a line.\n\nJana feels you stop.\n\n\"You know it,\" she says.\n\nThe memory opens with the smell of ash and wet wool. A red shawl on a floor. A hand closing yours around the sign before you can erase it.\n\nWhen you return to yourself, Jana is still beside you.\n\n\"People hide in cellars,\" she says. \"Marks hide under skin. Neither means they are gone.\"';
 
   @override
   String get sceneSevenBestMilaEndingOutput =>
@@ -1630,7 +1671,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Drink loosens Kele\'s tongue and his pockets. He talks about dice, locks, and a child who saw the wrong cart. Bert remembers how much you drink.';
 
   @override
-  String get sceneSevenChoiceAskBandAboutMila => 'Ask them directly about Mila';
+  String get sceneSevenChoiceAskBandAboutMila =>
+      'Ask the band directly about Mila';
 
   @override
   String get sceneSevenAskBandAboutMilaDirectOutput =>
@@ -1675,7 +1717,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'The borrowed lockpick works more cleanly than your own tool. It is not your craft, but the lock cannot tell the difference.';
 
   @override
-  String get sceneSevenChoiceAskJanaLastSeen => 'Ask when she last saw Mila';
+  String get sceneSevenChoiceAskJanaLastSeen =>
+      'Ask Jana when she last saw Mila';
 
   @override
   String get sceneSevenChoiceAskJanaTruth => 'Ask what she has not told you';
@@ -1685,7 +1728,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenChoiceAcceptTavernkeeperQuest =>
-      'Take the ledger and expose the network';
+      'Pull out the debt ledger as proof';
 
   @override
   String get sceneSevenChoiceInspectRibbon => 'Inspect the blue ribbon';
@@ -1739,10 +1782,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Deceive the band about the buyer';
 
   @override
-  String get sceneSevenChoiceRescueBargain => 'Bargain for Mila\'s life';
+  String get sceneSevenChoicePayBandForMila => 'Pay the band for Mila';
 
   @override
-  String get sceneSevenChoiceJoinBandJob => 'Accept Bert\'s job';
+  String get sceneSevenChoiceSellMilaToBand => 'Sell Mila to Bert';
+
+  @override
+  String get sceneSevenChoiceDoubleAgentRescueMila =>
+      'Betray the band and get Mila out';
 
   @override
   String get sceneSevenChoiceBandCommit => 'Commit to the band';

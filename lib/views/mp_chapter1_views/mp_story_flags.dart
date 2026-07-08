@@ -18,6 +18,7 @@ abstract final class MpStoryFlags {
   static const bandQuestCommitted = 'band_quest_committed';
   static const bandQuestDecisionMade = 'band_quest_decision_made';
   static const bandDoubleAgent = 'band_double_agent';
+  static const bandDoubleAgentRescue = 'band_double_agent_rescue';
   static const bandSurvives = 'band_survives';
   static const tavernkeeperHelped = 'tavernkeeper_helped';
   static const tavernkeeperBriefed = 'tavernkeeper_briefed';
@@ -34,6 +35,15 @@ abstract final class MpStoryFlags {
   static const milaReassured = 'mila_reassured';
   static const milaThreatened = 'mila_threatened';
   static const milaSoldOrAbandoned = 'mila_sold_or_abandoned';
+  static const milaReturnedToJana = 'mila_returned_to_jana';
+  static const milaSoldAfterRescue = 'mila_sold_after_rescue';
+  static const milaSoldToBand = 'mila_sold_to_band';
+  static const milaKilledByPlayer = 'mila_killed_by_player';
+  static const milaRescuedByDeception = 'mila_rescued_by_deception';
+  static const milaRansomedFromBand = 'mila_ransomed_from_band';
+  static const janaLiedToAboutMila = 'jana_lied_to_about_mila';
+  static const janaHideoutReached = 'jana_hideout_reached';
+  static const tavernYardSearched = 'tavern_yard_searched';
   static const blueRibbonInspected = 'blue_ribbon_inspected';
   static const pipeAshInspected = 'pipe_ash_inspected';
   static const cartTracksInspected = 'cart_tracks_inspected';

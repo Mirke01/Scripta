@@ -1651,16 +1651,17 @@ void main() {
       'Talk to the tavernkeeper',
       'Speak with the woman in the red shawl',
       '"I will find her."',
-      'Ask when she last saw Mila',
+      'Ask Jana when she last saw Mila',
       'Ask what she has not told you',
+      'Search the tavern yard',
       'Inspect the blue ribbon',
       'Inspect the pipe ash',
-      'Inspect the cart tracks',
       'Search the stable',
       "Open the shed with the tavernkeeper's key",
       '"She knows. She is looking for you."',
       'Ask Mila what she saw',
-      'Fight your way out with Mila',
+      'Get Mila out unseen',
+      'Take Mila back to Jana',
       'Return the child and refuse payment',
     ]) {
       final choice = find.text(label);
@@ -1697,13 +1698,10 @@ void main() {
       'Drink with them',
       'Speak with the woman in the red shawl',
       '"What are you paying?"',
-      'Ask when she last saw Mila',
-      'Ask what she has not told you',
-      "Accept Bert's job",
+      'Talk to Bert',
       'Take the job to betray them',
-      '"She knows. She is looking for you."',
-      'Ask Mila what she saw',
-      'Fight your way out with Mila',
+      'Betray the band and get Mila out',
+      'Take Mila back to Jana',
       'Demand more than coin',
     ]) {
       final choice = find.text(label);
@@ -1808,9 +1806,9 @@ void main() {
     );
 
     for (final label in [
+      'Search the tavern yard',
       'Inspect the blue ribbon',
       'Inspect the pipe ash',
-      'Inspect the cart tracks',
       'Search the stable',
       'Pick the charcoal-shed lock',
     ]) {
@@ -1898,8 +1896,51 @@ void main() {
     expect(state.hasStoryFlag(MpStoryFlags.tavernkeeperBriefed), isTrue);
   });
 
+  testWidgets('tavernkeeper ledger choice is introduced before it is offered', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSevenView(
+          initialGameState: GameState(
+            sceneSevenDefendedTavernkeeper: true,
+            sceneSevenMetJana: true,
+            sceneSevenAcceptedChildQuest: true,
+            storyFlags: {
+              MpStoryFlags.janaAskedLastSeen,
+              MpStoryFlags.janaHiddenTruthKnown,
+            },
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Talk to the tavernkeeper'));
+    await tester.pump();
+
+    expect(find.textContaining('I keep a ledger'), findsOneWidget);
+    expect(find.text('Pull out the debt ledger as proof'), findsOneWidget);
+
+    await tester.tap(find.text('Pull out the debt ledger as proof'));
+    await tester.pump();
+
+    final state = tester
+        .widget<NarrativeSceneView>(find.byType(NarrativeSceneView))
+        .saveGameData!
+        .gameState!;
+    expect(state.hasInventoryFlag(MpInventoryFlags.debtLedger), isTrue);
+  });
+
   testWidgets(
-    'demanding more than coin is always offered after Mila is saved',
+    'demanding more than coin is offered after Mila is returned to Jana',
     (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(
@@ -1919,6 +1960,7 @@ void main() {
               sceneSevenMetJana: true,
               sceneSevenAcceptedChildQuest: true,
               sceneSevenChildRescued: true,
+              storyFlags: {MpStoryFlags.milaReturnedToJana},
             ),
           ),
         ),
@@ -1964,7 +2006,13 @@ void main() {
       ),
       'ask-last-seen',
     );
-    expect(askLastSeen, ['Ask when she last saw Mila']);
+    expect(
+      askLastSeen,
+      containsAll([
+        'Ask Jana when she last saw Mila',
+        'Ask the band directly about Mila',
+      ]),
+    );
 
     final askHiddenTruth = await choiceLabels(
       const GameState(
@@ -1975,7 +2023,13 @@ void main() {
       ),
       'ask-hidden-truth',
     );
-    expect(askHiddenTruth, ['Ask what she has not told you']);
+    expect(
+      askHiddenTruth,
+      containsAll([
+        'Ask what she has not told you',
+        'Ask the band directly about Mila',
+      ]),
+    );
 
     final firstInvestigationDecision = await choiceLabels(
       const GameState(
@@ -1993,11 +2047,41 @@ void main() {
       firstInvestigationDecision,
       containsAll([
         'Talk to the tavernkeeper',
-        'Ask them directly about Mila',
-        'Inspect the blue ribbon',
+        'Ask the band directly about Mila',
+        'Search the tavern yard',
       ]),
     );
+    expect(
+      firstInvestigationDecision,
+      isNot(contains('Inspect the blue ribbon')),
+    );
+    expect(
+      firstInvestigationDecision,
+      isNot(contains('Take the job to betray them')),
+    );
+    expect(firstInvestigationDecision, isNot(contains('Search the stable')));
     expect(firstInvestigationDecision, isNot(contains('Talk to Bert')));
+
+    final laterInvestigationDecision = await choiceLabels(
+      const GameState(
+        sceneSevenDefendedTavernkeeper: true,
+        sceneSevenMetJana: true,
+        sceneSevenAcceptedChildQuest: true,
+        storyFlags: {
+          MpStoryFlags.janaAskedLastSeen,
+          MpStoryFlags.janaHiddenTruthKnown,
+          MpStoryFlags.tavernYardSearched,
+          MpStoryFlags.blueRibbonInspected,
+          MpStoryFlags.pipeAshInspected,
+        },
+      ),
+      'later-investigation-decision',
+    );
+    expect(
+      laterInvestigationDecision,
+      contains('Ask the band directly about Mila'),
+    );
+    expect(laterInvestigationDecision, contains('Search the stable'));
 
     final firstMilaDecision = await choiceLabels(
       const GameState(
@@ -2070,6 +2154,340 @@ void main() {
         .gameState!;
     expect(state.hasStoryFlag(MpStoryFlags.bandArrivedAtCoalShed), isTrue);
   });
+
+  testWidgets('band ambush search cannot be repeated after knife recognition', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSevenView(
+          initialGameState: GameState(
+            hasKnife: true,
+            storyFlags: {MpStoryFlags.bandAmbushActive},
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Let them search you'));
+    await tester.pump();
+
+    expect(find.text('Let them search you'), findsNothing);
+    expect(find.text('Talk them down'), findsNothing);
+    expect(find.text('Hide the knife from them'), findsNothing);
+    expect(find.text('"I found it on a dead man."'), findsOneWidget);
+  });
+
+  testWidgets('fighting the tavern band after finding Mila is fatal', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSevenView(
+          initialGameState: GameState(
+            sceneSevenDefendedTavernkeeper: true,
+            sceneSevenMetJana: true,
+            sceneSevenAcceptedChildQuest: true,
+            storyFlags: {
+              MpStoryFlags.coalShedUnlocked,
+              MpStoryFlags.milaFound,
+              MpStoryFlags.milaReassured,
+              MpStoryFlags.milaQuestioned,
+              MpStoryFlags.bandArrivedAtCoalShed,
+            },
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Fight your way out with Mila'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GameOverView), findsOneWidget);
+    expect(find.textContaining('Nobody comes out'), findsOneWidget);
+  });
+
+  testWidgets('band job commitment skips generic Mila rescue sequence', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSevenView(
+          initialGameState: GameState(
+            sceneSevenMetJana: true,
+            sceneSevenAcceptedChildQuest: true,
+            storyFlags: {
+              MpStoryFlags.bandQuestCommitted,
+              MpStoryFlags.coalShedUnlocked,
+              MpStoryFlags.milaFound,
+            },
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Hand Mila to the buyer'), findsOneWidget);
+    expect(find.text('"She knows. She is looking for you."'), findsNothing);
+    expect(find.text('Get Mila out unseen'), findsNothing);
+    expect(find.text('Fight your way out with Mila'), findsNothing);
+  });
+
+  testWidgets('deceiving the band moves Jana debt choices to her hideout', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSevenView(
+          initialGameState: GameState(
+            sceneSevenMetJana: true,
+            sceneSevenAcceptedChildQuest: true,
+            sceneSevenChildRescued: true,
+            storyFlags: {MpStoryFlags.milaRescuedByDeception},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Take Mila back to Jana'), findsOneWidget);
+    expect(find.text('Sell Mila back to Bert'), findsNothing);
+    expect(find.text('Make sure Mila tells no one'), findsNothing);
+
+    await tester.tap(find.text('Take Mila back to Jana'));
+    await tester.pump();
+
+    expect(find.textContaining('Her hiding place is a cellar'), findsOneWidget);
+    var state = tester
+        .widget<NarrativeSceneView>(find.byType(NarrativeSceneView))
+        .saveGameData!
+        .gameState!;
+    expect(state.hasStoryFlag(MpStoryFlags.janaHideoutReached), isTrue);
+    expect(state.hasStoryFlag(MpStoryFlags.milaReturnedToJana), isTrue);
+
+    await tester.ensureVisible(find.text('Demand more than coin'));
+    await tester.tap(find.text('Demand more than coin'));
+    await tester.pump();
+
+    expect(find.textContaining('The hiding place makes'), findsOneWidget);
+  });
+
+  testWidgets('double-agent rescue can sell Mila back but not kill her', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSevenView(
+          initialGameState: GameState(
+            sceneSevenMetJana: true,
+            sceneSevenAcceptedChildQuest: true,
+            sceneSevenChildRescued: true,
+            storyFlags: {MpStoryFlags.bandDoubleAgentRescue},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Take Mila back to Jana'), findsOneWidget);
+    expect(find.text('Sell Mila back to Bert'), findsOneWidget);
+    expect(find.text('Make sure Mila tells no one'), findsNothing);
+
+    await tester.ensureVisible(find.text('Sell Mila back to Bert'));
+    await tester.tap(find.text('Sell Mila back to Bert'));
+    await tester.pump();
+
+    expect(
+      find.textContaining('A witness who can still become a corpse'),
+      findsOneWidget,
+    );
+    final state = tester
+        .widget<NarrativeSceneView>(find.byType(NarrativeSceneView))
+        .saveGameData!
+        .gameState!;
+    expect(state.sceneSevenChildAbandoned, isTrue);
+    expect(state.hasStoryFlag(MpStoryFlags.milaSoldAfterRescue), isTrue);
+    expect(state.hasStoryFlag(MpStoryFlags.janaLiedToAboutMila), isTrue);
+  });
+
+  testWidgets('full cave and road loot can ransom Mila from the band', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSevenView(
+          initialGameState: GameState(
+            hasSmallCoins: true,
+            hasHalfThinRing: true,
+            hasStrangeCoin: true,
+            hasRustySword: true,
+            hasOldArmor: true,
+            sceneSevenMetJana: true,
+            sceneSevenAcceptedChildQuest: true,
+            storyFlags: {
+              MpStoryFlags.coalShedUnlocked,
+              MpStoryFlags.milaFound,
+              MpStoryFlags.milaReassured,
+              MpStoryFlags.milaQuestioned,
+              MpStoryFlags.bandArrivedAtCoalShed,
+            },
+          ),
+        ),
+      ),
+    );
+
+    await tester.ensureVisible(find.text('Pay the band for Mila'));
+    await tester.tap(find.text('Pay the band for Mila'));
+    await tester.pump();
+
+    expect(find.textContaining('Name the price'), findsOneWidget);
+    final state = tester
+        .widget<NarrativeSceneView>(find.byType(NarrativeSceneView))
+        .saveGameData!
+        .gameState!;
+    expect(state.sceneSevenChildRescued, isTrue);
+    expect(state.hasStoryFlag(MpStoryFlags.milaRansomedFromBand), isTrue);
+    expect(state.hasSmallCoins, isFalse);
+    expect(state.hasHalfThinRing, isFalse);
+    expect(state.hasStrangeCoin, isFalse);
+    expect(state.hasRustySword, isFalse);
+    expect(state.hasOldArmor, isFalse);
+  });
+
+  testWidgets('bargain route can sell Mila to Bert instead of rescuing her', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSevenView(
+          initialGameState: GameState(
+            ruthlessness: 3,
+            sceneSevenMetJana: true,
+            sceneSevenAcceptedChildQuest: true,
+            storyFlags: {
+              MpStoryFlags.coalShedUnlocked,
+              MpStoryFlags.milaFound,
+              MpStoryFlags.milaThreatened,
+              MpStoryFlags.milaQuestioned,
+              MpStoryFlags.bandArrivedAtCoalShed,
+            },
+          ),
+        ),
+      ),
+    );
+
+    await tester.ensureVisible(find.text('Sell Mila to Bert'));
+    await tester.tap(find.text('Sell Mila to Bert'));
+    await tester.pump();
+
+    expect(
+      find.textContaining('A witness who can still become a corpse'),
+      findsOneWidget,
+    );
+    final state = tester
+        .widget<NarrativeSceneView>(find.byType(NarrativeSceneView))
+        .saveGameData!
+        .gameState!;
+    expect(state.sceneSevenChildAbandoned, isTrue);
+    expect(state.hasStoryFlag(MpStoryFlags.milaSoldToBand), isTrue);
+    expect(state.hasStoryFlag(MpStoryFlags.janaLiedToAboutMila), isTrue);
+  });
+
+  testWidgets(
+    'rescued Mila must be returned or betrayed before reward choices',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SceneSevenView(
+            initialGameState: GameState(
+              sceneSevenMetJana: true,
+              sceneSevenAcceptedChildQuest: true,
+              sceneSevenChildRescued: true,
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('Take Mila back to Jana'), findsOneWidget);
+      expect(find.text('Sell Mila back to Bert'), findsOneWidget);
+      expect(find.text('Make sure Mila tells no one'), findsOneWidget);
+      expect(find.text('Return the child and refuse payment'), findsNothing);
+
+      await tester.ensureVisible(find.text('Sell Mila back to Bert'));
+      await tester.tap(find.text('Sell Mila back to Bert'));
+      await tester.pump();
+
+      expect(find.textContaining('Changed the cost'), findsOneWidget);
+      final state = tester
+          .widget<NarrativeSceneView>(find.byType(NarrativeSceneView))
+          .saveGameData!
+          .gameState!;
+      expect(state.sceneSevenChildAbandoned, isTrue);
+      expect(state.hasStoryFlag(MpStoryFlags.milaSoldAfterRescue), isTrue);
+      expect(state.hasStoryFlag(MpStoryFlags.janaLiedToAboutMila), isTrue);
+    },
+  );
 
   test('new Serbian choice labels contain their real Latin characters', () {
     final localizations = AppLocalizationsSr();

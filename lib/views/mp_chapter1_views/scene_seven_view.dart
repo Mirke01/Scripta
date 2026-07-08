@@ -9,6 +9,7 @@ import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/mp_chapter1_views/game_over_view.dart';
+import 'package:scripta/views/mp_chapter1_views/mp_travel_view.dart';
 import 'package:scripta/views/mp_chapter1_views/mp_story_flags.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
@@ -63,6 +64,17 @@ class _SceneSevenViewState extends State<SceneSevenView> {
     MpStoryFlags.stableSearched,
   ].where(_gameState.hasStoryFlag).length;
 
+  int get _leadClueCount => [
+    MpStoryFlags.blueRibbonInspected,
+    MpStoryFlags.pipeAshInspected,
+    MpStoryFlags.cartTracksInspected,
+  ].where(_gameState.hasStoryFlag).length;
+
+  bool get _canSearchStable =>
+      _isInvestigationPhase &&
+      _leadClueCount >= 2 &&
+      !_gameState.hasStoryFlag(MpStoryFlags.stableSearched);
+
   bool get _isPreQuestSocialPhase =>
       _tavernConflictResolved &&
       !_gameState.sceneSevenMetJana &&
@@ -77,7 +89,8 @@ class _SceneSevenViewState extends State<SceneSevenView> {
       !_gameState.hasStoryFlag(MpStoryFlags.bandQuestActive);
 
   bool get _isShedAccessPhase =>
-      _isInvestigationPhase && _investigationClueCount >= 4;
+      _isInvestigationPhase &&
+      _gameState.hasStoryFlag(MpStoryFlags.stableSearched);
 
   bool get _isMilaPhase =>
       _gameState.hasStoryFlag(MpStoryFlags.milaFound) &&
@@ -87,6 +100,39 @@ class _SceneSevenViewState extends State<SceneSevenView> {
   bool get _bandAtCoalShed =>
       _gameState.hasStoryFlag(MpStoryFlags.bandArrivedAtCoalShed) ||
       _gameState.hasStoryFlag(MpStoryFlags.milaQuestioned);
+
+  bool get _milaReturnedToJana =>
+      _gameState.hasStoryFlag(MpStoryFlags.milaReturnedToJana);
+
+  bool get _awaitingMilaDisposition =>
+      _gameState.sceneSevenChildRescued &&
+      !_milaReturnedToJana &&
+      !_gameState.sceneSevenChildAbandoned;
+
+  bool get _milaRescuedByDeception =>
+      _gameState.hasStoryFlag(MpStoryFlags.milaRescuedByDeception);
+
+  bool get _milaRescuedByBandBetrayal =>
+      _gameState.hasStoryFlag(MpStoryFlags.bandDoubleAgentRescue);
+
+  bool get _bandJobMilaPhase =>
+      _gameState.hasStoryFlag(MpStoryFlags.bandQuestCommitted) ||
+      _gameState.hasStoryFlag(MpStoryFlags.bandDoubleAgent);
+
+  bool get _janaHideoutReached =>
+      _gameState.hasStoryFlag(MpStoryFlags.janaHideoutReached);
+
+  bool get _hasFullMilaRansom =>
+      _gameState.hasSmallCoins &&
+      _gameState.hasHalfThinRing &&
+      _gameState.hasStrangeCoin &&
+      _gameState.hasRustySword &&
+      _gameState.hasOldArmor;
+
+  bool get _sceneCanWrapUp =>
+      _questResolved ||
+      _gameState.sceneSevenRefusedChildQuest ||
+      _gameState.hasStoryFlag(MpStoryFlags.janaConsensualIntimacy);
 
   @override
   void initState() {
@@ -106,7 +152,10 @@ class _SceneSevenViewState extends State<SceneSevenView> {
       );
   }
 
-  Future<void> _saveAutosave(GameState gameState) async {
+  Future<void> _saveAutosave(
+    GameState gameState, [
+    String routeName = sceneSevenRoute,
+  ]) async {
     final activeGameSlot = await LocalStorageService.getActiveGameSlot();
     if (activeGameSlot == null) {
       return;
@@ -116,7 +165,7 @@ class _SceneSevenViewState extends State<SceneSevenView> {
       GameSaveSnapshot(
         gameSlot: activeGameSlot,
         chapterId: _mpChapterOneId,
-        routeName: sceneSevenRoute,
+        routeName: routeName,
         progress: calculateMpChapterOneProgress(gameState),
         gameState: gameState,
         savedAt: DateTime.now(),
@@ -204,7 +253,7 @@ class _SceneSevenViewState extends State<SceneSevenView> {
       ],
       if ((_isPreQuestSocialPhase ||
               (_isInvestigationPhase &&
-                  _investigationClueCount == 0 &&
+                  !_gameState.hasStoryFlag(MpStoryFlags.stableSearched) &&
                   _gameState.hasStoryFlag(
                     MpStoryFlags.janaHiddenTruthKnown,
                   ))) &&
@@ -216,7 +265,6 @@ class _SceneSevenViewState extends State<SceneSevenView> {
           onSelected: () => _talkToTavernkeeper(localizations),
         ),
       if (_isInvestigationPhase &&
-          _investigationClueCount == 0 &&
           _gameState.hasStoryFlag(MpStoryFlags.janaHiddenTruthKnown) &&
           _gameState.sceneSevenDefendedTavernkeeper &&
           _gameState.hasStoryFlag(MpStoryFlags.tavernkeeperBriefed) &&
@@ -247,14 +295,12 @@ class _SceneSevenViewState extends State<SceneSevenView> {
         ),
       ],
       if (_isInvestigationPhase &&
-          _investigationClueCount == 0 &&
           !_gameState.hasStoryFlag(MpStoryFlags.janaAskedLastSeen))
         NarrativeChoice(
           label: localizations.sceneSevenChoiceAskJanaLastSeen,
           onSelected: () => _askJanaLastSeen(localizations),
         ),
       if (_isInvestigationPhase &&
-          _investigationClueCount == 0 &&
           _gameState.hasStoryFlag(MpStoryFlags.janaAskedLastSeen) &&
           !_gameState.hasStoryFlag(MpStoryFlags.janaHiddenTruthKnown))
         NarrativeChoice(
@@ -262,8 +308,7 @@ class _SceneSevenViewState extends State<SceneSevenView> {
           onSelected: () => _askJanaTruth(localizations),
         ),
       if (_isInvestigationPhase &&
-          _investigationClueCount == 0 &&
-          _gameState.hasStoryFlag(MpStoryFlags.janaHiddenTruthKnown) &&
+          !_gameState.hasStoryFlag(MpStoryFlags.bandQuestActive) &&
           !_gameState.hasStoryFlag(MpStoryFlags.bandAskedAboutMila))
         NarrativeChoice(
           label: localizations.sceneSevenChoiceAskBandAboutMila,
@@ -272,29 +317,33 @@ class _SceneSevenViewState extends State<SceneSevenView> {
       if (_isInvestigationPhase &&
           !_isShedAccessPhase &&
           _gameState.hasStoryFlag(MpStoryFlags.janaHiddenTruthKnown)) ...[
-        if (_investigationClueCount == 0)
+        if (!_gameState.hasStoryFlag(MpStoryFlags.tavernYardSearched))
           NarrativeChoice(
-            label: localizations.sceneSevenChoiceInspectRibbon,
-            onSelected: () => _inspectRibbon(localizations),
+            label: localizations.sceneSevenChoiceSearchTavernYard,
+            onSelected: () => _searchTavernYard(localizations),
           ),
-        if (_gameState.hasStoryFlag(MpStoryFlags.blueRibbonInspected) &&
-            !_gameState.hasStoryFlag(MpStoryFlags.pipeAshInspected))
-          NarrativeChoice(
-            label: localizations.sceneSevenChoiceInspectAsh,
-            onSelected: () => _inspectAsh(localizations),
-          ),
-        if (_gameState.hasStoryFlag(MpStoryFlags.pipeAshInspected) &&
-            !_gameState.hasStoryFlag(MpStoryFlags.cartTracksInspected))
-          NarrativeChoice(
-            label: localizations.sceneSevenChoiceInspectTracks,
-            onSelected: () => _inspectTracks(localizations),
-          ),
-        if (_gameState.hasStoryFlag(MpStoryFlags.cartTracksInspected) &&
-            !_gameState.hasStoryFlag(MpStoryFlags.stableSearched))
-          NarrativeChoice(
-            label: localizations.sceneSevenChoiceSearchStable,
-            onSelected: () => _searchStable(localizations),
-          ),
+        if (_gameState.hasStoryFlag(MpStoryFlags.tavernYardSearched)) ...[
+          if (!_gameState.hasStoryFlag(MpStoryFlags.blueRibbonInspected))
+            NarrativeChoice(
+              label: localizations.sceneSevenChoiceInspectRibbon,
+              onSelected: () => _inspectRibbon(localizations),
+            ),
+          if (!_gameState.hasStoryFlag(MpStoryFlags.pipeAshInspected))
+            NarrativeChoice(
+              label: localizations.sceneSevenChoiceInspectAsh,
+              onSelected: () => _inspectAsh(localizations),
+            ),
+          if (!_gameState.hasStoryFlag(MpStoryFlags.cartTracksInspected))
+            NarrativeChoice(
+              label: localizations.sceneSevenChoiceInspectTracks,
+              onSelected: () => _inspectTracks(localizations),
+            ),
+          if (_canSearchStable)
+            NarrativeChoice(
+              label: localizations.sceneSevenChoiceSearchStable,
+              onSelected: () => _searchStable(localizations),
+            ),
+        ],
       ],
       if (_isShedAccessPhase &&
           !_gameState.hasStoryFlag(MpStoryFlags.coalShedUnlocked)) ...[
@@ -314,6 +363,7 @@ class _SceneSevenViewState extends State<SceneSevenView> {
         ),
       ],
       if (_isMilaPhase &&
+          !_bandJobMilaPhase &&
           !_gameState.hasStoryFlag(MpStoryFlags.milaReassured) &&
           !_gameState.hasStoryFlag(MpStoryFlags.milaThreatened)) ...[
         NarrativeChoice(
@@ -326,6 +376,7 @@ class _SceneSevenViewState extends State<SceneSevenView> {
         ),
       ],
       if (_isMilaPhase &&
+          !_bandJobMilaPhase &&
           (_gameState.hasStoryFlag(MpStoryFlags.milaReassured) ||
               _gameState.hasStoryFlag(MpStoryFlags.milaThreatened)) &&
           !_gameState.hasStoryFlag(MpStoryFlags.milaQuestioned))
@@ -334,6 +385,7 @@ class _SceneSevenViewState extends State<SceneSevenView> {
           onSelected: () => _askMilaWhatSheSaw(localizations),
         ),
       if (_isMilaPhase &&
+          !_bandJobMilaPhase &&
           (_gameState.hasStoryFlag(MpStoryFlags.milaReassured) ||
               _gameState.hasStoryFlag(MpStoryFlags.milaThreatened)) &&
           _bandAtCoalShed &&
@@ -344,7 +396,8 @@ class _SceneSevenViewState extends State<SceneSevenView> {
         ),
         if (_hasAnyBobbyPin ||
             _gameState.awareness >= 5 ||
-            _gameState.hasStoryFlag(MpStoryFlags.tavernkeeperBriefed))
+            _gameState.hasStoryFlag(MpStoryFlags.tavernkeeperBriefed) ||
+            _gameState.hasStoryFlag(MpStoryFlags.bandDoubleAgent))
           NarrativeChoice(
             label: localizations.sceneSevenChoiceRescueStealth,
             onSelected: () => _rescueMilaStealth(localizations),
@@ -354,21 +407,26 @@ class _SceneSevenViewState extends State<SceneSevenView> {
             label: localizations.sceneSevenChoiceRescueDeception,
             onSelected: () => _rescueMilaDeception(localizations),
           ),
+        if (_hasFullMilaRansom)
+          NarrativeChoice(
+            label: localizations.sceneSevenChoicePayBandForMila,
+            onSelected: () => _payBandForMila(localizations),
+          ),
         if (_gameState.ruthlessness >= 3 || _gameState.conviction >= 4)
           NarrativeChoice(
-            label: localizations.sceneSevenChoiceRescueBargain,
-            onSelected: () => _rescueMilaBargain(localizations),
+            label: localizations.sceneSevenChoiceSellMilaToBand,
+            onSelected: () => _sellMilaToBand(localizations),
           ),
       ],
       if (_isInvestigationPhase &&
           _investigationClueCount == 0 &&
-          _gameState.hasStoryFlag(MpStoryFlags.janaHiddenTruthKnown) &&
+          _gameState.hasStoryFlag(MpStoryFlags.bandDrankWith) &&
           _lowEmpathyBandPath &&
           (_gameState.sceneSevenJoinedBullies ||
               _gameState.hasStoryFlag(MpStoryFlags.bandDrankWith)) &&
           !_gameState.hasStoryFlag(MpStoryFlags.bandQuestActive))
         NarrativeChoice(
-          label: localizations.sceneSevenChoiceJoinBandJob,
+          label: localizations.sceneSevenChoiceTalkToBert,
           onSelected: () => _joinBandJob(localizations),
         ),
       if (_gameState.hasStoryFlag(MpStoryFlags.bandQuestActive) &&
@@ -388,13 +446,37 @@ class _SceneSevenViewState extends State<SceneSevenView> {
       ],
       if (_gameState.hasStoryFlag(MpStoryFlags.bandQuestCommitted) &&
           _isMilaPhase &&
-          _bandAtCoalShed &&
           !_gameState.sceneSevenChildAbandoned)
         NarrativeChoice(
           label: localizations.sceneSevenChoiceHandMilaBuyer,
           onSelected: () => _handMilaToBuyer(localizations),
         ),
-      if (_gameState.sceneSevenChildRescued && !_questResolved) ...[
+      if (_gameState.hasStoryFlag(MpStoryFlags.bandDoubleAgent) &&
+          _isMilaPhase &&
+          !_gameState.sceneSevenChildAbandoned)
+        NarrativeChoice(
+          label: localizations.sceneSevenChoiceDoubleAgentRescueMila,
+          onSelected: () => _rescueMilaAsDoubleAgent(localizations),
+        ),
+      if (_awaitingMilaDisposition) ...[
+        NarrativeChoice(
+          label: localizations.sceneSevenChoiceBringMilaToJana,
+          onSelected: () => _bringMilaToJana(localizations),
+        ),
+        if (!_milaRescuedByDeception)
+          NarrativeChoice(
+            label: localizations.sceneSevenChoiceSellMilaAfterRescue,
+            onSelected: () => _sellMilaAfterRescue(localizations),
+          ),
+        if (!_milaRescuedByDeception && !_milaRescuedByBandBetrayal)
+          NarrativeChoice(
+            label: localizations.sceneSevenChoiceKillMila,
+            onSelected: () => _killMila(localizations),
+          ),
+      ],
+      if (_gameState.sceneSevenChildRescued &&
+          _milaReturnedToJana &&
+          !_questResolved) ...[
         NarrativeChoice(
           label: localizations.sceneSevenChoiceReturnChildRefuseReward,
           onSelected: () => _returnChildRefuseReward(localizations),
@@ -416,6 +498,11 @@ class _SceneSevenViewState extends State<SceneSevenView> {
         NarrativeChoice(
           label: localizations.sceneSevenChoiceConsensualIntimacy,
           onSelected: () => _consensualIntimacy(localizations),
+        ),
+      if (_sceneCanWrapUp)
+        NarrativeChoice(
+          label: localizations.mpTravelChoiceValley,
+          onSelected: () => _leaveForValley(localizations),
         ),
     ];
   }
@@ -506,18 +593,77 @@ class _SceneSevenViewState extends State<SceneSevenView> {
     );
   }
 
+  void _bringMilaToJana(AppLocalizations localizations) {
+    final output = _milaRescuedByDeception
+        ? localizations.sceneSevenBringMilaToHideoutOutput
+        : localizations.sceneSevenBringMilaToJanaOutput;
+    final flags = [
+      MpStoryFlags.milaReturnedToJana,
+      if (_milaRescuedByDeception) MpStoryFlags.janaHideoutReached,
+    ];
+    _applyChoice(
+      localizations.sceneSevenChoiceBringMilaToJana,
+      output,
+      _gameState
+          .applyDelta(const GameStateDelta(empathy: 1))
+          .withStoryFlags(flags),
+    );
+  }
+
+  void _sellMilaAfterRescue(AppLocalizations localizations) {
+    final output = _milaRescuedByBandBetrayal
+        ? localizations.sceneSevenSellMilaToBandOutput
+        : localizations.sceneSevenSellMilaAfterRescueOutput;
+    _applyChoice(
+      localizations.sceneSevenChoiceSellMilaAfterRescue,
+      output,
+      _gameState
+          .applyDelta(
+            const GameStateDelta(empathy: -6, ruthlessness: 5, influence: -2),
+          )
+          .copyWith(sceneSevenChildAbandoned: true)
+          .withStoryFlags(const [
+            MpStoryFlags.milaSoldOrAbandoned,
+            MpStoryFlags.milaSoldAfterRescue,
+            MpStoryFlags.janaLiedToAboutMila,
+          ])
+          .withInventoryFlags(const [MpInventoryFlags.roadToken]),
+    );
+  }
+
+  void _killMila(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSevenChoiceKillMila,
+      localizations.sceneSevenKillMilaOutput,
+      _gameState
+          .applyDelta(
+            const GameStateDelta(empathy: -8, ruthlessness: 7, influence: -3),
+          )
+          .copyWith(sceneSevenChildAbandoned: true)
+          .withStoryFlags(const [
+            MpStoryFlags.milaSoldOrAbandoned,
+            MpStoryFlags.milaKilledByPlayer,
+            MpStoryFlags.janaLiedToAboutMila,
+          ]),
+    );
+  }
+
   void _returnChildTakeReward(AppLocalizations localizations) {
     _applyChoice(
       localizations.sceneSevenChoiceReturnChildTakeReward,
-      localizations.sceneSevenReturnChildTakeRewardOutput,
+      '${localizations.sceneSevenReturnChildTakeRewardOutput}\n\n'
+      '${localizations.sceneSevenMilaSavedBandSurvivesOutput}',
       _gameState.copyWith(sceneSevenTookReward: true),
     );
   }
 
   void _demandSexualPayment(AppLocalizations localizations) {
+    final paymentOutput = _janaHideoutReached
+        ? localizations.sceneSevenDemandIntimatePaymentHideoutOutput
+        : localizations.sceneSevenDemandIntimatePaymentExpandedOutput;
     _applyChoice(
       localizations.sceneSevenChoiceDemandSexualPayment,
-      '${localizations.sceneSevenDemandIntimatePaymentExpandedOutput}\n\n'
+      '$paymentOutput\n\n'
       '${localizations.sceneSevenMilaReturnedCorruptRewardOutput}',
       _gameState
           .applyDelta(const GameStateDelta(ruthlessness: 3, empathy: -2))
@@ -533,21 +679,26 @@ class _SceneSevenViewState extends State<SceneSevenView> {
   }
 
   List<NarrativeChoice> _bandAmbushChoices(AppLocalizations localizations) {
+    final knifeRecognized = _gameState.hasStoryFlag(
+      MpStoryFlags.knifeRecognizedByBand,
+    );
     return [
-      NarrativeChoice(
-        label: localizations.sceneSevenChoiceTalkDownBand,
-        onSelected: () => _talkDownBand(localizations),
-      ),
-      if (_gameState.hasKnife)
+      if (!knifeRecognized) ...[
         NarrativeChoice(
-          label: localizations.sceneSevenChoiceHideKnife,
-          onSelected: () => _hideKnife(localizations),
+          label: localizations.sceneSevenChoiceTalkDownBand,
+          onSelected: () => _talkDownBand(localizations),
         ),
-      NarrativeChoice(
-        label: localizations.sceneSevenChoiceLetBandSearch,
-        onSelected: () => _letBandSearch(localizations),
-      ),
-      if (_gameState.hasStoryFlag(MpStoryFlags.knifeRecognizedByBand)) ...[
+        if (_gameState.hasKnife)
+          NarrativeChoice(
+            label: localizations.sceneSevenChoiceHideKnife,
+            onSelected: () => _hideKnife(localizations),
+          ),
+        NarrativeChoice(
+          label: localizations.sceneSevenChoiceLetBandSearch,
+          onSelected: () => _letBandSearch(localizations),
+        ),
+      ],
+      if (knifeRecognized) ...[
         NarrativeChoice(
           label: localizations.sceneSevenChoiceKnifeTruth,
           onSelected: () => _tellKnifeTruth(localizations),
@@ -806,6 +957,16 @@ class _SceneSevenViewState extends State<SceneSevenView> {
     );
   }
 
+  void _searchTavernYard(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSevenChoiceSearchTavernYard,
+      localizations.sceneSevenSearchTavernYardOutput,
+      _gameState.applyDelta(const GameStateDelta(awareness: 1)).withStoryFlags(
+        const [MpStoryFlags.tavernYardSearched],
+      ),
+    );
+  }
+
   void _inspectRibbon(AppLocalizations localizations) => _addClue(
     localizations.sceneSevenChoiceInspectRibbon,
     localizations.sceneSevenInspectBlueRibbonOutput,
@@ -926,12 +1087,7 @@ class _SceneSevenViewState extends State<SceneSevenView> {
   }
 
   void _rescueMilaFight(AppLocalizations localizations) {
-    _completeMilaRescue(
-      localizations.sceneSevenChoiceRescueFight,
-      localizations.sceneSevenRescueMilaFightExtendedOutput,
-      const GameStateDelta(empathy: 2, conviction: 2, health: -12),
-      bandDefeated: true,
-    );
+    _showGameOver(localizations.sceneSevenBandKillsYouOutput);
   }
 
   void _rescueMilaStealth(AppLocalizations localizations) {
@@ -947,14 +1103,49 @@ class _SceneSevenViewState extends State<SceneSevenView> {
       localizations.sceneSevenChoiceRescueDeception,
       localizations.sceneSevenRescueMilaDeceptionOutput,
       const GameStateDelta(empathy: 1, conviction: 2),
+      extraFlags: const [MpStoryFlags.milaRescuedByDeception],
     );
   }
 
-  void _rescueMilaBargain(AppLocalizations localizations) {
+  void _payBandForMila(AppLocalizations localizations) {
     _completeMilaRescue(
-      localizations.sceneSevenChoiceRescueBargain,
-      localizations.sceneSevenRescueMilaBargainOutput,
-      const GameStateDelta(ruthlessness: 1, conviction: 1),
+      localizations.sceneSevenChoicePayBandForMila,
+      localizations.sceneSevenPayBandForMilaOutput,
+      const GameStateDelta(empathy: 1, conviction: 1, influence: -1),
+      extraFlags: const [MpStoryFlags.milaRansomedFromBand],
+      nextStateOverride: _gameState.copyWith(
+        hasSmallCoins: false,
+        hasHalfThinRing: false,
+        hasStrangeCoin: false,
+        hasRustySword: false,
+        hasOldArmor: false,
+      ),
+    );
+  }
+
+  void _sellMilaToBand(AppLocalizations localizations) {
+    _applyChoice(
+      localizations.sceneSevenChoiceSellMilaToBand,
+      '${localizations.sceneSevenSellMilaToBandOutput}\n\n'
+      '${localizations.sceneSevenBandEndingOutput}',
+      _gameState
+          .applyDelta(const GameStateDelta(empathy: -5, ruthlessness: 5))
+          .copyWith(sceneSevenChildAbandoned: true)
+          .withStoryFlags(const [
+            MpStoryFlags.milaSoldOrAbandoned,
+            MpStoryFlags.milaSoldToBand,
+            MpStoryFlags.janaLiedToAboutMila,
+          ])
+          .withInventoryFlags(const [MpInventoryFlags.roadToken]),
+    );
+  }
+
+  void _rescueMilaAsDoubleAgent(AppLocalizations localizations) {
+    _completeMilaRescue(
+      localizations.sceneSevenChoiceDoubleAgentRescueMila,
+      localizations.sceneSevenDoubleAgentRescueMilaOutput,
+      const GameStateDelta(empathy: 2, awareness: 1, conviction: 2),
+      extraFlags: const [MpStoryFlags.bandDoubleAgentRescue],
     );
   }
 
@@ -963,24 +1154,27 @@ class _SceneSevenViewState extends State<SceneSevenView> {
     String output,
     GameStateDelta delta, {
     bool bandDefeated = false,
+    List<String> extraFlags = const [],
+    GameState? nextStateOverride,
   }) {
     _applyChoice(
       label,
       output,
-      _gameState
+      (nextStateOverride ?? _gameState)
           .applyDelta(delta)
           .copyWith(sceneSevenChildRescued: true)
           .withStoryFlags([
             MpStoryFlags.milaRescued,
             if (bandDefeated) MpStoryFlags.bandDefeated,
             if (!bandDefeated) MpStoryFlags.bandSurvives,
+            ...extraFlags,
           ]),
     );
   }
 
   void _joinBandJob(AppLocalizations localizations) {
     _applyChoice(
-      localizations.sceneSevenChoiceJoinBandJob,
+      localizations.sceneSevenChoiceTalkToBert,
       localizations.sceneSevenBandQuestIntroOutput,
       _gameState.withStoryFlags(const [MpStoryFlags.bandQuestActive]),
     );
@@ -1061,9 +1255,12 @@ class _SceneSevenViewState extends State<SceneSevenView> {
   }
 
   void _consensualIntimacy(AppLocalizations localizations) {
+    final output = _janaHideoutReached
+        ? localizations.sceneSevenJanaConsensualHideoutOutput
+        : localizations.sceneSevenJanaConsensualIntimacyOutput;
     _applyChoice(
       localizations.sceneSevenChoiceConsensualIntimacy,
-      localizations.sceneSevenJanaConsensualIntimacyOutput,
+      output,
       _gameState
           .applyDelta(const GameStateDelta(awareness: 3, empathy: 1))
           .copyWith(fragmentedMemoryUnlocked: true)
@@ -1072,6 +1269,22 @@ class _SceneSevenViewState extends State<SceneSevenView> {
             MpStoryFlags.janaFlashbackUnlocked,
             MpStoryFlags.janaConsensualIntimacy,
           ]),
+    );
+  }
+
+  void _leaveForValley(AppLocalizations localizations) {
+    final nextGameState = _gameState
+        .copyWith(ravnicaRouteKnown: true, mpTravelDestinationChosen: true)
+        .addNarrativeHistoryEntry(
+          sceneRoute: mpTravelRoute,
+          choiceLabel: localizations.mpTravelChoiceValley,
+          output: localizations.mpTravelValleyOutput,
+        );
+    unawaited(_saveAutosave(nextGameState, mpTravelRoute));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (context) => MpTravelView(initialGameState: nextGameState),
+      ),
     );
   }
 
