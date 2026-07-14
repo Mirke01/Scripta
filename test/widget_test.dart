@@ -1407,7 +1407,7 @@ void main() {
     expect(find.textContaining('Quest started'), findsNothing);
   });
 
-  testWidgets('old mill opening-only choices disappear after another choice', (
+  testWidgets('old mill gates sickness and entry until Una worsens', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
@@ -1430,7 +1430,9 @@ void main() {
     );
 
     expect(find.text('Reassure Una'), findsOneWidget);
-    expect(find.text('"I have heard that today."'), findsOneWidget);
+    expect(find.text('"I have heard that today."'), findsNothing);
+    expect(find.text('Ask about the sickness'), findsNothing);
+    expect(find.text('Enter the mill'), findsNothing);
 
     final whoAreYou = find.text('"Who are you?"');
     await tester.ensureVisible(whoAreYou);
@@ -1438,7 +1440,60 @@ void main() {
     await tester.pump();
 
     expect(find.text('Reassure Una'), findsNothing);
-    expect(find.text('"I have heard that today."'), findsNothing);
+    expect(find.text('Ask about the sickness'), findsNothing);
+    expect(find.text('Enter the mill'), findsNothing);
+
+    final knewEleanor = find.text('"You knew Eleanor?"');
+    await tester.ensureVisible(knewEleanor);
+    await tester.tap(knewEleanor);
+    await tester.pump();
+
+    expect(find.text('Ask about the sickness'), findsOneWidget);
+    expect(find.text('Enter the mill'), findsOneWidget);
+  });
+
+  testWidgets('Mara asks about missing Una before related choices appear', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSixView(),
+      ),
+    );
+
+    expect(find.text('"She chose another path."'), findsNothing);
+    expect(find.text('"Help me, and I may still help her."'), findsNothing);
+    expect(find.text('Ask about the sickness'), findsNothing);
+    expect(find.text('Ask what waits behind the mill'), findsNothing);
+
+    final whoAreYou = find.text('"Who are you?"');
+    await tester.ensureVisible(whoAreYou);
+    await tester.tap(whoAreYou);
+    await tester.pump();
+
+    expect(find.textContaining('And where is Una?'), findsOneWidget);
+    expect(find.text('"She chose another path."'), findsOneWidget);
+    expect(find.text('"Help me, and I may still help her."'), findsOneWidget);
+    expect(find.text('Ask about the sickness'), findsNothing);
+    expect(find.text('Ask what waits behind the mill'), findsNothing);
+
+    final offerHelp = find.text('"Help me, and I may still help her."');
+    await tester.ensureVisible(offerHelp);
+    await tester.tap(offerHelp);
+    await tester.pump();
+
+    expect(find.textContaining('If Una still breathes'), findsOneWidget);
+    expect(find.text('"She chose another path."'), findsNothing);
+    expect(find.text('Ask about the sickness'), findsOneWidget);
+    expect(find.text('Ask what waits behind the mill'), findsOneWidget);
   });
 
   testWidgets('old mill remedy stabilizes Una before the forest path', (
@@ -1499,8 +1554,21 @@ void main() {
     await tester.tap(prepareRemedy);
     await tester.pump();
 
-    expect(find.textContaining('This is not the cure'), findsOneWidget);
-    expect(find.textContaining('I need three days'), findsOneWidget);
+    expect(find.textContaining('The remedy is working'), findsOneWidget);
+    expect(find.textContaining('I will cure her completely'), findsOneWidget);
+    expect(find.textContaining('Goodbye, Una.'), findsOneWidget);
+    final state = tester
+        .widget<NarrativeSceneView>(find.byType(NarrativeSceneView))
+        .saveGameData
+        ?.gameState;
+    final remedyWrapUp = state!
+        .narrativeHistoryForScene(sceneSixRoute)
+        .last
+        .output;
+    expect(
+      remedyWrapUp,
+      contains('Una will not continue down the road with you'),
+    );
     expect(find.text('Follow Eleanor\'s path behind the mill'), findsOneWidget);
     expect(find.textContaining('Quest started'), findsNothing);
   });
@@ -1540,13 +1608,55 @@ void main() {
 
     expect(find.textContaining('rusted sword'), findsOneWidget);
 
-    final leaveForValley = find.text('Leave the mill road for the Valley');
+    final leaveForValley = find.text(
+      'Continue from the cave toward the Valley',
+    );
     await tester.ensureVisible(leaveForValley);
     await tester.tap(leaveForValley);
     await tester.pumpAndSettle();
 
     expect(find.text('Scene 7 - The Roadside Tavern'), findsWidgets);
     expect(find.text('Stand up for the tavernkeeper'), findsOneWidget);
+  });
+
+  testWidgets('cave cache uses a carried bobby pin for the quiet outcome', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSixView(
+          initialGameState: GameState(
+            awareness: 3,
+            hasBobbyPin: true,
+            sceneSixForestPathFound: true,
+            sceneSixCaveMouthFound: true,
+            sceneSixEnteredCave: true,
+          ),
+        ),
+      ),
+    );
+
+    final openCache = find.text('Open the swollen cache');
+    await tester.ensureVisible(openCache);
+    await tester.tap(openCache);
+    await tester.pump();
+
+    expect(find.textContaining('The wire finds the old lock'), findsOneWidget);
+    expect(find.textContaining('The lock refuses you'), findsNothing);
+    final state = tester
+        .widget<NarrativeSceneView>(find.byType(NarrativeSceneView))
+        .saveGameData
+        ?.gameState;
+    expect(state?.sceneSixCaveCacheOpened, isTrue);
+    expect(state?.awareness, 5);
   });
 
   testWidgets('mill interior hides Mara dialogue and supports reentry', (
@@ -1562,7 +1672,12 @@ void main() {
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
-        home: SceneSixView(initialGameState: GameState(hasKnife: true)),
+        home: SceneSixView(
+          initialGameState: GameState(
+            hasKnife: true,
+            sceneSixAskedAboutEleanor: true,
+          ),
+        ),
       ),
     );
 
@@ -1605,7 +1720,11 @@ void main() {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           home: SceneSixView(
-            initialGameState: GameState(hasKnife: hasKnife, health: 50),
+            initialGameState: GameState(
+              hasKnife: hasKnife,
+              health: 50,
+              sceneSixAskedAboutEleanor: true,
+            ),
           ),
         ),
       );
@@ -1737,12 +1856,12 @@ void main() {
 
     for (final label in [
       'Join the men at the counter',
-      'Talk to Bert',
+      'Talk to Mali Radojica',
       'Ask the band about the road',
       'Drink with them',
       'Speak with the woman in the red shawl',
       '"What are you paying?"',
-      'Talk to Bert',
+      'Talk to Mali Radojica',
       'Take the job to betray them',
       'Betray the band and get Mila out',
       'Take Mila back to Jana',
@@ -1905,8 +2024,8 @@ void main() {
 
     expect(find.text('Pick the charcoal-shed lock'), findsOneWidget);
     expect(find.text('Force the charcoal-shed door'), findsOneWidget);
-    expect(find.text("Accept Bert's job"), findsNothing);
-    expect(find.text('Talk to Bert'), findsNothing);
+    expect(find.text("Accept Mali Radojica's job"), findsNothing);
+    expect(find.text('Talk to Mali Radojica'), findsNothing);
     expect(find.text('Ask what she has not told you'), findsNothing);
   });
 
@@ -2012,7 +2131,7 @@ void main() {
 
       expect(find.text('Demand more than coin'), findsOneWidget);
       expect(find.text('Inspect the blue ribbon'), findsNothing);
-      expect(find.text("Accept Bert's job"), findsNothing);
+      expect(find.text("Accept Mali Radojica's job"), findsNothing);
     },
   );
 
@@ -2104,7 +2223,10 @@ void main() {
       isNot(contains('Take the job to betray them')),
     );
     expect(firstInvestigationDecision, isNot(contains('Search the stable')));
-    expect(firstInvestigationDecision, isNot(contains('Talk to Bert')));
+    expect(
+      firstInvestigationDecision,
+      isNot(contains('Talk to Mali Radojica')),
+    );
 
     final laterInvestigationDecision = await choiceLabels(
       const GameState(
@@ -2325,7 +2447,7 @@ void main() {
     );
 
     expect(find.text('Take Mila back to Jana'), findsOneWidget);
-    expect(find.text('Sell Mila back to Bert'), findsNothing);
+    expect(find.text('Sell Mila back to Mali Radojica'), findsNothing);
     expect(find.text('Make sure Mila tells no one'), findsNothing);
 
     await tester.tap(find.text('Take Mila back to Jana'));
@@ -2371,11 +2493,11 @@ void main() {
     );
 
     expect(find.text('Take Mila back to Jana'), findsOneWidget);
-    expect(find.text('Sell Mila back to Bert'), findsOneWidget);
+    expect(find.text('Sell Mila back to Mali Radojica'), findsOneWidget);
     expect(find.text('Make sure Mila tells no one'), findsNothing);
 
-    await tester.ensureVisible(find.text('Sell Mila back to Bert'));
-    await tester.tap(find.text('Sell Mila back to Bert'));
+    await tester.ensureVisible(find.text('Sell Mila back to Mali Radojica'));
+    await tester.tap(find.text('Sell Mila back to Mali Radojica'));
     await tester.pump();
 
     expect(
@@ -2443,52 +2565,53 @@ void main() {
     expect(state.hasOldArmor, isFalse);
   });
 
-  testWidgets('bargain route can sell Mila to Bert instead of rescuing her', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        locale: Locale('en'),
-        localizationsDelegates: [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: SceneSevenView(
-          initialGameState: GameState(
-            ruthlessness: 3,
-            sceneSevenMetJana: true,
-            sceneSevenAcceptedChildQuest: true,
-            storyFlags: {
-              MpStoryFlags.coalShedUnlocked,
-              MpStoryFlags.milaFound,
-              MpStoryFlags.milaThreatened,
-              MpStoryFlags.milaQuestioned,
-              MpStoryFlags.bandArrivedAtCoalShed,
-            },
+  testWidgets(
+    'bargain route can sell Mila to Mali Radojica instead of rescuing her',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SceneSevenView(
+            initialGameState: GameState(
+              ruthlessness: 3,
+              sceneSevenMetJana: true,
+              sceneSevenAcceptedChildQuest: true,
+              storyFlags: {
+                MpStoryFlags.coalShedUnlocked,
+                MpStoryFlags.milaFound,
+                MpStoryFlags.milaThreatened,
+                MpStoryFlags.milaQuestioned,
+                MpStoryFlags.bandArrivedAtCoalShed,
+              },
+            ),
           ),
         ),
-      ),
-    );
+      );
 
-    await tester.ensureVisible(find.text('Sell Mila to Bert'));
-    await tester.tap(find.text('Sell Mila to Bert'));
-    await tester.pump();
+      await tester.ensureVisible(find.text('Sell Mila to Mali Radojica'));
+      await tester.tap(find.text('Sell Mila to Mali Radojica'));
+      await tester.pump();
 
-    expect(
-      find.textContaining('A witness who can still become a corpse'),
-      findsOneWidget,
-    );
-    final state = tester
-        .widget<NarrativeSceneView>(find.byType(NarrativeSceneView))
-        .saveGameData!
-        .gameState!;
-    expect(state.sceneSevenChildAbandoned, isTrue);
-    expect(state.hasStoryFlag(MpStoryFlags.milaSoldToBand), isTrue);
-    expect(state.hasStoryFlag(MpStoryFlags.janaLiedToAboutMila), isTrue);
-  });
+      expect(
+        find.textContaining('A witness who can still become a corpse'),
+        findsOneWidget,
+      );
+      final state = tester
+          .widget<NarrativeSceneView>(find.byType(NarrativeSceneView))
+          .saveGameData!
+          .gameState!;
+      expect(state.sceneSevenChildAbandoned, isTrue);
+      expect(state.hasStoryFlag(MpStoryFlags.milaSoldToBand), isTrue);
+      expect(state.hasStoryFlag(MpStoryFlags.janaLiedToAboutMila), isTrue);
+    },
+  );
 
   testWidgets(
     'rescued Mila must be returned or betrayed before reward choices',
@@ -2514,12 +2637,12 @@ void main() {
       );
 
       expect(find.text('Take Mila back to Jana'), findsOneWidget);
-      expect(find.text('Sell Mila back to Bert'), findsOneWidget);
+      expect(find.text('Sell Mila back to Mali Radojica'), findsOneWidget);
       expect(find.text('Make sure Mila tells no one'), findsOneWidget);
       expect(find.text('Return the child and refuse payment'), findsNothing);
 
-      await tester.ensureVisible(find.text('Sell Mila back to Bert'));
-      await tester.tap(find.text('Sell Mila back to Bert'));
+      await tester.ensureVisible(find.text('Sell Mila back to Mali Radojica'));
+      await tester.tap(find.text('Sell Mila back to Mali Radojica'));
       await tester.pump();
 
       expect(find.textContaining('Changed the cost'), findsOneWidget);

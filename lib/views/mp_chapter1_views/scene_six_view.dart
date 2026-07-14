@@ -126,6 +126,20 @@ class _SceneSixViewState extends State<SceneSixView> {
     if (_gameState.sceneSixInsideMill) {
       return _millChoices(localizations);
     }
+    if (!_unaIsWithPlayer &&
+        _gameState.sceneSixAskedMaraIdentity &&
+        !_gameState.sceneSixAddressedMissingUna) {
+      return [
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceSheChoseAnotherPath,
+          onSelected: () => _sayUnaChoseAnotherPath(localizations),
+        ),
+        NarrativeChoice(
+          label: localizations.sceneSixChoiceHelpMeHelpHer,
+          onSelected: () => _askHelpForUna(localizations),
+        ),
+      ];
+    }
 
     return [
       if (_unaIsWithPlayer &&
@@ -136,18 +150,6 @@ class _SceneSixViewState extends State<SceneSixView> {
           label: localizations.sceneSixChoiceReassureUna,
           onSelected: () => _reassureUna(localizations),
         ),
-      if (_isOpeningMoment && !_gameState.sceneSixHeardDeadClaim)
-        NarrativeChoice(
-          label: localizations.sceneSixChoiceHeardThatToday,
-          onSelected: () => _heardThatToday(localizations),
-        ),
-      if (_gameState.sceneSixHeardDeadClaim &&
-          _gameState.awareness >= 5 &&
-          !_gameState.sceneSixAskedFearMemory)
-        NarrativeChoice(
-          label: localizations.sceneSixChoiceAskFearMemory,
-          onSelected: () => _askFearMemory(localizations),
-        ),
       if (!_gameState.sceneSixAskedMaraIdentity)
         NarrativeChoice(
           label: localizations.sceneSixChoiceWhoAreYou,
@@ -155,6 +157,7 @@ class _SceneSixViewState extends State<SceneSixView> {
         ),
       if ((_gameState.knowsEleanorName ||
               _gameState.sceneSixAskedMaraIdentity) &&
+          (_unaIsWithPlayer || _gameState.sceneSixAddressedMissingUna) &&
           !_gameState.sceneSixAskedAboutEleanor)
         NarrativeChoice(
           label: localizations.sceneSixChoiceKnewEleanor,
@@ -177,27 +180,15 @@ class _SceneSixViewState extends State<SceneSixView> {
           label: localizations.sceneSixChoiceWhySaveMe,
           onSelected: () => _askWhySaved(localizations),
         ),
-      if (!_gameState.sceneSixAskedSickness)
+      if ((_unaIsWithPlayer
+              ? _gameState.sceneSixAskedAboutEleanor
+              : _gameState.sceneSixAddressedMissingUna) &&
+          !_gameState.sceneSixAskedSickness)
         NarrativeChoice(
           label: localizations.sceneSixChoiceAskSickness,
           onSelected: () => _askSickness(localizations),
         ),
-      if (!_unaIsWithPlayer && !_gameState.sceneSixAddressedMissingUna) ...[
-        NarrativeChoice(
-          label: localizations.sceneSixChoiceSheChoseAnotherPath,
-          onSelected: () => _sayUnaChoseAnotherPath(localizations),
-        ),
-        NarrativeChoice(
-          label: localizations.sceneSixChoiceHelpMeHelpHer,
-          onSelected: () => _askHelpForUna(localizations),
-        ),
-      ],
-      if (!_gameState.sceneSixEnteredMill)
-        NarrativeChoice(
-          label: localizations.sceneSixChoiceEnterMill,
-          onSelected: () => _enterMill(localizations),
-        ),
-      if (_gameState.sceneSixEnteredMill)
+      if (_gameState.sceneSixAskedAboutEleanor)
         NarrativeChoice(
           label: localizations.sceneSixChoiceEnterMill,
           onSelected: () => _enterMill(localizations),
@@ -207,7 +198,8 @@ class _SceneSixViewState extends State<SceneSixView> {
           label: localizations.sceneSixChoiceAskSoundBelow,
           onSelected: () => _askSoundBelow(localizations),
         ),
-      if (_gameState.sceneSixEnteredMill &&
+      if ((_gameState.sceneSixEnteredMill ||
+              (!_unaIsWithPlayer && _gameState.sceneSixAddressedMissingUna)) &&
           !_gameState.sceneSixAskedForestWarning)
         NarrativeChoice(
           label: localizations.sceneSixChoiceAskForestWarning,
@@ -339,31 +331,14 @@ class _SceneSixViewState extends State<SceneSixView> {
     );
   }
 
-  void _heardThatToday(AppLocalizations localizations) {
-    final output = _gameState.awareness >= 5
-        ? '${localizations.sceneSixHeardThatTodayOutput}\n\n${localizations.sceneSixFearMemoryUnlockedOutput}'
-        : localizations.sceneSixHeardThatTodayOutput;
-    _applyChoice(
-      localizations.sceneSixChoiceHeardThatToday,
-      output,
-      _gameState.copyWith(sceneSixHeardDeadClaim: true),
-    );
-  }
-
-  void _askFearMemory(AppLocalizations localizations) {
-    _applyChoice(
-      localizations.sceneSixChoiceAskFearMemory,
-      localizations.sceneSixAskFearMemoryOutput,
-      _gameState
-          .applyDelta(const GameStateDelta(awareness: 1))
-          .copyWith(sceneSixAskedFearMemory: true),
-    );
-  }
-
   void _askMaraIdentity(AppLocalizations localizations) {
+    final output = _unaIsWithPlayer
+        ? localizations.sceneSixWhoAreYouOutput
+        : '${localizations.sceneSixWhoAreYouOutput}\n\n'
+              '${localizations.sceneSixMaraAsksWhereUnaOutput}';
     _applyChoice(
       localizations.sceneSixChoiceWhoAreYou,
-      localizations.sceneSixWhoAreYouOutput,
+      output,
       _gameState.copyWith(
         sceneSixAskedMaraIdentity: true,
         knowsEleanorName: true,

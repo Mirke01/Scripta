@@ -936,8 +936,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get sceneSixChoiceOpenCaveCache => 'Otvori nabrekli sanduk';
 
   @override
-  String get sceneSixChoiceLeaveForValley =>
-      'Napusti put od vodenice ka Dolini';
+  String get sceneSixChoiceLeaveForValley => 'Nastavi iz pećine ka Dolini';
 
   @override
   String get sceneSixReassureUnaOutput =>
@@ -958,6 +957,10 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get sceneSixWhoAreYouOutput =>
       '„Mara”, kaže. „Udovica vodenice. Čuvar vrata za koja niko ne priznaje da postoje.”\nPonovo podiže luk, ali ruka joj je izgubila deo sigurnosti.\n„A tebe su već jednom doveli ovde. Noću. Umotanog u plašt. Krvario si kroz njega.”\nNešto ti se stegne iza očiju.\nNe sećanje.\nOblik sećanja.\n„Ko me je doveo?”\nMarina usta otvrdnu.\n„Eleanor.”';
+
+  @override
+  String get sceneSixMaraAsksWhereUnaOutput =>
+      'Tek tada Mara pogleda praznu stazu iza tebe. Ne kao neko ko očekuje društvo. Kao neko ko broji ko nedostaje.\n„A gde je Una?”\nIme deteta u njenim ustima zaustavi tvoje sledeće pitanje.\n„Eleanor joj je rekla da dođe do vodenice ako počne groznica. Trebalo je da bude sa tobom.”\nLuk se ne podigne, ali joj se prsti stegnu oko njega.\n„Gde je dete?”';
 
   @override
   String get sceneSixKnewEleanorOutput =>
@@ -993,7 +996,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSixSheChoseAnotherPathOutput =>
-      'Mara proučava prazan put iza tebe.\n„Gde je dete?”\nNe kažeš ništa.\nVilica joj se stegne.\n„Eleanor joj je rekla da dođe ovde.”\n„Došao sam sam.”\n„To nije isto.”\nLuk se ponovo podiže.\n„Niko više ne dolazi sam. Samo stignu nakon što su nekoga ostavili.”\nKažeš da je izabrala drugi put.\n„Deca ne biraju puteve”, kaže Mara. „Odrasli ne uspeju da ih sačuvaju.”\nReči padnu teže nego što bi trebalo.';
+      '„Izabrala je drugi put.”\nMarina vilica se stegne.\n„Deca ne biraju puteve”, kaže. „Odrasli ne uspeju da ih sačuvaju.”\nReči padnu teže nego što bi trebalo. Luk joj se spusti, ali ne sasvim.\n„Ako si došao da saznaš šta lovi ljude na ovim putevima, pitaj. Ali nemoj ono što se desilo tom detetu nazivati izborom.”';
 
   @override
   String get sceneSixMissingUnaGuiltUnlockedOutput =>
@@ -1001,7 +1004,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSixHelpMeHelpHerOutput =>
-      'Marine oči se izoštre.\n„Eto. To je zvučalo kao neko koga bi Eleanor mrzela.”\nZatim se pomeri u stranu.\n„Ali ipak ti je pomogla. Zato uđi.”';
+      '„Pomozi meni, možda još mogu pomoći njoj.”\nMarine oči se izoštre.\n„Eto. To je zvučalo kao neko koga bi Eleanor mrzela.”\nOdmeri tebe, pa praznu stazu.\n„Ali Eleanor ti je ipak pomogla. Ako Una još diše, možda i dalje vredi saznati šta je razbolelo ovo mesto. Pitaj ono zbog čega si došao.”';
 
   @override
   String get sceneSixEnterMillOutput =>
@@ -1053,7 +1056,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSixPrepareRemedyOutput =>
-      'Napolju Mara drobi groznokoru poleđinom kašike, stolisnik cepa prstima, pa oboje uvija u prokuvanu tkaninu.\nSpušta zavežljaj u gorku vodu. Para miriše na koru, metal i kišu zarobljenu u zatvorenoj sobi.\nUna otvori oči kada joj činija priđe ustima. Pomažeš joj da pije. Zakašlje dvaput, a onda joj disanje nađe sporiji ritam. Groznica se povlači.\n„Ovo nije lek”, kaže Mara. „Kupuje joj noć. Treba mi tri dana da izvučem ostatak iz krvi. Ako joj usne ostanu čiste, živeće.”\nMara joj navuče ćebe preko ramena.\n„Ostaje kod mene dok ne bude mogla da stoji bez laganja o bolu.”\nUna uhvati tvoj rukav, slabije nego ranije, ali sigurno.\n„Idi”, šapne. „Vrati se ako ti put dozvoli.”';
+      'Napolju Mara drobi groznokoru poleđinom kašike, stolisnik cepa prstima, pa oboje uvija u prokuvanu tkaninu.\nSpušta zavežljaj u gorku vodu. Para miriše na koru, metal i kišu zarobljenu u zatvorenoj sobi.\nUna otvori oči kada joj činija priđe ustima. Pomažeš joj da pije. Zakašlje dvaput, a onda joj disanje nađe sporiji ritam. Groznica se povlači.\n„Lek deluje”, kaže Mara. „Još nije sasvim ozdravila, ali hoće. Trebaju mi tri dana da izvučem ostatak bolesti iz njene krvi.”\nMara joj navuče ćebe preko ramena, pa te pogleda pravo u oči.\n„Ja ću se starati o njoj. Izlečiću je do kraja, makar mi to bilo poslednje što ću učiniti. Ti si je doveo dovde. Pusti mene da je vodim ostatak puta.”\nČučneš pored Une. Njeni prsti poslednji put pronađu tvoj rukav.\n„Ti odlaziš?”\n„Moram.”\nProguta knedlu, pa klimne s više hrabrosti nego što bi ijednom detetu smelo da zatreba.\n„Onda zbogom.”\n„Zbogom, Una.”\nPrsti joj puste tvoj rukav. Mara je privuče pod ćebe. Kada ustaneš, znaš da Una neće nastaviti putem sa tobom. Znaš i da više nije sama i da je, ostavljajući je ovde, nisi napustio.';
 
   @override
   String get sceneSixFollowForestPathOutput =>
@@ -1085,7 +1088,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSixLeaveForValleyOutput =>
-      'Kada se vratiš, vodenica deluje manja.\nMožda zato što je put iza nje postao stvaran.\nMara stoji na zadnjim vratima i ne oprašta se nežno.\n„Put ka Dolini naglo pada posle jova. Drži se dalje od glavnog kamenja do zore. Ljudi sa čistim čizmama koriste glavno kamenje.”\nZastane.\n„I kada čuješ nekoga da govori tiše od misli, nemoj odmah odgovoriti. Odgovori su način da te pronađu.”\nVrata vodenice zatvore se iza tebe.\nIspred, zemlja se spušta ka Dolini.';
+      'Iza pećine, šumska staza se odvaja od vodenice i spaja sa putem koji se spušta ka Dolini. Drveće se proređuje. Pod čizmama se ponovo pojavljuju tragovi točkova. Ispred tebe, tamo gde put ponovo počinje da pamti ljude, u sumraku čekaju svetla drumske krčme.';
 
   @override
   String get sceneSevenTitle => 'Scena 7 - Krčma kraj puta';
@@ -1150,7 +1153,8 @@ class AppLocalizationsSr extends AppLocalizations {
   String get sceneSevenChoiceBringMilaToJana => 'Odvedi Milu nazad Jani';
 
   @override
-  String get sceneSevenChoiceSellMilaAfterRescue => 'Prodaj Milu nazad Bertu';
+  String get sceneSevenChoiceSellMilaAfterRescue =>
+      'Prodaj Milu nazad Malom Radojici';
 
   @override
   String get sceneSevenChoiceKillMila => 'Postaraj se da Mila nikome ne kaže';
@@ -1189,7 +1193,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSevenAskBulliesAboutChildOutput =>
-      'Piješ sa muškarcima dok im oprez ne omekša.\nJedan se požali na devojčicu pre nego što se seti da ona ne bi trebalo da postoji.\n„Mala gamad je videla obeležene boce”, promrmlja. „Videla koja kola su ih odnela. Bert kaže da drumski kupci više plaćaju tiho dete nego mrtvog svedoka.”\nOstali zaćute.\nOnda pogledaju u tebe.\nČekaju da vide kakvog su čoveka pozvali među sebe.';
+      'Piješ sa muškarcima dok im oprez ne omekša.\nJedan se požali na devojčicu pre nego što se seti da ona ne bi trebalo da postoji.\n„Mala gamad je videla obeležene boce”, promrmlja. „Videla koja kola su ih odnela. Mali Radojica kaže da drumski kupci više plaćaju tiho dete nego mrtvog svedoka.”\nOstali zaćute.\nOnda pogledaju u tebe.\nČekaju da vide kakvog su čoveka pozvali među sebe.';
 
   @override
   String get sceneSevenConfrontBulliesOutput =>
@@ -1221,11 +1225,11 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSevenBringMilaToHideoutOutput =>
-      'Ne vodiš Milu kroz glavnu sobu.\n„Reci majci da je kupac stigao ranije”, šapneš. „Reci joj da će Bert prvo pretražiti krčmu. Mora odmah da beži.”\nMila razume oblik opasnosti brže nego što bi ijedno dete smelo.\nJana te sačeka iza štale, sa zavežljajem već vezanim ispod šala. Ne troši dah pitajući da li će laž izdržati.\n„Ovuda.”\nNjeno skrovište je podrum ispod izgorele bačvarske šupe, toliko nizak da svako mora da klekne pre nego što uđe. Tek tamo, dok je Mila umotana u ćebe, a kapak iznad vas zabravljen, Jana spusti srebro na prevrnutu gajbu.\n„Prvo dug”, kaže. „Onda odlučujemo da li nas jutro sme naći.”';
+      'Ne vodiš Milu kroz glavnu sobu.\n„Reci majci da je kupac stigao ranije”, šapneš. „Reci joj da će Mali Radojica prvo pretražiti krčmu. Mora odmah da beži.”\nMila razume oblik opasnosti brže nego što bi ijedno dete smelo.\nJana te sačeka iza štale, sa zavežljajem već vezanim ispod šala. Ne troši dah pitajući da li će laž izdržati.\n„Ovuda.”\nNjeno skrovište je podrum ispod izgorele bačvarske šupe, toliko nizak da svako mora da klekne pre nego što uđe. Tek tamo, dok je Mila umotana u ćebe, a kapak iznad vas zabravljen, Jana spusti srebro na prevrnutu gajbu.\n„Prvo dug”, kaže. „Onda odlučujemo da li nas jutro sme naći.”';
 
   @override
   String get sceneSevenSellMilaAfterRescueOutput =>
-      'Ne vodiš Milu kroz glavnu sobu.\nBert čeka kod bočnih vrata kao da je znao da će svaki put u tebi na kraju skrenuti ka ceni.\n„Predomislio si se?” pita.\n„Promenio sam cenu.”\nNovac koji ti daje teži je od Janinog srebra i hladniji od kiše. Mila razume pre nego što joj iko objasni. To je deo koji će poći za tobom.\nKasnije, Jana pita da li si išta našao.\nKažeš joj da je dvorište bilo prazno, tragovi isprani, noć previše puna laži.\nPoveruje u poslednji deo.';
+      'Ne vodiš Milu kroz glavnu sobu.\nMali Radojica čeka kod bočnih vrata kao da je znao da će svaki put u tebi na kraju skrenuti ka ceni.\n„Predomislio si se?” pita.\n„Promenio sam cenu.”\nNovac koji ti daje teži je od Janinog srebra i hladniji od kiše. Mila razume pre nego što joj iko objasni. To je deo koji će poći za tobom.\nKasnije, Jana pita da li si išta našao.\nKažeš joj da je dvorište bilo prazno, tragovi isprani, noć previše puna laži.\nPoveruje u poslednji deo.';
 
   @override
   String get sceneSevenKillMilaOutput =>
@@ -1452,39 +1456,39 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSevenBandAmbushOutput =>
-      'Ne zovu te napolje.\n\nTo bi bilo poštenije nego što zaslužuješ.\n\nSamo primetiš da se krčma iza tebe utišala za jedan sto. Vrata se zatvore. Blato iza zgrade proguta zvuk koraka dok ih ne bude tri.\n\nBert stoji ispred tebe. Kele levo. Radan desno, dovoljno blizu da ne mora da trči.\n\n„Put je uzak”, kaže Bert. „Sećaš se? Rekao sam ti.”\n\nKele se nasmeje i pokaže dlan.\n\n„Daj šta zvecka. Onda ćemo pričati o tome koliko si hrabar.”';
+      'Ne zovu te napolje.\n\nTo bi bilo poštenije nego što zaslužuješ.\n\nSamo primetiš da se krčma iza tebe utišala za jedan sto. Vrata se zatvore. Blato iza zgrade proguta zvuk koraka dok ih ne bude tri.\n\nMali Radojica stoji ispred tebe. Kele levo. Radan desno, dovoljno blizu da ne mora da trči.\n\n„Put je uzak”, kaže Mali Radojica. „Sećaš se? Rekao sam ti.”\n\nKele se nasmeje i pokaže dlan.\n\n„Daj šta zvecka. Onda ćemo pričati o tome koliko si hrabar.”';
 
   @override
   String get sceneSevenTalkDownBandOutput =>
-      '„Da vam je stalo samo do moje kese, Kele bi je već digao dok sam pio. Izveli ste me napolje jer hoćete da znate šta znam.”\n\nBertove oči se suze.\n\nNastaviš pre nego što Kele stigne da uživa u tišini.\n\n„Nestala devojčica. Obeležene boce. Mrtav čovek čiji nož šeta na mom pojasu. Opljačkajte me i nećete saznati ništa. Pustite me da odem i možda postanem koristan.”\n\nRadan premesti težinu. Kele pogleda Berta, čekajući dozvolu da bude glup.\n\nBert mu je ne da.\n\n„Još jedno pitanje o devojčici”, kaže, „i korisnost prestaje.”\n\nPuste te zato što ih nisi uplašio. Samo si na trenutak postao vredniji čitav.';
+      '„Da vam je stalo samo do moje kese, Kele bi je već digao dok sam pio. Izveli ste me napolje jer hoćete da znate šta znam.”\n\nOči Malog Radojice se suze.\n\nNastaviš pre nego što Kele stigne da uživa u tišini.\n\n„Nestala devojčica. Obeležene boce. Mrtav čovek čiji nož šeta na mom pojasu. Opljačkajte me i nećete saznati ništa. Pustite me da odem i možda postanem koristan.”\n\nRadan premesti težinu. Kele pogleda Malog Radojicu, čekajući dozvolu da bude glup.\n\nMali Radojica mu je ne da.\n\n„Još jedno pitanje o devojčici”, kaže, „i korisnost prestaje.”\n\nPuste te zato što ih nisi uplašio. Samo si na trenutak postao vredniji čitav.';
 
   @override
   String get sceneSevenLetBandSearchYouOutput =>
-      'Podigneš ruke.\n\nKele uživa u tome više nego što bi smeo. Prsti mu idu kroz tvoje džepove, pojas, košulju. Uzima novac ako ga ima. Dodirne čudan ključ i odmah ga pusti, kao da ga je metal ugrizao.\n\n„Šta je ovo?”\n\n„Ne znaš”, kaže Bert tiho.\n\nKele ga posluša. To zapamtiš.\n\nOnda nađe nož.\n\nOsmeh mu nestane.\n\nNe polako.\n\nOdjednom.\n\n„Berte.”\n\nBert mu ga uzme iz ruke. Okrene ga prema svetlu iz zadnjeg prozora krčme. Palcem pređe preko ogrebotine na dršci: tri zareza, pa jedan plići ispod njih.\n\n„Gde si ovo našao?” pita.\n\nRadan napravi korak bliže.\n\nKele više ne izgleda kao čovek koji hoće da te opljačka.\n\nIzgleda kao čovek koji je upravo našao grob.';
+      'Podigneš ruke.\n\nKele uživa u tome više nego što bi smeo. Prsti mu idu kroz tvoje džepove, pojas, košulju. Uzima novac ako ga ima. Dodirne čudan ključ i odmah ga pusti, kao da ga je metal ugrizao.\n\n„Šta je ovo?”\n\n„Ne znaš”, kaže Mali Radojica tiho.\n\nKele ga posluša. To zapamtiš.\n\nOnda nađe nož.\n\nOsmeh mu nestane.\n\nNe polako.\n\nOdjednom.\n\n„Mali Radojice.”\n\nMali Radojica mu ga uzme iz ruke. Okrene ga prema svetlu iz zadnjeg prozora krčme. Palcem pređe preko ogrebotine na dršci: tri zareza, pa jedan plići ispod njih.\n\n„Gde si ovo našao?” pita.\n\nRadan napravi korak bliže.\n\nKele više ne izgleda kao čovek koji hoće da te opljačka.\n\nIzgleda kao čovek koji je upravo našao grob.';
 
   @override
   String get sceneSevenKnifeTruthOutput =>
-      '„Našao sam ga kod mrtvog čoveka.”\n\nKele te udari pre nego što Bert digne ruku.\n\nNije dovoljno jako da te obori. Dovoljno da ti usta ispune ukus gvožđa.\n\n„Ime”, kaže Bert.\n\nNe znaš ga.\n\nI to je najgori mogući odgovor.\n\nAko imaš polovinu prstena, vadiš je polako.\n\n„Imao je ovo.”\n\nBertovo lice se ne promeni, ali prsti mu se stegnu oko noža.\n\n„M.”\n\nKele pljune u blato.\n\n„Miliša.”\n\nTako ime prvi put dobije telo.';
+      '„Našao sam ga kod mrtvog čoveka.”\n\nKele te udari pre nego što Mali Radojica digne ruku.\n\nNije dovoljno jako da te obori. Dovoljno da ti usta ispune ukus gvožđa.\n\n„Ime”, kaže Mali Radojica.\n\nNe znaš ga.\n\nI to je najgori mogući odgovor.\n\nAko imaš polovinu prstena, vadiš je polako.\n\n„Imao je ovo.”\n\nlice Malog Radojice se ne promeni, ali prsti mu se stegnu oko noža.\n\n„M.”\n\nKele pljune u blato.\n\n„Miliša.”\n\nTako ime prvi put dobije telo.';
 
   @override
   String get sceneSevenShowLetterToBandOutput =>
-      'Vadiš pismo.\n\n„Ovo je bilo kod njega.”\n\nKele posegne, ali Bert mu ga istrgne pre nego što ga ovaj izgužva. Čita sporo. Usne mu se pomeraju kod reči koje nisu za drumske ljude.\n\nNe dolazi ako si bio u redu.\n\n„Budala”, kaže Kele. Glas mu pukne na pola puta. „Rekao sam mu da ne ide za njom.”\n\nBert presavije pismo pažljivije nego što si očekivao.\n\n„Ako si ga ubio, večeras umireš.”\n\n„Da sam ga ubio, ne bih vam dao ovo.”\n\nTo nije dokaz.\n\nAli je dovoljno velika sumnja da odloži nož.';
+      'Vadiš pismo.\n\n„Ovo je bilo kod njega.”\n\nKele posegne, ali Mali Radojica mu ga istrgne pre nego što ga ovaj izgužva. Čita sporo. Usne mu se pomeraju kod reči koje nisu za drumske ljude.\n\nNe dolazi ako si bio u redu.\n\n„Budala”, kaže Kele. Glas mu pukne na pola puta. „Rekao sam mu da ne ide za njom.”\n\nMali Radojica presavije pismo pažljivije nego što si očekivao.\n\n„Ako si ga ubio, večeras umireš.”\n\n„Da sam ga ubio, ne bih vam dao ovo.”\n\nTo nije dokaz.\n\nAli je dovoljno velika sumnja da odloži nož.';
 
   @override
   String get sceneSevenLieBoughtKnifeOutput =>
-      '„Kupio sam ga.”\n\nKele se nasmeje.\n\n„Od koga?”\n\nTu bi trebalo da postoji ime.\n\nNe postoji.\n\nBert te posmatra bez treptanja.\n\n„Miliša nije prodavao noževe. Prodavao je tuđe ključeve, lažne priče i sebe kada zagusti. Nož nikad.”\n\nLaž ostane između vas kao prosuto ulje.\n\nJedna iskra biće dovoljna.';
+      '„Kupio sam ga.”\n\nKele se nasmeje.\n\n„Od koga?”\n\nTu bi trebalo da postoji ime.\n\nNe postoji.\n\nMali Radojica te posmatra bez treptanja.\n\n„Miliša nije prodavao noževe. Prodavao je tuđe ključeve, lažne priče i sebe kada zagusti. Nož nikad.”\n\nLaž ostane između vas kao prosuto ulje.\n\nJedna iskra biće dovoljna.';
 
   @override
   String get sceneSevenClaimKilledFriendOutput =>
-      '„Ubio sam ga.”\n\nTo nije odgovor.\n\nTo je kamen bačen u bunar.\n\nKele prvi krene. Bert ga ne zaustavi. Radan zatvori prostor. Trojica ne napadaju kao stražar. Nema dužnosti u njima. Samo navika.\n\nAko si hteo da vidiš da li te se plaše, dobijaš odgovor.\n\nNe dovoljno.';
+      '„Ubio sam ga.”\n\nTo nije odgovor.\n\nTo je kamen bačen u bunar.\n\nKele prvi krene. Mali Radojica ga ne zaustavi. Radan zatvori prostor. Trojica ne napadaju kao stražar. Nema dužnosti u njima. Samo navika.\n\nAko si hteo da vidiš da li te se plaše, dobijaš odgovor.\n\nNe dovoljno.';
 
   @override
   String get sceneSevenShowStrangeKeyToBandOutput =>
-      'Ne vadiš nož.\n\nVadiš tamni ključ.\n\nNa trenutak izgleda glupo. Ključ nije oružje.\n\nOnda Bert vidi znak.\n\nNe prepoznaje ga kao čovek koji zna. Prepoznaje ga kao pas koji oseti staru zamku pod lišćem.\n\n„Skloni to”, kaže.\n\nKele se nasmeje, pa prestane kada vidi Bertovo lice.\n\n„Šta je?”\n\nBert ne odgovara njemu.\n\nTebi kaže:\n\n„Neki dugovi se ne naplaćuju ljudima koji nose takve stvari.”';
+      'Ne vadiš nož.\n\nVadiš tamni ključ.\n\nNa trenutak izgleda glupo. Ključ nije oružje.\n\nOnda Mali Radojica vidi znak.\n\nNe prepoznaje ga kao čovek koji zna. Prepoznaje ga kao pas koji oseti staru zamku pod lišćem.\n\n„Skloni to”, kaže.\n\nKele se nasmeje, pa prestane kada vidi lice Malog Radojice.\n\n„Šta je?”\n\nMali Radojica ne odgovara njemu.\n\nTebi kaže:\n\n„Neki dugovi se ne naplaćuju ljudima koji nose takve stvari.”';
 
   @override
   String get sceneSevenBandKillsYouOutput =>
-      'Pokušaš da pronađeš rečenicu koja će te ostaviti živim.\n\nNađeš samo vazduh.\n\nBert uzdahne, skoro razočarano.\n\n„Vidiš”, kaže Keleu, „zato se prvo pita, pa onda seče. Nekad ljudi stvarno nemaju ništa korisno.”\n\nRadan te uhvati za rame.\n\nNož ne vidiš.\n\nSamo osetiš kako se svet iznenada suzi na jedno toplo mesto ispod rebara.\n\nKrčma je blizu. Svetlo je blizu.\n\nNiko ne izlazi.';
+      'Pokušaš da pronađeš rečenicu koja će te ostaviti živim.\n\nNađeš samo vazduh.\n\nMali Radojica uzdahne, skoro razočarano.\n\n„Vidiš”, kaže Keleu, „zato se prvo pita, pa onda seče. Nekad ljudi stvarno nemaju ništa korisno.”\n\nRadan te uhvati za rame.\n\nNož ne vidiš.\n\nSamo osetiš kako se svet iznenada suzi na jedno toplo mesto ispod rebara.\n\nKrčma je blizu. Svetlo je blizu.\n\nNiko ne izlazi.';
 
   @override
   String get sceneSevenStealBandBobbyPinOutput =>
@@ -1492,7 +1496,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSevenWinBobbyPinGamblingOutput =>
-      'Kele nema dovoljno srebra da isprati opkladu.\n\nZato baci nešto drugo.\n\nTanak paklc, izgreban na vrhu, uvijen u prljavu traku kože.\n\n„Vredi više od novca ako si zaključan tamo gde ne treba da budeš”, kaže.\n\nBert ga pogleda kao da ga mrzi što je to rekao naglas.\n\nBacaš.\n\nKocke se zaustave.\n\nOvog puta soba ne vara tebe.';
+      'Kele nema dovoljno srebra da isprati opkladu.\n\nZato baci nešto drugo.\n\nTanak paklc, izgreban na vrhu, uvijen u prljavu traku kože.\n\n„Vredi više od novca ako si zaključan tamo gde ne treba da budeš”, kaže.\n\nMali Radojica ga pogleda kao da ga mrzi što je to rekao naglas.\n\nBacaš.\n\nKocke se zaustave.\n\nOvog puta soba ne vara tebe.';
 
   @override
   String get sceneSevenAskJanaLastSeenOutput =>
@@ -1504,11 +1508,11 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSevenTalkToTavernkeeperHelpedOutput =>
-      'Krčmarica obriše isti deo šanka tri puta pre nego što progovori.\n\n„Nisi morao da staneš između njih i mene.”\n\n„Znam.”\n\n„To ne znači da ti verujem.”\n\nSpusti krpu. Ispod nje, urezana u drvo, vidi se mala mapa zadnjeg dvorišta: štala, ugljara, stari bunar, bočna kapija.\n\n„Ali znači da ću ti reći gde ne treba da stojiš ako želiš da ostaneš živ.”\n\nPrstom dodirne ugljaru.\n\n„Tamo se vrata zaključavaju spolja. Ako je dete unutra, nećeš ih otvoriti ramenom bez buke. Kele nosi paklc. Bert nosi ključ. Radan nosi dovoljno mesa da ključ možda nije potreban ako ga prvi oboriš.”\n\nPogleda ka pukotini ispod šanka.\n\n„A ako misliš da se ovo završava na jednom detetu, još si bolji nego što ova soba zaslužuje. Vodim knjižicu jer ljudi kao Bert uvek ostave brojeve pre nego što ostave tela. Imena, sobe, kola, dugovi. Dovoljno da pokaže da iza njih postoji put, a ne samo tri pijanca za šankom.”';
+      'Krčmarica obriše isti deo šanka tri puta pre nego što progovori.\n\n„Nisi morao da staneš između njih i mene.”\n\n„Znam.”\n\n„To ne znači da ti verujem.”\n\nSpusti krpu. Ispod nje, urezana u drvo, vidi se mala mapa zadnjeg dvorišta: štala, ugljara, stari bunar, bočna kapija.\n\n„Ali znači da ću ti reći gde ne treba da stojiš ako želiš da ostaneš živ.”\n\nPrstom dodirne ugljaru.\n\n„Tamo se vrata zaključavaju spolja. Ako je dete unutra, nećeš ih otvoriti ramenom bez buke. Kele nosi paklc. Mali Radojica nosi ključ. Radan nosi dovoljno mesa da ključ možda nije potreban ako ga prvi oboriš.”\n\nPogleda ka pukotini ispod šanka.\n\n„A ako misliš da se ovo završava na jednom detetu, još si bolji nego što ova soba zaslužuje. Vodim knjižicu jer ljudi kao Mali Radojica uvek ostave brojeve pre nego što ostave tela. Imena, sobe, kola, dugovi. Dovoljno da pokaže da iza njih postoji put, a ne samo tri pijanca za šankom.”';
 
   @override
   String get sceneSevenTavernkeeperBiggerQuestIntroOutput =>
-      '„Dete je jedno”, kaže krčmarica. „Ne kažem da je malo. Kažem da nije prvo.”\n\nKrčmarica izvadi tanku knjižicu iz pukotine ispod šanka. Stranice su masne od prstiju i piva.\n\n„Imena. Dugovi. Sobe koje su plaćene za ljude koji nikada nisu prespavali. Kola koja su stajala iza krčme bez robe ujutru.”\n\nGleda te preko knjižice.\n\n„Ako izvučeš malu, Bert će reći da je to nesporazum. Ako uzmeš ovo i boce iz ugljare, moraće da beži ili da ubija pred svima. To je jedini trenutak kada ovakvi ljudi naprave grešku.”';
+      '„Dete je jedno”, kaže krčmarica. „Ne kažem da je malo. Kažem da nije prvo.”\n\nKrčmarica izvadi tanku knjižicu iz pukotine ispod šanka. Stranice su masne od prstiju i piva.\n\n„Imena. Dugovi. Sobe koje su plaćene za ljude koji nikada nisu prespavali. Kola koja su stajala iza krčme bez robe ujutru.”\n\nGleda te preko knjižice.\n\n„Ako izvučeš malu, Mali Radojica će reći da je to nesporazum. Ako uzmeš ovo i boce iz ugljare, moraće da beži ili da ubija pred svima. To je jedini trenutak kada ovakvi ljudi naprave grešku.”';
 
   @override
   String get sceneSevenInspectBlueRibbonOutput =>
@@ -1548,7 +1552,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSevenRescueMilaFightExtendedOutput =>
-      'Ne čekaš da se vrata otvore do kraja.\n\nPrvi uđe Kele, sa osmehom već spremnim. Osmeh mu nestane kada mu čelo udari u ivicu police.\n\nRadan dolazi drugi. Za njega nema lepog rešenja. Samo ružno dovoljno brzo. Udarite u džakove, ugalj eksplodira u crn oblak, Mila nestane iza kašlja i prašine.\n\n„Dole!”, vikneš.\n\nOvog puta dete posluša pre nego što razume.\n\nBert ostaje na vratima.\n\nNaravno da vođa ostaje tamo gde se može odlučiti da li je borba vredna gubitka.\n\n„Zbog tuđeg deteta?” pita.\n\nNe odgovaraš.\n\nTo je odgovor koji ga najviše vređa.';
+      'Ne čekaš da se vrata otvore do kraja.\n\nPrvi uđe Kele, sa osmehom već spremnim. Osmeh mu nestane kada mu čelo udari u ivicu police.\n\nRadan dolazi drugi. Za njega nema lepog rešenja. Samo ružno dovoljno brzo. Udarite u džakove, ugalj eksplodira u crn oblak, Mila nestane iza kašlja i prašine.\n\n„Dole!”, vikneš.\n\nOvog puta dete posluša pre nego što razume.\n\nMali Radojica ostaje na vratima.\n\nNaravno da vođa ostaje tamo gde se može odlučiti da li je borba vredna gubitka.\n\n„Zbog tuđeg deteta?” pita.\n\nNe odgovaraš.\n\nTo je odgovor koji ga najviše vređa.';
 
   @override
   String get sceneSevenRescueMilaStealthOutput =>
@@ -1556,39 +1560,39 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSevenRescueMilaDeceptionOutput =>
-      '„Kupac je stigao”, kažeš.\n\nBert te pogleda dovoljno dugo da shvatiš da će te ubiti ako trepneš pogrešno.\n\n„Koji kupac?”\n\n„Čiste čizme. Stojeći kamen. Rekao je da ne plaća robu koju su dirale pijane ruke.”\n\nKele opsuje.\n\nRadan pogleda u svoje čizme kao da su ga upravo optužile.\n\nBert ne veruje potpuno.\n\nAli dovoljno ljudi u sobi zna dovoljno delova priče da laž dobije noge.\n\n„Gde?”\n\nPokazuješ pogrešan izlaz.\n\nKada odu da provere, imaš manje od minuta.\n\nPresečeš Mili konopac i šapneš pre nego što potrči: „Ne idi ka ognjištu. Reci Jani da je krčma izgubljena. Mora da te uzme i beži.”';
+      '„Kupac je stigao”, kažeš.\n\nMali Radojica te pogleda dovoljno dugo da shvatiš da će te ubiti ako trepneš pogrešno.\n\n„Koji kupac?”\n\n„Čiste čizme. Stojeći kamen. Rekao je da ne plaća robu koju su dirale pijane ruke.”\n\nKele opsuje.\n\nRadan pogleda u svoje čizme kao da su ga upravo optužile.\n\nMali Radojica ne veruje potpuno.\n\nAli dovoljno ljudi u sobi zna dovoljno delova priče da laž dobije noge.\n\n„Gde?”\n\nPokazuješ pogrešan izlaz.\n\nKada odu da provere, imaš manje od minuta.\n\nPresečeš Mili konopac i šapneš pre nego što potrči: „Ne idi ka ognjištu. Reci Jani da je krčma izgubljena. Mora da te uzme i beži.”';
 
   @override
   String get sceneSevenPayBandForMilaOutput =>
-      '„Reci cenu”, kažeš.\n\nBert namerno kaže previše.\n\nZato iz sebe isprazniš sve što je put činilo podnošljivim: sitan novac, tanak prsten, čudan novčić bez kraljevog lica, rđavi mač, ružni oklop izvučen iz pećine kao loš znak.\n\nKele se smeje dok ne shvati da Bert broji.\n\n„Sve to za jedno dete?”\n\n„Sve to za jednog svedoka kog više ne morate da hranite, krijete ili prodate pre zore”, kažeš.\n\nBert odmeri gomilu, pa Milu.\n\n„Vodi je. Ako progovori, naplaćujem duplo.”\n\nSečeš konopac rukama koje odjednom deluju lagano i beskorisno.';
+      '„Reci cenu”, kažeš.\n\nMali Radojica namerno kaže previše.\n\nZato iz sebe isprazniš sve što je put činilo podnošljivim: sitan novac, tanak prsten, čudan novčić bez kraljevog lica, rđavi mač, ružni oklop izvučen iz pećine kao loš znak.\n\nKele se smeje dok ne shvati da Mali Radojica broji.\n\n„Sve to za jedno dete?”\n\n„Sve to za jednog svedoka kog više ne morate da hranite, krijete ili prodate pre zore”, kažeš.\n\nMali Radojica odmeri gomilu, pa Milu.\n\n„Vodi je. Ako progovori, naplaćujem duplo.”\n\nSečeš konopac rukama koje odjednom deluju lagano i beskorisno.';
 
   @override
   String get sceneSevenSellMilaToBandOutput =>
-      '„Dete je problem”, kažeš. „Svedok koji još može da postane leš.”\n\nMila prestane da diše na jedan mali trenutak.\n\nBert te pogleda kao da je konačno našao vrata u tvom licu.\n\n„Pretiš nam ili nudiš?”\n\n„Oboje. Plati me i ostaje korisna vama. Odbij, i niko neće posedovati ono što je videla.”\n\nKeleov osmeh izbledi. Čak i on razume oblik te rečenice.\n\nBert plati jer ljudi kao on više vole da kupe greh nego da dele kontrolu nad njim.\n\nKada te Jana kasnije pita da li si našao njenu ćerku, kažeš da su se tragovi završili u kiši.';
+      '„Dete je problem”, kažeš. „Svedok koji još može da postane leš.”\n\nMila prestane da diše na jedan mali trenutak.\n\nMali Radojica te pogleda kao da je konačno našao vrata u tvom licu.\n\n„Pretiš nam ili nudiš?”\n\n„Oboje. Plati me i ostaje korisna vama. Odbij, i niko neće posedovati ono što je videla.”\n\nKeleov osmeh izbledi. Čak i on razume oblik te rečenice.\n\nMali Radojica plati jer ljudi kao on više vole da kupe greh nego da dele kontrolu nad njim.\n\nKada te Jana kasnije pita da li si našao njenu ćerku, kažeš da su se tragovi završili u kiši.';
 
   @override
   String get sceneSevenBandQuestIntroOutput =>
-      'Bert ne slavi kada shvati da ćeš pomoći detetu.\n\nTo ga čini opasnijim.\n\nLjudi koji uživaju u zlu često pogreše od uzbuđenja. Bert samo računa.\n\n„Dobro”, kaže. „Onda možda nisi sentimentalan. Možda samo hoćeš da znaš ko plaća bolje.”\n\nKele ti pruži čašu.\n\n„Imamo posao.”\n\nRadan zatvori vrata krčme ramenom.\n\nNe naglo.\n\nSamo dovoljno da znaš da je izbor već postao manji.\n\nBert nastavi:\n\n„Devojčica je videla tovar. Krčmarica ima knjižicu. Jana ima usta. Ti imaš lice čoveka koji je izašao iz sela gde ljudi više ne proveravaju grobove.”\n\nNagne se bliže.\n\n„Takva lica se plaćaju.”';
+      'Mali Radojica ne slavi kada shvati da ćeš pomoći detetu.\n\nTo ga čini opasnijim.\n\nLjudi koji uživaju u zlu često pogreše od uzbuđenja. Mali Radojica samo računa.\n\n„Dobro”, kaže. „Onda možda nisi sentimentalan. Možda samo hoćeš da znaš ko plaća bolje.”\n\nKele ti pruži čašu.\n\n„Imamo posao.”\n\nRadan zatvori vrata krčme ramenom.\n\nNe naglo.\n\nSamo dovoljno da znaš da je izbor već postao manji.\n\nMali Radojica nastavi:\n\n„Devojčica je videla tovar. Krčmarica ima knjižicu. Jana ima usta. Ti imaš lice čoveka koji je izašao iz sela gde ljudi više ne proveravaju grobove.”\n\nNagne se bliže.\n\n„Takva lica se plaćaju.”';
 
   @override
   String get sceneSevenBandQuestCommitOutput =>
-      '„Šta dobijam?”\n\nBert se nasmeje prvi put otkako ga znaš.\n\n„Eto. To je pitanje odraslog čoveka.”\n\nIzvadi mali kožni smotuljak: dva srebrnjaka, paklc, komad voska sa crkvenim pečatom i drveni žeton sa urezanim znakom puta.\n\n„Novac za sada. Alat za večeras. I znak da te naši ljudi ne oderu pre nego što pitaju ko si.”\n\nKele digne čašu.\n\n„Za novog prijatelja.”\n\nKrčmarica na drugom kraju sobe okrene glavu.\n\nNe vidiš joj lice.\n\nMožda je bolje.';
+      '„Šta dobijam?”\n\nMali Radojica se nasmeje prvi put otkako ga znaš.\n\n„Eto. To je pitanje odraslog čoveka.”\n\nIzvadi mali kožni smotuljak: dva srebrnjaka, paklc, komad voska sa crkvenim pečatom i drveni žeton sa urezanim znakom puta.\n\n„Novac za sada. Alat za večeras. I znak da te naši ljudi ne oderu pre nego što pitaju ko si.”\n\nKele digne čašu.\n\n„Za novog prijatelja.”\n\nKrčmarica na drugom kraju sobe okrene glavu.\n\nNe vidiš joj lice.\n\nMožda je bolje.';
 
   @override
   String get sceneSevenBandQuestDoubleAgentOutput =>
-      'Uzimaš čašu.\n\nNe piješ odmah.\n\nBert to primeti, ali ne kaže ništa.\n\n„Dobro”, kažeš. „Pokažite mi tovar.”\n\nKele se nasmeje. Radan izgubi interesovanje. Bert ostane na tebi još jedan trenutak.\n\nMožda zna.\n\nMožda samo dovoljno dugo živi sa izdajnicima da mu svako lice liči na budući problem.\n\nAli vrata se otvore.\n\nA iza vrata je put do Mile.';
+      'Uzimaš čašu.\n\nNe piješ odmah.\n\nMali Radojica to primeti, ali ne kaže ništa.\n\n„Dobro”, kažeš. „Pokažite mi tovar.”\n\nKele se nasmeje. Radan izgubi interesovanje. Mali Radojica ostane na tebi još jedan trenutak.\n\nMožda zna.\n\nMožda samo dovoljno dugo živi sa izdajnicima da mu svako lice liči na budući problem.\n\nAli vrata se otvore.\n\nA iza vrata je put do Mile.';
 
   @override
   String get sceneSevenDoubleAgentRescueMilaOutput =>
-      'Dovedu te do Mile zato što misle da si već kupljen.\n\nSamo zato ovo uopšte može da uspe.\n\nBert se okrene ka sanducima. Kele gleda tvoje ruke, ne dete. Radan čuva vrata jer je čuvanje vrata onaj deo razmišljanja koji razume.\n\nIzdaju napraviš tako da liči na poslušnost: podigneš jednu obeleženu bocu, pustiš je da sklizne, i dok Kele psuje zbog prosutog, presečeš Mili konopac iza reda džakova.\n\n„Bočna kapija”, šapneš. „Ne ognjište. Ne glavna soba. Trči kad se pomerim.”\n\nOnda se pomeriš.\n\nNe herojski. Ne čisto. Samo dovoljno rano da njihov plan zakasni za jedan dah.';
+      'Dovedu te do Mile zato što misle da si već kupljen.\n\nSamo zato ovo uopšte može da uspe.\n\nMali Radojica se okrene ka sanducima. Kele gleda tvoje ruke, ne dete. Radan čuva vrata jer je čuvanje vrata onaj deo razmišljanja koji razume.\n\nIzdaju napraviš tako da liči na poslušnost: podigneš jednu obeleženu bocu, pustiš je da sklizne, i dok Kele psuje zbog prosutog, presečeš Mili konopac iza reda džakova.\n\n„Bočna kapija”, šapneš. „Ne ognjište. Ne glavna soba. Trči kad se pomerim.”\n\nOnda se pomeriš.\n\nNe herojski. Ne čisto. Samo dovoljno rano da njihov plan zakasni za jedan dah.';
 
   @override
   String get sceneSevenRobEveryoneOutput =>
-      'U haosu je najlakše biti principijelan čovek.\n\nDrugi najlakši izbor je biti brži od svih.\n\nUzimaš bandin smotuljak. Uzimaš krčmaričinu knjižicu. Iz ugljare uzimaš ono što zvecka i ono što otvara brave.\n\nMilu ostavljaš tamo gde je još diše.\n\nJanu ostavljaš tamo gde još veruje da neko može da se vrati.\n\nBert će misliti da ga je izdala krčmarica. Krčmarica će misliti da je Jana progovorila. Jana će znati samo da se vrata nisu otvorila.\n\nDok izlaziš na zadnji put, shvataš da ti je torba teža.\n\nA ti lakši.\n\nTo je znak da si izgubio nešto što nije imalo težinu.';
+      'U haosu je najlakše biti principijelan čovek.\n\nDrugi najlakši izbor je biti brži od svih.\n\nUzimaš bandin smotuljak. Uzimaš krčmaričinu knjižicu. Iz ugljare uzimaš ono što zvecka i ono što otvara brave.\n\nMilu ostavljaš tamo gde je još diše.\n\nJanu ostavljaš tamo gde još veruje da neko može da se vrati.\n\nMali Radojica će misliti da ga je izdala krčmarica. Krčmarica će misliti da je Jana progovorila. Jana će znati samo da se vrata nisu otvorila.\n\nDok izlaziš na zadnji put, shvataš da ti je torba teža.\n\nA ti lakši.\n\nTo je znak da si izgubio nešto što nije imalo težinu.';
 
   @override
   String get sceneSevenHandMilaToBuyerOutput =>
-      'Kupac ne izgleda kao čudovište.\n\nTo je najgore.\n\nČizme su mu čiste. Nokti uredni. Kaput suv iako kiša još pada po krovu ugljare. Kada pogleda Milu, ne pogleda dete.\n\nPogleda problem koji menja vlasnika.\n\nBert primi novac.\n\nKele ne priča.\n\nRadan drži vrata.\n\nMila te gleda samo jednom.\n\nNe moli.\n\nVeć je naučila da molbe traže ljude, a u ovoj sobi ih nema dovoljno.\n\nKupac kaže:\n\n„Pametno. Svedoci su skupi dok su živi.”\n\nTada shvatiš da nikada nećeš znati da li je to bila pohvala ili pretnja.';
+      'Kupac ne izgleda kao čudovište.\n\nTo je najgore.\n\nČizme su mu čiste. Nokti uredni. Kaput suv iako kiša još pada po krovu ugljare. Kada pogleda Milu, ne pogleda dete.\n\nPogleda problem koji menja vlasnika.\n\nMali Radojica primi novac.\n\nKele ne priča.\n\nRadan drži vrata.\n\nMila te gleda samo jednom.\n\nNe moli.\n\nVeć je naučila da molbe traže ljude, a u ovoj sobi ih nema dovoljno.\n\nKupac kaže:\n\n„Pametno. Svedoci su skupi dok su živi.”\n\nTada shvatiš da nikada nećeš znati da li je to bila pohvala ili pretnja.';
 
   @override
   String get sceneSevenTavernkeeperAfterHumiliationOutput =>
@@ -1612,11 +1616,11 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSevenBestMilaEndingOutput =>
-      'Mila zaspi sa licem u Janinom krilu.\n\nJana ne spava.\n\nKrčmarica spusti činiju supe na sto bez reči, zatim još jednu ispred tebe. To je prva stvar u ovoj krčmi koju ti niko nije naplatio.\n\n„Bert neće zaboraviti”, kaže ona.\n\n„Ni ja.”\n\n„Dobro. Onda ste isti u jednoj korisnoj stvari.”\n\nJana pogleda knjižicu dugova, plavu traku i dete koje diše.\n\n„Šta sad?”\n\nKrčmarica zaključa vrata.\n\n„Sad čekamo da ljudi koji misle da poseduju put shvate da put ima i drugu stranu.”';
+      'Mila zaspi sa licem u Janinom krilu.\n\nJana ne spava.\n\nKrčmarica spusti činiju supe na sto bez reči, zatim još jednu ispred tebe. To je prva stvar u ovoj krčmi koju ti niko nije naplatio.\n\n„Mali Radojica neće zaboraviti”, kaže ona.\n\n„Ni ja.”\n\n„Dobro. Onda ste isti u jednoj korisnoj stvari.”\n\nJana pogleda knjižicu dugova, plavu traku i dete koje diše.\n\n„Šta sad?”\n\nKrčmarica zaključa vrata.\n\n„Sad čekamo da ljudi koji misle da poseduju put shvate da put ima i drugu stranu.”';
 
   @override
   String get sceneSevenMilaSavedBandSurvivesOutput =>
-      'Mila je živa.\n\nTo je dovoljno za Janu.\n\nNije dovoljno za sobu.\n\nBert više nije za šankom. Keleov smeh je nestao iz krčme. Radanova stolica ostala je prevrnuta, kao obećanje da će se neko vratiti da je ispravi tuđom glavom.\n\nKrčmarica ne kaže da si uradio pravu stvar.\n\nKaže:\n\n„Zaključaj vrata kad spavaš.”\n\nU ovakvom mestu to je skoro isto.';
+      'Mila je živa.\n\nTo je dovoljno za Janu.\n\nNije dovoljno za sobu.\n\nMali Radojica više nije za šankom. Keleov smeh je nestao iz krčme. Radanova stolica ostala je prevrnuta, kao obećanje da će se neko vratiti da je ispravi tuđom glavom.\n\nKrčmarica ne kaže da si uradio pravu stvar.\n\nKaže:\n\n„Zaključaj vrata kad spavaš.”\n\nU ovakvom mestu to je skoro isto.';
 
   @override
   String get sceneSevenMilaReturnedCorruptRewardOutput =>
@@ -1624,7 +1628,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSevenBandEndingOutput =>
-      'Krčma ostane iza tebe osvetljena i mala.\n\nU torbi imaš novac. U rukavu paklc. U džepu žeton puta.\n\nIza jednog zida Jana uči kako zvuči tišina posle poslednje nade.\n\nIza drugog, krčmarica broji šta joj je ostalo od mesta koje je nekad bilo njeno.\n\nBert hoda pored tebe kao čovek koji ne žuri jer zna da će put čekati.\n\n„Prvo pravilo”, kaže. „Ne nosi tuđu krivicu ako možeš nekome da je prodaš.”\n\nKele se nasmeje.\n\nTi ne.\n\nJoš uvek.';
+      'Krčma ostane iza tebe osvetljena i mala.\n\nU torbi imaš novac. U rukavu paklc. U džepu žeton puta.\n\nIza jednog zida Jana uči kako zvuči tišina posle poslednje nade.\n\nIza drugog, krčmarica broji šta joj je ostalo od mesta koje je nekad bilo njeno.\n\nMali Radojica hoda pored tebe kao čovek koji ne žuri jer zna da će put čekati.\n\n„Prvo pravilo”, kaže. „Ne nosi tuđu krivicu ako možeš nekome da je prodaš.”\n\nKele se nasmeje.\n\nTi ne.\n\nJoš uvek.';
 
   @override
   String get sceneSixChoiceBackDownSecondBear =>
@@ -1638,32 +1642,32 @@ class AppLocalizationsSr extends AppLocalizations {
   String get sceneSixChoiceUseArmorAsBait => 'Iskoristi oklop kao mamac';
 
   @override
-  String get sceneSevenChoiceTalkToBert => 'Razgovaraj sa Bertom';
+  String get sceneSevenChoiceTalkToBert => 'Razgovaraj sa Malim Radojicom';
 
   @override
   String get sceneSevenTalkToBertOutput =>
-      'Bert govori tiše od ostalih. Kele se smeje umesto njega, a Radan čuva vrata. Ne mora niko da ti objasni ko odlučuje kada čovek nestane.';
+      'Mali Radojica govori tiše od ostalih. Kele se smeje umesto njega, a Radan čuva vrata. Ne mora niko da ti objasni ko odlučuje kada čovek nestane.';
 
   @override
   String get sceneSevenChoiceAskBandAboutRoad => 'Pitaj bandu za put';
 
   @override
   String get sceneSevenAskBandAboutRoadOutput =>
-      'Bert kaže da put kroz Dolinu još postoji, ali prećuti ko ga naplaćuje. Kele pomene ugljaru, pa se brzo vrati čaši. Poluistina je ipak trag.';
+      'Mali Radojica kaže da put kroz Dolinu još postoji, ali prećuti ko ga naplaćuje. Kele pomene ugljaru, pa se brzo vrati čaši. Poluistina je ipak trag.';
 
   @override
   String get sceneSevenChoiceDrinkWithBand => 'Pij sa njima';
 
   @override
   String get sceneSevenDrinkWithBandOutput =>
-      'Piće olabavi Keleov jezik i njegove džepove. Priča o kocki, bravama i detetu koje je videlo pogrešna kola. Bert pamti koliko piješ.';
+      'Piće olabavi Keleov jezik i njegove džepove. Priča o kocki, bravama i detetu koje je videlo pogrešna kola. Mali Radojica pamti koliko piješ.';
 
   @override
   String get sceneSevenChoiceAskBandAboutMila => 'Pitaj bandu direktno za Milu';
 
   @override
   String get sceneSevenAskBandAboutMilaDirectOutput =>
-      'Keleov osmeh ostane predugo na licu. Bert kaže da ne poznaje dete, a Radan već gleda prema zadnjim vratima. Pitanje ti je dalo odgovor i napravilo metu.';
+      'Keleov osmeh ostane predugo na licu. Mali Radojica kaže da ne poznaje dete, a Radan već gleda prema zadnjim vratima. Pitanje ti je dalo odgovor i napravilo metu.';
 
   @override
   String get sceneSevenChoiceTalkDownBand => 'Zadrži ih govorom';
@@ -1769,7 +1773,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get sceneSevenChoicePayBandForMila => 'Plati bandi za Milu';
 
   @override
-  String get sceneSevenChoiceSellMilaToBand => 'Prodaj Milu Bertu';
+  String get sceneSevenChoiceSellMilaToBand => 'Prodaj Milu Malom Radojici';
 
   @override
   String get sceneSevenChoiceDoubleAgentRescueMila =>
@@ -1797,5 +1801,5 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get sceneSevenBandArrivesAtCoalShedOutput =>
-      'Razgovor prekine škripanje mokrog šljunka ispred ugljare. Jedan par koraka stane kod vrata. Drugi se pomeri ispod prozora. Treći ostane dalje, tamo gde čovek može da motri oba izlaza. Keleov glas prođe kroz drvo: „Dug razgovor za nekoga ko je došao samo po ugalj.” Bert mu kaže da ćuti. Kvaka počne da se okreće. Došli su po Milu.';
+      'Razgovor prekine škripanje mokrog šljunka ispred ugljare. Jedan par koraka stane kod vrata. Drugi se pomeri ispod prozora. Treći ostane dalje, tamo gde čovek može da motri oba izlaza. Keleov glas prođe kroz drvo: „Dug razgovor za nekoga ko je došao samo po ugalj.” Mali Radojica mu kaže da ćuti. Kvaka počne da se okreće. Došli su po Milu.';
 }

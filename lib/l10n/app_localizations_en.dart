@@ -947,7 +947,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSixChoiceLeaveForValley =>
-      'Leave the mill road for the Valley';
+      'Continue from the cave toward the Valley';
 
   @override
   String get sceneSixReassureUnaOutput =>
@@ -968,6 +968,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sceneSixWhoAreYouOutput =>
       '\"Mara,\" she says. \"Widow of the mill. Keeper of doors no one admits exist.\"\nShe lifts the bow again, but her arm has lost some certainty.\n\"And you were brought here once before. At night. Wrapped in a cloak. Bleeding through it.\"\nYou feel something tighten behind your eyes.\nNot a memory.\nThe shape of one.\n\"By whom?\"\nMara\'s mouth hardens.\n\"By Eleanor.\"';
+
+  @override
+  String get sceneSixMaraAsksWhereUnaOutput =>
+      'Only then does Mara look past you to the empty creek road. Not like someone expecting company. Like someone counting who is missing.\n\"And where is Una?\"\nThe child\'s name in her mouth stops your next question.\n\"Eleanor told her to come to the mill if the fever started. She should have been with you.\"\nThe bow does not rise, but Mara\'s fingers tighten around it.\n\"Where is the child?\"';
 
   @override
   String get sceneSixKnewEleanorOutput =>
@@ -1003,7 +1007,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSixSheChoseAnotherPathOutput =>
-      'Mara studies the empty road behind you.\n\"Where is the child?\"\nYou say nothing.\nHer jaw tightens.\n\"Eleanor told her to come here.\"\n\"I came alone.\"\n\"That is not the same thing.\"\nThe bow rises again.\n\"No one comes alone anymore. They only arrive after leaving someone behind.\"\nYou say she chose another path.\n\"Children do not choose paths,\" Mara says. \"Adults fail to keep them.\"\nThe words land harder than they should.';
+      '\"She chose another path.\"\nMara\'s jaw tightens.\n\"Children do not choose paths,\" she says. \"Adults fail to keep them.\"\nThe words land harder than they should. Her bow lowers, but not completely.\n\"If you came to learn what is hunting these roads, ask. But do not dress what happened to that child as a choice.\"';
 
   @override
   String get sceneSixMissingUnaGuiltUnlockedOutput =>
@@ -1011,7 +1015,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSixHelpMeHelpHerOutput =>
-      'Mara\'s eyes sharpen.\n\"There. That sounded like someone Eleanor would hate.\"\nThen she steps aside.\n\"But she helped you anyway. So come in.\"';
+      '\"Help me, and I may still help her.\"\nMara\'s eyes sharpen.\n\"There. That sounded like someone Eleanor would hate.\"\nShe studies you, then the empty road.\n\"But Eleanor helped you anyway. If Una still breathes, knowing what sickened this place may yet matter. Ask what you came to ask.\"';
 
   @override
   String get sceneSixEnterMillOutput =>
@@ -1063,7 +1067,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSixPrepareRemedyOutput =>
-      'Outside, Mara crushes the feverbark with the back of a spoon, tears the yarrow by hand, then wraps both inside the boiled cloth.\nShe lowers the bundle into bitter water. The steam smells of bark, metal, and rain trapped in a closed room.\nUna opens her eyes when the bowl reaches her mouth. You help her drink. She coughs twice, then her breathing finds a slower rhythm. The fever retreats.\n\"This is not the cure,\" Mara says. \"It buys her the night. I need three days to draw the rest from her blood. If her lips stay clear, she will live.\"\nMara pulls a blanket over Una\'s shoulders.\n\"She stays with me until she can stand without lying about the pain.\"\nUna catches your sleeve, weaker than before but sure.\n\"Go,\" she whispers. \"Come back if the road lets you.\"';
+      'Outside, Mara crushes the feverbark with the back of a spoon, tears the yarrow by hand, then wraps both inside the boiled cloth.\nShe lowers the bundle into bitter water. The steam smells of bark, metal, and rain trapped in a closed room.\nUna opens her eyes when the bowl reaches her mouth. You help her drink. She coughs twice, then her breathing finds a slower rhythm. The fever retreats.\n\"The remedy is working,\" Mara says. \"She is not fully healed yet, but she will be. I need three days to draw the rest from her blood.\"\nMara pulls a blanket over Una\'s shoulders, then looks you straight in the eye.\n\"I will care for her. I will cure her completely, even if it is the last thing I do. You brought her this far. Let me carry her the rest of the way.\"\nYou crouch beside Una. Her fingers find your sleeve one last time.\n\"You are leaving?\"\n\"I have to.\"\nShe swallows, then nods with more courage than any child should need.\n\"Goodbye, then.\"\n\"Goodbye, Una.\"\nHer fingers release your sleeve. Mara gathers her close beneath the blanket. When you stand, you know Una will not continue down the road with you. You also know she is no longer alone, and that leaving her here is not abandoning her.';
 
   @override
   String get sceneSixFollowForestPathOutput =>
@@ -1095,7 +1099,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSixLeaveForValleyOutput =>
-      'When you return, the mill looks smaller.\nMaybe because the road beyond it has become real.\nMara stands at the back door and does not offer farewell kindly.\n\"The Valley road drops fast after the alder trees. Stay off the main stones until dawn. Men with clean boots use main stones.\"\nShe pauses.\n\"And when you hear someone speaking quieter than thought, do not answer too quickly. Answers are how they find you.\"\nThe mill door closes behind you.\nAhead, the land falls toward the Valley.';
+      'Beyond the cave, the forest path slopes away from the mill and joins the road descending into the Valley. The trees thin. Wheel ruts return beneath your boots. Ahead, where the road begins to remember people, the lights of a roadside tavern wait in the dusk.';
 
   @override
   String get sceneSevenTitle => 'Scene 7 - The Roadside Tavern';
@@ -1163,7 +1167,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sceneSevenChoiceBringMilaToJana => 'Take Mila back to Jana';
 
   @override
-  String get sceneSevenChoiceSellMilaAfterRescue => 'Sell Mila back to Bert';
+  String get sceneSevenChoiceSellMilaAfterRescue =>
+      'Sell Mila back to Mali Radojica';
 
   @override
   String get sceneSevenChoiceKillMila => 'Make sure Mila tells no one';
@@ -1202,7 +1207,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenAskBulliesAboutChildOutput =>
-      'You drink with the men until their caution loosens.\nOne complains about the girl before he remembers she is not supposed to exist.\n\"Little rat saw the marked bottles,\" he mutters. \"Saw which cart took them. Bert says road buyers pay more for a quiet child than a dead witness.\"\nThe others go silent.\nThen they look at you.\nWaiting to see what kind of person they have invited in.';
+      'You drink with the men until their caution loosens.\nOne complains about the girl before he remembers she is not supposed to exist.\n\"Little rat saw the marked bottles,\" he mutters. \"Saw which cart took them. Mali Radojica says road buyers pay more for a quiet child than a dead witness.\"\nThe others go silent.\nThen they look at you.\nWaiting to see what kind of person they have invited in.';
 
   @override
   String get sceneSevenConfrontBulliesOutput =>
@@ -1234,11 +1239,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenBringMilaToHideoutOutput =>
-      'You do not take Mila through the front room.\n\"Tell your mother the buyer came early,\" you whisper. \"Tell her Bert will search the tavern first. She has to run now.\"\nMila understands the shape of danger faster than any child should.\nJana meets you behind the stable with a bundle already tied under her shawl. She does not waste breath asking whether the lie will hold.\n\"This way.\"\nHer hiding place is a cellar under a burned cooper\'s shed, low enough that everyone has to kneel before entering. Only there, with Mila wrapped in a blanket and the trapdoor barred above you, does Jana put the silver on an overturned crate.\n\"Debt first,\" she says. \"Then we decide whether morning finds us.\"';
+      'You do not take Mila through the front room.\n\"Tell your mother the buyer came early,\" you whisper. \"Tell her Mali Radojica will search the tavern first. She has to run now.\"\nMila understands the shape of danger faster than any child should.\nJana meets you behind the stable with a bundle already tied under her shawl. She does not waste breath asking whether the lie will hold.\n\"This way.\"\nHer hiding place is a cellar under a burned cooper\'s shed, low enough that everyone has to kneel before entering. Only there, with Mila wrapped in a blanket and the trapdoor barred above you, does Jana put the silver on an overturned crate.\n\"Debt first,\" she says. \"Then we decide whether morning finds us.\"';
 
   @override
   String get sceneSevenSellMilaAfterRescueOutput =>
-      'You do not take Mila through the front room.\nBert waits near the side door as if he knew every road in you would eventually bend toward price.\n\"Changed your mind?\" he asks.\n\"Changed the cost.\"\nThe money he gives you is heavier than Jana\'s silver and colder than rain. Mila understands before anyone explains. That is the part that will follow you.\nLater, Jana asks whether you found anything.\nYou tell her the yard was empty, the tracks washed thin, the night too crowded with lies.\nShe believes the last part.';
+      'You do not take Mila through the front room.\nMali Radojica waits near the side door as if he knew every road in you would eventually bend toward price.\n\"Changed your mind?\" he asks.\n\"Changed the cost.\"\nThe money he gives you is heavier than Jana\'s silver and colder than rain. Mila understands before anyone explains. That is the part that will follow you.\nLater, Jana asks whether you found anything.\nYou tell her the yard was empty, the tracks washed thin, the night too crowded with lies.\nShe believes the last part.';
 
   @override
   String get sceneSevenKillMilaOutput =>
@@ -1465,39 +1470,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenBandAmbushOutput =>
-      'They don\'t call you out.\n\nThat would be fairer than you deserve.\n\nYou just notice that the pub behind you has quieted down by one table. The door closes. The mud behind the building drowns out the sound of footsteps until there are three of them.\n\nBert is standing in front of you. Cabbage on the left. Radan on the right, close enough that he doesn\'t have to run.\n\n\"The road is narrow,\" says Bert. \"Remember? I told you.\"\n\nKele smiled and showed her palm.\n\n\"Give it a rattle. Then we\'ll talk about how brave you are.\"';
+      'They don\'t call you out.\n\nThat would be fairer than you deserve.\n\nYou just notice that the pub behind you has quieted down by one table. The door closes. The mud behind the building drowns out the sound of footsteps until there are three of them.\n\nMali Radojica is standing in front of you. Cabbage on the left. Radan on the right, close enough that he doesn\'t have to run.\n\n\"The road is narrow,\" says Mali Radojica. \"Remember? I told you.\"\n\nKele smiled and showed her palm.\n\n\"Give it a rattle. Then we\'ll talk about how brave you are.\"';
 
   @override
   String get sceneSevenTalkDownBandOutput =>
-      '\"If this was only about my purse, Kele would have lifted it while I was drinking. You brought me outside because you want to know what I know.\"\n\nBert\'s eyes narrow.\n\nYou keep talking before Kele can enjoy the silence.\n\n\"A missing girl. Marked bottles. A dead man whose knife is walking around on my belt. Rob me and you learn nothing. Let me walk and maybe I become useful.\"\n\nRadan shifts his weight. Kele looks to Bert for permission to be stupid.\n\nBert does not give it.\n\n\"One more question about the girl,\" he says, \"and usefulness ends.\"\n\nThey let you pass because you have not frightened them. You have made yourself briefly more valuable unbroken.';
+      '\"If this was only about my purse, Kele would have lifted it while I was drinking. You brought me outside because you want to know what I know.\"\n\nMali Radojica\'s eyes narrow.\n\nYou keep talking before Kele can enjoy the silence.\n\n\"A missing girl. Marked bottles. A dead man whose knife is walking around on my belt. Rob me and you learn nothing. Let me walk and maybe I become useful.\"\n\nRadan shifts his weight. Kele looks to Mali Radojica for permission to be stupid.\n\nMali Radojica does not give it.\n\n\"One more question about the girl,\" he says, \"and usefulness ends.\"\n\nThey let you pass because you have not frightened them. You have made yourself briefly more valuable unbroken.';
 
   @override
   String get sceneSevenLetBandSearchYouOutput =>
-      'You raise your hands.\n\nKele enjoys it more than he should. His fingers go through your pockets, your belt, your shirt. He takes the money if he has it. He touched the strange key and immediately let go, as if bitten by metal.\n\n\"What is this?\"\n\n\"You don\'t know,\" Bert says quietly.\n\nKele listens to him. You remember that.\n\nThen he finds a knife.\n\nHis smile disappears.\n\nNot slowly.\n\nSuddenly.\n\n\"Berte.\"\n\nBert took it from his hand. He turned it toward the light from the back window of the inn. He ran his thumb over the scratch on the handle: three notches, then one shallower below them.\n\n\"Where did you find this?\" asks.\n\nRadan took a step closer.\n\nKele no longer looks like a man who wants to rob you.\n\nHe looks like a man who just found a grave.';
+      'You raise your hands.\n\nKele enjoys it more than he should. His fingers go through your pockets, your belt, your shirt. He takes the money if he has it. He touched the strange key and immediately let go, as if bitten by metal.\n\n\"What is this?\"\n\n\"You don\'t know,\" Mali Radojica says quietly.\n\nKele listens to him. You remember that.\n\nThen he finds a knife.\n\nHis smile disappears.\n\nNot slowly.\n\nSuddenly.\n\n\"Mali Radojica.\"\n\nMali Radojica took it from his hand. He turned it toward the light from the back window of the inn. He ran his thumb over the scratch on the handle: three notches, then one shallower below them.\n\n\"Where did you find this?\" asks.\n\nRadan took a step closer.\n\nKele no longer looks like a man who wants to rob you.\n\nHe looks like a man who just found a grave.';
 
   @override
   String get sceneSevenKnifeTruthOutput =>
-      '\"I found it with a dead man.\"\n\nKele hits you before Burt can raise his hand.\n\nNot strong enough to knock you down. Enough to fill your mouth with the taste of iron.\n\n\"The name,\" says Bert.\n\nYou don\'t know him.\n\nAnd that is the worst possible answer.\n\nIf you have half a ring, take it out slowly.\n\n\"He had this.\"\n\nBert\'s face didn\'t change, but his fingers tightened around the knife.\n\n\"M.\"\n\nKale spits in the mud.\n\n\"Milicia.\"\n\nThat\'s how the name first got a body.';
+      '\"I found it with a dead man.\"\n\nKele hits you before Mali Radojica can raise his hand.\n\nNot strong enough to knock you down. Enough to fill your mouth with the taste of iron.\n\n\"The name,\" says Mali Radojica.\n\nYou don\'t know him.\n\nAnd that is the worst possible answer.\n\nIf you have half a ring, take it out slowly.\n\n\"He had this.\"\n\nMali Radojica\'s face didn\'t change, but his fingers tightened around the knife.\n\n\"M.\"\n\nKale spits in the mud.\n\n\"Milicia.\"\n\nThat\'s how the name first got a body.';
 
   @override
   String get sceneSevenShowLetterToBandOutput =>
-      'You take out the letter.\n\n\"This was at his place.\"\n\nKele reaches out, but Burt rips it away from him before he crumples it. He reads slowly. His lips move at words that are not for road people.\n\nDon\'t come if you were fine.\n\n\"Fool,\" says Kele. His voice breaks halfway through. \"I told him not to go after her.\"\n\nBert folded the letter more carefully than you expected.\n\n\"If you killed him, you die tonight.\"\n\n\"If I had killed him, I wouldn\'t have given you this.\"\n\nThat\'s not proof.\n\nBut the doubt is strong enough to put the knife away.';
+      'You take out the letter.\n\n\"This was at his place.\"\n\nKele reaches out, but Mali Radojica rips it away from him before he crumples it. He reads slowly. His lips move at words that are not for road people.\n\nDon\'t come if you were fine.\n\n\"Fool,\" says Kele. His voice breaks halfway through. \"I told him not to go after her.\"\n\nMali Radojica folded the letter more carefully than you expected.\n\n\"If you killed him, you die tonight.\"\n\n\"If I had killed him, I wouldn\'t have given you this.\"\n\nThat\'s not proof.\n\nBut the doubt is strong enough to put the knife away.';
 
   @override
   String get sceneSevenLieBoughtKnifeOutput =>
-      '\"I bought it.\"\n\nKele laughed.\n\n\"From whom?\"\n\nThere should be a name there.\n\nIt doesn\'t exist.\n\nBert watches you unblinkingly.\n\n\"Miliša didn\'t sell knives. He sold other people\'s keys, false stories and himself when he got bored. Never a knife.\"\n\nA lie stays between you like spilled oil.\n\nOne spark will be enough.';
+      '\"I bought it.\"\n\nKele laughed.\n\n\"From whom?\"\n\nThere should be a name there.\n\nIt doesn\'t exist.\n\nMali Radojica watches you unblinkingly.\n\n\"Miliša didn\'t sell knives. He sold other people\'s keys, false stories and himself when he got bored. Never a knife.\"\n\nA lie stays between you like spilled oil.\n\nOne spark will be enough.';
 
   @override
   String get sceneSevenClaimKilledFriendOutput =>
-      '\"I killed him.\"\n\nThat\'s not the answer.\n\nIt is a stone thrown into a well.\n\nKele goes first. Bert didn\'t stop him. Radan closed the space. Three do not attack as a guard. There is no duty in them. Just a habit.\n\nIf you wanted to see if they were afraid of you, you got an answer.\n\nNot enough.';
+      '\"I killed him.\"\n\nThat\'s not the answer.\n\nIt is a stone thrown into a well.\n\nKele goes first. Mali Radojica didn\'t stop him. Radan closed the space. Three do not attack as a guard. There is no duty in them. Just a habit.\n\nIf you wanted to see if they were afraid of you, you got an answer.\n\nNot enough.';
 
   @override
   String get sceneSevenShowStrangeKeyToBandOutput =>
-      'You don\'t take out the knife.\n\nYou take out the dark key.\n\nIt looks silly for a moment. The key is not a weapon.\n\nThen Bert sees a sign.\n\nHe does not recognize him as a man who knows. He recognizes it as a dog that senses an old trap under the leaves.\n\n\"Put it away,\" he says.\n\nKele laughed, then stopped when she saw Burt\'s face.\n\n\"What is it?\"\n\nBert doesn\'t answer him.\n\nHe says to you:\n\n\"Some debts are not paid to people who wear such things.\"';
+      'You don\'t take out the knife.\n\nYou take out the dark key.\n\nIt looks silly for a moment. The key is not a weapon.\n\nThen Mali Radojica sees a sign.\n\nHe does not recognize him as a man who knows. He recognizes it as a dog that senses an old trap under the leaves.\n\n\"Put it away,\" he says.\n\nKele laughed, then stopped when she saw Mali Radojica\'s face.\n\n\"What is it?\"\n\nMali Radojica doesn\'t answer him.\n\nHe says to you:\n\n\"Some debts are not paid to people who wear such things.\"';
 
   @override
   String get sceneSevenBandKillsYouOutput =>
-      'You try to find a sentence that will keep you alive.\n\nYou find only air.\n\nBert sighed, almost disappointed.\n\n\"You see,\" Keleu says, \"that\'s why you ask first, then you cut. Sometimes people really don\'t have anything useful.\"\n\nRadan grabs your shoulder.\n\nYou can\'t see the knife.\n\nYou just feel the world suddenly shrinking to a warm place under your ribs.\n\nThe inn is close. The light is near.\n\nNobody comes out.';
+      'You try to find a sentence that will keep you alive.\n\nYou find only air.\n\nMali Radojica sighed, almost disappointed.\n\n\"You see,\" Keleu says, \"that\'s why you ask first, then you cut. Sometimes people really don\'t have anything useful.\"\n\nRadan grabs your shoulder.\n\nYou can\'t see the knife.\n\nYou just feel the world suddenly shrinking to a warm place under your ribs.\n\nThe inn is close. The light is near.\n\nNobody comes out.';
 
   @override
   String get sceneSevenStealBandBobbyPinOutput =>
@@ -1505,7 +1510,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenWinBobbyPinGamblingOutput =>
-      'Kele doesn\'t have enough silver to pay off the bet.\n\nSo throw something else.\n\nA thin pack, scratched at the top, wrapped in a dirty strip of leather.\n\n\"It\'s worth more than money if you\'re locked up where you shouldn\'t be,\" he says.\n\nBurt looked at him like he hated him for saying that out loud.\n\nYou throw.\n\nThe dice stop.\n\nThis time the room is not deceiving you.';
+      'Kele doesn\'t have enough silver to pay off the bet.\n\nSo throw something else.\n\nA thin pack, scratched at the top, wrapped in a dirty strip of leather.\n\n\"It\'s worth more than money if you\'re locked up where you shouldn\'t be,\" he says.\n\nMali Radojica looked at him like he hated him for saying that out loud.\n\nYou throw.\n\nThe dice stop.\n\nThis time the room is not deceiving you.';
 
   @override
   String get sceneSevenAskJanaLastSeenOutput =>
@@ -1517,11 +1522,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenTalkToTavernkeeperHelpedOutput =>
-      'The tavernkeeper wipes the same patch of bar three times. Beneath her cloth is a map: stable, charcoal shed, well, side gate.\n\n\"The shed locks from outside. Kele carries a pick. Bert carries a key. Radan carries enough flesh that you may need neither if you drop him first.\"\n\nShe glances toward a crack below the counter.\n\n\"And if you think this ends with one child, you are still kinder than this room deserves. I keep a ledger because men like Bert always leave numbers before they leave bodies. Names, rooms, carts, debts. Enough to show there is a road behind them, not just three drunks at a bar.\"';
+      'The tavernkeeper wipes the same patch of bar three times. Beneath her cloth is a map: stable, charcoal shed, well, side gate.\n\n\"The shed locks from outside. Kele carries a pick. Mali Radojica carries a key. Radan carries enough flesh that you may need neither if you drop him first.\"\n\nShe glances toward a crack below the counter.\n\n\"And if you think this ends with one child, you are still kinder than this room deserves. I keep a ledger because men like Mali Radojica always leave numbers before they leave bodies. Names, rooms, carts, debts. Enough to show there is a road behind them, not just three drunks at a bar.\"';
 
   @override
   String get sceneSevenTavernkeeperBiggerQuestIntroOutput =>
-      '\"The child is one,\" the tavernkeeper says. \"Not a small thing - just not the first.\" The tavernkeeper pulls a thin ledger from a crack beneath the counter: names, debts, rooms paid for people who never slept in them, carts that left without cargo. \"Rescue the girl and Bert calls it a misunderstanding. Take this ledger and the marked bottles too, and he must run or kill in front of witnesses. That is when men like him make mistakes.\"';
+      '\"The child is one,\" the tavernkeeper says. \"Not a small thing - just not the first.\" The tavernkeeper pulls a thin ledger from a crack beneath the counter: names, debts, rooms paid for people who never slept in them, carts that left without cargo. \"Rescue the girl and Mali Radojica calls it a misunderstanding. Take this ledger and the marked bottles too, and he must run or kill in front of witnesses. That is when men like him make mistakes.\"';
 
   @override
   String get sceneSevenInspectBlueRibbonOutput =>
@@ -1561,7 +1566,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenRescueMilaFightExtendedOutput =>
-      'You don\'t wait for the door to open all the way.\n\nKele entered first, with a smile ready. His smile disappears as his forehead hits the edge of the shelf.\n\nRadan comes second. There is no nice solution for him. Just ugly fast enough. Hit the sacks, the coal explodes into a black cloud, Mila disappears behind the cough and dust.\n\n\"Down!\" you shout.\n\nThis time the child obeys before he understands.\n\nBert stays at the door.\n\nOf course the leader remains where it can be decided whether the fight is worth losing.\n\n\"Because of someone else\'s child?\" asks.\n\nYou don\'t answer.\n\nThat\'s the answer that offends him the most.';
+      'You don\'t wait for the door to open all the way.\n\nKele entered first, with a smile ready. His smile disappears as his forehead hits the edge of the shelf.\n\nRadan comes second. There is no nice solution for him. Just ugly fast enough. Hit the sacks, the coal explodes into a black cloud, Mila disappears behind the cough and dust.\n\n\"Down!\" you shout.\n\nThis time the child obeys before he understands.\n\nMali Radojica stays at the door.\n\nOf course the leader remains where it can be decided whether the fight is worth losing.\n\n\"Because of someone else\'s child?\" asks.\n\nYou don\'t answer.\n\nThat\'s the answer that offends him the most.';
 
   @override
   String get sceneSevenRescueMilaStealthOutput =>
@@ -1569,39 +1574,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenRescueMilaDeceptionOutput =>
-      '\"The buyer has arrived,\" you say.\n\nBert looks at you long enough for you to understand he will kill you if you blink wrong.\n\n\"Which buyer?\"\n\n\"Clean boots. Standing stone. He said he will not pay for goods touched by drunk hands.\"\n\nKele curses.\n\nRadan looks at his boots as if they have just accused him.\n\nBert does not quite believe it.\n\nBut enough people in the room know enough pieces of the story for the lie to gain legs.\n\n\"Where?\"\n\nYou point to the wrong exit.\n\nWhen they go to check, you have less than a minute.\n\nYou cut Mila loose and whisper before she can run: \"Do not go to the hearth. Tell Jana the tavern is lost. She has to take you and flee.\"';
+      '\"The buyer has arrived,\" you say.\n\nMali Radojica looks at you long enough for you to understand he will kill you if you blink wrong.\n\n\"Which buyer?\"\n\n\"Clean boots. Standing stone. He said he will not pay for goods touched by drunk hands.\"\n\nKele curses.\n\nRadan looks at his boots as if they have just accused him.\n\nMali Radojica does not quite believe it.\n\nBut enough people in the room know enough pieces of the story for the lie to gain legs.\n\n\"Where?\"\n\nYou point to the wrong exit.\n\nWhen they go to check, you have less than a minute.\n\nYou cut Mila loose and whisper before she can run: \"Do not go to the hearth. Tell Jana the tavern is lost. She has to take you and flee.\"';
 
   @override
   String get sceneSevenPayBandForMilaOutput =>
-      '\"Name the price,\" you say.\n\nBert names too much on purpose.\n\nSo you empty yourself of everything that made the road feel survivable: the small coins, the thin ring, the strange coin with no king\'s face, the rusted sword, the ugly armor dragged out of the cave like a bad omen.\n\nKele laughs until he realizes Bert is counting.\n\n\"All that for one child?\"\n\n\"All that for one witness you no longer have to feed, hide, or sell before dawn,\" you say.\n\nBert studies the pile, then Mila.\n\n\"Take her. If she speaks, I collect twice.\"\n\nYou cut the rope with hands that feel suddenly light and useless.';
+      '\"Name the price,\" you say.\n\nMali Radojica names too much on purpose.\n\nSo you empty yourself of everything that made the road feel survivable: the small coins, the thin ring, the strange coin with no king\'s face, the rusted sword, the ugly armor dragged out of the cave like a bad omen.\n\nKele laughs until he realizes Mali Radojica is counting.\n\n\"All that for one child?\"\n\n\"All that for one witness you no longer have to feed, hide, or sell before dawn,\" you say.\n\nMali Radojica studies the pile, then Mila.\n\n\"Take her. If she speaks, I collect twice.\"\n\nYou cut the rope with hands that feel suddenly light and useless.';
 
   @override
   String get sceneSevenSellMilaToBandOutput =>
-      '\"The child is a problem,\" you say. \"A witness who can still become a corpse.\"\n\nMila stops breathing for one small second.\n\nBert looks at you as if he has finally found the door inside your face.\n\n\"Are you threatening us or offering?\"\n\n\"Both. Pay me, and she stays useful to you. Refuse, and nobody owns what she saw.\"\n\nKele\'s smile fades. Even he understands the shape of that sentence.\n\nBert pays because men like him prefer buying a sin to sharing control of it.\n\nWhen Jana later asks whether you found her daughter, you say the tracks ended in rain.';
+      '\"The child is a problem,\" you say. \"A witness who can still become a corpse.\"\n\nMila stops breathing for one small second.\n\nMali Radojica looks at you as if he has finally found the door inside your face.\n\n\"Are you threatening us or offering?\"\n\n\"Both. Pay me, and she stays useful to you. Refuse, and nobody owns what she saw.\"\n\nKele\'s smile fades. Even he understands the shape of that sentence.\n\nMali Radojica pays because men like him prefer buying a sin to sharing control of it.\n\nWhen Jana later asks whether you found her daughter, you say the tracks ended in rain.';
 
   @override
   String get sceneSevenBandQuestIntroOutput =>
-      'Bert does not celebrate when he realizes you will help the child.\n\nThat makes him more dangerous.\n\nPeople who enjoy evil often make mistakes out of excitement. Bert just counts.\n\n\"Good,\" he says. \"Then maybe you are not sentimental. Maybe you only want to know who pays better.\"\n\nKele hands you a cup.\n\n\"We have work.\"\n\nRadan closes the tavern door with his shoulder.\n\nNot suddenly.\n\nJust enough to let you know the choice has already become smaller.\n\nBert continues:\n\n\"The girl saw the load. The tavernkeeper has a ledger. Jana has a mouth. You have the face of a man who came out of a village where people no longer check graves.\"\n\nHe leans closer.\n\n\"Faces like that get paid.\"';
+      'Mali Radojica does not celebrate when he realizes you will help the child.\n\nThat makes him more dangerous.\n\nPeople who enjoy evil often make mistakes out of excitement. Mali Radojica just counts.\n\n\"Good,\" he says. \"Then maybe you are not sentimental. Maybe you only want to know who pays better.\"\n\nKele hands you a cup.\n\n\"We have work.\"\n\nRadan closes the tavern door with his shoulder.\n\nNot suddenly.\n\nJust enough to let you know the choice has already become smaller.\n\nMali Radojica continues:\n\n\"The girl saw the load. The tavernkeeper has a ledger. Jana has a mouth. You have the face of a man who came out of a village where people no longer check graves.\"\n\nHe leans closer.\n\n\"Faces like that get paid.\"';
 
   @override
   String get sceneSevenBandQuestCommitOutput =>
-      '\"What do I get?\"\n\nBert smiles for the first time since you\'ve known him.\n\n\"There. That\'s a grown man\'s question.\"\n\nHe took out a small leather roll: two silver coins, a paklc, a piece of wax with a church seal, and a wooden token with a road sign engraved on it.\n\n\"Money for now. Tools for tonight. And a sign that our men don\'t skin you before they ask who you are.\"\n\nKele raised his glass.\n\n\"For a new friend.\"\n\nThe innkeeper at the other end of the room turned her head.\n\nYou can\'t see her face.\n\nMaybe it\'s better.';
+      '\"What do I get?\"\n\nMali Radojica smiles for the first time since you\'ve known him.\n\n\"There. That\'s a grown man\'s question.\"\n\nHe took out a small leather roll: two silver coins, a paklc, a piece of wax with a church seal, and a wooden token with a road sign engraved on it.\n\n\"Money for now. Tools for tonight. And a sign that our men don\'t skin you before they ask who you are.\"\n\nKele raised his glass.\n\n\"For a new friend.\"\n\nThe innkeeper at the other end of the room turned her head.\n\nYou can\'t see her face.\n\nMaybe it\'s better.';
 
   @override
   String get sceneSevenBandQuestDoubleAgentOutput =>
-      'You take the glass.\n\nYou don\'t drink right away.\n\nBert notices this but says nothing.\n\n\"Good,\" you say. \"Show me the load.\"\n\nKele laughed. Radan lost interest. Bert stays on you for another moment.\n\nMaybe he knows.\n\nMaybe he\'s just been living with traitors long enough that every face looks like a future problem.\n\nBut the door opened.\n\nAnd behind the door is the road to Mila.';
+      'You take the glass.\n\nYou don\'t drink right away.\n\nMali Radojica notices this but says nothing.\n\n\"Good,\" you say. \"Show me the load.\"\n\nKele laughed. Radan lost interest. Mali Radojica stays on you for another moment.\n\nMaybe he knows.\n\nMaybe he\'s just been living with traitors long enough that every face looks like a future problem.\n\nBut the door opened.\n\nAnd behind the door is the road to Mila.';
 
   @override
   String get sceneSevenDoubleAgentRescueMilaOutput =>
-      'They bring you to Mila because they think you are already bought.\n\nThat is the only reason this works.\n\nBert turns to check the crates. Kele watches your hands, not the child. Radan blocks the door because blocking doors is the part of thinking he understands.\n\nYou make the betrayal look like obedience: lift one marked bottle, let it slip, and when Kele curses at the spill you cut Mila\'s rope behind the sack line.\n\n\"Side gate,\" you whisper. \"No hearth. No front room. Run when I move.\"\n\nThen you move.\n\nNot heroically. Not cleanly. Just early enough that their plan becomes one breath slower than yours.';
+      'They bring you to Mila because they think you are already bought.\n\nThat is the only reason this works.\n\nMali Radojica turns to check the crates. Kele watches your hands, not the child. Radan blocks the door because blocking doors is the part of thinking he understands.\n\nYou make the betrayal look like obedience: lift one marked bottle, let it slip, and when Kele curses at the spill you cut Mila\'s rope behind the sack line.\n\n\"Side gate,\" you whisper. \"No hearth. No front room. Run when I move.\"\n\nThen you move.\n\nNot heroically. Not cleanly. Just early enough that their plan becomes one breath slower than yours.';
 
   @override
   String get sceneSevenRobEveryoneOutput =>
-      'In chaos, it is easiest to be a principled person.\n\nThe second easiest choice is to be faster than everyone else.\n\nYou take the gang roll. You take the innkeeper\'s book. From the coal mine you take what rattles and what opens locks.\n\nYou leave Mila where she is still breathing.\n\nYou leave Jana where she still believes that someone can return.\n\nBert will think he\'s been betrayed by the innkeeper. The innkeeper will think that Jana has spoken. Jana will only know that the door did not open.\n\nAs you take the last road, you realize that your bag is heavier.\n\nAnd you are lighter.\n\nIt is a sign that you lost something that had no weight.';
+      'In chaos, it is easiest to be a principled person.\n\nThe second easiest choice is to be faster than everyone else.\n\nYou take the gang roll. You take the innkeeper\'s book. From the coal mine you take what rattles and what opens locks.\n\nYou leave Mila where she is still breathing.\n\nYou leave Jana where she still believes that someone can return.\n\nMali Radojica will think he\'s been betrayed by the innkeeper. The innkeeper will think that Jana has spoken. Jana will only know that the door did not open.\n\nAs you take the last road, you realize that your bag is heavier.\n\nAnd you are lighter.\n\nIt is a sign that you lost something that had no weight.';
 
   @override
   String get sceneSevenHandMilaToBuyerOutput =>
-      'The customer does not look like a monster.\n\nThat\'s the worst.\n\nHis boots are clean. Nails neat. The coat is dry even though the rain is still falling on the roof of the coal mine. When he looks at Mila, he doesn\'t look at the child.\n\nHe looks at a problem that changes hands.\n\nBert received the money.\n\nKele doesn\'t talk.\n\nRadan holds the door.\n\nMila only looks at you once.\n\nDon\'t beg.\n\nShe had already learned that requests ask for people, and there aren\'t enough of them in this room.\n\nCustomer says:\n\n\"Smart. Witnesses are expensive while they live.\"\n\nThen you realize that you will never know if it was a compliment or a threat.';
+      'The customer does not look like a monster.\n\nThat\'s the worst.\n\nHis boots are clean. Nails neat. The coat is dry even though the rain is still falling on the roof of the coal mine. When he looks at Mila, he doesn\'t look at the child.\n\nHe looks at a problem that changes hands.\n\nMali Radojica received the money.\n\nKele doesn\'t talk.\n\nRadan holds the door.\n\nMila only looks at you once.\n\nDon\'t beg.\n\nShe had already learned that requests ask for people, and there aren\'t enough of them in this room.\n\nCustomer says:\n\n\"Smart. Witnesses are expensive while they live.\"\n\nThen you realize that you will never know if it was a compliment or a threat.';
 
   @override
   String get sceneSevenTavernkeeperAfterHumiliationOutput =>
@@ -1625,11 +1630,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenBestMilaEndingOutput =>
-      'Mila falls asleep with her face in Jana\'s lap.\n\nJana does not sleep.\n\nThe innkeeper put a bowl of soup down on the table without a word, then another in front of you. It\'s the first thing in this inn that no one has charged you for.\n\n\"Bert won\'t forget,\" she says.\n\n\"Me neither.\"\n\n\"Good. Then you are alike in one useful thing.\"\n\nJana looked at the debt book, the blue ribbon and the breathing child.\n\n\"Now what?\"\n\nThe innkeeper locked the door.\n\n\"Now we are waiting for the people who think they own the road to realize that there is another side to the road.\"';
+      'Mila falls asleep with her face in Jana\'s lap.\n\nJana does not sleep.\n\nThe innkeeper put a bowl of soup down on the table without a word, then another in front of you. It\'s the first thing in this inn that no one has charged you for.\n\n\"Mali Radojica won\'t forget,\" she says.\n\n\"Me neither.\"\n\n\"Good. Then you are alike in one useful thing.\"\n\nJana looked at the debt book, the blue ribbon and the breathing child.\n\n\"Now what?\"\n\nThe innkeeper locked the door.\n\n\"Now we are waiting for the people who think they own the road to realize that there is another side to the road.\"';
 
   @override
   String get sceneSevenMilaSavedBandSurvivesOutput =>
-      'Mila is alive.\n\nThat\'s enough for Jana.\n\nNot enough for a room.\n\nBert is no longer at the bar. Kele\'s laughter faded from the inn. Radan\'s chair remained overturned, as a promise that someone would return to straighten it with someone else\'s head.\n\nThe innkeeper doesn\'t say you did the right thing.\n\nIt says:\n\n\"Lock the door when you sleep.\"\n\nIn a place like this, it\'s almost the same.';
+      'Mila is alive.\n\nThat\'s enough for Jana.\n\nNot enough for a room.\n\nMali Radojica is no longer at the bar. Kele\'s laughter faded from the inn. Radan\'s chair remained overturned, as a promise that someone would return to straighten it with someone else\'s head.\n\nThe innkeeper doesn\'t say you did the right thing.\n\nIt says:\n\n\"Lock the door when you sleep.\"\n\nIn a place like this, it\'s almost the same.';
 
   @override
   String get sceneSevenMilaReturnedCorruptRewardOutput =>
@@ -1637,7 +1642,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenBandEndingOutput =>
-      'The inn remains lit and small behind you.\n\nYou have money in your bag. In the sleeve paklc. Road token in pocket.\n\nBehind a wall, Jana learns what silence sounds like after the last hope.\n\nBehind the other, the innkeeper counts what is left of the place that was once hers.\n\nBert walks beside you like a man who doesn\'t hurry because he knows the road will wait.\n\n\"The first rule,\" he says. \"Don\'t carry someone else\'s guilt if you can sell it to someone.\"\n\nKele laughed.\n\nYou don\'t.\n\nStill.';
+      'The inn remains lit and small behind you.\n\nYou have money in your bag. In the sleeve paklc. Road token in pocket.\n\nBehind a wall, Jana learns what silence sounds like after the last hope.\n\nBehind the other, the innkeeper counts what is left of the place that was once hers.\n\nMali Radojica walks beside you like a man who doesn\'t hurry because he knows the road will wait.\n\n\"The first rule,\" he says. \"Don\'t carry someone else\'s guilt if you can sell it to someone.\"\n\nKele laughed.\n\nYou don\'t.\n\nStill.';
 
   @override
   String get sceneSixChoiceBackDownSecondBear => 'Stand still and let it pass';
@@ -1650,25 +1655,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sceneSixChoiceUseArmorAsBait => 'Use the armor as bait';
 
   @override
-  String get sceneSevenChoiceTalkToBert => 'Talk to Bert';
+  String get sceneSevenChoiceTalkToBert => 'Talk to Mali Radojica';
 
   @override
   String get sceneSevenTalkToBertOutput =>
-      'Bert speaks more quietly than the others. Kele laughs for him, while Radan guards the door. Nobody needs to explain who decides when a man disappears.';
+      'Mali Radojica speaks more quietly than the others. Kele laughs for him, while Radan guards the door. Nobody needs to explain who decides when a man disappears.';
 
   @override
   String get sceneSevenChoiceAskBandAboutRoad => 'Ask the band about the road';
 
   @override
   String get sceneSevenAskBandAboutRoadOutput =>
-      'Bert says the Valley road still exists, but omits who charges for it. Kele mentions the charcoal shed, then quickly returns to his cup. Even a half-truth is a clue.';
+      'Mali Radojica says the Valley road still exists, but omits who charges for it. Kele mentions the charcoal shed, then quickly returns to his cup. Even a half-truth is a clue.';
 
   @override
   String get sceneSevenChoiceDrinkWithBand => 'Drink with them';
 
   @override
   String get sceneSevenDrinkWithBandOutput =>
-      'Drink loosens Kele\'s tongue and his pockets. He talks about dice, locks, and a child who saw the wrong cart. Bert remembers how much you drink.';
+      'Drink loosens Kele\'s tongue and his pockets. He talks about dice, locks, and a child who saw the wrong cart. Mali Radojica remembers how much you drink.';
 
   @override
   String get sceneSevenChoiceAskBandAboutMila =>
@@ -1676,7 +1681,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenAskBandAboutMilaDirectOutput =>
-      'Kele\'s smile remains too long. Bert says he knows no child, while Radan is already looking toward the back door. The question gave you an answer and made you a target.';
+      'Kele\'s smile remains too long. Mali Radojica says he knows no child, while Radan is already looking toward the back door. The question gave you an answer and made you a target.';
 
   @override
   String get sceneSevenChoiceTalkDownBand => 'Talk them down';
@@ -1785,7 +1790,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sceneSevenChoicePayBandForMila => 'Pay the band for Mila';
 
   @override
-  String get sceneSevenChoiceSellMilaToBand => 'Sell Mila to Bert';
+  String get sceneSevenChoiceSellMilaToBand => 'Sell Mila to Mali Radojica';
 
   @override
   String get sceneSevenChoiceDoubleAgentRescueMila =>
@@ -1813,5 +1818,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneSevenBandArrivesAtCoalShedOutput =>
-      'The conversation ends when wet gravel grinds outside the charcoal shed. One pair of footsteps stops at the door. Another moves beneath the window. A third remains farther back, where a man can watch both exits. Kele\'s voice comes through the wood: \"Long talk for someone who only came for coal.\" Bert tells him to be quiet. The handle begins to turn. They have come for Mila.';
+      'The conversation ends when wet gravel grinds outside the charcoal shed. One pair of footsteps stops at the door. Another moves beneath the window. A third remains farther back, where a man can watch both exits. Kele\'s voice comes through the wood: \"Long talk for someone who only came for coal.\" Mali Radojica tells him to be quiet. The handle begins to turn. They have come for Mila.';
 }
