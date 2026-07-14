@@ -72,6 +72,9 @@ flutter:
     - assets/images/scripta_logo.png
     - assets/images/chapters/mp_ch1.png
     - assets/images/chapters/fp_ch1.png
+    - lib/l10n/app_en.arb
+    - lib/l10n/app_sr.arb
+    - lib/l10n/app_es.arb
 
   # To add assets to your application, add an assets section, like this:
   # assets:

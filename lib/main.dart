@@ -4,6 +4,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:scripta/sevices/auth/auth_service.dart';
 import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:scripta/models/game_state.dart';
+import 'package:scripta/models/narrative_history_localizer.dart';
 import 'package:scripta/sevices/local_storage_service.dart'; // Uvezen lokalni keš servis
 import 'package:scripta/views/chapter_select_view.dart';
 import 'package:scripta/views/fp_chapter1_views/fp_scene1_view.dart';
@@ -26,9 +27,10 @@ import 'package:scripta/constants/routes.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
 
-void main() {
+Future<void> main() async {
   // Inicilazijacije:
   WidgetsFlutterBinding.ensureInitialized();
+  await NarrativeHistoryLocalizer.ensureInitialized();
   MobileAds.instance.initialize();
   runApp(const MainApp()); // Pokrećemo MainApp koji drži stanje jezika
 }

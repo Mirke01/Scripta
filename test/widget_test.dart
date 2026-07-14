@@ -3,11 +3,13 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
+import 'package:scripta/l10n/app_localizations_en.dart';
 import 'package:scripta/l10n/app_localizations_sr.dart';
 import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/models/narrative_choice_history_group.dart';
+import 'package:scripta/models/narrative_history_localizer.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/mp_chapter1_views/game_over_view.dart';
 import 'package:scripta/views/mp_chapter1_views/intro_scene_view.dart';
@@ -24,6 +26,8 @@ import 'package:scripta/widgets/narrative_scene_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUpAll(NarrativeHistoryLocalizer.ensureInitialized);
+
   setUp(() {
     SharedPreferences.setMockInitialValues({});
   });
@@ -220,6 +224,46 @@ void main() {
     expect(find.text('Pogledaj sebe'), findsOneWidget);
     expect(find.text('Pregledaj leš kod zida'), findsNothing);
     expect(find.text('Pregledaj leš kod vrata'), findsNothing);
+  });
+
+  testWidgets('scene history follows a language change during play', (
+    WidgetTester tester,
+  ) async {
+    final appKey = GlobalKey<_LocaleSwitchTestAppState>();
+    final english = AppLocalizationsEn();
+    final serbian = AppLocalizationsSr();
+
+    await tester.pumpWidget(_LocaleSwitchTestApp(key: appKey));
+
+    final searchRoom = find.text(serbian.sceneOneChoiceSearchRoom);
+    await tester.ensureVisible(searchRoom);
+    await tester.tap(searchRoom);
+    await tester.pump();
+
+    expect(
+      find.textContaining(serbian.sceneOneSearchRoomFirstOutput),
+      findsOneWidget,
+    );
+
+    appKey.currentState!.changeLocale(const Locale('en'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.textContaining(english.sceneOneSearchRoomFirstOutput),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining(serbian.sceneOneSearchRoomFirstOutput),
+      findsNothing,
+    );
+
+    final previousChoices = find.text(english.previousChoicesButton);
+    await tester.ensureVisible(previousChoices);
+    await tester.tap(previousChoices);
+    await tester.pumpAndSettle();
+
+    expect(find.text(english.sceneOneChoiceSearchRoom), findsWidgets);
+    expect(find.text(serbian.sceneOneChoiceSearchRoom), findsNothing);
   });
 
   testWidgets('scene one ignores saved progress unless requested', (
@@ -2506,4 +2550,36 @@ void main() {
     expect(localizations.sceneSevenChoiceWarnMila, contains('Ć'));
     expect(localizations.sceneSevenChoiceConsensualIntimacy, contains('đ'));
   });
+}
+
+class _LocaleSwitchTestApp extends StatefulWidget {
+  const _LocaleSwitchTestApp({super.key});
+
+  @override
+  State<_LocaleSwitchTestApp> createState() => _LocaleSwitchTestAppState();
+}
+
+class _LocaleSwitchTestAppState extends State<_LocaleSwitchTestApp> {
+  Locale _locale = const Locale('sr');
+
+  void changeLocale(Locale locale) {
+    setState(() {
+      _locale = locale;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      locale: _locale,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: const SceneOneView(),
+    );
+  }
 }

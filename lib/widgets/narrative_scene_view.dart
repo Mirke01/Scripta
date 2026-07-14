@@ -9,6 +9,7 @@ import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/models/game_save_snapshot.dart';
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/models/narrative_choice_history_group.dart';
+import 'package:scripta/models/narrative_history_localizer.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 
 const _narrativeScrollPixelsPerSecond = 10.0;
@@ -468,6 +469,11 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
       ),
       builder: (context) {
+        final localeCode = Localizations.localeOf(context).languageCode;
+        final choiceGroups = NarrativeHistoryLocalizer.localizeChoiceGroups(
+          widget.previousChoiceGroups,
+          localeCode,
+        );
         return _MpSheetSurface(
           child: Padding(
             padding: const EdgeInsets.all(20),
@@ -486,9 +492,9 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
                 Flexible(
                   child: ListView.builder(
                     shrinkWrap: true,
-                    itemCount: widget.previousChoiceGroups.length,
+                    itemCount: choiceGroups.length,
                     itemBuilder: (context, groupIndex) {
-                      final group = widget.previousChoiceGroups[groupIndex];
+                      final group = choiceGroups[groupIndex];
                       return Padding(
                         padding: EdgeInsets.only(top: groupIndex == 0 ? 0 : 16),
                         child: Column(
@@ -669,9 +675,14 @@ class _NarrativeSceneViewState extends State<NarrativeSceneView> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final localeCode = Localizations.localeOf(context).languageCode;
+    final localizedBody = NarrativeHistoryLocalizer.localizeText(
+      widget.body,
+      localeCode,
+    );
     final body = kDebugMode && widget.enableDebugScrollFiller
-        ? '${widget.body}$_debugNarrativeScrollFiller'
-        : widget.body;
+        ? '$localizedBody$_debugNarrativeScrollFiller'
+        : localizedBody;
     final canSaveGame = widget.saveGameData != null;
     final hasPreviousChoices = widget.previousChoiceGroups.isNotEmpty;
 
