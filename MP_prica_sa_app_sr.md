@@ -12,7 +12,7 @@ Ova verzija zamenjuje zastarele delove iz dokumenta „MP prica.docx” i kao iz
 |-----------------------------|-------------------------------------------------------------------------------------------|
 | Izvor istine                | app_sr.arb                                                                                |
 | Uključeni story opseg       | introScene + sceneOne–sceneSeven                                                          |
-| Broj trenutnih MP ključeva u app_sr.arb | 366 za introScene + sceneOne–sceneSeven                                                    |
+| Broj trenutnih MP ključeva u app_sr.arb | 379 za introScene + sceneOne–sceneSeven                                                    |
 | Stari dokument              | Korišćen kao kontekst za mehaniku, terminologiju i ton, ali je narativ prepisan po ARB-u. |
 | Jezik/stil                  | Srpski, ekavica, tamna low-fantasy atmosfera, Tihi glas ostaje diskretan.                 |
 
@@ -65,6 +65,416 @@ Ovaj deo je usklađen sa trenutnom strukturom priče u ARB-u i prethodnim pravil
 8.  Scena 7 - Krčma kraj puta
 
 9.  Dodatak B - Proširenja i implementirane dopune: banda, Jana/Mila, bobby pin, medved i tetovaža
+
+# 3.0 Kanonska mapa celog poglavlja
+
+Ova sekcija je sažeti kanonski sloj iznad pojedinačnih scena. Kada se tekst neke scene, Dodatak B i trenutna aplikacija razlikuju, ova mapa opisuje **važeću strukturu toka**. Ona ne zamenjuje in-game tekstove, nego određuje kojim redom se događaji mogu desiti, šta je obavezno i gde se grana završava.
+
+## 3.1 Legenda statusa
+
+| **Oznaka** | **Značenje** |
+|---|---|
+| OBAVEZNO | Čvor kroz koji igrač mora proći da bi nastavio glavnim tokom. |
+| USLOVNO | Čvor postoji samo ako je raniji predmet, odluka, stat ili flag dostupan. |
+| OPCIONO | Čvor produbljuje trag, odnos ili resurse, ali ne blokira nastavak. |
+| IZLAZ | Završava scenu i vodi u sledeću lokaciju ili wrap-up ekran. |
+| GAME OVER | Trenutna smrt protagonista i prelazak na `GameOverView`. |
+| HOOK | Kanonska obaveza za kasniju posledicu; ne mora još biti implementirana u ovom poglavlju. |
+
+## 3.2 Glavni tok
+
+```text
+PROLOG
+  └─ Nastavi
+      ↓
+SCENA 1: DONJA SOBA / CENTRALNI HUB
+  ├─ OBAVEZNO: pretraži sobu → otkrij dva tela
+  ├─ OPCIONO: Scena 2, Milišin leš → pismo, nož, polovina prstena
+  ├─ OBAVEZNO ZA IZLAZ: Scena 3, leš kod vrata → žica, vosak, tamni napitak
+  ├─ USLOVNO: popij napitak → ponovo pretraži sobu → Scena 4, Eleanor
+  └─ IZLAZ IZ PODRUMA
+      ├─ običan/tamni ključ → tih ulaz u Scenu 5
+      ├─ paklc → tih ulaz u Scenu 5
+      └─ razvaljena vrata → bučan ulaz u Scenu 5
+          ↓
+SCENA 5: STRAŽAR I UNA
+  ├─ mirno razrešenje → Una živa, ostaje sa stražarom
+  ├─ spasavanje/bekstvo → Una može poći sa MP-jem
+  ├─ nasilno razrešenje → stražar razoružan ili mrtav
+  ├─ mračno razrešenje → Una mrtva
+  └─ GAME OVER: neuspešan napad ili neuspešno bekstvo
+          ↓
+PUT: jedina trenutna destinacija je Stara vodenica
+          ↓
+SCENA 6: STARA VODENICA
+  ├─ OBAVEZNO: odnos sa Marom i pitanje Eleanor
+  ├─ USLOVNO: ako je Una prisutna → Gorka voda → pripremi lek
+  ├─ OBAVEZNO: uđi u vodenicu
+  ├─ USLOVNO OBAVEZNO: razreši pacova ako pripremaš lek za Unu
+  ├─ OBAVEZNO: šumska staza → prvi susret sa medvedom
+  ├─ OBAVEZNO: pećina → otvori skrovište
+  ├─ OBAVEZNO: drugi susret sa medvedom → povlačenje/mamac/borba
+  ├─ GAME OVER: fatalan pokušaj ubistva medveda
+  └─ IZLAZ: put ka Dolini
+          ↓
+SCENA 7: KRČMA KRAJ PUTA
+  ├─ OBAVEZNO: odbrani / posmatraj / pridruži se ponižavanju krčmarice
+  ├─ OBAVEZNO: razgovaraj sa Janom
+  ├─ brzi izlaz: odbij potragu → put ka Dolini
+  ├─ Jana/Mila istraga
+  │   ├─ OBAVEZNO: Janina poslednja informacija + skrivena istina
+  │   ├─ OBAVEZNO: dvorište
+  │   ├─ OBAVEZNO: najmanje 2 od 3 traga
+  │   ├─ OBAVEZNO: štala
+  │   ├─ OBAVEZNO: otvori/razvali ugljaru
+  │   ├─ OBAVEZNO: umiri ili zapreti Mili → pitaj šta je videla
+  │   └─ RAZREŠENJE: stealth / prevara / otkup / prodaja / band ruta
+  ├─ band ruta: posao / dvostruka igra / opljačkaj sve
+  ├─ GAME OVER: frontalna borba ili neuspešno razrešenje zasede
+  └─ IZLAZ: svaki ne-smrtni završetak → put ka Dolini
+```
+
+## 3.3 Kanonski čvorovi po sceni
+
+| **Scena** | **Ulaz** | **Obavezni čvorovi** | **Opcioni/uslovni čvorovi** | **Izlaz** |
+|---|---|---|---|---|
+| Prolog | Nova MP kampanja. | Uvodni tekst; `Nastavi`. | Nema. | Scena 1. |
+| Scene 1–4 | MP se budi sa 50 HP, ranom, amnezijom i krvlju ispod noktiju. | Pretraga sobe; otkrivanje dva tela; pribavljanje načina za izlaz. | Milišino pismo/nož/prsten; odluka o napitku; Eleanorino telo; zavoj; mast; tri čvora; tamni ključ. | Scena 5, tih ili bučan ulaz. |
+| Scena 5 | Ulaz zavisi od načina otvaranja vrata. | Identitet/situacija; odluka o Uni i stražaru; pravac ka vodenici. | Dokaz masti, poruka, pitanje o redu, konac, nasilje, napitak, mito. | Travel ekran → Stara vodenica. |
+| Scena 6 | Sa Unom ili bez nje. | Mara; Eleanor; ulazak u vodenicu; šumska staza; medved; pećina; sanduk; drugi medved. | Pacov i Gorka voda obavezni su samo za Unin lek; lična pitanja; zvuk ispod poda; tihi ili nasilni cache; ubistvo medveda. | Scena 7 na putu ka Dolini. |
+| Scena 7 | MP ulazi u krčmu i zatiče zlostavljanje krčmarice. | Početni socijalni stav; Jana; odluka o questu. Ako je quest prihvaćen: istraga i konačni ishod Mile. | Mali Radojica i banda; paklc; knjižica; zaseda; otkup; band quest; reward i Jana grane. | `mpTravelChoiceValley` / `mpTravelValleyOutput`. |
+
+## 3.4 Obavezna logika istrage u Sceni 7
+
+Fizička istraga ne sme preskočiti sledeći redosled:
+
+1. `jana_child_quest_active`
+2. `jana_asked_last_seen`
+3. `jana_hidden_truth_known`
+4. `tavern_yard_searched`
+5. Najmanje dva od tri:
+   - `blue_ribbon_inspected`
+   - `pipe_ash_inspected`
+   - `cart_tracks_inspected`
+6. `stable_searched`
+7. `coal_shed_unlocked`
+8. `mila_found`
+9. Umirivanje ili pretnja Mili
+10. `mila_questioned` + dolazak bande kod ugljare
+11. Rescue, izdaja, prodaja ili band završetak
+12. `mpTravelChoiceValley`
+
+Direktno pitanje bandi o Mili dostupno je pre fizičkih tragova, ali pokreće zasedu i ne zamenjuje istragu.
+
+## 3.5 Kanonske game-over grane
+
+| **Lokacija** | **Izbor / uzrok** | **Uslov smrti** | **Kako se izbegava** |
+|---|---|---|---|
+| Scena 5 | Napadni stražara. | MP nema istovremeno nož, popijen napitak i stavljen zavoj. | Dokazi i miran put, ili potpuna fizička priprema. |
+| Scena 5 | Uzmi Unu i beži. | HP je manji od 55. | Stabilizovati telo ili izabrati drugi način spasavanja. |
+| Scena 5 | Neuspešno smirivanje → duel. | MP ulazi u duel bez pune pripreme za pobedu nad stražarom. | Manipulacija, mito ili ranije dokazivanje masti. |
+| Scena 6 | Pokušaj ubistva drugog medveda. | Nema napitka, zavoja, mača ili oklopa, ili je HP 25 ili manje. | Povuci se, upotrebi oklop kao mamac ili ispuni borbene uslove. |
+| Scena 7 | Pokušaj da govorom zaustaviš zasedu. | `CNV < 3` i `RUT < 3`. | Predati plen, sakriti nož uz dovoljan AWR/CNV ili pokazati relevantan dokaz. |
+| Scena 7 | Istina o Milišinom nožu. | Nema polovine prstena ni pročitanog pisma. | Poneti dokaz iz Scene 2. |
+| Scena 7 | Slaži da je nož kupljen. | `CNV < 7` ili `AWR < 7`. | Reći istinu sa dokazom ili izabrati drugi izlaz iz zasede. |
+| Scena 7 | Tvrdi da si ubio Milišu. | Nema mača i oklopa, ili nema `RUT >= 5` / `CNV >= 6`. | Ne provocirati bandu bez ekstremne pripreme. |
+| Scena 7 | Frontalno spasi Milu od cele bande. | Uvek fatalno u trenutnom kanonu. | Stealth, prevara, otkup ili dvostruka igra. |
+
+**Poznati implementation blocker za medveda:** kanonski uspeh zahteva potpuno stabilizovano telo, netaknut HP put, nož, rđavi mač i stari oklop, bez borbe sa pacovom i bez rane od prvog medveda. Trenutni `_canKillBear` dodatno zahteva `health == 50`, iako napitak i zavoj podižu početnih 50 HP na 90. Taj numerički uslov treba ispraviti pre nego što se grana smatra stvarno dostižnom iz `GameState.initial()`.
+
+# 4.0 Kanonska tabela: izbor → stat/flag → posledica
+
+Ova tabela navodi odluke koje menjaju tok ili imaju obavezujuću posledicu. Čisto informativni dijalozi bez stat/flag promene nisu ponovljeni. Numeričke promene su trenutne vrednosti iz aplikacije; `HOOK` označava posledicu koju naredna poglavlja moraju ispoštovati.
+
+## 4.1 Donja soba i tela
+
+| **Izbor** | **Stat / flag / predmet** | **Neposredna posledica** | **Kasnija posledica** |
+|---|---|---|---|
+| Pogledaj sebe | `AWR +1`; `lookedAtSelf`; `innerDoubtUnlocked` | Uvodi ranu, tuđu košulju i krv ispod noktiju. | Otvara sumnju da MP nije samo žrtva; osnova za Eleanor flešbek. |
+| Pročitaj Milišino pismo | `AWR +1`; `wallCorpseLoveLetterRead` | Otkriva trg, red, suvi potok i vodenicu. | Dokaz pred bandom; omogućava pitanje o redu u Sceni 5. |
+| Uzmi Milišin nož | `CNV +1`; `hasKnife` | Otključava borbu i crafting. | Banda prepoznaje nož; može pokrenuti smrtonosnu zasedu. |
+| Uzmi polovinu prstena | `AWR +1`; `hasHalfThinRing` | Dobija se trag „M“. | Dokaz da je leš Miliša; deo cene za otkup Mile. |
+| Otvori šaku leša kod vrata | `AWR +1`; `doorCorpseHandOpened` | MP vidi svežanj neodgovarajućih ključeva. | Nema funkcionalni ključ; tekst mora jasno reći da nijedan ne otvara podrumska vrata. |
+| Pretraži pojas | `AWR +1`; žica, vosak, novac | Otvara odluku o napitku i crafting. | Novac/paklc imaju vrednost u Scenama 5–7. |
+| Popij tamni napitak | `CNV +1`; `HP +25`; `potionIngested` | Stabilizuje percepciju i otkriva Eleanorino telo pri ponovnoj pretrazi. | Gubi se mogućnost davanja napitka Uni; omogućava silu nad vratima i punu borbenu pripremu. |
+| Sačuvaj tamni napitak | `AWR +1`; `hasDarkPotion` | MP ostaje slabiji i ne vidi Eleanorino telo. | Napitak može stabilizovati Unu; izlaz zahteva paklc. |
+| Prospi tamni napitak | `CNV +1`; `darkPotionSpilled` | Napitak je trajno izgubljen. | Nema Eleanorine skrivene scene ni pomoći Uni; fizički putevi su slabiji. |
+| Napravi paklc | `hasBobbyPin`; troši savijenu žicu | Otključava tih izlaz; nož i vosak ostaju. | Paklc može tiho otvoriti pećinski sanduk ili kasnije brave. |
+| Uzmi Eleanorinu poruku | `AWR +1`; `hasCharcoalMarkedCloth` | Trag: izvor nije bunar ni vazduh. | Povezuje crkvenu podelu sa bolešću; slabi stražarovu sigurnost. |
+| Stavi zavoj | `HP +15`; `bandageApplied` | Stabilizuje ranu. | Uslov za pobedu nad stražarom i deo borbene pripreme. |
+| Pregledaj Eleanorin tamni ključ | `AWR +1`; `strangeKeyMemoryUnlocked` | Prvi neposredni odgovor tela na Tihi glas. | Zastrašuje bandu i postavlja `quiet_voice_interest`. |
+| Uzmi konac sa tri čvora | `EMP +1`; `hasThreeKnotThread` | MP nosi Eleanorin lični zavet. | Dokaz pred Unom i Marom; veza sa ukradenim imenom. |
+| Otključaj vrata ključem | `AWR +1`; `doorOpened`; bez buke | Tih izlaz. | Scena 5 koristi tihi ulaz i nudi posmatranje. |
+| Obij vrata paklcem | `AWR +2`, `CNV +1`; troši paklc | Tih izlaz. | Paklc više nije dostupan za pećinski sanduk. |
+| Razvali vrata | Uspeh: `HP -10`; `doorOpenedByForce` | Bučan izlaz. | Stražar odmah zna da je MP prisutan; nema početnog posmatračkog prostora. |
+
+## 4.2 Stražar i Una
+
+| **Izbor** | **Stat / flag** | **Neposredna posledica** | **Kasnija posledica** |
+|---|---|---|---|
+| Pitaj šta je dete uradilo | `EMP +1`; zna se Eleanorino ime | Humanizuje Unu i otvara pregled ruke. | Vodi ka dokaznom, nenasilnom putu. |
+| Pregledaj Uninu ruku | `AWR +1`; `sceneFiveChildHandInspected` | Razdvaja ogrebotinu i mrlje od osipa. | Preduslov za dokaz masti i smirivanje stražara. |
+| Dokaži da je mrlja mast | `EMP +1`, `AWR +1`; `sceneFiveOintmentProved` | Stražar gubi glavno opravdanje za ubistvo. | Omogućava najbolje mirno razrešenje. |
+| Pitaj za red i šta se delilo | ukupno `AWR +4`; `sceneFiveGuardDoubtCreated` | Povezuje simptome sa crkvenom podelom. | Mara kasnije potvrđuje blagoslovljenu vodu kao vektor. |
+| Pokaži Eleanorin konac | `EMP +1`; `sceneFiveThreadShown` | Una i stražar potvrđuju Eleanorin zavet. | Povećava težinu pokazivanja konca Mari. |
+| Izvuci nož | `RUT +1`, `CNV +1`; `sceneFiveKnifeDrawn` | Eskalira sukob. | Otvara pretnju, napad i rizično bekstvo. |
+| Spusti svoj nož | `EMP +1`; `sceneFiveKnifeLowered` | Razgovor ostaje živ. | Čuva nenasilni put. |
+| Zapreti stražaru | `RUT +2`; `sceneFiveGuardThreatened` | Stražar se povlači pola koraka. | Otvara pokušaj bekstva sa Unom. |
+| Napadni potpuno pripremljen | `EMP +1`, `CNV +2`, `HP -15`; `sceneFiveGuardDisarmed` | Stražar je živ i razoružan. | Igrač zatim bira milost, ubistvo ili uzimanje oružja. |
+| Poštedi stražara | `EMP +2`, `CNV +1`; Una ostaje živa | Stražar beži. | Una može poći sa MP-jem; HOOK: stražar može kasnije svedočiti o milosti. |
+| Ubij razoružanog stražara | `RUT +3`, `EMP -2`; `sceneFiveGuardKilled` | Una vidi egzekuciju. | HOOK: Unino poverenje je trajno niže i nasilje se pamti. |
+| Daj Uni napitak | `EMP +2`, `AWR +2`, `CNV +1`; troši napitak | Una se privremeno stabilizuje. | U vodenici ipak treba pravi tretman; potvrđuje da napitak nije običan otrov. |
+| Smiri stražara uz dokaz masti | `EMP +2`, `AWR +1`, `INF +2`; `sceneFivePeacefulResolution` | Una ostaje živa bez borbe. | Stražar daje pravac; Una može ostati pod nadzorom. |
+| Pokušaj smirivanja bez dokaza | `EMP -1`, `CNV -1`; Una mrtva; `sceneFiveFailedToCalm` | Stražar ubija Unu i okreće se na MP-a. | Otvara duel, manipulaciju ili mito. |
+| Pomogni stražaru da ubije Unu | `EMP -3`, `RUT +3`; `sceneFiveHelpedGuard`; Una mrtva | MP učestvuje u ubistvu. | Otključava low-EMP band put; Mara i kasniji likovi mogu reagovati. |
+| Uzmi Unu i beži | `EMP +2`, `CNV +2`, `HP -10`; `sceneFiveTookChildAndRan` | Uspeva samo sa `HP >= 55`. | Una može putovati do vodenice. |
+| Povedi Unu | `EMP +2`, `CNV +1`; `sceneFiveChildTravelsWithPlayer` | Una postaje saputnica. | U Sceni 6 pokreće obavezni quest Gorka voda. |
+| Ostavi Unu samu | `EMP -2`, `CNV +1`; `sceneFiveChildLeftBehind` | Una odlazi sama ka potoku. | Mara pita gde je; HOOK: njena sudbina mora se vratiti u kasnijoj lokaciji. |
+
+## 4.3 Mara, vodenica, pećina i medved
+
+| **Izbor** | **Stat / flag** | **Neposredna posledica** | **Kasnija posledica** |
+|---|---|---|---|
+| Umiri Unu | `EMP +1`, `INF +1`; `sceneSixReassuredUna` | Poverenje raste. | HOOK: Una kasnije lakše govori o Eleanor i crkvi. |
+| Pokaži Mari tri čvora | `AWR +1`, `INF +1`; `sceneSixShowedThread` | Mara potvrđuje telo, krv i ime. | Učvršćuje da je MP-jevo ime namerno oduzeto. |
+| Pitaj šta Mara zna o MP-u | `AWR +1`; fragment sećanja ako je `CNV >= 5` | Otkriva da je Eleanor ranije spasila MP-a. | Otvara pitanje zašto se Eleanor vratila po njega. |
+| Pitaj za bolest | `AWR +2`; `sceneSixAskedSickness` | Potvrđuje vezu sa blagoslovljenom vodom i fragmentom „...REN“. | Glavni trag vodi ka mreži obeleženih pošiljki. |
+| Reci da je Una izabrala drugi put | `EMP -1`; `sceneSixAddressedMissingUna` | Mara odbija eufemizam. | HOOK: krivica se vraća kada se pojave napuštena deca. |
+| Ubij pacova nožem | `CNV +1`, `HP -4`; `sceneSixMillRatKilled` | Manja povreda. | Računa se kao gubitak HP-a za savršenu fizičku rutu. |
+| Ubij pacova golim rukama | `CNV +1`, `HP -18`; `sceneSixMillRatKilled` | Teška povreda. | Zatvara savršenu borbenu rutu protiv medveda. |
+| Pripremi Gorku vodu | `EMP +2`, `CNV +1`; `sceneSixRemedyPrepared`; Una ostaje kod Mare | Groznica se privremeno obara. | Una preživljava dovoljno dugo za višednevno lečenje; Mara postaje saveznik. |
+| Polako se udalji od prvog medveda | `AWR +2`; `sceneSixBearResolved` | Najbezbednije razrešenje. | Čuva HP i opremu. |
+| Oteraj prvog medveda nožem | `CNV +2`, `HP -10`; `bear_wounded_player` | Otvara put uz ranu. | Zatvara uspešno ubistvo drugog medveda. |
+| Otvori pećinski sanduk tiho | `AWR +2`; mač, oklop, čudan novčić | Dobija se kompletan cache loot. | Omogućava otkup Mile i bolje band/medved opcije. |
+| Otvori pećinski sanduk silom | `CNV +1`, `AWR -1`; isti loot | Buka i grublji ton. | HOOK: trag da MP ponavlja stare nasilne navike. |
+| Ubij drugog medveda | `CNV +3`, `AWR +1`, `HP -6`; `bear_killed`; oklop oštećen | Ekstremni fizički uspeh. | HOOK: koža/ožiljak/reputacija; ne sme biti obična herojska nagrada. |
+| Neuspešno napadni medveda | `CNV -1`, `AWR +1`, `HP -30`; gubi čudan novčić; `bear_wounded_player` | Teško ranjavanje ili game over. | Oslabljen ulazak u krčmu i gubitak dela otkupne cene. |
+| Iskoristi oklop kao mamac | `AWR +1`; gubi oklop; `second_bear_resolved` | Bezbedan izlaz. | Nema oklopa za band izazov ili puni otkup. |
+
+## 4.4 Krčma, banda, Jana i Mila
+
+| **Izbor** | **Stat / flag** | **Neposredna posledica** | **Kasnija posledica** |
+|---|---|---|---|
+| Odbrani krčmaricu | `EMP +1`, `INF +1`; `tavernkeeper_helped` | Dobija se pristup njenom upozorenju i mogućoj knjižici. | Najbolji završetak može stvoriti mrežu saveznika. |
+| Ostani neutralan | `AWR +1`; `sceneSevenStayedNeutral` | Ne stičeš ni poverenje ni otvoreno neprijateljstvo. | Krčmarica ne daje ključ/pomoć besplatno. |
+| Pridruži se ponižavanju | `RUT +2`, `INF +1`; `tavernkeeper_humiliated` | Banda te lakše prihvata. | Otvara low-EMP band put; krčmarica ostaje neprijateljski informator. |
+| Prihvati potragu bez cenkanja | `EMP +1`; `jana_child_quest_active` | Počinje istraga. | Omogućava najbolji Jana/Mila završetak. |
+| Pitaj za nagradu | `AWR +1`; `jana_child_quest_active` | Quest počinje pragmatično. | Nagrada ostaje dostupna, ali poverenje je niže. |
+| Odbij potragu | `EMP -1`; `sceneSevenRefusedChildQuest` | Jana ostaje bez pomoći. | Scena se može odmah završiti putem ka Dolini; HOOK: Milina sudbina ostaje otvorena. |
+| Pitaj bandu direktno za Milu | `band_asked_about_mila`; `band_ambush_active` | Odmah pokreće zasedu. | Preživljavanje zavisi od statova, dokaza i predmeta iz ranijih scena. |
+| Pusti bandu da te pretraži | gubi sitan novac; `band_robbed_player`; moguće `knife_recognized_by_band` | Ako nema noža, zaseda se završava; ako ga ima, nastaje drugi krizni čvor. | Milišino pismo/prsten postaju dokaz ili MP umire. |
+| Pokaži tamni ključ | `AWR +2`; `quiet_voice_interest`; zaseda rešena | Mali Radojica uzmiče pred znakom. | HOOK: mreža Tihog glasa saznaje da se ključ ponovo pojavio. |
+| Pretraži dvorište i tragove | `AWR +1` po čvoru; relevantni clue flagovi | Dva od tri traga otključavaju štalu. | Tragovi povezuju Kelea, kola, Milu i ugljaru. |
+| Otvori ugljaru paklcem | `AWR +2`; `coal_shed_unlocked`; `mila_found` | Najtiši ulaz. | Paklc se troši; stealth rescue ostaje prirodan izbor. |
+| Otvori ugljaru ključem | `AWR +1`; `coal_shed_unlocked`; `mila_found` | Tih ulaz uz krčmaričinu pomoć. | Učvršćuje savez sa krčmaricom. |
+| Razvali ugljaru | `CNV +1`; `coal_shed_unlocked`; `mila_found` | Bučan ulaz. | Banda dolazi spremnija; stealth je narativno teži. |
+| Umiri Milu | `EMP +1`; `mila_reassured` | Mila govori kao svedok, ne kao zatvorenik. | Čuva poverenje ako je kasnije vratiš Jani. |
+| Zapreti Mili | `RUT +1`, `CNV +1`; `mila_threatened` | Mila govori iz straha. | HOOK: njeno kasnije svedočenje uključuje i MP-ovu pretnju. |
+| Pitaj šta je videla | `AWR +2`; `mila_questioned`; banda dolazi | Potvrđuje obeležene boce i čiste čizme. | Glavni dokaz da trgovina nije lokalni incident. |
+| Frontalno napadni bandu | Nema stat nagrade; game over | MP umire. | Nema uspešne frontalne rescue grane. |
+| Spasi Milu stealth putem | `EMP +2`, `AWR +2`; `mila_rescued`; `band_survives` | Mila izlazi živa. | Banda ostaje pretnja; sledi obavezna odluka gde vodiš Milu. |
+| Spasi Milu prevarom | `EMP +1`, `CNV +2`; `mila_rescued_by_deception` | Jana i Mila moraju pobeći u skrovište. | Reward i odnosi razrešavaju se van krčme. |
+| Otkupi Milu | `EMP +1`, `CNV +1`, `INF -1`; gubi sav vredan loot; `mila_ransomed_from_band` | Mila živa, banda aktivna. | MP ulazi u Dolinu bez opreme i novca; banda može tražiti novu cenu. |
+| Prodaj Milu bandi | `EMP -5`, `RUT +5`; `mila_sold_to_band`; laž Jani | Quest se završava mračnim ishodom. | HOOK: Jana, svedoci i reputacija moraju reagovati. |
+| Prihvati bandin posao | `RUT +3`, `INF +1`; `band_quest_committed`; paklc i drumski žeton | MP prelazi na stranu bande. | Otvara band network u Dolini; humanitarna grana se zatvara. |
+| Postani dvostruki agent | `AWR +1`, `CNV +1`; `band_double_agent` | Banda vodi MP-a do Mile. | Može izdati bandu iznutra i spasiti Milu. |
+| Opljačkaj sve | `RUT +4`, `EMP -3`; dete napušteno; dobija paklc i knjižicu | MP izdaje sve strane. | HOOK: više frakcija ga traži u Dolini. |
+| Odvedi Milu Jani | `EMP +1`; `mila_returned_to_jana` | Tek tada se otvaraju reward izbori. | Određuje Janin odnos i završetak scene. |
+| Prodaj već spasenu Milu | `EMP -6`, `RUT +5`, `INF -2`; `mila_sold_after_rescue`; laž Jani | Izdaja već stečenog poverenja. | HOOK: teža reputaciona posledica od neposredne prodaje. |
+| Ukloni Milu kao svedoka | `EMP -8`, `RUT +7`, `INF -3`; `mila_killed_by_player`; laž Jani | Najmračniji lični ishod. | HOOK: krivica, sumnja i reputacija najmanje dve naredne lokacije. |
+| Vrati Milu i odbij novac | `EMP +2`, `INF +1`; `sceneSevenRefusedReward` | Najbolji osnovni reward ishod. | Uz odbranjenu krčmaricu i visok EMP otvara bolji saveznički epilog. |
+| Vrati Milu i uzmi novac | `sceneSevenTookReward` | Dobija se obećana nagrada. | Neutralno-pragmatičan odnos sa Janom; banda ostaje pretnja. |
+| Traži intimnu naplatu | `RUT +3`, `EMP -2`; `jana_tattoo_seen`; `jana_flashback_unlocked` | Odnos sa Janom je trajno oštećen. | HOOK: lore se pamti, ali Jana nije saveznik; ovaj put ne sme biti tretiran kao nagrada. |
+| Prihvati kasniju uzajamnu bliskost | `AWR +3`, `EMP +1`; `jana_tattoo_seen`; `jana_flashback_unlocked`; `jana_consensual_intimacy` | Dostupno samo posle odbijene nagrade, visokog EMP-a i odbrane krčmarice. | Jana može postati informator; scena ne sme biti predstavljena kao nagrada za spasavanje deteta. |
+| Otiđi ka Dolini | `mpTravelDestinationChosen`; tehnički `ravnicaRouteKnown` | Zatvara krčmu i poglavlje. | Sledeće poglavlje mora učitati sačuvane saveznike, neprijatelje, opremu i moralne dugove. |
+
+# 5.0 Interna vremenska linija Eleanor–Mara–crkva–protagonista
+
+Ovo je **interna narativna istina za autore**. Igrač ne dobija celu hronologiju u prvom poglavlju. Otkrivanje mora biti fragmentarno i uslovljeno izborima, ali buduće scene ne smeju protivrečiti ovoj verziji bez namerne revizije kanona.
+
+## 5.1 Skrivena istina pre buđenja
+
+| **Vreme** | **Šta se zaista dogodilo** | **Šta igrač sme da sazna u Poglavlju 1** |
+|---|---|---|
+| Više godina ranije | MP je bio obučeni operativac mreže koja koristi porodicu znakova presečenog kruga. Otuda mirno obija brave, prepoznaje skrivene cache-eve i telo mu pamti zakletve koje um ne može da prizove. | Samo refleksi: obijanje brave, borbeni instinkt, reakcija na znak i Tihi glas. Ne otkrivati rang, puno ime mreže ni prvobitnu misiju. |
+| Oko deset dana pre buđenja | U selo stiže pošiljka tečnosti predstavljene kao blagoslovljena voda. Crkvena podela na trgu postaje glavni vektor bolesti. Obeležene boce prolaze preko drumske mreže Malog Radojice, ali on nije izvor — samo lokalni posrednik. | Pismo, Eleanorin zapis, stražarov opis reda, Marina poruka i Milino svedočenje zajedno dokazuju obrazac. |
+| Šest do sedam dana pre buđenja | MP dolazi da proveri pošiljku i ukloni dokaz da je mreža umešana. Otkriva da su ljudi namerno izloženi i odbija završno naređenje. Od tog trenutka njegovi bivši saradnici tretiraju ga kao izgubljeni alat i svedoka. | Mara kaže da se ne plaši onoga što je MP sada, nego onoga čega bi mogao da se seti. Tamni ključ i znak izazivaju telesni strah. |
+| Pet dana pre buđenja | MP je teško ranjen dok beži od ljudi sa crkvenim oznakama. Eleanor ga nalazi kod suvog potoka i dovlači do Marine vodenice. Mara ga krije; Eleanor traži da preživi jer zna gde je podela počela. | Mara: Eleanor ga je dovela polumrtvog, molila za njega i rekla da zna gde je bolest počela. |
+| Naredne tri noći | Ljudi sa crkvenim oznakama pretražuju potok. U groznici MP ponavlja delove upozorenja, fragment imena „...REN“ i zabranu odgovaranja Tihom glasu. Mara vezuje konac sa tri čvora kao Eleanorin zavet za telo, krv i ime. | Konac, „...REN“ i fragmenti sećanja. Puno ime ostaje zatvoreno. |
+| Dve noći pre buđenja | MP napušta skrovište da odvuče potragu od Mare i da se vrati po dokaz u crkvi. Biva uhvaćen pre nego što uspe da izađe sa zapisima. Eleanor saznaje da je ponovo u crkvi i vraća se po njega. Ovo je smisao Marine rečenice: „Onda se vratila. Po tebe.“ | Novi uslovni dijalog sa Marom treba da razjasni da je MP bio u vodenici, otišao i završio ponovo u crkvi. |
+| Noć pre buđenja | Agenti zaključavaju MP-a, Milišu i neimenovanog crkvenog ključara u donju sobu. Miliša je zaraženi drumski kurir i dokaz veze sa bandom. Ključar je pokušao da izađe, ali njegovi ključevi nisu ključevi podrumske brave. | Milišin nož, pismo, prsten i reakcija bande; neodgovarajući svežanj ključeva kod vrata. |
+| Iste noći | Eleanor ulazi u donju sobu radnim ključem i donosi zavoje, mast i dokaze. Pre nego što može da izvede MP-a, spoljni agent ponovo zatvara vrata. Eleanor shvata da je soba namenjena da ukloni bolesne i svedoke odjednom. Piše poslednju poruku na platnu. | Običan gvozdeni ključ, tkanina, njena torbica i tragovi barikade. |
+| Pred zoru | Miliša umire od bolesti. Ključar umire pokušavajući da izađe. Eleanor umire od ciljane doze/otrova kojem je bila izložena pri ulasku; zato njeno telo nema iste znake kao druga dva. MP pokušava da zaustavi njeno krvarenje — krv ispod njegovih noktiju pretežno je njena, ne krv njegove žrtve. | U Poglavlju 1 dati samo kratak senzorni fragment koji slabi, ali ne uklanja sumnju. Potpunu potvrdu ostaviti za kasnije. |
+| Neposredno pre Prologa | Eleanorin tretman, ranija izloženost stabilizatoru i reakcija na Tihi glas ostavljaju MP-a živog, ali sa blokiranim autobiografskim pamćenjem. On nije imun i nije vaskrsao; njegovo telo je privremeno stabilizovano, dok je ime namerno zaključano. | Napitak stabilizuje telo, ali ne leči; Mara kaže da je već bio proglašen mrtvim; tri čvora uvode ukradeno ime. |
+
+## 5.2 Pravila otkrivanja vremenske linije
+
+- Scena 1 postavlja sumnju, ali ne daje odgovor.
+- Scene 2–4 razdvajaju tri smrti i uvode Eleanor kao osobu koja je pokušavala da ostavi trag.
+- Scena 5 dokazuje da je „red“ bio red ljudi za crkvenu podelu, ne naziv tajne organizacije.
+- Scena 6 potvrđuje da je Eleanor ranije spasila MP-a i da se kasnije vratila u crkvu po njega.
+- Scena 7 potvrđuje da obeležene boce i drumski posrednici pripadaju širem lancu.
+- Poglavlje 1 ne otkriva ko ili šta je Tihi glas, puno ime iza „...REN“, pravo ime MP-a ni vrh mreže.
+- Najbolji AWR put mora dati jasniji uzročno-posledični niz, ne samo više poetskih fragmenata.
+
+## 5.3 Predloženi izbori i in-game tekstovi za prikaz hronologije
+
+Sledeća četiri čvora su **kanonski dizajn za kasniju ARB implementaciju**. Ne menjaju osnovni tok, već zatvaraju rupe u vremenskoj liniji.
+
+### A. Scena 4 — krv ispod noktiju
+
+**Predloženi uslov:** Eleanorino lice i ruke pregledani; MP je ranije pogledao sebe.
+
+**Predloženi izbor:** `Pogledaj krv ispod svojih noktiju ponovo`
+
+**Predloženi key:** `sceneFourReinspectBloodMemoryOutput`
+
+> Prinosiš prste svetlu.
+>
+> Krv u pregibima noktiju nije potpuno suva. Kada klekneš pored Eleanor, miris ti vrati nešto što nije slika: topao zglob koji klizi iz tvoje šake, grubi konac pod palcem i tvoj glas koji govori nekome da ostane budan.
+>
+> Ne vidiš lice čoveka čiju krv nosiš.
+>
+> Ali prvi put pomisliš da možda nisi grebao da bi nekoga ubio.
+
+**Efekat:** `AWR +2`; novi flag `eleanor_rescue_memory_started`.
+
+### B. Scena 6 — kako se MP vratio u crkvu
+
+**Predloženi uslov:** Mara je pokazala da poznaje MP-a; prikazan je konac; `AWR >= 6`.
+
+**Predloženi izbor:** `Ako me je sakrila ovde, kako sam završio ponovo dole?`
+
+**Predloženi key:** `sceneSixAskSecondReturnOutput`
+
+> Mara dugo gleda vrata vodenice.
+>
+> „Nisi ostao“, kaže.
+>
+> „Ljudi sa oznakama bili su sve bliže. Rekao si da ćeš ih odvući od potoka i vratiti se po nešto što si ostavio u crkvi.“
+>
+> „Po šta?“
+>
+> „Po dokaz. Ili po svoje ime. U groznici si te dve stvari izgovarao kao da su isto.“
+>
+> Stegne vilicu.
+>
+> „Eleanor je krenula za tobom pre nego što sam uspela da je zaustavim.“
+
+**Efekat:** `AWR +2`; novi flag `returned_to_church_known`.
+
+### C. Scena 7 — razlika i veza između znakova
+
+**Predloženi uslov:** MP ima tamni ključ i tkaninu/novčić sa presečenim krugom; pregledao je obeležene boce.
+
+**Predloženi izbor:** `Uporedi oznake`
+
+**Predloženi key:** `sceneSevenCompareMarksOutput`
+
+> Položiš tamni ključ pored blede oznake na sanduku.
+>
+> Nisu isti znak.
+>
+> Na ključu tri prekinute linije čuvaju prazan prostor. Na sanduku linija seče krug na dva dela.
+>
+> Ali rez je pod istim uglom. Isti potez ruke. Ista namera da nešto ostane otvoreno tamo gde bi oblik trebalo da bude zatvoren.
+>
+> Ne gledaš jedan znak koji putuje svetom.
+>
+> Gledaš porodicu znakova.
+
+**Efekat:** `AWR +2`; novi flag `mark_family_recognized`; ne potvrđuje da su Tihi glas i drumska mreža ista organizacija, samo da su povezani.
+
+### D. Završetak Scene 7 — obavezni glavni reveal poglavlja
+
+**Predloženi uslov:** Mila je ispitana; MP je video najmanje dva crkvena/drumska dokaza.
+
+**Predloženi izbor:** automatski završni output pre izbora puta ka Dolini.
+
+**Predloženi key:** `sceneSevenChapterOneCoreRevealOutput`
+
+> Voda iz reda. Eleanorin zapis. Marina upozorenja. Boce iz ugljare.
+>
+> Do sada su to bili prizori koje je strah držao odvojene.
+>
+> Više nisu.
+>
+> Bolest nije samo prošla kroz selo. Neko joj je napravio put. Crkva je dala ljudima razlog da otvore usta, drumski ljudi su pomerali boce, a ljudi sa čistim čizmama pazili su da trag izgleda kao milost.
+>
+> Ne znaš ko je izdao naređenje.
+>
+> Znaš samo da vodi ka Dolini — i da si taj put nekada već poznavao.
+
+**Efekat:** novi flag `chapter_one_core_reveal`; garantuje da Poglavlje 1 ima zaključak, a ne samo geografsku tranziciju.
+
+# 6.0 Rečnik kanonskih imena, mesta, simbola i terminologije
+
+## 6.1 Likovi
+
+| **Kanonski naziv** | **Uloga** | **Pravila upotrebe** |
+|---|---|---|
+| Muški protagonista / MP | Igrački lik sa blokiranim imenom i prošlošću. | U narativnim beleškama koristiti `MP`; u in-game tekstu drugo lice jednine. Ne davati mu ime u Poglavlju 1. |
+| Eleanor | Vidarica koja je dvaput pokušala da spasi MP-a i istraživala crkvenu podelu. | Uvek `Eleanor`; `Elanor` je samo zastarelo tehničko pravopisno nasleđe u pojedinim poljima koda. |
+| Mara | Udovica stare vodenice, čuvarka skrivenih puteva i Eleanorin saveznik. | Ne zvati je vešticom osim ako to izgovara nepouzdan lik. Ona je praktična čuvarka i poznavalac lokalnih zaveta. |
+| Una | Devojčica od oko deset godina iz Scene 5. | Nije samo simbol nevinosti: posmatra, bira kome veruje i nosi informacije o Eleanor. |
+| Seoski stražar | Neimenovani stražar koji preti Uni. | Ostaje bez ličnog imena u Poglavlju 1. Nije agent glavne mreže, već uplašeni lokalni čovek. |
+| Jana | Milina majka, žena u crvenom šalu. | Ne svoditi je na nagradu ili seksualni sadržaj. Njeni izbori, nepoverenje i znanje postoje nezavisno od MP-a. |
+| Mila | Janina sedmogodišnja ćerka i svedok obeleženih boca. | Govori kao dete koje je pažljivo posmatralo, ne kao odrasli izvor ekspozicije. |
+| Mali Radojica | Vođa drumske bande u krčmi. | Ovo je kanonsko ime iz trenutnog ARB-a. `Bert` je zastareli draft alias i ne treba ga koristiti u novim tekstovima. |
+| Kele | Pričljivi član bande, kockar i vlasnik alternativnog paklca. | Povezan sa pepelom duvana, pretresom i prepoznavanjem Milišinog noža. |
+| Radan | Fizički najkrupniji član bande i čuvar izlaza. | Govori malo; prisustvo i položaj u prostoru nose pretnju. |
+| Miliša | Mrtvi drumski kurir, leš kod zida u Sceni 2. | `Miloš` i `Miloš/Miliša` su zastareli draft oblici. Nož, pismo i polovina prstena identifikuju ga. |
+| Neimenovani ključar | Leš kod vrata u Sceni 3. | Nije Miliša. Njegov svežanj ne otključava podrumska vrata; nosio je žicu, vosak i stabilizator. Puno ime nije potrebno u Poglavlju 1. |
+| Krčmarica | Neimenovana vlasnica/upraviteljka krčme. | Nije pasivna žrtva; vodi knjižicu, poznaje dvorište i može postati informator. Ime se uvodi tek kada priča zahteva lični odnos. |
+
+## 6.2 Mesta i pravci
+
+| **Kanonski naziv** | **Opis** | **Napomena** |
+|---|---|---|
+| Selo | Neimenovano naselje pogođeno bolešću. | Ne davati ime retroaktivno bez šire mape sveta. |
+| Crkva | Lokalno središte podele blagoslovljene vode i paravan za deo mreže. | Institucija kao celina nije automatski zla; odgovornost pripada konkretnim ljudima i lancu distribucije. |
+| Donja soba / podrum crkve | Zaključana prostorija u kojoj počinje igra. | Nije obična mrtvačnica: korišćena je kao karantin, skrovište dokaza i mesto za uklanjanje svedoka. |
+| Trg | Mesto javne podele i formiranja reda. | `Red` ovde znači kolona ljudi. |
+| Suvi potok | Skriveni pravac iz sela do vodenice. | Povezuje pismo, Unino znanje i Maru. |
+| Stara vodenica | Marino sklonište i nekadašnja tačka tajnog prolaza. | Prva lokacija gde MP sreće nekoga ko ga poznaje odranije. |
+| Šumska staza | Put iza vodenice ka uspravnom kamenu i pećini. | Medved je prirodna prepreka, ne čudovište Tihog glasa. |
+| Pećina / cache presečenog kruga | Skriveno skladište opreme. | Potvrđuje da je MP ranije znao mrežu skrivenih tačaka. |
+| Krčma kraj puta | Socijalni čvor između vodenice i Doline. | Objedinjuje drumske posrednike, Janu, Milu i krčmaričinu evidenciju. |
+| Štala | Završni dokaz da je Mila živa pomerena ka zadnjem delu krčme. | Otključava se tek posle dva od tri uvodna traga. |
+| Ugljara | Bandino skladište, mesto obeleženih boca i Milinog zatočenja. | Kanonsko mesto završnog konflikta Scene 7. |
+| Janino skrovište | Podrum ispod izgorele bačvarske šupe. | Koristi se posle rescue-a prevarom, kada krčma više nije bezbedna. |
+| Dolina | Sledeći veliki region i jedini kanonski pravac na kraju poglavlja. | `Ravnica` u starim beleškama i `ravnicaRouteKnown` u kodu su legacy nazivi; player-facing termin je `Dolina`. |
+
+## 6.3 Simboli i predmeti
+
+| **Naziv** | **Kanonsko značenje u Poglavlju 1** | **Šta još nije otkriveno** |
+|---|---|---|
+| Presečeni krug | Oznaka na tkanini, pećinskom cache-u, novčiću, bocama i Janinoj tetovaži; pripada široj drumsko-crkvenoj mreži. | Puno ime mreže, hijerarhija i da li svi nosioci znaju pravi smisao znaka. |
+| Tri prekinute linije oko praznine | Znak na tamnom ključu, neposredno vezan za Tihi glas i telesnu zakletvu MP-a. | Da li je to viši rang, stariji znak ili posebna frakcija. Ne nazivati ga identičnim presečenom krugu. |
+| Konac sa tri čvora | Eleanorin zavet: telo, krv, ime. | Da li je zavet samo ljudska tradicija ili ima stvarnu zaštitnu moć. |
+| Tamni ključ | Neobično lak ključ koji reaguje sa MP-ovim telom i zastrašuje upućene. | Brava koju zaista otvara i ko ga je dao MP-u/Eleanor. |
+| Tamni napitak | Stabilizator tela i percepcije; nije potpuno izlečenje. | Sastav, proizvođač i zašto ga MP-ovo telo prepoznaje. |
+| Eleanorina mast | Biljna mast čije mrlje liče na simptome bolesti. | Nema natprirodno dejstvo; služi kao medicinski dokaz i tretman rane. |
+| Obeležene boce | Fizički dokaz organizovane distribucije kontaminirane tečnosti. | Konačni naručilac i odredište pošiljki. |
+| Polovina prstena sa „M“ | Milišin lični predmet i identifikacioni dokaz. | Identitet osobe koja nosi drugu polovinu. |
+| Novčić bez kraljevog lica | Token mreže pronađen u pećinskom cache-u. | Ko ga priznaje i kakvu uslugu/kaznu predstavlja. |
+| Plava traka | Milin trag iz dvorišta. | Nije simbol mreže; ostaje lični, fizički trag deteta. |
+| Drumski žeton | Oznaka da je nosilac privremeno pod zaštitom bande. | Važi samo u njihovoj mreži i ne treba ga mešati sa novčićem presečenog kruga. |
+
+## 6.4 Terminologija
+
+| **Termin** | **Kanonska definicija** |
+|---|---|
+| Tihi glas | Diskretan pritisak/glas koji se javlja kroz ritam, znak, ključ, zakletvu i telesno pamćenje. U Poglavlju 1 se ne definiše kao bog, demon, bolest ili halucinacija. |
+| Red | Kolona ljudi koja je čekala crkvenu podelu vode, hleba i blagoslova. Nije naziv tajnog „Reda“. Ako se kasnije uvodi organizacija, mora dobiti drugo, nedvosmisleno ime. |
+| Ljudi sa čistim čizmama / čisti | Operativci i posrednici koji se predstavljaju uredno i legitimno; izraz nije naziv rase, klase ni cele crkve. |
+| Blagoslovljena voda | Tečnost deljena kroz crkvenu infrastrukturu i glavni poznati vektor zaraze. Ostaje otvoreno da li je sama voda izvor ili nosač dodatog agensa. |
+| Bolest | Fizička epidemija sa kašljem, penom, crnim ustima/noktima i groznicom. Ne poistovećivati automatski sa Tihim glasom. |
+| Paklc | Improvizovani ili profesionalni alat za obijanje brave. `Bobby pin` se koristi samo u tehničkim nazivima i starim beleškama. |
+| Gorka voda | Marin privremeni biljni tretman za obaranje Unine groznice; kupuje vreme, nije konačan lek. |
+| Cache / skrovište | Tajno skladište opreme mreže presečenog kruga. U player-facing srpskom tekstu prednost imaju `skrovište`, `skriveni sanduk` ili `zaliha`. |
+| Dolina | Kanonski naziv sledećeg regiona. `Ravnica` je zastareli naziv u delovima dokumenta/koda. |
+
 
 # Prolog
 
@@ -347,7 +757,7 @@ Ovo vodi ka sceni 5.
 
 ARB naslov: sceneTwoTitle
 
-Leš kod zida uvodi pismo, nož, polovinu prstena i prvi trag ka trgu, redu i Ravnici. Ovo je moralni test odnosa prema mrtvima: čovek ili resurs.
+Leš kod zida uvodi pismo, nož, polovinu prstena i prvi trag ka trgu, redu i Dolini. Ovo je moralni test odnosa prema mrtvima: čovek ili resurs.
 
 **In-game text**
 
@@ -364,7 +774,7 @@ Leži na boku, jedna ruka ispod kaputa, druga preko stomaka. Kao da čuva nešto
 | **Izbor**               | **Uslov / status**       | **Glavni output key**               | **Napomena**                                    |
 |-------------------------|--------------------------|-------------------------------------|-------------------------------------------------|
 | Pretraži kaput          | Jednokratni loot.        | sceneTwoSearchCoatOutput            | Dobija se zgužvano ljubavno pismo.              |
-| Pročitaj pismo          | Zahteva pismo.           | sceneTwoReadLetterOutput            | +AWR; tragovi: trg, suvi potok, Ravnica, red.   |
+| Pročitaj pismo          | Zahteva pismo.           | sceneTwoReadLetterOutput            | +AWR; tragovi: trg, suvi potok, Dolina, red.    |
 | Pretraži čizme          | Jednokratni loot/reveal. | sceneTwoSearchBootsOutput           | Otkriva skriveni nož.                           |
 | Uzmi nož                | Zahteva otkriven nož.    | sceneTwoTakeKnifeOutput             | +RUT mali; otključava nasilne opcije kasnije.   |
 | Pretraži leš pažljivije | Posle osnovne pretrage.  | sceneTwoSearchCorpseCarefullyOutput | +AWR; dobija se polovina tankog prstena.        |
@@ -2654,9 +3064,9 @@ Jana ne pita šta si video.
 Već je platila previše.
 
 
-# Dodatak B - Proširenja van trenutnog ARB-a
+# Dodatak B - Proširenja i implementirane dopune
 
-Ovaj dodatak proširuje postojeće Scene 6 i 7 bez brisanja trenutnih ARB tekstova. Svi nazivi ključeva ispod su **predloženi novi ARB ključevi**. Namerno su pisani u istom tonu kao ostatak dokumenta, ali ih treba ubaciti u `app_sr.arb` tek kada se odluči šta ulazi u implementaciju.
+Ovaj dodatak proširuje postojeće Scene 6 i 7 bez brisanja trenutnih ARB tekstova. Većina ranije predloženih ključeva sada postoji u `app_sr.arb`, ali deo tekstova i posledica i dalje ostaje dizajn za buduće poglavlje. Oznake **Implementirani ARB** i **Predloženi ARB** u nastavku treba čitati prema stvarnom stanju fajla; zastarela oznaka „predloženi“ sama po sebi više nije dokaz da ključ ne postoji.
 
 ## B.0 Novi globalni flagovi, itemi i uslovi
 
@@ -4325,7 +4735,7 @@ Ovo nije kompletna lokalizacija, nego radni spisak za budući `app_sr.arb`.
 
 # Dodatak A - Snapshot postojećih ARB narativnih ključeva
 
-Trenutni broj MP story ključeva u `app_sr.arb`: 378 za opseg `introScene` + `sceneOne`–`sceneSeven`.
+Trenutni broj MP story ključeva u `app_sr.arb`: 379 za opseg `introScene` + `sceneOne`–`sceneSeven`.
 
 Ovaj dodatak je snapshot stanja lokalizacije, ne zaključavanje dizajna. Deo ranijih “predloženih” ključeva iz Dodatka B sada je implementiran u ARB fajlovima i u app logici, naročito za Scenu 6 i Scenu 7.
 
@@ -4337,5 +4747,5 @@ Ovaj dodatak je snapshot stanja lokalizacije, ne zaključavanje dizajna. Deo ran
 | sceneThree | 19                      |
 | sceneFour  | 21                      |
 | sceneFive  | 81                      |
-| sceneSix   | 77                      |
-| sceneSeven | 121                     |
+| sceneSix   | 78                      |
+| sceneSeven | 133                     |
