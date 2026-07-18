@@ -19,6 +19,7 @@ import 'package:scripta/views/mp_chapter1_views/scene_five_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_seven_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_eight_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_six_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
@@ -1885,14 +1886,22 @@ void main() {
         .withStoryFlags(const [
           MpStoryFlags.bearKilled,
           MpStoryFlags.janaFlashbackUnlocked,
+          MpStoryFlags.sceneEightCompleted,
+          MpStoryFlags.orvenNameKnown,
         ])
-        .withInventoryFlags(const [MpInventoryFlags.roadBobbyPin]);
+        .withInventoryFlags(const [
+          MpInventoryFlags.roadBobbyPin,
+          MpInventoryFlags.shonelicaToken,
+        ]);
 
     final restored = GameState.fromJson(state.toJson());
 
     expect(restored.hasStoryFlag(MpStoryFlags.bearKilled), isTrue);
     expect(restored.hasStoryFlag(MpStoryFlags.janaFlashbackUnlocked), isTrue);
+    expect(restored.hasStoryFlag(MpStoryFlags.sceneEightCompleted), isTrue);
+    expect(restored.hasStoryFlag(MpStoryFlags.orvenNameKnown), isTrue);
     expect(restored.hasInventoryFlag(MpInventoryFlags.roadBobbyPin), isTrue);
+    expect(restored.hasInventoryFlag(MpInventoryFlags.shonelicaToken), isTrue);
   });
 
   testWidgets('perfect physical route can kill the second bear', (
@@ -1910,7 +1919,7 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: SceneSixView(
           initialGameState: const GameState(
-            health: 50,
+            health: 90,
             potionIngested: true,
             bandageApplied: true,
             hasKnife: true,
@@ -1937,7 +1946,161 @@ void main() {
         .gameState!;
     expect(state.hasStoryFlag(MpStoryFlags.bearKilled), isTrue);
     expect(state.hasStoryFlag(MpStoryFlags.crudeArmorDamaged), isTrue);
-    expect(state.health, 44);
+    expect(state.health, 84);
+  });
+
+  testWidgets('scene seven continues into the river-road scene', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneSevenView(
+          initialGameState: GameState(
+            sceneSevenDefendedTavernkeeper: true,
+            sceneSevenRefusedChildQuest: true,
+          ),
+        ),
+      ),
+    );
+
+    final leave = find.text('Go toward the Valley');
+    await tester.ensureVisible(leave);
+    await tester.tap(leave);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SceneEightView), findsOneWidget);
+    expect(find.text('Scene 8 - Song at the old ford'), findsWidgets);
+  });
+
+  testWidgets('scene eight needs two clues or Toma location for the camp', (
+    WidgetTester tester,
+  ) async {
+    Widget sceneWith(Set<String> flags, String key) => MaterialApp(
+      key: ValueKey(key),
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: SceneEightView(
+        initialGameState: GameState(awareness: 6, storyFlags: flags),
+      ),
+    );
+
+    const baseFlags = {
+      MpStoryFlags.sceneEightSisterQuestActive,
+      MpStoryFlags.sceneEightTrailFollowed,
+      MpStoryFlags.tomaMet,
+      MpStoryFlags.tomaDrugTradeKnown,
+      MpStoryFlags.tomaConfessed,
+      MpStoryFlags.sweetSmokeClue,
+    };
+    await tester.pumpWidget(sceneWith(baseFlags, 'one-clue'));
+    expect(find.text('Find the old ford'), findsNothing);
+
+    await tester.pumpWidget(
+      sceneWith({...baseFlags, MpStoryFlags.riverMudClue}, 'two-clues'),
+    );
+    await tester.pump();
+    expect(find.text('Find the old ford'), findsOneWidget);
+  });
+
+  testWidgets('unprepared attack on the river camp is fatal', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneEightView(
+          initialGameState: GameState(
+            health: 59,
+            storyFlags: {
+              MpStoryFlags.sceneEightSisterQuestActive,
+              MpStoryFlags.sceneEightTrailFollowed,
+              MpStoryFlags.banditCampFound,
+            },
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Attack without preparation'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GameOverView), findsOneWidget);
+    expect(
+      find.textContaining('Your body can remember battle'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('stealth rescue requires the blue-salt decision afterward', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SceneEightView(
+          initialGameState: GameState(
+            hasBobbyPin: true,
+            storyFlags: {
+              MpStoryFlags.sceneEightSisterQuestActive,
+              MpStoryFlags.sceneEightHelpWithoutReward,
+              MpStoryFlags.shonelicaTrust,
+              MpStoryFlags.sceneEightTrailFollowed,
+              MpStoryFlags.banditCampFound,
+              MpStoryFlags.banditCampObserved,
+              MpStoryFlags.banditCampDistracted,
+            },
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Pick the cage lock'));
+    await tester.pump();
+    expect(find.text('Ask Dunja about the blue salt'), findsOneWidget);
+
+    await tester.tap(find.text('Ask Dunja about the blue salt'));
+    await tester.pump();
+    expect(find.text('Return the blue salt to Dunja'), findsOneWidget);
+    expect(find.text("Give the blue salt to Toma"), findsOneWidget);
+    expect(find.text("Destroy the salt and Toma's garden"), findsOneWidget);
+
+    final state = tester
+        .widget<NarrativeSceneView>(find.byType(NarrativeSceneView))
+        .saveGameData!
+        .gameState!;
+    expect(state.hasStoryFlag(MpStoryFlags.dunjaRescued), isTrue);
+    expect(
+      state.hasStoryFlag(MpStoryFlags.dunjaHiddenBlueSaltRevealed),
+      isTrue,
+    );
   });
 
   testWidgets('tavern investigation clues open the charcoal shed', (

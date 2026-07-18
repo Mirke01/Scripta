@@ -1819,4 +1819,316 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sceneSevenBandArrivesAtCoalShedOutput =>
       'The conversation ends when wet gravel grinds outside the charcoal shed. One pair of footsteps stops at the door. Another moves beneath the window. A third remains farther back, where a man can watch both exits. Kele\'s voice comes through the wood: \"Long talk for someone who only came for coal.\" Mali Radojica tells him to be quiet. The handle begins to turn. They have come for Mila.';
+
+  @override
+  String get sceneEightTitle => 'Scene 8 - Song at the old ford';
+
+  @override
+  String get sceneEightBody =>
+      'The road from the tavern descends toward the Valley before the Valley shows you a single house.\n\nFirst comes the water, grinding stone beyond the willows. Mud grips your boots. The air smells of shells, wet wood, and something sweet that does not belong to the river.\n\nThen you hear a song. Around the bend lies an overturned merchant cart, its wares scattered but not taken. A thin man in a once-expensive green coat sits on the axle, blood on his lip and a small tambourine with a broken string in his hand.\n\n\"Nešo,\" he says. \"But Nešo is for mothers, debts, and people trying to arrest me. You call me Shonelica. And now that we are friends, help me get my sister back before I start looking desperate.\"';
+
+  @override
+  String get sceneEightChoiceObserveShonelica =>
+      'Observe the man and cart before approaching';
+
+  @override
+  String get sceneEightObserveShonelicaOutput =>
+      'You hold back. His voice keeps the tune, but his foot does not, and his eyes return to the willows. Two purses of copper still lie beneath the cart. Common thieves would not leave them. They took someone and one small bag, then scattered the rest to make the attack look simple.';
+
+  @override
+  String get sceneEightChoiceAskWhatHappened => '\"What happened?\"';
+
+  @override
+  String get sceneEightAskWhatHappenedOutput =>
+      '\"Four of them,\" Nešo says. Two held him while the fourth took Dunja, his sister. She shoved him under the cart before they bound her and carried her toward the water. His smile remains, but his voice stops acting. \"They did not take the silver.\"';
+
+  @override
+  String get sceneEightChoiceAskNickname =>
+      '\"Why do you call yourself Shonelica?\"';
+
+  @override
+  String get sceneEightAskNicknameOutput =>
+      '\"Because Nešo sounds like a man who owes you two coins and an apology. Shonelica sounds like a man you will forgive for both.\" He studies you. \"And you look like a man who could use a name he chose himself.\" The words strike somewhere that is not a wound. He is wise enough not to ask.';
+
+  @override
+  String get sceneEightChoiceRobShonelica => 'Rob him and keep walking';
+
+  @override
+  String get sceneEightRobShonelicaOutput =>
+      'You take his copper, a silver clasp, and the last intact perfume bottle. When you reach for the tambourine, he holds it to his chest. \"It is worth nothing.\" — \"Then you will not miss it.\" He does not sing as you leave. Behind you remain a man without a sister and a song without a voice.';
+
+  @override
+  String get sceneEightChoiceRefuseQuest => '\"I do not have time.\"';
+
+  @override
+  String get sceneEightRefuseQuestOutput =>
+      'Nešo nods as if you told him the hour. \"Nobody has time until somebody of theirs disappears.\" The song returns behind you as you walk away. It is worse now, not because his voice is weaker, but because he knows nobody is listening.';
+
+  @override
+  String get sceneEightChoiceAcceptForPayment => '\"I will help if you pay.\"';
+
+  @override
+  String get sceneEightAcceptForPaymentOutput =>
+      'Nešo does not pretend to be offended. He offers six silver coins, two clasps he can sell as silver to people who do not bite metal, and an innkeeper\'s debt in Lower Valley. \"Bring Dunja back alive and choose which part of my future pays you.\"';
+
+  @override
+  String get sceneEightChoiceAcceptWithoutPayment =>
+      '\"I will help. Keep your money.\"';
+
+  @override
+  String get sceneEightAcceptWithoutPaymentOutput =>
+      'For the first time Nešo looks at you without a smile. \"Do not give a man like me a reason to trust you. We become tiresome.\" He takes the tambourine and stands through the pain. \"Fine. Then I pay by coming with you.\"';
+
+  @override
+  String get sceneEightChoiceAskKidnappers => 'Ask about the kidnappers';
+
+  @override
+  String get sceneEightAskAboutKidnappersOutput =>
+      'One was broad, one coughed, and one smelled of burned honey. The fourth had a scar over his left brow and gray hair on only one side. They called him Vidan. The name opens no memory, yet your body answers before your mind: recognition without an image.';
+
+  @override
+  String get sceneEightChoiceAskDunjaBag => 'Ask what Dunja carried';
+
+  @override
+  String get sceneEightAskAboutDunjaBagOutput =>
+      'They took only Dunja\'s yellow bag: thread, needles, dyes, a mirror shard, and blue salt used for cloth and mildew. Silver and perfume remained. They took a woman and something most people would not know how to sell. The attack has a shape now, but not yet a reason.';
+
+  @override
+  String get sceneEightChoiceSearchCart => 'Search the cart and ground';
+
+  @override
+  String get sceneEightSearchCartOutput =>
+      'You find pale mud made from crushed river shells, wet reed seed, and a torn sleeve stained with black resin that smells of sweet smoke. \"Not tobacco,\" Nešo says. \"I know what people look like after breathing too much of it.\"';
+
+  @override
+  String get sceneEightChoiceFollowTrail =>
+      'Follow the tracks through the willows';
+
+  @override
+  String get sceneEightFollowPartialTrailOutput =>
+      'The tracks vanish where ash was scattered over wet earth, but thin resin marks remain on branches. Beyond the last willow stands a leaning hut. Behind it, hidden by woven fencing, grows a garden too green and too carefully concealed.';
+
+  @override
+  String get sceneEightChoiceApproachTomaHut => 'Approach the leaning hut';
+
+  @override
+  String get sceneEightApproachTomaHutOutput =>
+      'An old man meets you before the door, hoe in one hand and a clay pipe in the other. Its smoke smells like the torn sleeve. \"You lost the road.\" Nešo eyes the ordered rows. \"And you found summer.\" The old man watches only you. His hoe shifts like a warning.';
+
+  @override
+  String get sceneEightChoiceAskTomaGarden => 'Ask Toma about the garden';
+
+  @override
+  String get sceneEightAskTomaGardenOutput =>
+      'Toma calls it medicine, but the far rows are rotting. \"I need blue salt to stop the fungus.\" Nešo\'s smile dies. \"Dunja carried blue salt.\" The old man\'s hand tightens, not because he knows Dunja, but because he knows who would seek what she carried.';
+
+  @override
+  String get sceneEightChoiceInspectGarden => 'Inspect the plants';
+
+  @override
+  String get sceneEightInspectTomaGardenOutput =>
+      'Mint, wormwood, and yarrow line the outside, enough to satisfy a glance from the road. Behind them, waxy stalks have been cut near the root to bleed dark resin. Toma does not harvest these plants as medicine. He milks them. One resin cake is wrapped in the same greasy cloth found at the cart.';
+
+  @override
+  String get sceneEightChoiceSearchTomaHut => 'Search the hut';
+
+  @override
+  String get sceneEightSearchTomaHutOutput =>
+      'Beneath a floorboard you find scales, lead weights, waxed packets, and a map of two split willows by the water. Its back reads: \"four cakes—old ford; two bags—scarred man; blue salt—double measure.\" Toma fills the doorway. \"You do not know what you see.\" — \"I know enough.\"';
+
+  @override
+  String get sceneEightChoiceConfrontTomaTrade =>
+      '\"Who buys your Dreamer resin?\"';
+
+  @override
+  String get sceneEightConfrontTomaTradeOutput =>
+      'Toma admits making resin for the river men. He told them traveling dyers carry blue salt and promised double measure for a full bag. \"I never told them to take a woman.\" Nešo steps close. \"You only described which bag to look for.\" Toma has no answer that absolves him.';
+
+  @override
+  String get sceneEightChoiceThreatenTomaGarden => 'Threaten to burn the crop';
+
+  @override
+  String get sceneEightThreatenTomaGardenOutput =>
+      'You hold an unlit lamp over the dry cloth. \"One spark and half the Valley sees what you hid.\" His hoe falls. \"Old ferry camp, north bank, two willows split by lightning. Vidan leads them.\" Toma lowers his gaze when you say Dunja is not goods. \"To him, she is.\"';
+
+  @override
+  String get sceneEightChoiceBargainToma =>
+      'Promise blue salt if Dunja survives';
+
+  @override
+  String get sceneEightBargainWithTomaOutput =>
+      '\"If we bring her back alive, you may speak with her. If not, you get no grain.\" Toma calculates the worth of his crop and points to the old ford, warning of a bell tied to the reeds. Outside Nešo says, \"You did not promise him the salt.\" — \"I promised a conversation.\"';
+
+  @override
+  String get sceneEightChoiceMakeTomaUnderstand =>
+      '\"They did not take a bag. They took a woman.\"';
+
+  @override
+  String get sceneEightMakeTomaUnderstandOutput =>
+      '\"I did not know,\" Toma says. \"Now you do. That changes what you do next.\" At last he gives you the location and a grafting knife, explaining that the cage has a soft hinge pin. Nešo does not thank him; he has not earned that. But he takes the knife.';
+
+  @override
+  String get sceneEightChoiceFindCamp => 'Find the old ford';
+
+  @override
+  String get sceneEightFindRiverCampOutput =>
+      'Two lightning-split willows hide an old ferry camp: four men, two reed huts, a dead boat, and a cage built from merchant-cart parts. Dunja sits bound but upright. Vidan stands by the fire. Something inside you moves before you fully see his face. Your body remembers him.';
+
+  @override
+  String get sceneEightChoiceObserveCamp => 'Observe the camp';
+
+  @override
+  String get sceneEightObserveBanditCampOutput =>
+      'From the reeds you learn the four men\'s positions, the boat, and the old winch rope that could fall between fire and cage. The lock is small and the hinge pin soft. Dunja has already drawn a needle from her hem and works at the rope. She is not waiting for rescue. She is making time.';
+
+  @override
+  String get sceneEightChoiceRecognizeVidan => 'Study the familiar bandit';
+
+  @override
+  String get sceneEightRecognizeVidanOutput =>
+      'Vidan touches his knife three times and the world folds: rain, wet rope, crates sealed with church wax. Your old voice orders that the last must not cross. Your hand cuts the ferry line; three crates and gleaming bottles vanish into the flood. Someone shouts your name, but the memory swallows it. You return to the reeds with a knife in hand.';
+
+  @override
+  String get sceneEightChoiceAskVidanMemory => '\"Where do I know you from?\"';
+
+  @override
+  String get sceneEightAskVidanMemoryOutput =>
+      'Vidan recognizes you. \"Gray Ford. Seven nights before the church. I held the ferry for your people—clean boots, church wax, crates. Then you cut the line, burned the ledger, and sent half their blessing downriver.\" He thought you dead. Now he knows many people will pay to learn they were wrong.';
+
+  @override
+  String get sceneEightChoiceShowKeyVidan => 'Show Vidan the dark key';
+
+  @override
+  String get sceneEightShowKeyToVidanOutput =>
+      'Vidan\'s smile dies when he sees the key. \"Put it away.\" He does not know what it opens, but he knows the mark. \"People carrying that sign do not open doors. They decide who stays behind them.\" Dunja notices that the leader is uncertain for the first time.';
+
+  @override
+  String get sceneEightChoicePreparedFight => 'Attack with a plan';
+
+  @override
+  String get sceneEightPreparedFightSuccessOutput =>
+      'You do not attack four men. You attack their arrangement. The winch crashes through camp; Dunja drives her needle into the guard\'s hand, and Nešo\'s ruined tambourine steals their eyes. Your body reads Vidan\'s feint before it begins. When the fight ends, two men are dead, a third cannot run, and Vidan kneels disarmed. Dunja opens her own cage. \"You are late,\" she tells Nešo, then embraces him.';
+
+  @override
+  String get sceneEightChoiceRecklessFight => 'Attack without preparation';
+
+  @override
+  String get sceneEightRecklessFightDeathOutput =>
+      'You move before you understand their positions. That is the whole mistake. Your body can remember battle; it cannot invent blood, armor, or an angle you never studied. You fall into shallow water as Nešo cries Dunja\'s name. Vidan says, \"He should have stayed dead.\" The river carries away the rest.';
+
+  @override
+  String get sceneEightChoiceShonelicaDistract =>
+      'Have Shonelica distract them with a song';
+
+  @override
+  String get sceneEightShonelicaDistractionOutput =>
+      'Nešo walks onto the path singing something obscenely cheerful. \"I seek four bandits, one sister, and an audience with very low standards!\" Two men move toward him, Vidan turns, and the guard laughs. Dunja does not. She hears her brother sing the verses in the wrong order and reaches for the hinge. She is ready.';
+
+  @override
+  String get sceneEightChoiceUnlockCage => 'Pick the cage lock';
+
+  @override
+  String get sceneEightUnlockCageOutput =>
+      'The pick enters the lock while Nešo sings. Dunja catches the door before it squeals, slips through the reeds, and retrieves her bag. Vidan turns as her scarf vanishes behind a willow. He recognizes you. You raise a finger to your lips like an old command. One breath passes without alarm. It is enough.';
+
+  @override
+  String get sceneEightChoiceCutCagePin => 'Cut the cage pin with a knife';
+
+  @override
+  String get sceneEightCutCagePinOutput =>
+      'Your knife works beneath the soft pin while Dunja presses from the far side with her needle. \"On three.\" The pin breaks before two. She squeezes through as Nešo misses a note so horribly that the bandits\' laughter covers the metal falling into mud.';
+
+  @override
+  String get sceneEightChoiceNegotiateBlueSalt => 'Bargain with the blue salt';
+
+  @override
+  String get sceneEightNegotiateBlueSaltOutput =>
+      'You claim Toma cannot use the salt without Dunja. \"Blue salt kills roots if used wrong,\" she lies without hesitation. Vidan releases her because a living person is more useful than a dead one, not because he remembered she was human. The bandits and Toma\'s trade survive with her.';
+
+  @override
+  String get sceneEightChoiceRansomDunja => 'Ransom Dunja';
+
+  @override
+  String get sceneEightRansomDunjaOutput =>
+      'You lay coin and valuable equipment in the mud. Vidan counts everything twice and unlocks the cage. \"If she talks about us—\" — \"Then you sold her to the wrong man.\" For a moment he sees an old memory in your face, then releases Dunja.';
+
+  @override
+  String get sceneEightChoiceTakeBanditCut => 'Take Vidan\'s money and leave';
+
+  @override
+  String get sceneEightTakeBanditCutOutput =>
+      'Vidan throws you a heavy purse. Toma gets salt, they get resin, and you get a reason not to remember this bank. Dunja watches without begging. You take the money while Nešo\'s song beyond the willows still believes it is distracting them for you. He does not know it needed to distract you from the man inside you.';
+
+  @override
+  String get sceneEightChoiceSpareVidan => 'Spare Vidan';
+
+  @override
+  String get sceneEightSpareVidanOutput =>
+      'Vidan says he will tell the network you live, but gives you the clean-booted man\'s name: Orven, now in Lower Valley. You take his knife and release him. \"You still make the same mistake,\" he says. \"You leave witnesses.\" He vanishes before you decide whether it was threat or advice.';
+
+  @override
+  String get sceneEightChoiceKillVidan => 'Kill Vidan';
+
+  @override
+  String get sceneEightKillVidanOutput =>
+      'Vidan knows before you show the choice. \"I knew they did not take everything from you.\" He does not beg. You finish quickly. As you wipe the knife, you see a younger Vidan holding the ferry line. Then you left him alive. Now you do not. You cannot tell which version of you was the mistake.';
+
+  @override
+  String get sceneEightChoiceAskDunjaBlueSalt =>
+      'Ask Dunja about the blue salt';
+
+  @override
+  String get sceneEightDunjaBlueSaltRevealOutput =>
+      'Dunja empties the taken bag, then opens her skirt hem and draws out a second packet. She lied that more salt existed so the bandits would need her alive. \"Who told them what I carried?\" she asks. You and Nešo exchange a look. The truth is heavier than the packet in her hand.';
+
+  @override
+  String get sceneEightChoiceReturnBlueSalt => 'Return the blue salt to Dunja';
+
+  @override
+  String get sceneEightReturnBlueSaltOutput =>
+      'You give the packet to Dunja. Toma may lose his crop and the bandits may find another grower. \"Lovely when a good deed fixes everything,\" Nešo says. Dunja elbows him. \"It did not fix everything, but it fixed me.\" Less than victory. Enough.';
+
+  @override
+  String get sceneEightChoiceGiveSaltToma => 'Give the blue salt to Toma';
+
+  @override
+  String get sceneEightGiveBlueSaltToTomaOutput =>
+      'Toma takes the packet like a man given his breath back. Nešo no longer smiles. \"It was not her bargain.\" Toma brings silver, resin, and a river-trader token. \"For the road.\" — \"For somebody else\'s weakness,\" Dunja answers. The garden already looks greener because you know what it will become.';
+
+  @override
+  String get sceneEightChoiceDestroyOperation =>
+      'Destroy the salt and Toma\'s garden';
+
+  @override
+  String get sceneEightDestroyTomaOperationOutput =>
+      'You pour the salt into the river and burn only the hidden rows, not the hut holding Toma\'s years and food. Waxy leaves burn with sweet black smoke. \"I could have stopped,\" Toma says. \"You did not.\" Perhaps you ended one trade, not the network, but this crop will poison no more nights.';
+
+  @override
+  String get sceneEightChoiceTakeReward => 'Take the promised reward';
+
+  @override
+  String get sceneEightTakeShonelicaRewardOutput =>
+      'Nešo places six silver coins on the chest. No bargaining, no false clasp. \"I said six.\" Dunja reties the tambourine string; her hands shake, but the knot holds. You take the money. \"Do not get used to it,\" Nešo says. \"Shonelica has a reputation.\"';
+
+  @override
+  String get sceneEightChoiceRefuseLateReward => 'Refuse the reward after all';
+
+  @override
+  String get sceneEightRefuseLateRewardOutput =>
+      'The silver stays on the chest. Dunja tries to name it payment for blood and equipment, but you refuse. At last she returns it to the purse. \"Fine. Then we owe you a favor,\" she says. \"That is usually more expensive.\"';
+
+  @override
+  String get sceneEightChoiceAcceptShonelicaContact =>
+      'Accept Nešo\'s song and contact';
+
+  @override
+  String get sceneEightShonelicaAllyOutput =>
+      'Nešo gives you a wooden token carved with a tambourine. At the market under three bells, show it to the woman who sells empty bottles. Dunja repairs the string while Nešo sings of a nameless man who cut the river before the river cut him. You dislike how good it sounds—and how your body knows the melody.';
+
+  @override
+  String get sceneEightChoiceLeaveForValley => 'Continue into the Valley';
+
+  @override
+  String get sceneEightLeaveForValleyOutput =>
+      'The river remains behind you, but not its sound. Gray Ford. Seven nights before the church. You cut the rope, and someone tried to erase you for it. Roofs, chimneys, and three roads emerge through the mist. Orven is somewhere ahead; perhaps others already know a dead man walks. You enter without a name, but no longer without a trail.';
 }

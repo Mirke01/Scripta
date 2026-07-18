@@ -20,6 +20,7 @@ import 'package:scripta/views/mp_chapter1_views/scene_five_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_four_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_one_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_seven_view.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_eight_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_six_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_three_view.dart';
 import 'package:scripta/views/mp_chapter1_views/scene_two_view.dart';
@@ -139,6 +140,12 @@ class _MainAppState extends State<MainApp> {
         sceneSevenRoute: (context) {
           final snapshot = _snapshotFromRoute(context);
           return SceneSevenView(
+            initialGameState: snapshot?.gameState ?? const GameState.initial(),
+          );
+        },
+        sceneEightRoute: (context) {
+          final snapshot = _snapshotFromRoute(context);
+          return SceneEightView(
             initialGameState: snapshot?.gameState ?? const GameState.initial(),
           );
         },

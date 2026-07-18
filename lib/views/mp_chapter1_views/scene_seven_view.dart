@@ -9,8 +9,8 @@ import 'package:scripta/models/mp_chapter_one_history.dart';
 import 'package:scripta/models/mp_chapter_one_progress.dart';
 import 'package:scripta/sevices/local_storage_service.dart';
 import 'package:scripta/views/mp_chapter1_views/game_over_view.dart';
-import 'package:scripta/views/mp_chapter1_views/mp_travel_view.dart';
 import 'package:scripta/views/mp_chapter1_views/mp_story_flags.dart';
+import 'package:scripta/views/mp_chapter1_views/scene_eight_view.dart';
 import 'package:scripta/widgets/narrative_scene_view.dart';
 
 const _mpChapterOneId = 'mp_ch1';
@@ -1276,14 +1276,14 @@ class _SceneSevenViewState extends State<SceneSevenView> {
     final nextGameState = _gameState
         .copyWith(ravnicaRouteKnown: true, mpTravelDestinationChosen: true)
         .addNarrativeHistoryEntry(
-          sceneRoute: mpTravelRoute,
+          sceneRoute: sceneSevenRoute,
           choiceLabel: localizations.mpTravelChoiceValley,
           output: localizations.mpTravelValleyOutput,
         );
-    unawaited(_saveAutosave(nextGameState, mpTravelRoute));
+    unawaited(_saveAutosave(nextGameState, sceneEightRoute));
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
-        builder: (context) => MpTravelView(initialGameState: nextGameState),
+        builder: (context) => SceneEightView(initialGameState: nextGameState),
       ),
     );
   }

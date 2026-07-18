@@ -41,7 +41,7 @@ class _SceneSixViewState extends State<SceneSixView> {
       _gameState.hasStoryFlag(MpStoryFlags.secondBearResolved);
 
   bool get _canKillBear =>
-      _gameState.health == 50 &&
+      _gameState.health >= 90 &&
       !_gameState.hasStoryFlag(GameState.healthEverLostFlag) &&
       _gameState.potionIngested &&
       _gameState.bandageApplied &&

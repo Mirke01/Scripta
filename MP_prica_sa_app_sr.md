@@ -4,6 +4,8 @@
 
 Radni narativni dokument / story bible za mušku kampanju
 
+**Proširena i implementirana verzija:** dodata i kanonski integrisana Scena 8 — „Pesma kod starog gaza”.
+
 **Status dokumenta**
 
 Ova verzija zamenjuje zastarele delove iz dokumenta „MP prica.docx” i kao izvor istine koristi MP narativne ključeve iz „app_sr.arb”. UI tekstovi, login ekran, Valerijina kampanja i ostali ne-MP lokalizacioni ključevi nisu ubačeni u glavni narativni tok.
@@ -11,15 +13,15 @@ Ova verzija zamenjuje zastarele delove iz dokumenta „MP prica.docx” i kao iz
 | **Stavka**                  | **Vrednost**                                                                              |
 |-----------------------------|-------------------------------------------------------------------------------------------|
 | Izvor istine                | app_sr.arb                                                                                |
-| Uključeni story opseg       | introScene + sceneOne–sceneSeven                                                          |
-| Broj trenutnih MP ključeva u app_sr.arb | 379 za introScene + sceneOne–sceneSeven                                                    |
+| Uključeni story opseg       | introScene + sceneOne–sceneEight (sinhronizovano sa Flutter logikom)                         |
+| Broj trenutnih MP ključeva u app_sr.arb | 465 za introScene + sceneOne–sceneEight                                                    |
 | Stari dokument              | Korišćen kao kontekst za mehaniku, terminologiju i ton, ali je narativ prepisan po ARB-u. |
 | Jezik/stil                  | Srpski, ekavica, tamna low-fantasy atmosfera, Tihi glas ostaje diskretan.                 |
 
 
 **Napomena o proširenju**
 
-Ova verzija sadrži i **Dodatak B - proširenja i implementirane dopune**. Deo Dodatka B je još uvek story-design draft, ali proširenja za Scenu 6 i posebno Scenu 7 sada su već delom u `app_sr.arb` i u Flutter logici. Zbog toga Dodatak B više ne treba čitati kao isključivo budući materijal, nego kao kombinaciju implementiranih grana, dodatnih dizajn beleški i kandidata za kasnije proširenje.
+Ova verzija sadrži i **Dodatak B - proširenja i implementirane dopune**. Deo Dodatka B je još uvek story-design draft, ali proširenja za Scene 6–8 sada postoje u `app_sr.arb` i u Flutter logici. Zbog toga Dodatak B više ne treba čitati kao isključivo budući materijal, nego kao kombinaciju implementiranih grana, dodatnih dizajn beleški i kandidata za kasnije proširenje. **Scena 8 je implementirana sa 86 `sceneEight` ključeva, čuvanjem posledica, autosave podrškom i lokalizacijama za srpski, engleski i španski.**
 
 # 1.0 Mehanika i narativna pravila
 
@@ -64,7 +66,9 @@ Ovaj deo je usklađen sa trenutnom strukturom priče u ARB-u i prethodnim pravil
 
 8.  Scena 7 - Krčma kraj puta
 
-9.  Dodatak B - Proširenja i implementirane dopune: banda, Jana/Mila, bobby pin, medved i tetovaža
+9.  Scena 8 - Pesma kod starog gaza
+
+10. Dodatak B - Proširenja i implementirane dopune: banda, Jana/Mila, bobby pin, medved i tetovaža
 
 # 3.0 Kanonska mapa celog poglavlja
 
@@ -131,7 +135,21 @@ SCENA 7: KRČMA KRAJ PUTA
   │   └─ RAZREŠENJE: stealth / prevara / otkup / prodaja / band ruta
   ├─ band ruta: posao / dvostruka igra / opljačkaj sve
   ├─ GAME OVER: frontalna borba ili neuspešno razrešenje zasede
-  └─ IZLAZ: svaki ne-smrtni završetak → put ka Dolini
+  └─ IZLAZ: svaki ne-smrtni završetak → spoljašnji put ka Dolini
+          ↓
+SCENA 8: PESMA KOD STAROG GAZA
+  ├─ OBAVEZNO: susret sa Nešom / Šonelicom i odluka o Dunjinom questu
+  ├─ brzi mračni izlaz: opljačkaj Nešu → Dunja ostaje zarobljena
+  ├─ istraga otmice: rečno blato / slatkasti dim / modra so
+  ├─ OBAVEZNO: Tomina šupa i mini-bašta
+  ├─ OBAVEZNO ZA PUNI QUEST: otkrij Tominu trgovinu Sanovnikom
+  ├─ OBAVEZNO: pronađi stari skelski logor
+  ├─ OPCIONO LORE: Vidan → Sivi gaz → MP-jeva ranija sabotaža pošiljke
+  ├─ RAZREŠENJE: pripremljena borba / stealth / pregovor / otkup / izdaja
+  ├─ GAME OVER: nepripremljen frontalni napad
+  ├─ OBAVEZNO POSLE RESCUE-A: druga kesica modre soli
+  ├─ završna odluka: Dunja / Toma / uništenje proizvodnje
+  └─ IZLAZ: ulazak u Dolinu sa učitanim dugovima i saveznicima
 ```
 
 ## 3.3 Kanonski čvorovi po sceni
@@ -142,7 +160,8 @@ SCENA 7: KRČMA KRAJ PUTA
 | Scene 1–4 | MP se budi sa 50 HP, ranom, amnezijom i krvlju ispod noktiju. | Pretraga sobe; otkrivanje dva tela; pribavljanje načina za izlaz. | Milišino pismo/nož/prsten; odluka o napitku; Eleanorino telo; zavoj; mast; tri čvora; tamni ključ. | Scena 5, tih ili bučan ulaz. |
 | Scena 5 | Ulaz zavisi od načina otvaranja vrata. | Identitet/situacija; odluka o Uni i stražaru; pravac ka vodenici. | Dokaz masti, poruka, pitanje o redu, konac, nasilje, napitak, mito. | Travel ekran → Stara vodenica. |
 | Scena 6 | Sa Unom ili bez nje. | Mara; Eleanor; ulazak u vodenicu; šumska staza; medved; pećina; sanduk; drugi medved. | Pacov i Gorka voda obavezni su samo za Unin lek; lična pitanja; zvuk ispod poda; tihi ili nasilni cache; ubistvo medveda. | Scena 7 na putu ka Dolini. |
-| Scena 7 | MP ulazi u krčmu i zatiče zlostavljanje krčmarice. | Početni socijalni stav; Jana; odluka o questu. Ako je quest prihvaćen: istraga i konačni ishod Mile. | Mali Radojica i banda; paklc; knjižica; zaseda; otkup; band quest; reward i Jana grane. | `mpTravelChoiceValley` / `mpTravelValleyOutput`. |
+| Scena 7 | MP ulazi u krčmu i zatiče zlostavljanje krčmarice. | Početni socijalni stav; Jana; odluka o questu. Ako je quest prihvaćen: istraga i konačni ishod Mile. | Mali Radojica i banda; paklc; knjižica; zaseda; otkup; band quest; reward i Jana grane. | Spoljašnji put ka Dolini i Scena 8. |
+| Scena 8 | Put od krčme stiže do reke; Nešo/Šonelica traži pomoć za otetu sestru Dunju. | Odluka o questu; tragovi napada; Toma i bašta; pronalazak logora; sudbina Dunje; odluka o modroj soli. | Pljačka Neše; Tomina tajna; Vidanov flešbek; borba, stealth, pregovor, otkup; sudbina Tome i Vidana. | Ulazak u naseljeni deo Doline sa novim kontaktima, dugovima i lore tragom o Orvenu. |
 
 ## 3.4 Obavezna logika istrage u Sceni 7
 
@@ -179,8 +198,34 @@ Direktno pitanje bandi o Mili dostupno je pre fizičkih tragova, ali pokreće za
 | Scena 7 | Slaži da je nož kupljen. | `CNV < 7` ili `AWR < 7`. | Reći istinu sa dokazom ili izabrati drugi izlaz iz zasede. |
 | Scena 7 | Tvrdi da si ubio Milišu. | Nema mača i oklopa, ili nema `RUT >= 5` / `CNV >= 6`. | Ne provocirati bandu bez ekstremne pripreme. |
 | Scena 7 | Frontalno spasi Milu od cele bande. | Uvek fatalno u trenutnom kanonu. | Stealth, prevara, otkup ili dvostruka igra. |
+| Scena 8 | Napadni rečni logor bez osmatranja. | MP ne zna raspored, Dunja je na dohvat čuvara, a banditi kontrolišu čamac i prilaze. | Prvo osmotriti logor i iskoristiti čekrk, trsku, distrakciju ili pregovor. |
+| Scena 8 | Napadni logor bez dovoljnog HP-a, noža i borbene opreme. | Telo i oprema ne mogu izdržati četvoricu pripremljenih bandita. | Stealth, pregovor preko modre soli, otkup ili odustajanje. |
 
 **Poznati implementation blocker za medveda:** kanonski uspeh zahteva potpuno stabilizovano telo, netaknut HP put, nož, rđavi mač i stari oklop, bez borbe sa pacovom i bez rane od prvog medveda. Trenutni `_canKillBear` dodatno zahteva `health == 50`, iako napitak i zavoj podižu početnih 50 HP na 90. Taj numerički uslov treba ispraviti pre nego što se grana smatra stvarno dostižnom iz `GameState.initial()`.
+
+
+## 3.6 Obavezna logika istrage u Sceni 8
+
+Scena 8 koristi isti princip kao potraga za Milom: lokacija se ne dobija zato što je igrač izabrao jedini vidljiv taster, nego zato što je povezao fizičke i društvene tragove.
+
+1. `scene_eight_sister_quest_active`
+2. Nešov opis napada i/ili `scene_eight_cart_searched`
+3. Najmanje dva od tri traga, osim ako Toma direktno prizna lokaciju:
+   - `river_mud_clue`
+   - `sweet_smoke_clue`
+   - `blue_salt_toma_link`
+4. `toma_met`
+5. `toma_drug_trade_known` ili dovoljno jak pritisak da Toma prizna vezu sa banditima
+6. `toma_location_revealed` ili uspešno povezivanje tragova duž obale
+7. `bandit_camp_found`
+8. `bandit_camp_observed` za uspešnu borbu/stealth; pregovor može početi bez potpunog osmatranja, ali je rizičniji
+9. Opcioni lore: `vidan_recognized` → `sivi_gaz_sabotage_known`
+10. Rescue, otkup, izdaja ili GAME OVER
+11. Ako je Dunja živa: `dunja_hidden_blue_salt_revealed`
+12. Odluka o Tominoj proizvodnji
+13. `scene_eight_completed` → ulazak u Dolinu
+
+Tomin reveal ne sme da ga pretvori u tajnog vođu otmice. Njegova krivica je posredna i stvarna: banditima je rekao šta mu treba i ko takvu robu obično nosi, ali nije znao da će oteti Dunju. Vidan i njegovi ljudi donose odluku da čoveka pretvore u robu.
 
 # 4.0 Kanonska tabela: izbor → stat/flag → posledica
 
@@ -195,7 +240,7 @@ Ova tabela navodi odluke koje menjaju tok ili imaju obavezujuću posledicu. Čis
 | Uzmi Milišin nož | `CNV +1`; `hasKnife` | Otključava borbu i crafting. | Banda prepoznaje nož; može pokrenuti smrtonosnu zasedu. |
 | Uzmi polovinu prstena | `AWR +1`; `hasHalfThinRing` | Dobija se trag „M“. | Dokaz da je leš Miliša; deo cene za otkup Mile. |
 | Otvori šaku leša kod vrata | `AWR +1`; `doorCorpseHandOpened` | MP vidi svežanj neodgovarajućih ključeva. | Nema funkcionalni ključ; tekst mora jasno reći da nijedan ne otvara podrumska vrata. |
-| Pretraži pojas | `AWR +1`; žica, vosak, novac | Otvara odluku o napitku i crafting. | Novac/paklc imaju vrednost u Scenama 5–7. |
+| Pretraži pojas | `AWR +1`; žica, vosak, novac | Otvara odluku o napitku i crafting. | Novac/paklc imaju vrednost u Scenama 5–8. |
 | Popij tamni napitak | `CNV +1`; `HP +25`; `potionIngested` | Stabilizuje percepciju i otkriva Eleanorino telo pri ponovnoj pretrazi. | Gubi se mogućnost davanja napitka Uni; omogućava silu nad vratima i punu borbenu pripremu. |
 | Sačuvaj tamni napitak | `AWR +1`; `hasDarkPotion` | MP ostaje slabiji i ne vidi Eleanorino telo. | Napitak može stabilizovati Unu; izlaz zahteva paklc. |
 | Prospi tamni napitak | `CNV +1`; `darkPotionSpilled` | Napitak je trajno izgubljen. | Nema Eleanorine skrivene scene ni pomoći Uni; fizički putevi su slabiji. |
@@ -249,7 +294,7 @@ Ova tabela navodi odluke koje menjaju tok ili imaju obavezujuću posledicu. Čis
 | Otvori pećinski sanduk silom | `CNV +1`, `AWR -1`; isti loot | Buka i grublji ton. | HOOK: trag da MP ponavlja stare nasilne navike. |
 | Ubij drugog medveda | `CNV +3`, `AWR +1`, `HP -6`; `bear_killed`; oklop oštećen | Ekstremni fizički uspeh. | HOOK: koža/ožiljak/reputacija; ne sme biti obična herojska nagrada. |
 | Neuspešno napadni medveda | `CNV -1`, `AWR +1`, `HP -30`; gubi čudan novčić; `bear_wounded_player` | Teško ranjavanje ili game over. | Oslabljen ulazak u krčmu i gubitak dela otkupne cene. |
-| Iskoristi oklop kao mamac | `AWR +1`; gubi oklop; `second_bear_resolved` | Bezbedan izlaz. | Nema oklopa za band izazov ili puni otkup. |
+| Iskoristi oklop kao mamac | `AWR +1`; gubi oklop; `second_bear_resolved` | Bezbedan izlaz. | Nema oklopa za band izazov, puni otkup ili pripremljenu borbu u Sceni 8. |
 
 ## 4.4 Krčma, banda, Jana i Mila
 
@@ -286,7 +331,33 @@ Ova tabela navodi odluke koje menjaju tok ili imaju obavezujuću posledicu. Čis
 | Vrati Milu i uzmi novac | `sceneSevenTookReward` | Dobija se obećana nagrada. | Neutralno-pragmatičan odnos sa Janom; banda ostaje pretnja. |
 | Traži intimnu naplatu | `RUT +3`, `EMP -2`; `jana_tattoo_seen`; `jana_flashback_unlocked` | Odnos sa Janom je trajno oštećen. | HOOK: lore se pamti, ali Jana nije saveznik; ovaj put ne sme biti tretiran kao nagrada. |
 | Prihvati kasniju uzajamnu bliskost | `AWR +3`, `EMP +1`; `jana_tattoo_seen`; `jana_flashback_unlocked`; `jana_consensual_intimacy` | Dostupno samo posle odbijene nagrade, visokog EMP-a i odbrane krčmarice. | Jana može postati informator; scena ne sme biti predstavljena kao nagrada za spasavanje deteta. |
-| Otiđi ka Dolini | `mpTravelDestinationChosen`; tehnički `ravnicaRouteKnown` | Zatvara krčmu i poglavlje. | Sledeće poglavlje mora učitati sačuvane saveznike, neprijatelje, opremu i moralne dugove. |
+| Otiđi ka Dolini | `mpTravelDestinationChosen`; tehnički `ravnicaRouteKnown` | Zatvara krčmu i otvara spoljašnji rečni put ka Dolini. | Sledeće poglavlje mora učitati sačuvane saveznike, neprijatelje, opremu i moralne dugove. |
+
+
+## 4.5 Nešo, Dunja, Toma i rečni banditi
+
+| **Izbor** | **Stat / flag / predmet** | **Neposredna posledica** | **Kasnija posledica** |
+|---|---|---|---|
+| Opljačkaj Nešu | `RUT +3`, `EMP -3`; `shonelica_robbed` | Dobija se mali loot; quest se zatvara. | HOOK: Dunja ostaje banditima, Nešo postaje mogući neprijateljski svedok. |
+| Pomozi za novac | `CNV +1`; `scene_eight_help_for_money` | Quest aktivan uz obećanu nagradu. | Nešo poštuje dogovor, ali odnos ostaje pragmatičan. |
+| Pomozi bez nagrade | `EMP +2`, `INF +1`; `shonelica_trust` | Nešo ide sa MP-jem i može odvući pažnju pesmom. | Otvara saveznički kontakt u Dolini. |
+| Pretraži kola | `AWR +2`; `river_mud_clue`; `sweet_smoke_clue` | Napad se povezuje sa rekom i Sanovnikom. | Dva traga mogu otključati stari gaz i bez potpunog Tominog priznanja. |
+| Otkrij da Dunja nosi modru so | `AWR +1`; `blue_salt_known` | Novac prestaje da bude verovatan motiv otmice. | Omogućava pregovor sa Tomom i banditima. |
+| Pregledaj baštu i šupu | `AWR +2` po čvoru; `toma_drug_trade_known` | Otkriva smolu, vagu, paketiće i mapu. | Toma je dokazano deo lokalnog lanca, ali ne i organizator otmice. |
+| Nateraj Tomu da razume posledicu | `EMP +1`; `toma_remorse_started`; `toma_location_revealed` | Toma dobrovoljno daje lokaciju i alat. | Može pokušati da prekine trgovinu ili svedoči kasnije. |
+| Zapreti Tomi | `RUT +2`, `CNV +1`; `toma_hostile`; `toma_location_revealed` | Lokacija se brzo dobija. | Toma može upozoriti druge kupce ili tražiti osvetu. |
+| Prepoznaj Vidana | `AWR +3`; `sivi_gaz_memory_started` | Vraća se fragment skela/sanduci/uže. | Potvrđuje da je MP sabotirao deo pošiljke pre crkve. |
+| Pitaj Vidana odakle se poznajete | `AWR +2`; `sivi_gaz_sabotage_known`; `vidan_knows_player_alive` | Vidan opisuje Sivi gaz i čiste čizme. | Mreža može saznati da je MP živ; otvara trag o Orvenu. |
+| Pripremljeno napadni logor | `CNV +3`, `EMP +1`, `HP -10…-18`; `river_bandits_defeated`; `dunja_rescued` | Banditi su poraženi; Dunja je živa. | Odluka o Vidanu određuje da li postoji živi izvor i svedok. |
+| Stealth rescue uz Nešovu pesmu | `AWR +2`; `dunja_rescued_stealth`; `band_survives` | Dunja izlazi bez frontalne borbe. | Vidan ostaje aktivan i zna da je MP živ. |
+| Pregovaraj preko modre soli | `CNV/AWR`; `dunja_rescued_by_bargain`; `toma_drug_route_preserved` | Dunja je puštena jer je korisna proizvodnji. | Lokalni lanac droge ostaje netaknut; moralni dug se prenosi. |
+| Prihvati Vidanov novac | `EMP -6`, `RUT +5`, `INF -2`; `shonelica_betrayed` | Dunja ostaje zarobljena. | Nešo i Dunja nisu saveznici; Vidan može širiti priču o izdaji. |
+| Poštedi Vidana | `EMP +1`, `AWR +2`; `vidan_spared`; `orven_name_known` | Vidan daje novi trag i beži. | Mreža saznaje za MP-a, ali Vidan ostaje potencijalni izvor. |
+| Ubij Vidana | `RUT +2`, `CNV +1`; `vidan_killed` | Uklanja neposrednog svedoka. | Gubi se budući izvor; flešbek poredi staru i novu verziju MP-a. |
+| Vrati modru so Dunji | `EMP +2`; `dunja_kept_blue_salt` | Toma ne dobija sastojak. | Proizvodnja slabi; Nešo i Dunja lakše postaju saveznici. |
+| Predaj modru so Tomi | `RUT +2`, `EMP -2`; `river_trade_token`; `toma_drug_route_preserved` | Dobija se novac/žeton. | Sanovnik nastavlja da ide rečnim putem; Dunja gubi poverenje. |
+| Uništi so i zasad | `CNV +2`, `AWR +1`; `toma_operation_destroyed` | Lokalna proizvodnja prestaje. | Toma i zavisnici mogu reagovati; ne garantuje kraj šire trgovine. |
+| Odbij nagradu / prihvati kontakt | `EMP +1`, `INF +1…+2`; `shonelica_ally`; `dunja_ally` | Dobija se drvena pločica sa tamburom. | Otključava kontakt na pijaci pod tri zvona u Dolini. |
 
 # 5.0 Interna vremenska linija Eleanor–Mara–crkva–protagonista
 
@@ -298,7 +369,7 @@ Ovo je **interna narativna istina za autore**. Igrač ne dobija celu hronologiju
 |---|---|---|
 | Više godina ranije | MP je bio obučeni operativac mreže koja koristi porodicu znakova presečenog kruga. Otuda mirno obija brave, prepoznaje skrivene cache-eve i telo mu pamti zakletve koje um ne može da prizove. | Samo refleksi: obijanje brave, borbeni instinkt, reakcija na znak i Tihi glas. Ne otkrivati rang, puno ime mreže ni prvobitnu misiju. |
 | Oko deset dana pre buđenja | U selo stiže pošiljka tečnosti predstavljene kao blagoslovljena voda. Crkvena podela na trgu postaje glavni vektor bolesti. Obeležene boce prolaze preko drumske mreže Malog Radojice, ali on nije izvor — samo lokalni posrednik. | Pismo, Eleanorin zapis, stražarov opis reda, Marina poruka i Milino svedočenje zajedno dokazuju obrazac. |
-| Šest do sedam dana pre buđenja | MP dolazi da proveri pošiljku i ukloni dokaz da je mreža umešana. Otkriva da su ljudi namerno izloženi i odbija završno naređenje. Od tog trenutka njegovi bivši saradnici tretiraju ga kao izgubljeni alat i svedoka. | Mara kaže da se ne plaši onoga što je MP sada, nego onoga čega bi mogao da se seti. Tamni ključ i znak izazivaju telesni strah. |
+| Šest do sedam dana pre buđenja | MP dolazi da proveri pošiljku i ukloni dokaz da je mreža umešana. Kod Sivog gaza naređuje lokalnom skelarcu Vidanu da prenese obeležene sanduke, zatim menja stranu: preseca uže, pušta deo pošiljke niz reku i spaljuje knjigu tovara. Otkriva da su ljudi namerno izloženi i odbija završno naređenje. Od tog trenutka njegovi bivši saradnici tretiraju ga kao izgubljeni alat i svedoka. | Mara kaže da se ne plaši onoga što je MP sada, nego onoga čega bi mogao da se seti. Tamni ključ i znak izazivaju telesni strah. Scena 8 može vratiti fragment Sivog gaza i Vidanovu potvrdu, ali ne otkriva MP-jevo pravo ime ni punu hijerarhiju mreže. |
 | Pet dana pre buđenja | MP je teško ranjen dok beži od ljudi sa crkvenim oznakama. Eleanor ga nalazi kod suvog potoka i dovlači do Marine vodenice. Mara ga krije; Eleanor traži da preživi jer zna gde je podela počela. | Mara: Eleanor ga je dovela polumrtvog, molila za njega i rekla da zna gde je bolest počela. |
 | Naredne tri noći | Ljudi sa crkvenim oznakama pretražuju potok. U groznici MP ponavlja delove upozorenja, fragment imena „...REN“ i zabranu odgovaranja Tihom glasu. Mara vezuje konac sa tri čvora kao Eleanorin zavet za telo, krv i ime. | Konac, „...REN“ i fragmenti sećanja. Puno ime ostaje zatvoreno. |
 | Dve noći pre buđenja | MP napušta skrovište da odvuče potragu od Mare i da se vrati po dokaz u crkvi. Biva uhvaćen pre nego što uspe da izađe sa zapisima. Eleanor saznaje da je ponovo u crkvi i vraća se po njega. Ovo je smisao Marine rečenice: „Onda se vratila. Po tebe.“ | Novi uslovni dijalog sa Marom treba da razjasni da je MP bio u vodenici, otišao i završio ponovo u crkvi. |
@@ -314,6 +385,7 @@ Ovo je **interna narativna istina za autore**. Igrač ne dobija celu hronologiju
 - Scena 5 dokazuje da je „red“ bio red ljudi za crkvenu podelu, ne naziv tajne organizacije.
 - Scena 6 potvrđuje da je Eleanor ranije spasila MP-a i da se kasnije vratila u crkvu po njega.
 - Scena 7 potvrđuje da obeležene boce i drumski posrednici pripadaju širem lancu.
+- Scena 8 potvrđuje da je MP pre crkve aktivno sabotirao najmanje jednu pošiljku kod Sivog gaza i uvodi Vidanovo sećanje i ime/alias Orven, ali ne daje pun identitet nalogodavca.
 - Poglavlje 1 ne otkriva ko ili šta je Tihi glas, puno ime iza „...REN“, pravo ime MP-a ni vrh mreže.
 - Najbolji AWR put mora dati jasniji uzročno-posledični niz, ne samo više poetskih fragmenata.
 
@@ -407,6 +479,27 @@ Sledeća četiri čvora su **kanonski dizajn za kasniju ARB implementaciju**. Ne
 
 **Efekat:** novi flag `chapter_one_core_reveal`; garantuje da Poglavlje 1 ima zaključak, a ne samo geografsku tranziciju.
 
+
+### E. Scena 8 — Sivi gaz i presečeno uže
+
+**Predloženi uslov:** Vidan je primećen; `AWR >= 7` ili je prikazan tamni ključ.
+
+**Predloženi izbor:** `Odakle se poznajemo?`
+
+**Predloženi key:** `sceneEightAskVidanMemoryOutput`
+
+> „Sivi gaz“, kaže Vidan. „Sedam noći pre nego što su te našli u crkvi.“
+>
+> Kiša se vrati pre slike. Uže u tvojoj šaci. Sanduci sa crkvenim voskom. Čovek u čistim čizmama iza tebe govori da sve mora preko.
+>
+> Tvoja ruka seče uže.
+>
+> Tri sanduka padaju u nabujalu reku.
+>
+> Neko viče tvoje ime, ali voda ga odnese pre nego što sećanje uspe da ga vrati.
+
+**Efekat:** `AWR +3`; `sivi_gaz_sabotage_known`; potvrđuje da MP nije samo istraživao lanac, već ga je pre buđenja aktivno sabotirao.
+
 # 6.0 Rečnik kanonskih imena, mesta, simbola i terminologije
 
 ## 6.1 Likovi
@@ -426,6 +519,10 @@ Sledeća četiri čvora su **kanonski dizajn za kasniju ARB implementaciju**. Ne
 | Miliša | Mrtvi drumski kurir, leš kod zida u Sceni 2. | `Miloš` i `Miloš/Miliša` su zastareli draft oblici. Nož, pismo i polovina prstena identifikuju ga. |
 | Neimenovani ključar | Leš kod vrata u Sceni 3. | Nije Miliša. Njegov svežanj ne otključava podrumska vrata; nosio je žicu, vosak i stabilizator. Puno ime nije potrebno u Poglavlju 1. |
 | Krčmarica | Neimenovana vlasnica/upraviteljka krčme. | Nije pasivna žrtva; vodi knjižicu, poznaje dvorište i može postati informator. Ime se uvodi tek kada priča zahteva lični odnos. |
+| Nešo / Šonelica | Putujući prodavac i pevač; Dunjin brat. | Kanonsko ime je `Nešo`, ali on insistira na nadimku `Šonelica`. Humor i šarm prikrivaju paniku; ne pisati ga kao nesposobnog komičnog NPC-a — njegova pesma postaje stvaran alat u stealth grani. |
+| Dunja | Nešova sestra, putujuća trgovkinja bojama, koncem i kožarskim materijalom. | Nije pasivna „devojka u kavezu“: laže bandite da postoji još soli, skriva drugu kesicu u porubu i iglom radi na sopstvenom bekstvu. |
+| Toma | Starac u nakrivljenoj šupi sa skrivenom mini-baštom. | Proizvodi Sanovnik za rečne bandite. Nije naručio otmicu i za nju nije znao, ali je banditima rekao da putujući farbari nose modru so; njegova posredna krivica mora ostati jasna. |
+| Vidan | Vođa rečnih bandita i nekadašnji lokalni skelar/posrednik mreže. | Poznaje MP-a sa Sivog gaza. Nije vrh organizacije; zna transport, ljude sa čistim čizmama i ime/alias Orven, ali ne zna ko puni boce niti puno ime MP-a. |
 
 ## 6.2 Mesta i pravci
 
@@ -443,7 +540,10 @@ Sledeća četiri čvora su **kanonski dizajn za kasniju ARB implementaciju**. Ne
 | Štala | Završni dokaz da je Mila živa pomerena ka zadnjem delu krčme. | Otključava se tek posle dva od tri uvodna traga. |
 | Ugljara | Bandino skladište, mesto obeleženih boca i Milinog zatočenja. | Kanonsko mesto završnog konflikta Scene 7. |
 | Janino skrovište | Podrum ispod izgorele bačvarske šupe. | Koristi se posle rescue-a prevarom, kada krčma više nije bezbedna. |
-| Dolina | Sledeći veliki region i jedini kanonski pravac na kraju poglavlja. | `Ravnica` u starim beleškama i `ravnicaRouteKnown` u kodu su legacy nazivi; player-facing termin je `Dolina`. |
+| Tomin zaselak / šupa i mini-bašta | Nagnuta šupa iza vrba sa javnim redovima lekovitog bilja i skrivenim redovima biljke za Sanovnik. | Bašta je dokaz lokalne proizvodnje droge; nije izvor bolesti ni Tihog glasa. |
+| Stari skelski logor | Rečni logor pod dve rascepljene vrbe, sa kavezom i ostacima skele. | Završna lokacija Scene 8; prostorni raspored mora biti osmotren pre uspešne borbe. |
+| Sivi gaz | Ranija rečna tačka na kojoj je MP presekao skelu i uništio deo obeležene pošiljke. | Pojavljuje se kao fragment sećanja; nije isto mesto kao stari skelski logor iz sadašnjosti. |
+| Dolina | Sledeći veliki region i jedini kanonski pravac nakon krčme i rečnog puta. | Scena 8 se odvija na njenom spoljašnjem rečnom prilazu; `Ravnica` u starim beleškama i `ravnicaRouteKnown` u kodu su legacy nazivi. |
 
 ## 6.3 Simboli i predmeti
 
@@ -460,6 +560,10 @@ Sledeća četiri čvora su **kanonski dizajn za kasniju ARB implementaciju**. Ne
 | Novčić bez kraljevog lica | Token mreže pronađen u pećinskom cache-u. | Ko ga priznaje i kakvu uslugu/kaznu predstavlja. |
 | Plava traka | Milin trag iz dvorišta. | Nije simbol mreže; ostaje lični, fizički trag deteta. |
 | Drumski žeton | Oznaka da je nosilac privremeno pod zaštitom bande. | Važi samo u njihovoj mreži i ne treba ga mešati sa novčićem presečenog kruga. |
+| Modra so | Mineralna so koju Dunja koristi za bojenje platna i zaštitu kože; Toma je traži da spase i pojača zasad. | Nije magični predmet niti lek za bolest. U Sceni 8 je ekonomska poluga koja otkriva pravi motiv otmice. |
+| Sanovnik | Crna smola dobijena iz Tominog skrivenog zasada i prodavana rečnim banditima. | Lokalna droga nije isto što i kontaminirana blagoslovljena voda; veze su logističke i kriminalne, ne hemijski potvrđene. |
+| Šonelicina pločica | Drvena pločica sa urezanom tamburom. | Kontaktni znak za pijacu pod tri zvona u Donjoj Dolini; nema autoritet izvan Nešove trgovačke mreže. |
+| Rečni trgovački žeton | Tomin znak koji priznaju lokalni kupci Sanovnika. | Otvara mračniji trgovački put; ne sme se mešati sa drumski žetonom ni novčićem presečenog kruga. |
 
 ## 6.4 Terminologija
 
@@ -474,6 +578,9 @@ Sledeća četiri čvora su **kanonski dizajn za kasniju ARB implementaciju**. Ne
 | Gorka voda | Marin privremeni biljni tretman za obaranje Unine groznice; kupuje vreme, nije konačan lek. |
 | Cache / skrovište | Tajno skladište opreme mreže presečenog kruga. U player-facing srpskom tekstu prednost imaju `skrovište`, `skriveni sanduk` ili `zaliha`. |
 | Dolina | Kanonski naziv sledećeg regiona. `Ravnica` je zastareli naziv u delovima dokumenta/koda. |
+| Šonelica | Nešov samoproklamovani nadimak i javna persona. Koristiti ga u dijalogu kada Nešo glumi samopouzdanje; narativ može koristiti Nešo kada maska popusti. |
+| Sanovnik | Fiktivna narkotična smola iz Tomine bašte. Ne opisivati proceduralno način proizvodnje; funkcija joj je socijalna, ekonomska i moralna. |
+| Modra so | Fiktivno-istorijski mineralni sastojak za boje i zaštitu materijala. U priči je ograničen resurs zbog kojeg banditi ciljaju Dunju. |
 
 
 # Prolog
@@ -3064,6 +3171,1588 @@ Jana ne pita šta si video.
 Već je platila previše.
 
 
+# Scena 8 - Pesma kod starog gaza
+
+**Status:** implementirano u ARB lokalizacijama i Flutter logici. Ključevi koriste prefiks `sceneEight`, a trajne posledice čuvaju se kroz serijalizovane story/inventory flagove radi kompatibilnosti sa starim save fajlovima.
+
+Scena 8 odvija se na spoljašnjem putu ka Dolini, pre nego što MP uđe u njen naseljeni deo. Uvodi putujućeg prodavca Nešu, koji insistira na nadimku Šonelica, njegovu sestru Dunju, dedu Tomu i rečne bandite. Površinski quest je spasavanje otete devojke. Stvarna struktura scene povezuje tri odvojena motiva: Dunjinu torbu sa modrom soli, Tominu skrivenu proizvodnju droge i Vidanovo sećanje na MP-jevu raniju sabotažu obeleženih pošiljki.
+
+**Tema scene:** Kada neko kaže da nije želeo posledicu, to ne znači da nije pomogao da se ona dogodi.
+
+**Glavno pravilo:** Banditski logor ne može biti pronađen čistim nagađanjem. Igrač mora ili da izvuče lokaciju od Tome, ili da poveže najmanje dva nezavisna traga. Frontalna borba uspeva samo uz dobro fizičko stanje, nož, borbenu opremu i prethodno osmatranje logora. Pametna nenasilna ruta zahteva tragove i korišćenje odnosa između Tome, bandita i modre soli.
+
+## Ulaz u scenu
+
+**Implementirani ARB naslov:** `sceneEightTitle`
+
+**Implementirani ARB telo:** `sceneEightBody`
+
+Put od krčme spušta se u Dolinu pre nego što ti Dolina pokaže ijednu kuću.
+
+Najpre dođe voda.
+
+Ne vidiš je odmah. Čuješ je ispod puta, iza vrba i visoke trske: spor, težak tok koji melje kamen bez žurbe. Zemlja ovde više nije suva. Blato se hvata za čizme, a vazduh miriše na rečne školjke, mokro drvo i nešto slatkasto što ne pripada vodi.
+
+Onda čuješ pesmu.
+
+Glas je dobar.
+
+Ne dobar za čoveka koji peva pored puta. Dobar dovoljno da te natera da na trenutak zaboraviš koliko je put prazan.
+
+Iza krivine stoje prevrnuta trgovačka kola. Jedan točak još se okreće, sporo i besmisleno. Kutije su otvorene, ali roba nije potpuno odnesena: igle, trake, dve razbijene bočice mirisa, drvene kašike i obojeni konac razbacani su po blatu.
+
+Na osovini sedi mršav muškarac u zelenom kaputu koji je nekada bio skup. Na usni mu je krv. U ruci drži malu tamburu sa puknutom žicom.
+
+Peva kao da publika kasni.
+
+Kada te ugleda, prekine tačno na kraju stiha.
+
+„Nešo”, kaže i nakloni se koliko mu rebra dozvoljavaju. „Ali Nešo je za majke, dugove i ljude koji hoće da me uhapse.”
+
+Osmeh mu se pojavi prebrzo.
+
+„Ti me zovi Šonelica.”
+
+Pogleda put iza tebe, pa put iza sebe.
+
+„A sada, pošto smo prijatelji, pomozi mi da vratim sestru pre nego što mi ponestane šarma i počnem da izgledam očajno.”
+
+## Kanonski tok Scene 8
+
+```text
+ULAZ: put od krčme ka Dolini
+  ├─ OPCIONO: osmotri Nešu i mesto napada
+  ├─ MORALNI IZBOR:
+  │   ├─ opljačkaj Nešu → brzi mračni izlaz ka Dolini
+  │   ├─ odbij pomoć → brzi neutralno-hladni izlaz
+  │   ├─ pomozi za novac → quest aktivan, pragmatičan odnos
+  │   └─ pomozi bez nagrade → quest aktivan, Nešovo poverenje
+  ├─ OBAVEZNO ZA ISTRAGU: ispitaj Nešu i/ili pretraži kola
+  ├─ TRAGOVI:
+  │   ├─ bledo rečno blato i semenke trske
+  │   ├─ slatkasti dim / crna smola na pocepanom rukavu
+  │   └─ oteta je Dunja i samo njena torba sa modrom soli
+  ├─ OBAVEZNO: pronađi Tominu šupu i mini-baštu
+  ├─ TOMINA ISTINA:
+  │   ├─ dobrovoljno priznanje uz pritisak dokaza
+  │   ├─ pretraga bašte i šupe
+  │   ├─ pretnja uništenjem useva
+  │   └─ dogovor oko modre soli
+  ├─ OTKRIVANJE LOGORA:
+  │   ├─ Toma direktno daje lokaciju
+  │   └─ najmanje 2 traga + praćenje obale
+  ├─ OBAVEZNO: osmotri logor ili prihvati veći rizik
+  ├─ OPCIONO LORE: prepoznaj Vidana / pitaj odakle ga znaš
+  ├─ RAZREŠENJE:
+  │   ├─ pripremljena borba → banditi mrtvi, Dunja živa
+  │   ├─ stealth uz paklc/nož + Nešovu distrakciju → Dunja živa
+  │   ├─ pregovor preko Tome/modre soli → Dunja živa, trgovina ostaje
+  │   ├─ otkup → Dunja živa, gubitak resursa
+  │   └─ neuspešan frontalni napad → GAME OVER
+  ├─ OBAVEZNO POSLE SPASAVANJA: otkrij drugu kesicu modre soli
+  ├─ ODLUKA O TOMINOJ PROIZVODNJI:
+  │   ├─ vrati so Dunji / prekini lanac
+  │   ├─ predaj so Tomi za nagradu
+  │   └─ uništi so i zasad
+  └─ IZLAZ: ulazak u Dolinu sa novim saveznikom, dugom ili neprijateljem
+```
+
+## Mapa izbora i uslova
+
+| **Izbor** | **Uslov / status** | **Implementirani output key** | **Napomena** |
+|---|---|---|---|
+| Osmotri čoveka i kola pre nego što priđeš | Početak scene. | `sceneEightObserveShonelicaOutput` | +AWR; vidi da pesma prikriva paniku i da pljačka nije bila obična. |
+| „Šta se dogodilo?” | Početni razgovor. | `sceneEightAskWhatHappenedOutput` | Uvodi Dunju i bandite. |
+| „Zašto sebe zoveš Šonelica?” | Početni razgovor. | `sceneEightAskNicknameOutput` | Karakterizacija Neše; ne menja tok. |
+| Opljačkaj ga i nastavi | Početak scene; quest još nije prihvaćen. | `sceneEightRobShonelicaOutput` | +RUT, -EMP; mali loot; Dunja ostaje zarobljena. |
+| „Nemam vremena.” | Početak scene. | `sceneEightRefuseQuestOutput` | -EMP; brzi izlaz; quest ostaje otvoren kao HOOK. |
+| „Pomoći ću, ako platiš.” | Početak scene. | `sceneEightAcceptForPaymentOutput` | Quest aktivan; obećana nagrada. |
+| „Pomoći ću. Zadrži novac.” | Početak scene. | `sceneEightAcceptWithoutPaymentOutput` | +EMP/+INF seed; otključava Nešovu punu pomoć. |
+| Pitaj za napadače | Quest aktivan. | `sceneEightAskAboutKidnappersOutput` | Uvodi Vidanovo ime i fizičke tragove. |
+| Pitaj šta je Dunja nosila | Quest aktivan. | `sceneEightAskAboutDunjaBagOutput` | Otkriva modru so i činjenicu da novac nije bio glavni cilj. |
+| Pretraži kola i zemlju | Quest aktivan. | `sceneEightSearchCartOutput` | Otkriva rečno blato, trsku i trag slatkastog dima. |
+| Prati tragove kroz vrbe | Najmanje jedan trag. | `sceneEightFollowPartialTrailOutput` | Vodi ka Tominoj šupi, ne direktno ka logoru. |
+| Priđi nakrivljenoj šupi | Nakon istrage puta. | `sceneEightApproachTomaHutOutput` | Uvodi Tomu i mini-baštu. |
+| Pitaj Tomu o bašti | Toma upoznat. | `sceneEightAskTomaGardenOutput` | Otkriva da mu nedostaje modra so. |
+| Pregledaj biljke | Toma upoznat. | `sceneEightInspectTomaGardenOutput` | +AWR; biljke nisu obične lekovite trave. |
+| Pretraži šupu | Toma ometen, zastrašen ili AWR/CNV dovoljan. | `sceneEightSearchTomaHutOutput` | Nalazi vagu, smolu, paketiće i trag starog gaza. |
+| „Kome prodaješ Sanovnik?” | Dokazi o proizvodnji poznati. | `sceneEightConfrontTomaTradeOutput` | Toma priznaje vezu sa banditima. |
+| Zapreti da ćeš spaliti zasad | RUT/CNV put. | `sceneEightThreatenTomaGardenOutput` | Brzo dobija lokaciju; Toma postaje neprijatelj. |
+| Obećaj modru so ako Dunja preživi | Poznato da Dunja nosi so. | `sceneEightBargainWithTomaOutput` | Pragmatičan put; Toma daje lokaciju, kasnija odluka ostaje otvorena. |
+| „Nisu uzeli torbu. Uzeli su ženu.” | EMP/AWR pritisak. | `sceneEightMakeTomaUnderstandOutput` | Toma shvata posledicu svojih reči i dobrovoljno daje lokaciju. |
+| Pronađi stari gaz | Toma dao lokaciju ili povezana 2 traga. | `sceneEightFindRiverCampOutput` | Otkriva logor, kavez i poznato lice. |
+| Osmotri logor | Pre razrešenja. | `sceneEightObserveBanditCampOutput` | Otkriva broj bandita, položaje, uže skele i put za stealth/borbu. |
+| Pogledaj bandita koji ti je poznat | Logor pronađen. | `sceneEightRecognizeVidanOutput` | +AWR; telesni fragment pre dijaloga. |
+| „Odakle se poznajemo?” | Vidan te vidi ili mu priđeš. | `sceneEightAskVidanMemoryOutput` | Glavni lore fragment o Sivom gazu i sabotiranim sanducima. |
+| Pokaži tamni ključ Vidanu | Zahteva tamni ključ. | `sceneEightShowKeyToVidanOutput` | Vidanova sigurnost puca; otvara jak pregovor. |
+| Napadni pripremljen | Logor osmotren; dovoljno HP; nož + borbena oprema. | `sceneEightPreparedFightSuccessOutput` | Uspešan, skup fizički put. |
+| Napadni bez pripreme | Uslovi za borbu nisu ispunjeni. | `sceneEightRecklessFightDeathOutput` | GAME OVER. |
+| Neka Šonelica odvuče pažnju pesmom | Quest bez nagrade ili visoko poverenje; logor osmotren. | `sceneEightShonelicaDistractionOutput` | Otvara stealth rescue. |
+| Otvori kavez paklcem | Ima paklc; distrakcija ili noćni prilaz. | `sceneEightUnlockCageOutput` | Najtiši izlaz. |
+| Preseci osovinu kaveza nožem | Ima nož; logor ometen. | `sceneEightCutCagePinOutput` | Bučnije; Dunja pomaže. |
+| Pregovaraj preko modre soli | Poznata Tomina trgovina i Dunjina torba. | `sceneEightNegotiateBlueSaltOutput` | Dunja živa; banditi i Toma ostaju aktivni. |
+| Otkupi Dunju | Ima dovoljno novca ili vredan loot. | `sceneEightRansomDunjaOutput` | Gubitak resursa; bez borbe. |
+| Prihvati Vidanov novac i otiđi | RUT put tokom pregovora. | `sceneEightTakeBanditCutOutput` | Dunja ostaje; ekstreman pad poverenja i EMP-a. |
+| Poštedi Vidana | Posle uspešne borbe; Vidan razoružan. | `sceneEightSpareVidanOutput` | Dobijaš još jedan trag; on nosi vest da si živ. |
+| Ubij Vidana | Posle uspešne borbe. | `sceneEightKillVidanOutput` | +RUT/CNV; prekida neposredno svedočenje, ali gubi budući izvor. |
+| Pitaj Dunju za modru so | Posle rescue-a. | `sceneEightDunjaBlueSaltRevealOutput` | Otkriva skrivenu drugu kesicu i pravi motiv otmice. |
+| Vrati modru so Dunji | Posle rescue-a. | `sceneEightReturnBlueSaltOutput` | +EMP; Tomina proizvodnja slabi. |
+| Predaj modru so Tomi | Posle rescue-a; Toma živ. | `sceneEightGiveBlueSaltToTomaOutput` | +RUT/loot; proizvodnja se nastavlja. |
+| Uništi so i Tominu baštu | Posle rescue-a; zna se istina. | `sceneEightDestroyTomaOperationOutput` | +CNV; prekida lokalni lanac, stvara neprijatelja i cenu. |
+| Uzmi obećanu nagradu | Quest prihvaćen za novac; Dunja vraćena. | `sceneEightTakeShonelicaRewardOutput` | Pragmatičan završetak. |
+| Odbij nagradu na kraju | Nagrada ranije tražena, ali Dunja vraćena. | `sceneEightRefuseLateRewardOutput` | +EMP; Nešo pamti promenu. |
+| Prihvati Nešovu pesmu i kontakt | Pomoć bez nagrade ili visoko poverenje. | `sceneEightShonelicaAllyOutput` | +INF; Nešo i Dunja postaju kontakti u Dolini. |
+| Nastavi u Dolinu | Svaki ne-smrtni završetak. | `sceneEightLeaveForValleyOutput` | Zatvara scenu i učitava posledice. |
+
+## Tekstovi izbora i ishoda
+
+**Implementaciona napomena:** pojedinačne oznake „Predloženi ARB” u blokovima ispod zadržane su kao trag prvobitnog story-design zapisa; svi navedeni `sceneEight` ključevi sada su implementirani u tri ARB lokalizacije i povezani sa Flutter granama.
+
+### Prvi susret sa Nešom / Šonelicom
+
+**Izbor: Osmotri čoveka i kola pre nego što priđeš**
+
+Predloženi ARB: `sceneEightChoiceObserveShonelica` → `sceneEightObserveShonelicaOutput`
+
+Ne prilaziš odmah.
+
+Čovek na osovini peva glasno, ali stopalom ne prati ritam. Stopalo mu udara jednom, pa dva puta brzo. Ne muzika. Nestrpljenje.
+
+Pogled mu svakih nekoliko stihova odlazi ka vrbama niz put. Desna šaka drži tamburu. Leva je zatvorena oko komadića žute tkanine.
+
+Na kolima ima novca. Ne mnogo, ali dovoljno da obični razbojnici ne ostave dve kese bakra pod prevrnutom kutijom.
+
+Uzeli su nekoga.
+
+I jednu malu torbu.
+
+Ostalo su samo razbacali da napad izgleda jednostavnije nego što jeste.
+
+**Efekti:** `AWR +1`; `scene_eight_attack_not_simple = true`.
+
+**Izbor: „Šta se dogodilo?”**
+
+Predloženi ARB: `sceneEightChoiceAskWhatHappened` → `sceneEightAskWhatHappenedOutput`
+
+„Četvorica”, kaže Nešo.
+
+Osmeh ostane, ali mu glas prvi put ne glumi.
+
+„Izašli su iz vrba. Jedan je držao konja, dvojica mene, četvrti Dunju. Moju sestru.”
+
+Pogleda komad žute tkanine u šaci.
+
+„Ona je od svih ljudi na svetu izabrala da bude hrabra baš kada mi je trebalo da bude kukavica. Gurnula me je pod kola. Udarili su me, vezali nju i odveli je prema vodi.”
+
+„Zašto nju?”
+
+„Da znam, već bih lagao uverljivije.”
+
+Zastane.
+
+„Nisu uzeli srebro.”
+
+**Izbor: „Zašto sebe zoveš Šonelica?”**
+
+Predloženi ARB: `sceneEightChoiceAskNickname` → `sceneEightAskNicknameOutput`
+
+„Zato što Nešo zvuči kao čovek koji ti duguje dve pare i izvinjenje.”
+
+Pređe palcem preko puknute žice tambure.
+
+„Šonelica zvuči kao čovek kome ćeš oprostiti obe stvari.”
+
+Pogleda te od čizama do lica.
+
+„A ti izgledaš kao čovek kome bi dobro došlo ime koje je sam izabrao.”
+
+Rečenica te pogodi na mestu koje nije rana.
+
+On to primeti.
+
+Dovoljno je pametan da ne pita.
+
+### Prvi moralni izbor
+
+**Izbor: Opljačkaj ga i nastavi**
+
+Predloženi ARB: `sceneEightChoiceRobShonelica` → `sceneEightRobShonelicaOutput`
+
+Nešo shvati šta radiš tek kada mu skineš kesu sa pojasa.
+
+„Ozbiljno?”
+
+Ne zvuči uvređeno.
+
+Zvuči zadivljeno time koliko je svet dosledan.
+
+Uzimaš bakar, tanku srebrnu kopču i malu bočicu mirisa koja nije pukla. Kada posegneš za tamburom, on je privuče grudima.
+
+„Ovo ne vredi ništa.”
+
+„Onda je nećeš žaliti.”
+
+Dugo te gleda.
+
+Zatim pusti instrument.
+
+Dok odlaziš, ne peva.
+
+Iza tebe ostanu čovek bez sestre i pesma bez glasa.
+
+**Efekti:** `RUT +3`; `EMP -3`; dobija se mali loot; `shonelica_robbed = true`; `dunja_unresolved = true`; neposredan izlaz ka Dolini.
+
+**Izbor: „Nemam vremena.”**
+
+Predloženi ARB: `sceneEightChoiceRefuseQuest` → `sceneEightRefuseQuestOutput`
+
+„Nemam vremena.”
+
+Nešo klimne kao da si mu rekao koliko je sati.
+
+„Naravno.”
+
+Spusti pogled na put.
+
+„Niko nema vremena dok ne nestane neko njihov.”
+
+Ponovo zategne puknutu žicu preko drveta, iako zna da neće držati.
+
+Kada kreneš dalje, pesma se vrati iza tebe.
+
+Sada je lošija.
+
+Ne zato što mu je glas slabiji.
+
+Nego zato što zna da ga niko ne sluša.
+
+**Efekti:** `EMP -1`; `scene_eight_quest_refused = true`; HOOK: Dunja i rečna banda ostaju aktivni.
+
+**Izbor: „Pomoći ću, ako platiš.”**
+
+Predloženi ARB: `sceneEightChoiceAcceptForPayment` → `sceneEightAcceptForPaymentOutput`
+
+„Pomoći ću, ako platiš.”
+
+Nešo ne pokušava da se uvredi.
+
+To ti se skoro dopadne.
+
+„Imam šest srebrnjaka koje sam čuvao za lošu zimu, dve kopče koje mogu da prodam kao srebro ljudima koji ne grizu metal i dug jednog gostioničara u Donjoj Dolini.”
+
+Pruži ti ruku.
+
+„Vrati Dunju živu i možeš da biraš kojim delom moje budućnosti ćeš se naplatiti.”
+
+Rukuje se čvrsto, iako mu šaka drhti.
+
+**Efekti:** `scene_eight_sister_quest_active = true`; `scene_eight_help_for_money = true`; `CNV +1`.
+
+**Izbor: „Pomoći ću. Zadrži novac.”**
+
+Predloženi ARB: `sceneEightChoiceAcceptWithoutPayment` → `sceneEightAcceptWithoutPaymentOutput`
+
+„Pomoći ću. Zadrži novac.”
+
+Nešo te gleda nekoliko trenutaka bez osmeha.
+
+To je prvi put da mu vidiš celo lice.
+
+„Nemoj to da radiš”, kaže.
+
+„Šta?”
+
+„Da čoveku poput mene daš razlog da ti veruje. Posle postanemo naporni.”
+
+Ustane sa osovine. Bol mu preseče bok, ali ostane na nogama.
+
+„Dobro. Onda ne plaćam srebrnom.”
+
+Uzme tamburu.
+
+„Plaćam time što idem s tobom.”
+
+**Efekti:** `EMP +2`; `INF +1`; `scene_eight_sister_quest_active = true`; `scene_eight_help_without_reward = true`; `shonelica_trust = true`.
+
+### Nešovi tragovi
+
+**Izbor: Pitaj za napadače**
+
+Predloženi ARB: `sceneEightChoiceAskKidnappers` → `sceneEightAskAboutKidnappersOutput`
+
+„Jedan je bio krupan. Jedan je kašljao. Jedan je mirisao kao spaljen med.”
+
+„A četvrti?”
+
+Nešo zažmuri.
+
+„Četvrti nije morao da viče. Ostali su ga slušali.”
+
+Prstima dotakne sopstvenu levu obrvu.
+
+„Ožiljak ovde. Sede vlasi samo na jednoj strani glave. Zvali su ga Vidan.”
+
+Ime ne otvori sećanje.
+
+Ali nešto u stomaku odgovori pre uma.
+
+Ne strah.
+
+Prepoznavanje bez slike.
+
+**Efekti:** `AWR +1`; `vidan_name_known = true`; `sweet_smoke_clue = true`.
+
+**Izbor: Pitaj šta je Dunja nosila**
+
+Predloženi ARB: `sceneEightChoiceAskDunjaBag` → `sceneEightAskAboutDunjaBagOutput`
+
+„Njena mala torba”, kaže Nešo. „Žuta koža, dva kaiša. Uzeli su samo nju.”
+
+„Šta je bilo unutra?”
+
+„Konac. Igle. Dve boje. Komad ogledala. Modra so.”
+
+„Modra so?”
+
+„Dunja je koristi za plavo platno i protiv buđi na koži. Ružna stvar. Jede metal ako je ostaviš mokru.”
+
+Pogleda razbacane kutije.
+
+„Srebro je ostalo. Mirisi su ostali. Uzeli su nju i nešto što većina ljudi ne bi znala da proda.”
+
+Sada napad ima oblik.
+
+Još nema razlog.
+
+**Efekti:** `AWR +1`; `blue_salt_known = true`; `targeted_kidnapping_suspected = true`.
+
+**Izbor: Pretraži kola i zemlju**
+
+Predloženi ARB: `sceneEightChoiceSearchCart` → `sceneEightSearchCartOutput`
+
+Klekneš pored zadnjeg točka.
+
+U blatu ima mnogo stopa, ali samo četiri para dolaze iz pravca vrba. Na petama dvojice ostala je bleda naslaga, gotovo bela. Drobljene rečne školjke pomešane sa glinom.
+
+Takvo blato ne nastaje na ovom putu.
+
+Na polomljenoj dasci visi seme trske sa dugim crnim repom. Još je mokro.
+
+Ispod kola nalaziš pocepan komad rukava. Tkanina smrdi na slatkast dim. Na njoj je crna, masna mrlja koja omekša pod toplotom prsta.
+
+Nešo je ponjuši i odmah okrene glavu.
+
+„To nije duvan.”
+
+„Znaš miris?”
+
+„Znam kako ljudi izgledaju kada ga previše udahnu.”
+
+**Efekti:** `AWR +2`; `river_mud_clue = true`; `sweet_smoke_clue = true`; `scene_eight_cart_searched = true`.
+
+**Izbor: Prati tragove kroz vrbe**
+
+Predloženi ARB: `sceneEightChoiceFollowTrail` → `sceneEightFollowPartialTrailOutput`
+
+Tragovi ne idu pravo ka vodi.
+
+To bi bilo previše lako.
+
+Provlače se između vrba, prelaze preko kamenitog pojasa i nestaju tamo gde je neko prosuo šaku pepela po vlažnoj zemlji. Neko zna kako se briše put.
+
+Ali ne zna kako se briše navika.
+
+Na granama ostaju tanki tragovi crne smole. Ne dovoljno da vode dalje. Dovoljno da potvrde da čovek sa slatkastim dimom često prolazi ovuda.
+
+Iza poslednje vrbe ugledaš dimnjak koji jedva viri iz zemlje.
+
+Šupa je nakrivljena pod starim kruškama. Iza nje, skrivena pletenom ogradom, raste mali komad leta usred vlažne jeseni.
+
+Bašta.
+
+Previše zelena.
+
+Previše pažljivo sakrivena.
+
+### Deda Toma i mini-bašta
+
+**Izbor: Priđi nakrivljenoj šupi**
+
+Predloženi ARB: `sceneEightChoiceApproachTomaHut` → `sceneEightApproachTomaHutOutput`
+
+Starac te dočeka pre vrata.
+
+Nizak je, širokih šaka i leđa savijenih od rada koji više ne priznaje da je završen. Brada mu je žuta oko usta. U jednoj ruci drži motiku. U drugoj malu glinenu lulu.
+
+Dim iz lule miriše isto kao pocepani rukav kod kola.
+
+„Izgubili ste put”, kaže.
+
+Nešo pogleda uredne redove iza ograde.
+
+„A vi ste pronašli leto.”
+
+Starac ga ne pogleda.
+
+Gleda tebe.
+
+„Put je gore.”
+
+„Tragovi su ovde.”
+
+Motika mu se pomeri za širinu prsta.
+
+Ne kao alat.
+
+Kao upozorenje.
+
+**Izbor: Pitaj Tomu o bašti**
+
+Predloženi ARB: `sceneEightChoiceAskTomaGarden` → `sceneEightAskTomaGardenOutput`
+
+„Šta gajiš?”
+
+„Lek.”
+
+„Za šta?”
+
+„Za ljude koji plate pre nego što pitaju.”
+
+Starac spusti lulu i pogleda krajnji red biljaka. Listovi su sivi pri korenu, a po zemlji se širi bela trulež.
+
+„Ove godine zemlja je kisela. Koren se zatvara. Treba mi modra so da zaustavim gljivu.”
+
+Nešo prestane da se osmehuje.
+
+„Dunja je nosila modru so.”
+
+Toma ga prvi put stvarno pogleda.
+
+Trenutak traje predugo.
+
+„Mnogo ljudi je nosi.”
+
+„Ne na ovom putu.”
+
+Starčeva ruka stegne motiku.
+
+Ne zato što zna ko je Dunja.
+
+Nego zato što zna ko bi tražio ono što je nosila.
+
+**Efekti:** `toma_met = true`; `blue_salt_toma_link = true`; otključava direktan pritisak na Tomu.
+
+**Izbor: Pregledaj biljke**
+
+Predloženi ARB: `sceneEightChoiceInspectGarden` → `sceneEightInspectTomaGardenOutput`
+
+Klekneš uz prvi red.
+
+Biljke nisu iste. Spolja rastu obične trave: nana, pelin, stolisnik. Dovoljno da pogled sa puta dobije odgovor koji očekuje.
+
+Iza njih, pod niskim platnom, rastu zdepaste stabljike sa voštanim listovima. Svaka je zasečena tanko pri dnu. Iz rana se skuplja tamna smola.
+
+Ne bere ih kao lek.
+
+Muze ih.
+
+Na zemlji vidiš male krugove od pepela, tačno tamo gde se smola suši u pljosnate kolače.
+
+Jedan je umotan u isti tip masne tkanine koji si našao kod kola.
+
+**Efekti:** `AWR +2`; `toma_garden_inspected = true`; `toma_drug_trade_suspected = true`.
+
+**Izbor: Pretraži šupu**
+
+Predloženi ARB: `sceneEightChoiceSearchTomaHut` → `sceneEightSearchTomaHutOutput`
+
+Toma ti ne daje dozvolu.
+
+Samo napravi grešku i pogleda prema pogrešnoj dasci kada Nešo povisi glas kod ograde.
+
+Podigneš dasku.
+
+Ispod nje nema hrane.
+
+Mala vaga. Tegovi od olova. Voštani paketići. Tri srebrnjaka zalepljena crnom smolom. Komad kože sa urezanom slikom dve rascepljene vrbe i kosom linijom koja vodi do vode.
+
+Na poleđini je spisak bez imena:
+
+četiri kolača — stari gaz
+
+dve kesice — čovek sa ožiljkom
+
+modra so — dvostruka mera
+
+Toma stane na vrata.
+
+Izgleda starije nego pre jednog daha.
+
+„Ne znaš šta gledaš.”
+
+„Znam dovoljno.”
+
+**Efekti:** `AWR +2`; `toma_hut_searched = true`; `toma_drug_trade_known = true`; `old_ford_map_found = true`.
+
+**Izbor: „Kome prodaješ Sanovnik?”**
+
+Predloženi ARB: `sceneEightChoiceConfrontTomaTrade` → `sceneEightConfrontTomaTradeOutput`
+
+„Kome prodaješ Sanovnik?”
+
+Ime droge pogodi ga jače nego optužba.
+
+„Nisam je ja tako nazvao.”
+
+„Ali je ti praviš.”
+
+Toma pogleda baštu.
+
+„Pravim smolu. Ljudi biraju šta će sa njom.”
+
+„A banditi biraju koga će oteti?”
+
+„Nisam nikoga oteo.”
+
+Nešo krene ka njemu, ali podigneš ruku.
+
+Toma nastavi, brže:
+
+„Dolaze sa reke. Plaćaju. Ponekad pitaju šta mi treba. Rekao sam da putujući farbari nose modru so. Rekao sam da bih za punu kesu dao dvostruku meru.”
+
+Tišina promeni oblik bašte.
+
+„Nisam rekao da uzmu ženu.”
+
+Nešo mu priđe toliko blizu da starac mora da podigne bradu.
+
+„Samo si im opisao koju torbu da traže.”
+
+Toma nema odgovor koji ga oslobađa.
+
+**Efekti:** `toma_confessed = true`; `toma_indirect_guilt_known = true`; otključava lokaciju logora kroz empatiju, pretnju ili dogovor.
+
+**Izbor: Zapreti da ćeš spaliti zasad**
+
+Predloženi ARB: `sceneEightChoiceThreatenTomaGarden` → `sceneEightThreatenTomaGardenOutput`
+
+Uzmeš lampu sa klina pored vrata.
+
+Ne pališ je.
+
+Samo je držiš iznad suvog platna koje pokriva zadnje redove.
+
+Toma pobledi.
+
+„Jedna varnica”, kažeš. „Sve što si sakrio postaje dim koji vidi pola Doline.”
+
+„I dete sa njima.”
+
+„Zato govori brzo.”
+
+Motika mu ispadne iz ruke.
+
+„Stari skelski logor. Severna obala. Dve vrbe rascepljene gromom. Još stoji stub od užeta.”
+
+Pogleda lampu.
+
+„Vidan vodi ljude.”
+
+„To ime znam.”
+
+„Onda znaš da ne voli da mu se uzme roba.”
+
+„Dunja nije roba.”
+
+Toma spusti pogled.
+
+„Njemu jeste.”
+
+**Efekti:** `RUT +2`; `CNV +1`; `toma_location_revealed = true`; `toma_hostile = true`.
+
+**Izbor: Obećaj modru so ako Dunja preživi**
+
+Predloženi ARB: `sceneEightChoiceBargainToma` → `sceneEightBargainWithTomaOutput`
+
+„Dunja možda ima ono što ti treba.”
+
+Nešo te pogleda oštro.
+
+Nastaviš pre nego što progovori.
+
+„Ako je vratimo živu, razgovaraćeš sa njom. Ako ne, nećeš dobiti ni zrno.”
+
+Toma računa.
+
+To vidiš po očima. Ne da li je čovek vredan spasavanja. Koliko mu vredi zasad.
+
+Na kraju prstom pokaže mapu pod daskom.
+
+„Stari gaz. Severna obala. Ne prilazite glavnom stazom. Imaju zvonce vezano za trsku.”
+
+Nešo ti priđe kada izađete iz šupe.
+
+„Nisi obećao da ćeš mu dati so.”
+
+„Obećao sam razgovor.”
+
+Osmeh mu se vrati, tanak i umoran.
+
+„Možda ipak zaslužuješ nadimak.”
+
+**Efekti:** `AWR +1`; `CNV +1`; `toma_location_revealed = true`; `blue_salt_bargain_open = true`.
+
+**Izbor: „Nisu uzeli torbu. Uzeli su ženu.”**
+
+Predloženi ARB: `sceneEightChoiceMakeTomaUnderstand` → `sceneEightMakeTomaUnderstandOutput`
+
+„Nisu uzeli torbu”, kažeš. „Uzeli su ženu.”
+
+Toma odmahne glavom.
+
+„Nisam znao.”
+
+„Sada znaš.”
+
+„To ne menja ono što je već—”
+
+„Menja ono što uradiš sledeće.”
+
+Rečenica ostane između vas.
+
+Starac pogleda svoje ruke. Zemlja mu je ušla u pukotine kože toliko duboko da više ne može da se opere.
+
+„Stari gaz”, kaže najzad. „Dve rascepljene vrbe. Severna obala. Vidan tamo drži ljude i robu dok ne dođu kola.”
+
+Pruži ti mali nož za kalemljenje.
+
+„Brava na njihovom kavezu ima mekanu osovinu. Video sam je kada su doveli jednog dužnika.”
+
+Nešo ne zahvaljuje.
+
+Toma to nije zaslužio.
+
+Ali uzima nož.
+
+**Efekti:** zahteva `EMP >= medium` ili dovoljno dokaza; `EMP +1`; `toma_location_revealed = true`; dobija se `grafting_knife` ako MP nema nož; `toma_remorse_started = true`.
+
+### Put do logora
+
+**Izbor: Pronađi stari gaz**
+
+Predloženi ARB: `sceneEightChoiceFindCamp` → `sceneEightFindRiverCampOutput`
+
+Severna obala ne izgleda kao mesto koje čovek bira.
+
+Izgleda kao mesto na koje ga put natera.
+
+Reka se širi između dva niska nasipa. Na sredini vire ostaci kamenog prelaza, crni od vode. Dve vrbe stoje jedna uz drugu, obe rascepljene gromom tako da izdaleka liče na otvorene šake.
+
+Iza njih je stari skelski logor.
+
+Četiri čoveka.
+
+Dve kolibe od trske.
+
+Jedan ugašen čamac.
+
+Kavez napravljen od delova trgovačkih kola.
+
+Dunja sedi unutra sa rukama vezanim ispred sebe. Žuti šal joj je pocepan, ali glavu drži uspravno. Jedan bandit joj je uzeo torbu i prosipa sadržaj po stolu.
+
+Pored vatre stoji čovek sa ožiljkom preko leve obrve.
+
+Vidan.
+
+Kada se okrene bočno, nešto u tebi se pomeri pre nego što mu vidiš lice.
+
+Tvoje telo ga se seća.
+
+### Osmatranje i fragment sećanja
+
+**Izbor: Osmotri logor**
+
+Predloženi ARB: `sceneEightChoiceObserveCamp` → `sceneEightObserveBanditCampOutput`
+
+Ležiš u trski dovoljno dugo da nelagodnost postane informacija.
+
+Vidan ostaje kraj vatre. Jedan čovek čuva kavez, ali više gleda u Dunju nego u šumu. Treći je kod čamca. Četvrti spava pod kožom razapetom između dva stuba.
+
+Staro uže skele još prolazi preko reke. Trulo je na krajevima, ali sredina drži. Ako se preseče osigurač na stubu, teški drveni čekrk pašće kroz logor i razdvojiti vatru od kaveza.
+
+Na vratima kaveza je mala brava.
+
+Osovina ispod šarke zaista je mekša od ostalog metala.
+
+Dunja nije bespomoćna. Levim palcem već je izvukla tanku iglu iz poruba suknje i radi na konopcu. Sporo, jer je čuvar gleda.
+
+Ne čeka spas.
+
+Pravi vreme.
+
+**Efekti:** `AWR +2`; `bandit_camp_found = true`; `dunja_found = true`; `bandit_camp_observed = true`; otključava pripremljenu borbu, stealth i bolji pregovor.
+
+**Izbor: Pogledaj bandita koji ti je poznat**
+
+Predloženi ARB: `sceneEightChoiceRecognizeVidan` → `sceneEightRecognizeVidanOutput`
+
+Vidan tri puta palcem dodirne dršku noža pre nego što nešto kaže čoveku kod čamca.
+
+Jednom.
+
+Dvaput brzo.
+
+Treći put sporije.
+
+Svet se preklopi.
+
+Kiša.
+
+Uže mokro u tvojoj šaci.
+
+Sanduci na skeli, svaki zapečaćen crkvenim voskom. Vidan mlađi, bez sedih vlasi, pita:
+
+„Sve preko?”
+
+Tvoj glas odgovara iz mesta kojem još nemaš pristup:
+
+„Ne poslednji.”
+
+Čovek u čistim čizmama iza tebe kaže da je naređenje drugačije.
+
+Tvoja ruka seče uže.
+
+Skela se okreće. Tri sanduka padaju u nabujalu reku. Jedan se razbije o kamen. Voda odnese boce koje svetlucaju kao zubi.
+
+Neko viče tvoje ime.
+
+Sećanje ga proguta pre nego što ga čuješ.
+
+Vraćaš se u trsku sa nožem već u ruci.
+
+**Efekti:** `AWR +3`; `vidan_recognized = true`; `sivi_gaz_memory_started = true`; potvrđuje da je MP ranije sabotirao deo lanca.
+
+### Suočavanje sa Vidanom
+
+**Izbor: „Odakle se poznajemo?”**
+
+Predloženi ARB: `sceneEightChoiceAskVidanMemory` → `sceneEightAskVidanMemoryOutput`
+
+Izlaziš iz trske dovoljno da te vide.
+
+Nešo tiho opsuje iza drveta.
+
+Vidan podigne ruku i ostali stanu.
+
+Gleda te duže nego što čovek gleda stranca.
+
+„Odakle se poznajemo?” pitaš.
+
+Na njegovom licu prvo se pojavi neverica.
+
+Onda nešto nalik radosti, ali bez topline.
+
+„Znači stvarno su ti uzeli glavu, a ostavili lice.”
+
+„Odakle?”
+
+„Sivi gaz. Sedam noći pre nego što su te našli u crkvi.”
+
+Reka iza njega nastavi da teče.
+
+„Držao sam skelu za tvoje ljude. Čiste čizme, crkveni vosak, sanduci koje niko nije smeo da otvara. Ti si nosio znak sa tri prazne crte i govorio kao čovek koji ne mora da objašnjava.”
+
+Pogled mu padne na tvoj pojas.
+
+„Onda si presekao uže. Spalio knjigu tovara. Pustio pola njihovog blagoslova niz vodu.”
+
+„Zašto?”
+
+Vidan se nasmeje.
+
+„To sam i ja pitao dok su me tukli da im kažem gde si otišao.”
+
+Nagne glavu.
+
+„Mislio sam da si mrtav.”
+
+„Mnogo ljudi to misli.”
+
+„Mnogo ljudi će platiti da sazna da greše.”
+
+**Efekti:** `AWR +2`; `sivi_gaz_sabotage_known = true`; `vidan_knows_player_alive = true`; otključava lore-pregovor i odluku da li Vidan sme da ode.
+
+**Izbor: Pokaži tamni ključ Vidanu**
+
+Predloženi ARB: `sceneEightChoiceShowKeyVidan` → `sceneEightShowKeyToVidanOutput`
+
+Vadiš tamni ključ.
+
+Vidanov osmeh nestane pre nego što ostali razumeju šta gledaju.
+
+„Skloni ga.”
+
+Iste reči kao Bert.
+
+Drugi čovek se nasmeje.
+
+Vidan ga udari laktom bez skretanja pogleda sa znaka.
+
+„Rekao sam da ga skloni.”
+
+„Znaš šta otvara?” pitaš.
+
+„Ne.”
+
+„Onda čega se plašiš?”
+
+Vilica mu se zategne.
+
+„Ljudi koji nose taj znak ne otvaraju vrata. Oni odlučuju ko ostaje iza njih.”
+
+Dunja iz kaveza posmatra njega, ne ključ.
+
+Primetila je da vođa prvi put nije siguran.
+
+**Efekti:** `AWR +2`; `quiet_voice_interest_in_player += 1`; snažno snižava prag za pregovor, ali povećava HOOK da mreža sazna za MP-a.
+
+### Razrešenje A - pripremljena borba
+
+**Uslovi za uspeh:**
+
+- `bandit_camp_observed == true`;
+- MP ima nož (`has_knife` ili Tomin nož za kalemljenje);
+- MP ima najmanje jedan ozbiljan komad borbene opreme: zarđali kratki mač ili kožno-gvozdeni oklop;
+- HP nije u kritičnom stanju; preporučeni prag `HP >= 60`;
+- MP nije upravo izgubio svu opremu kroz otkup u Sceni 7;
+- Nešo može dodatno smanjiti cenu borbe ako je `shonelica_trust == true`.
+
+**Izbor: Napadni pripremljen**
+
+Predloženi ARB: `sceneEightChoicePreparedFight` → `sceneEightPreparedFightSuccessOutput`
+
+Ne napadaš četvoricu.
+
+Napadaš raspored.
+
+Nožem presečeš osigurač na starom čekrku.
+
+Drvo padne kroz logor kao oboreno stablo. Čovek kod čamca nestane iza užeta i psovke. Vatra se raspe. Čuvar kaveza okrene glavu ka buci.
+
+Dunja mu zabode iglu u šaku.
+
+Ne dovoljno duboko da ga zaustavi.
+
+Dovoljno da ti stigneš.
+
+Prvi udarac primi oklop, ako ga još nosiš. Drugi ne primi ništa. Bol ti prođe kroz rame, ali nož već nalazi prostor ispod čovekove vilice.
+
+Nešo iza vrbe povuče puknutu žicu tambure.
+
+Zvuk je grozan.
+
+Sva trojica pogledaju ka njemu.
+
+„Rekao sam da je glas dobar”, vikne. „Nisam rekao da je instrument.”
+
+Mačem presečeš put između Vidana i kaveza.
+
+On se bori kao čovek koji je preživeo dovoljno tuđih poslova da više ne veruje pravilima. Nema lepih pokreta. Samo kratki rezovi, blato i pokušaj da te natera bliže vodi.
+
+Telo pamti njegov ritam.
+
+Tri dodira drške pre lažnog napada.
+
+Kada treći put dotakne nož, ne gledaš sečivo.
+
+Gledaš rame.
+
+Korakneš unutra pre nego što zamah počne.
+
+Vidan padne na koleno. Nož mu ode u blato.
+
+Iza tebe, poslednji bandit pokušava da povuče Dunju kao štit.
+
+Ona mu zubima otkine kožu sa palca i baci se na zemlju.
+
+Nešo ga udari tamburom u slepoočnicu.
+
+Instrument konačno pukne.
+
+Tišina posle borbe nije čista.
+
+Dvoje bandita se više ne pomera. Treći krvari kraj čamca i neće stići daleko. Vidan kleči pred tobom, razoružan.
+
+Dunja sama otvara vrata kaveza iznutra.
+
+„Kasnite”, kaže Neši.
+
+Onda ga zagrli toliko jako da oboje prestanu da glume.
+
+**Efekti:** `CNV +3`; `EMP +1`; `HP -10` do `HP -18` zavisno od opreme; `river_bandits_defeated = true`; `dunja_rescued = true`; otključava odluku o Vidanu.
+
+**Izbor: Napadni bez pripreme**
+
+Predloženi ARB: `sceneEightChoiceRecklessFight` → `sceneEightRecklessFightDeathOutput`
+
+Kreneš pre nego što razumeš gde stoje.
+
+To je cela greška.
+
+Čovek kod čamca vidi te prvi. Čuvar povuče Dunju prema vratima kaveza. Vidan ne vadi nož dok ti već ne moraš da biraš između dva sečiva.
+
+Telo može da pamti borbu.
+
+Ne može da izmisli krv koju je već izgubilo, oklop koji više nemaš ni ugao koji nisi pogledao.
+
+Prvi udarac te uspori.
+
+Drugi odluči.
+
+Padaš u plitku vodu kraj obale. Reka ti ulazi u usta hladna i ravnodušna.
+
+Iznad sebe čuješ Nešu kako viče Dunjino ime.
+
+Vidan kaže:
+
+„Rekao sam da je trebalo da ostane mrtav.”
+
+Voda odnese ostatak.
+
+**Efekti:** GAME OVER.
+
+### Razrešenje B - Šonelicina distrakcija i stealth
+
+**Izbor: Neka Šonelica odvuče pažnju pesmom**
+
+Predloženi ARB: `sceneEightChoiceShonelicaDistract` → `sceneEightShonelicaDistractionOutput`
+
+„Treba mi da pevaš”, kažeš.
+
+Nešo pogleda puknutu tamburu.
+
+„To je prvi razuman zahtev koji si danas imao.”
+
+„Glasno.”
+
+„To je jedini način koji znam.”
+
+Obiđe logor uzvodno i izađe na stazu kao čovek koji ne zna da se plaši. Pesma krene pre nego što ga vide.
+
+Vesela je.
+
+Bezobrazno vesela za mesto sa kavezom.
+
+„Dobro veče, gospodo!”, dovikne. „Tražim četiri razbojnika, jednu sestru i publiku sa veoma niskim kriterijumima.”
+
+Dvojica krenu ka njemu. Vidan ostane kod vatre, ali okrene telo. Čuvar kaveza se nasmeje.
+
+Dunja ne.
+
+Ona pogleda u trsku gde se kriješ.
+
+Ne zna da si tu.
+
+Ali zna da Nešo nikada ne peva drugi stih pre refrena osim kada laže.
+
+Spusti ruke ka šarki kaveza.
+
+Spremna je.
+
+**Efekti:** zahteva `shonelica_trust == true` ili visok `INF/CNV`; `bandit_camp_distracted = true`; otključava kavez.
+
+**Izbor: Otvori kavez paklcem**
+
+Predloženi ARB: `sceneEightChoiceUnlockCage` → `sceneEightUnlockCageOutput`
+
+Paklc uđe u bravu dok Nešo u daljini peva o udovici koja je nadmudrila poreznika, sveštenika i sopstvenog muža.
+
+Dunja gleda tvoje ruke.
+
+„Koliko ti treba?” šapne.
+
+„Manje ako ne pričaš.”
+
+„Nešo kaže isto kada namešta kosu.”
+
+Brava klikne.
+
+Ona uhvati vrata pre nego što zaškripe.
+
+Ne čeka da joj kažeš da izađe. Provlači se kroz trsku, nisko i brzo, i usput uzima svoju žutu torbu sa stola.
+
+Vidan se okrene baš kada poslednji rub njenog šala nestane iza vrbe.
+
+Pogledi vam se sretnu.
+
+On te prepozna.
+
+Ti mu staviš prst na usne.
+
+Ne kao molbu.
+
+Kao staru naredbu.
+
+Jedan dah ne pozove ostale.
+
+To je dovoljno.
+
+**Efekti:** `AWR +2`; `dunja_rescued_stealth = true`; `dunja_rescued = true`; `band_survives = true`; `vidan_knows_player_alive = true`.
+
+**Izbor: Preseci osovinu kaveza nožem**
+
+Predloženi ARB: `sceneEightChoiceCutCagePin` → `sceneEightCutCagePinOutput`
+
+Nož zađe ispod mekane osovine.
+
+Metal ne želi da popusti tiho.
+
+Dunja provuče iglu sa druge strane i pritisne tačno gde treba.
+
+„Na tri”, šapne.
+
+„Jedan.”
+
+Oboje povučete.
+
+Osovina pukne pre drugog broja.
+
+Vrata padnu pola prsta, dovoljno da gornja šarka ostane na mestu. Dunja se izvuče kroz otvor koji izgleda premalen dok ne odluči da nije.
+
+Kod staze Nešo promaši ton toliko strašno da čovek kraj njega prasne u smeh.
+
+Zvuk pokrije metal kada osovina padne u blato.
+
+**Efekti:** zahteva nož i distrakciju; `dunja_rescued = true`; veća šansa da banda kasnije otkrije bekstvo nego kod paklca.
+
+### Razrešenje C - pregovor
+
+**Izbor: Pregovaraj preko modre soli**
+
+Predloženi ARB: `sceneEightChoiceNegotiateBlueSalt` → `sceneEightNegotiateBlueSaltOutput`
+
+„Toma neće dobiti ono što mu treba ako Dunja ne izađe živa.”
+
+Vidan se nasmeje.
+
+„So je već kod nas.”
+
+„So jeste. Znanje nije.”
+
+Dunja te pogleda kroz rešetke. Razume laž pre nego što Vidan stigne da je proveri.
+
+„Modra so ubija koren ako je staviš pogrešno”, kaže. „Vaš starac će spaliti ceo zasad pre nego što dobije jednu meru smole.”
+
+Toma ti to nije rekao.
+
+Možda je istina.
+
+Možda Dunja samo bolje laže od brata.
+
+Vidan pogleda žutu kesu na stolu, zatim svoje ljude. Potreban im je Sanovnik. Potrebna im je Toma. Potrebna im je žena koju su pretvorili u alat.
+
+„Ide s vama do bašte”, kaže. „Pokaže starcu. Onda odlazi.”
+
+„Bez konopca.”
+
+„Bez gluposti.”
+
+„To zavisi od vas.”
+
+Vidan preseče Dunjine veze.
+
+Ne zato što si ga ubedio da je čovek.
+
+Nego zato što si dokazao da mu je živ čovek trenutno korisniji od mrtvog.
+
+**Efekti:** zahteva `toma_drug_trade_known`, `blue_salt_known`, `CNV/AWR >= medium`; `dunja_rescued_by_bargain = true`; `dunja_rescued = true`; `toma_drug_route_preserved = true`; banditi ostaju aktivni.
+
+**Izbor: Otkupi Dunju**
+
+Predloženi ARB: `sceneEightChoiceRansomDunja` → `sceneEightRansomDunjaOutput`
+
+Stavljaš vrednost na zemlju između vas.
+
+Novac. Čudan novčić, ako ga još imaš. Mač, ako si spreman da u Dolinu uđeš lakši. Oklop, ako ga medved ili banda već nisu uzeli.
+
+Vidan ne pita zašto ti tuđa sestra vredi toliko.
+
+Ljudi poput njega ne ispituju dobit dok mogu da je dodirnu.
+
+Prebroji sve dva puta.
+
+Zatim otključa kavez.
+
+„Ako progovori o nama—”
+
+„Onda ćeš znati da si je prodao pogrešnom čoveku.”
+
+Vidan podigne pogled.
+
+Na trenutak vidi staro sećanje u tvom licu, iako ga ti još nemaš celog.
+
+Pusti Dunju.
+
+**Efekti:** `EMP +1`; `CNV +1`; gubitak većeg dela novca ili vrednog loot-a; `dunja_ransomed = true`; banda i Toma ostaju aktivni.
+
+**Izbor: Prihvati Vidanov novac i otiđi**
+
+Predloženi ARB: `sceneEightChoiceTakeBanditCut` → `sceneEightTakeBanditCutOutput`
+
+Vidan primeti trenutak u kome procenjuješ cenu.
+
+Takvi ljudi žive od tih trenutaka.
+
+Baci ti kesu.
+
+Teška je dovoljno da promeni odluku čoveku koji je već došao ovako daleko.
+
+„Nešo će misliti da nisi uspeo”, kaže. „Toma dobija so. Mi dobijamo meru. Ti dobijaš razlog da ne pamtiš ovu obalu.”
+
+Dunja te gleda kroz rešetke.
+
+Ne moli.
+
+To olakšava ono što radiš i čini ga gorim.
+
+Uzimaš kesu.
+
+Kada se okreneš, čuješ Nešovu pesmu negde iza vrba. Još uvek veruje da odvlači pažnju za tebe.
+
+Ne zna da je pažnju trebalo odvući od čoveka u tebi.
+
+**Efekti:** `EMP -6`; `RUT +5`; `INF -2`; `dunja_abandoned_to_bandits = true`; `shonelica_betrayed = true`; dobija se novac; izlaz ka Dolini uz teški HOOK.
+
+### Vidan posle borbe
+
+**Izbor: Poštedi Vidana**
+
+Predloženi ARB: `sceneEightChoiceSpareVidan` → `sceneEightSpareVidanOutput`
+
+Vidan kleči u blatu sa praznim rukama.
+
+„Ako me pustiš”, kaže, „reći ću im da si živ.”
+
+„Kome?”
+
+„Onima koji su te zaključali dole.”
+
+„Znaš ko su?”
+
+„Znam kome sam predavao sanduke. Ne znam ko je punio boce.”
+
+Pljune krv.
+
+„Čovek sa čistim čizmama zvao se Orven. Ili je to bilo ime koje je koristio kod reke. Posle Sivog gaza otišao je u Donju Dolinu.”
+
+Ime ti ne znači ništa.
+
+Telo ga ipak sačuva.
+
+Skidaš mu kaiš sa nožem i pokazuješ prema šumi.
+
+„Idi.”
+
+Vidan ustane polako.
+
+„Još uvek praviš istu grešku.”
+
+„Koju?”
+
+„Ostavljaš svedoke.”
+
+Nestane među vrbama pre nego što odlučiš da li je to pretnja ili savet.
+
+**Efekti:** `EMP +1`; `AWR +2`; `vidan_spared = true`; novi trag `orven_name_known = true`; HOOK: mreža može saznati da je MP živ.
+
+**Izbor: Ubij Vidana**
+
+Predloženi ARB: `sceneEightChoiceKillVidan` → `sceneEightKillVidanOutput`
+
+Vidan zna odluku pre nego što je napraviš vidljivom.
+
+„Znao sam”, kaže.
+
+„Šta?”
+
+„Da ti nisu uzeli sve.”
+
+Ne moli.
+
+Možda zato što te se seća bolje nego ti sebe.
+
+Završiš brzo.
+
+Reka primi krv bez promene ritma.
+
+Kada obrišeš nož, fragment Sivog gaza vrati se na trenutak: Vidan mlađi, drži uže i čeka da odlučiš da li će sanduci preći.
+
+Tada si ga ostavio živog.
+
+Sada ne.
+
+Ne znaš koja verzija tebe je bila greška.
+
+**Efekti:** `RUT +2`; `CNV +1`; `vidan_killed = true`; neposredni svedok je uklonjen; gubi se mogućnost kasnijeg Vidanovog izvora.
+
+### Dunja i pravi razlog otmice
+
+**Izbor: Pitaj Dunju za modru so**
+
+Predloženi ARB: `sceneEightChoiceAskDunjaBlueSalt` → `sceneEightDunjaBlueSaltRevealOutput`
+
+Dunja uzme žutu torbu od bandita i istrese je u blato.
+
+Konac. Ogledalo. Dve prazne kesice.
+
+„Uzeli su je zbog ovoga”, kaže Nešo.
+
+„Zbog prve kesice”, odgovori Dunja.
+
+Raspara unutrašnji šav suknje malom iglom koju je koristila na konopcu. Iz poruba izvadi drugi, uži paket obmotan voskom.
+
+Modra so.
+
+„Rekla sam im da postoji još”, kaže. „Nisam rekla gde. Dok misle da im nešto dugujem, vredim im više živa.”
+
+Nešo je gleda između ponosa i užasa.
+
+„Mogla si da kažeš da nema još.”
+
+„Onda bih prestala da im trebam.”
+
+Pogleda prema Tominoj bašti, iako se ne vidi kroz vrbe.
+
+„Ko je rekao tim ljudima šta nosim?”
+
+Ti i Nešo razmenite pogled.
+
+Istina je sada teža od kesice u njenoj ruci.
+
+**Efekti:** `AWR +2`; `dunja_hidden_blue_salt_revealed = true`; potvrđen motiv otmice; otključava završnu odluku o Tominoj proizvodnji.
+
+### Završna odluka o Tominoj proizvodnji
+
+**Izbor: Vrati modru so Dunji**
+
+Predloženi ARB: `sceneEightChoiceReturnBlueSalt` → `sceneEightReturnBlueSaltOutput`
+
+Ne pružaš kesicu Tomi.
+
+Pružaš je Dunji.
+
+„Tvoja je.”
+
+Ona je vrati u porub, ali ovaj put ne zašije odmah.
+
+„Toma će izgubiti zasad.”
+
+„Možda.”
+
+„Banditi će tražiti drugog starca.”
+
+„Verovatno.”
+
+Nešo podigne obrvu.
+
+„Lepo je kada dobro delo reši sve.”
+
+Dunja ga udari laktom.
+
+Zatim pogleda tebe.
+
+„Nije rešilo sve.”
+
+„Ne.”
+
+„Ali mene jeste.”
+
+To je manje od pobede.
+
+Dovoljno je da nastaviš.
+
+**Efekti:** `EMP +2`; `dunja_kept_blue_salt = true`; `toma_crop_declines = true`; rečna trgovina Sanovnikom slabi, ali nije potpuno uništena.
+
+**Izbor: Predaj modru so Tomi**
+
+Predloženi ARB: `sceneEightChoiceGiveSaltToma` → `sceneEightGiveBlueSaltToTomaOutput`
+
+Toma uzme kesicu sa obe ruke.
+
+Ne kao trgovac.
+
+Kao čovek kome si vratio dah.
+
+„Dogovor je dogovor”, kažeš.
+
+Nešo se nasmeje bez ijednog traga Šonelice.
+
+„Nije bio njen dogovor.”
+
+Dunja te gleda dugo.
+
+Ne pokušava da uzme kesicu nazad. Zna da bi morala da prođe kroz tebe.
+
+Toma donese srebro, dva paketića smole i mali drveni znak koji rečni kupci priznaju.
+
+„Za put”, kaže.
+
+„Za tuđu slabost”, odgovori Dunja.
+
+Bašta iza njega već izgleda zelenije samo zato što znaš šta će postati.
+
+**Efekti:** `RUT +2`; `EMP -2`; dobija se novac i `river_trade_token`; `toma_drug_route_preserved = true`; Dunja/Nešo poverenje opada.
+
+**Izbor: Uništi so i Tominu baštu**
+
+Predloženi ARB: `sceneEightChoiceDestroyOperation` → `sceneEightDestroyTomaOperationOutput`
+
+Kesicu otvaraš iznad reke.
+
+Modra zrna padaju u vodu i nestaju pre nego što boja stigne da se raširi.
+
+Toma ispusti zvuk kao da si mu iz ruku izbacio dete.
+
+Onda uzmeš lampu.
+
+Ovog puta je pališ.
+
+Ne bacaš je na šupu. Tamo su njegove godine, hrana, ćebe i sve što nije zločin.
+
+Bacaš je na suvo platno iznad zadnjih redova.
+
+Vatra prelazi preko skrivene bašte brzo. Voštani listovi pucketaju. Crna smola gori gustim, slatkim dimom od kog Dunja pokrije usta.
+
+Toma krene ka vatri, pa stane kada mu preprečiš put.
+
+„To je bilo moje.”
+
+„I njihovo.”
+
+„Mogao sam da prestanem.”
+
+„Nisi.”
+
+Ne znaš da li si upravo prekinuo jednu trgovinu ili samo naterao bandite da pronađu goru.
+
+Ali ovaj zasad neće otrovati više ničiju noć.
+
+**Efekti:** `CNV +2`; `AWR +1`; `toma_operation_destroyed = true`; Toma postaje neprijateljski ili odlazi; nema materijalne nagrade; moguća reputacija među ljudima zavisnim od Sanovnika.
+
+### Povratak Nešu i završetak
+
+**Izbor: Uzmi obećanu nagradu**
+
+Predloženi ARB: `sceneEightChoiceTakeReward` → `sceneEightTakeShonelicaRewardOutput`
+
+Nešo položi šest srebrnjaka na poklopac sanduka.
+
+Ne pregovara.
+
+Ne pokušava da jednu kopču proda kao srebro.
+
+„Rekao sam šest.”
+
+Dunja sedi pored njega i ponovo zateže žicu na tamburi. Ruke joj još drhte, ali čvor drži.
+
+Uzimaš novac.
+
+„Pošteno”, kažeš.
+
+Nešo klimne.
+
+„Ne navikavaj se. Šonelica ima reputaciju.”
+
+Ovog puta osmeh mu je stvaran.
+
+**Efekti:** dobija se nagrada; `scene_eight_took_reward = true`; neutralno-pragmatičan savez.
+
+**Izbor: Odbij nagradu na kraju**
+
+Predloženi ARB: `sceneEightChoiceRefuseLateReward` → `sceneEightRefuseLateRewardOutput`
+
+Srebro ostane na poklopcu.
+
+„Tražio si ga”, kaže Nešo.
+
+„Predomislio sam se.”
+
+„To je opasna navika.”
+
+„Kažu mi.”
+
+Dunja uzme dva novčića i vrati ih bratu u kesu. Ostala četiri gurne prema tebi.
+
+„Za krv”, kaže.
+
+„Ne.”
+
+„Za opremu.”
+
+„Ne.”
+
+Pogleda te kao da pokušava da pronađe cenu koju nećeš odbiti.
+
+Na kraju uzme srebro.
+
+„Dobro”, kaže. „Onda ćemo ti dugovati uslugu. To je obično skuplje.”
+
+**Efekti:** `EMP +1`; `INF +1`; `shonelica_ally = true`; materijalna nagrada odbijena.
+
+**Izbor: Prihvati Nešovu pesmu i kontakt**
+
+Predloženi ARB: `sceneEightChoiceAcceptShonelicaContact` → `sceneEightShonelicaAllyOutput`
+
+Pred polazak, Nešo ti pruži tanku drvenu pločicu sa urezanom tamburom.
+
+„Donja Dolina. Pijaca pod tri zvona. Pokaži ovo ženi koja prodaje prazne boce.”
+
+„Šta ću dobiti?”
+
+„Zavisi kako joj se predstaviš.”
+
+„Nemam ime.”
+
+On se nasmeši.
+
+„Odlično. Ona ne veruje ljudima koji ga daju prebrzo.”
+
+Dunja mu vrati tamburu. Puknuta žica sada drži dovoljno za jednu pesmu.
+
+Nešo zapeva isti stih kojim si ga pronašao.
+
+Ovog puta doda novi:
+
+O čoveku bez imena koji je presekao reku pre nego što je reka presekla njega.
+
+Ne sviđa ti se koliko dobro zvuči.
+
+Još manje ti se sviđa što telo prepoznaje melodiju.
+
+**Efekti:** `INF +2`; `shonelica_ally = true`; `dunja_ally = true`; dobija se `shonelica_token`; otključava kontakt na pijaci u Dolini.
+
+**Izbor: Nastavi u Dolinu**
+
+Predloženi ARB: `sceneEightChoiceLeaveForValley` → `sceneEightLeaveForValleyOutput`
+
+Reka ostane iza tebe, ali ne i njen zvuk.
+
+Nosiš ga uz put: vodu preko kamena, čekrk koji pada, Vidanov glas i tri sanduka koji nestaju u bujici sećanja.
+
+Sivi gaz.
+
+Sedam noći pre crkve.
+
+Presekao si uže.
+
+Neko je zbog toga pokušao da te izbriše.
+
+Ispred, Dolina se najzad otvara.
+
+Krovovi se pojavljuju jedan po jedan kroz jutarnju izmaglicu. Dimnjaci. Zvonici. Put koji se deli na tri pravca.
+
+Negde tamo je čovek koji se kod reke zvao Orven.
+
+Negde tamo ljudi već možda znaju da mrtav čovek ponovo hoda.
+
+Ulaziš bez imena.
+
+Ali više ne bez traga.
+
+**Efekti:** `scene_eight_completed = true`; `mp_entered_valley = true`; učitavaju se saveznici, neprijatelji, stanje opreme, sudbina Tome, Vidana, Dunje i Neše.
+
+## Obavezna implementaciona logika Scene 8
+
+1. Quest se aktivira samo izborom pomoći za novac ili bez nagrade.
+2. Opljačkan ili odbijen Nešo zatvara aktivnu istragu; Dunja ostaje HOOK, ne sme se magično pojaviti spasena kasnije.
+3. Logor se otključava ako je `toma_location_revealed == true`, ili ako igrač ima najmanje dva od sledeća tri traga:
+   - `river_mud_clue`;
+   - `sweet_smoke_clue`;
+   - `blue_salt_toma_link`.
+4. Tomin plot twist mora doći pre konačnog pregovora sa banditima. Bez poznate trgovine igrač ne može smisleno koristiti modru so kao polugu.
+5. Vidanov lore dijalog je opcioni AWR čvor, ali ako igrač preživi scenu bez njega, trag o Sivom gazu mora ostati dostupan u kasnijoj lokaciji.
+6. Uspešna borba zahteva prethodno osmatranje. Sama oprema bez prostorne informacije nije dovoljna.
+7. Dunja mora doprineti sopstvenom spasavanju: igla u porubu, laž o drugoj kesici i pomoć kod šarke nisu dekoracija, već razlog što je još živa.
+8. Posle svakog uspešnog rescue-a obavezan je reveal druge kesice modre soli.
+9. Završna odluka nije samo „uzmi nagradu”: igrač mora odlučiti šta radi sa sastojkom i time da li Tomina proizvodnja opstaje.
+10. Svaki ne-smrtni ishod završava se ulaskom u Dolinu, ali sledeća scena mora učitati najmanje sledeće posledice: `shonelica_ally`, `dunja_rescued`, `toma_operation_destroyed` / `toma_drug_route_preserved`, `vidan_spared` / `vidan_killed`, `orven_name_known` i stanje opreme.
+
+## Implementirani novi flagovi i itemi
+
+| **Flag / item** | **Značenje** |
+|---|---|
+| `scene_eight_sister_quest_active` | MP je prihvatio da traži Dunju. |
+| `scene_eight_help_for_money` | Motiv pomoći je eksplicitno nagrada. |
+| `scene_eight_help_without_reward` | MP pomaže bez traženja cene; Nešo mu više veruje. |
+| `shonelica_robbed` | MP je opljačkao Nešu i napustio quest. |
+| `river_mud_clue` | Trag bledog blata i rečnih školjki. |
+| `sweet_smoke_clue` | Smola/Sanovnik povezuje otmičare sa Tominom baštom. |
+| `blue_salt_known` | Poznato je da Dunja nosi modru so. |
+| `blue_salt_toma_link` | Poznato je da Toma očajnički traži modru so. |
+| `toma_drug_trade_known` | MP je dokazao da Toma proizvodi Sanovnik za bandite. |
+| `toma_location_revealed` | Toma je dao lokaciju starog gaza. |
+| `bandit_camp_observed` | MP zna raspored logora i može koristiti pripremljene rute. |
+| `vidan_recognized` | MP-jevo telo prepoznaje Vidana. |
+| `sivi_gaz_sabotage_known` | Otkriveno je da je MP presekao skelu i uništio deo obeležene pošiljke. |
+| `orven_name_known` | Vidan je dao ime/alias čoveka sa čistim čizmama u Donjoj Dolini. |
+| `dunja_rescued` | Dunja je živa izvučena iz logora. |
+| `dunja_hidden_blue_salt_revealed` | Otkrivena je druga kesica u porubu odeće. |
+| `toma_drug_route_preserved` | Toma i banditi mogu nastaviti proizvodnju/trgovinu. |
+| `toma_operation_destroyed` | Zasad i lokalna proizvodnja su uništeni. |
+| `shonelica_ally` | Nešo/Šonelica postaje kontakt u Dolini. |
+| `dunja_ally` | Dunja veruje MP-u i može dati znanje o bojama, solima i trgovcima. |
+| `shonelica_token` | Drvena pločica sa tamburom; kontakt na pijaci pod tri zvona. |
+| `river_trade_token` | Tomin/rečni žeton za mračniji trgovinski put. |
+
+## Implementirani ARB key spisak za Scenu 8
+
+| **Predloženi key** | **Namena** |
+|---|---|
+| `sceneEightTitle` | Naslov scene. |
+| `sceneEightBody` | Ulazni tekst sa pesmom i prevrnutim kolima. |
+| `sceneEightObserveShonelicaOutput` | Posmatranje pre prilaska. |
+| `sceneEightAskWhatHappenedOutput` | Osnovni opis otmice. |
+| `sceneEightAskNicknameOutput` | Nešovo objašnjenje nadimka. |
+| `sceneEightRobShonelicaOutput` | Pljačka i brzi mračni izlaz. |
+| `sceneEightRefuseQuestOutput` | Odbijanje pomoći. |
+| `sceneEightAcceptForPaymentOutput` | Prihvatanje za nagradu. |
+| `sceneEightAcceptWithoutPaymentOutput` | Pomoć bez nagrade. |
+| `sceneEightAskAboutKidnappersOutput` | Opis bandita i Vidanovo ime. |
+| `sceneEightAskAboutDunjaBagOutput` | Modra so i ciljana otmica. |
+| `sceneEightSearchCartOutput` | Rečno blato, trska i smola. |
+| `sceneEightFollowPartialTrailOutput` | Put do Tomine šupe. |
+| `sceneEightApproachTomaHutOutput` | Uvod Tome i mini-bašte. |
+| `sceneEightAskTomaGardenOutput` | Nedostatak modre soli. |
+| `sceneEightInspectTomaGardenOutput` | Otkrivanje smolastih biljaka. |
+| `sceneEightSearchTomaHutOutput` | Vaga, paketići i mapa starog gaza. |
+| `sceneEightConfrontTomaTradeOutput` | Tomin priznanje trgovine Sanovnikom. |
+| `sceneEightThreatenTomaGardenOutput` | Lokacija dobijena pretnjom. |
+| `sceneEightBargainWithTomaOutput` | Lokacija dobijena dogovorom. |
+| `sceneEightMakeTomaUnderstandOutput` | Lokacija dobijena moralnim pritiskom. |
+| `sceneEightFindRiverCampOutput` | Reveal logora i kaveza. |
+| `sceneEightObserveBanditCampOutput` | Raspored logora i taktičke informacije. |
+| `sceneEightRecognizeVidanOutput` | Prvi telesni fragment Sivog gaza. |
+| `sceneEightAskVidanMemoryOutput` | Vidan objašnjava staru sabotažu. |
+| `sceneEightShowKeyToVidanOutput` | Tamni ključ kao lore/pregovarački pritisak. |
+| `sceneEightPreparedFightSuccessOutput` | Uspešna pripremljena borba. |
+| `sceneEightRecklessFightDeathOutput` | GAME OVER zbog nepripremljenog napada. |
+| `sceneEightShonelicaDistractionOutput` | Nešova pesma odvlači bandite. |
+| `sceneEightUnlockCageOutput` | Stealth otvaranje paklcem. |
+| `sceneEightCutCagePinOutput` | Otvaranje osovine nožem. |
+| `sceneEightNegotiateBlueSaltOutput` | Pregovor preko znanja o soli. |
+| `sceneEightRansomDunjaOutput` | Otkup Dunje. |
+| `sceneEightTakeBanditCutOutput` | Izdaja Neše i Dunje. |
+| `sceneEightSpareVidanOutput` | Vidan živ daje trag o Orvenu. |
+| `sceneEightKillVidanOutput` | Egzekucija Vidana. |
+| `sceneEightDunjaBlueSaltRevealOutput` | Druga kesica i pravi motiv otmice. |
+| `sceneEightReturnBlueSaltOutput` | So ostaje Dunji. |
+| `sceneEightGiveBlueSaltToTomaOutput` | Toma dobija sastojak i trgovina opstaje. |
+| `sceneEightDestroyTomaOperationOutput` | Uništavanje lokalne proizvodnje. |
+| `sceneEightTakeShonelicaRewardOutput` | Isplata obećane nagrade. |
+| `sceneEightRefuseLateRewardOutput` | Naknadno odbijanje nagrade. |
+| `sceneEightShonelicaAllyOutput` | Nešo i Dunja postaju kontakti. |
+| `sceneEightLeaveForValleyOutput` | Konačni ulazak u Dolinu. |
+
 # Dodatak B - Proširenja i implementirane dopune
 
 Ovaj dodatak proširuje postojeće Scene 6 i 7 bez brisanja trenutnih ARB tekstova. Većina ranije predloženih ključeva sada postoji u `app_sr.arb`, ali deo tekstova i posledica i dalje ostaje dizajn za buduće poglavlje. Oznake **Implementirani ARB** i **Predloženi ARB** u nastavku treba čitati prema stvarnom stanju fajla; zastarela oznaka „predloženi“ sama po sebi više nije dokaz da ključ ne postoji.
@@ -4735,7 +6424,7 @@ Ovo nije kompletna lokalizacija, nego radni spisak za budući `app_sr.arb`.
 
 # Dodatak A - Snapshot postojećih ARB narativnih ključeva
 
-Trenutni broj MP story ključeva u `app_sr.arb`: 379 za opseg `introScene` + `sceneOne`–`sceneSeven`.
+Trenutni broj MP story ključeva u `app_sr.arb`: 465 za opseg `introScene` + `sceneOne`–`sceneEight`, uključujući 86 implementiranih `sceneEight` ključeva.
 
 Ovaj dodatak je snapshot stanja lokalizacije, ne zaključavanje dizajna. Deo ranijih “predloženih” ključeva iz Dodatka B sada je implementiran u ARB fajlovima i u app logici, naročito za Scenu 6 i Scenu 7.
 

@@ -47,6 +47,7 @@ class NarrativeHistoryLocalizer {
         key.startsWith('sceneFive') ||
         key.startsWith('sceneSix') ||
         key.startsWith('sceneSeven') ||
+        key.startsWith('sceneEight') ||
         key.startsWith('mpTravel') ||
         key == 'useRoadBobbyPinOutput';
   }

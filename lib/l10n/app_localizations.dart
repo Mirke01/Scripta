@@ -3165,6 +3165,522 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The conversation ends when wet gravel grinds outside the charcoal shed. One pair of footsteps stops at the door. Another moves beneath the window. A third remains farther back, where a man can watch both exits. Kele\'s voice comes through the wood: \"Long talk for someone who only came for coal.\" Mali Radojica tells him to be quiet. The handle begins to turn. They have come for Mila.'**
   String get sceneSevenBandArrivesAtCoalShedOutput;
+
+  /// No description provided for @sceneEightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene 8 - Song at the old ford'**
+  String get sceneEightTitle;
+
+  /// No description provided for @sceneEightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The road from the tavern descends toward the Valley before the Valley shows you a single house.\n\nFirst comes the water, grinding stone beyond the willows. Mud grips your boots. The air smells of shells, wet wood, and something sweet that does not belong to the river.\n\nThen you hear a song. Around the bend lies an overturned merchant cart, its wares scattered but not taken. A thin man in a once-expensive green coat sits on the axle, blood on his lip and a small tambourine with a broken string in his hand.\n\n\"Nešo,\" he says. \"But Nešo is for mothers, debts, and people trying to arrest me. You call me Shonelica. And now that we are friends, help me get my sister back before I start looking desperate.\"'**
+  String get sceneEightBody;
+
+  /// No description provided for @sceneEightChoiceObserveShonelica.
+  ///
+  /// In en, this message translates to:
+  /// **'Observe the man and cart before approaching'**
+  String get sceneEightChoiceObserveShonelica;
+
+  /// No description provided for @sceneEightObserveShonelicaOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You hold back. His voice keeps the tune, but his foot does not, and his eyes return to the willows. Two purses of copper still lie beneath the cart. Common thieves would not leave them. They took someone and one small bag, then scattered the rest to make the attack look simple.'**
+  String get sceneEightObserveShonelicaOutput;
+
+  /// No description provided for @sceneEightChoiceAskWhatHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'\"What happened?\"'**
+  String get sceneEightChoiceAskWhatHappened;
+
+  /// No description provided for @sceneEightAskWhatHappenedOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Four of them,\" Nešo says. Two held him while the fourth took Dunja, his sister. She shoved him under the cart before they bound her and carried her toward the water. His smile remains, but his voice stops acting. \"They did not take the silver.\"'**
+  String get sceneEightAskWhatHappenedOutput;
+
+  /// No description provided for @sceneEightChoiceAskNickname.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Why do you call yourself Shonelica?\"'**
+  String get sceneEightChoiceAskNickname;
+
+  /// No description provided for @sceneEightAskNicknameOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Because Nešo sounds like a man who owes you two coins and an apology. Shonelica sounds like a man you will forgive for both.\" He studies you. \"And you look like a man who could use a name he chose himself.\" The words strike somewhere that is not a wound. He is wise enough not to ask.'**
+  String get sceneEightAskNicknameOutput;
+
+  /// No description provided for @sceneEightChoiceRobShonelica.
+  ///
+  /// In en, this message translates to:
+  /// **'Rob him and keep walking'**
+  String get sceneEightChoiceRobShonelica;
+
+  /// No description provided for @sceneEightRobShonelicaOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You take his copper, a silver clasp, and the last intact perfume bottle. When you reach for the tambourine, he holds it to his chest. \"It is worth nothing.\" — \"Then you will not miss it.\" He does not sing as you leave. Behind you remain a man without a sister and a song without a voice.'**
+  String get sceneEightRobShonelicaOutput;
+
+  /// No description provided for @sceneEightChoiceRefuseQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I do not have time.\"'**
+  String get sceneEightChoiceRefuseQuest;
+
+  /// No description provided for @sceneEightRefuseQuestOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Nešo nods as if you told him the hour. \"Nobody has time until somebody of theirs disappears.\" The song returns behind you as you walk away. It is worse now, not because his voice is weaker, but because he knows nobody is listening.'**
+  String get sceneEightRefuseQuestOutput;
+
+  /// No description provided for @sceneEightChoiceAcceptForPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I will help if you pay.\"'**
+  String get sceneEightChoiceAcceptForPayment;
+
+  /// No description provided for @sceneEightAcceptForPaymentOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Nešo does not pretend to be offended. He offers six silver coins, two clasps he can sell as silver to people who do not bite metal, and an innkeeper\'s debt in Lower Valley. \"Bring Dunja back alive and choose which part of my future pays you.\"'**
+  String get sceneEightAcceptForPaymentOutput;
+
+  /// No description provided for @sceneEightChoiceAcceptWithoutPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I will help. Keep your money.\"'**
+  String get sceneEightChoiceAcceptWithoutPayment;
+
+  /// No description provided for @sceneEightAcceptWithoutPaymentOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'For the first time Nešo looks at you without a smile. \"Do not give a man like me a reason to trust you. We become tiresome.\" He takes the tambourine and stands through the pain. \"Fine. Then I pay by coming with you.\"'**
+  String get sceneEightAcceptWithoutPaymentOutput;
+
+  /// No description provided for @sceneEightChoiceAskKidnappers.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about the kidnappers'**
+  String get sceneEightChoiceAskKidnappers;
+
+  /// No description provided for @sceneEightAskAboutKidnappersOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'One was broad, one coughed, and one smelled of burned honey. The fourth had a scar over his left brow and gray hair on only one side. They called him Vidan. The name opens no memory, yet your body answers before your mind: recognition without an image.'**
+  String get sceneEightAskAboutKidnappersOutput;
+
+  /// No description provided for @sceneEightChoiceAskDunjaBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask what Dunja carried'**
+  String get sceneEightChoiceAskDunjaBag;
+
+  /// No description provided for @sceneEightAskAboutDunjaBagOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'They took only Dunja\'s yellow bag: thread, needles, dyes, a mirror shard, and blue salt used for cloth and mildew. Silver and perfume remained. They took a woman and something most people would not know how to sell. The attack has a shape now, but not yet a reason.'**
+  String get sceneEightAskAboutDunjaBagOutput;
+
+  /// No description provided for @sceneEightChoiceSearchCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the cart and ground'**
+  String get sceneEightChoiceSearchCart;
+
+  /// No description provided for @sceneEightSearchCartOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You find pale mud made from crushed river shells, wet reed seed, and a torn sleeve stained with black resin that smells of sweet smoke. \"Not tobacco,\" Nešo says. \"I know what people look like after breathing too much of it.\"'**
+  String get sceneEightSearchCartOutput;
+
+  /// No description provided for @sceneEightChoiceFollowTrail.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the tracks through the willows'**
+  String get sceneEightChoiceFollowTrail;
+
+  /// No description provided for @sceneEightFollowPartialTrailOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The tracks vanish where ash was scattered over wet earth, but thin resin marks remain on branches. Beyond the last willow stands a leaning hut. Behind it, hidden by woven fencing, grows a garden too green and too carefully concealed.'**
+  String get sceneEightFollowPartialTrailOutput;
+
+  /// No description provided for @sceneEightChoiceApproachTomaHut.
+  ///
+  /// In en, this message translates to:
+  /// **'Approach the leaning hut'**
+  String get sceneEightChoiceApproachTomaHut;
+
+  /// No description provided for @sceneEightApproachTomaHutOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'An old man meets you before the door, hoe in one hand and a clay pipe in the other. Its smoke smells like the torn sleeve. \"You lost the road.\" Nešo eyes the ordered rows. \"And you found summer.\" The old man watches only you. His hoe shifts like a warning.'**
+  String get sceneEightApproachTomaHutOutput;
+
+  /// No description provided for @sceneEightChoiceAskTomaGarden.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Toma about the garden'**
+  String get sceneEightChoiceAskTomaGarden;
+
+  /// No description provided for @sceneEightAskTomaGardenOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Toma calls it medicine, but the far rows are rotting. \"I need blue salt to stop the fungus.\" Nešo\'s smile dies. \"Dunja carried blue salt.\" The old man\'s hand tightens, not because he knows Dunja, but because he knows who would seek what she carried.'**
+  String get sceneEightAskTomaGardenOutput;
+
+  /// No description provided for @sceneEightChoiceInspectGarden.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the plants'**
+  String get sceneEightChoiceInspectGarden;
+
+  /// No description provided for @sceneEightInspectTomaGardenOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Mint, wormwood, and yarrow line the outside, enough to satisfy a glance from the road. Behind them, waxy stalks have been cut near the root to bleed dark resin. Toma does not harvest these plants as medicine. He milks them. One resin cake is wrapped in the same greasy cloth found at the cart.'**
+  String get sceneEightInspectTomaGardenOutput;
+
+  /// No description provided for @sceneEightChoiceSearchTomaHut.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the hut'**
+  String get sceneEightChoiceSearchTomaHut;
+
+  /// No description provided for @sceneEightSearchTomaHutOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneath a floorboard you find scales, lead weights, waxed packets, and a map of two split willows by the water. Its back reads: \"four cakes—old ford; two bags—scarred man; blue salt—double measure.\" Toma fills the doorway. \"You do not know what you see.\" — \"I know enough.\"'**
+  String get sceneEightSearchTomaHutOutput;
+
+  /// No description provided for @sceneEightChoiceConfrontTomaTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Who buys your Dreamer resin?\"'**
+  String get sceneEightChoiceConfrontTomaTrade;
+
+  /// No description provided for @sceneEightConfrontTomaTradeOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Toma admits making resin for the river men. He told them traveling dyers carry blue salt and promised double measure for a full bag. \"I never told them to take a woman.\" Nešo steps close. \"You only described which bag to look for.\" Toma has no answer that absolves him.'**
+  String get sceneEightConfrontTomaTradeOutput;
+
+  /// No description provided for @sceneEightChoiceThreatenTomaGarden.
+  ///
+  /// In en, this message translates to:
+  /// **'Threaten to burn the crop'**
+  String get sceneEightChoiceThreatenTomaGarden;
+
+  /// No description provided for @sceneEightThreatenTomaGardenOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You hold an unlit lamp over the dry cloth. \"One spark and half the Valley sees what you hid.\" His hoe falls. \"Old ferry camp, north bank, two willows split by lightning. Vidan leads them.\" Toma lowers his gaze when you say Dunja is not goods. \"To him, she is.\"'**
+  String get sceneEightThreatenTomaGardenOutput;
+
+  /// No description provided for @sceneEightChoiceBargainToma.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise blue salt if Dunja survives'**
+  String get sceneEightChoiceBargainToma;
+
+  /// No description provided for @sceneEightBargainWithTomaOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"If we bring her back alive, you may speak with her. If not, you get no grain.\" Toma calculates the worth of his crop and points to the old ford, warning of a bell tied to the reeds. Outside Nešo says, \"You did not promise him the salt.\" — \"I promised a conversation.\"'**
+  String get sceneEightBargainWithTomaOutput;
+
+  /// No description provided for @sceneEightChoiceMakeTomaUnderstand.
+  ///
+  /// In en, this message translates to:
+  /// **'\"They did not take a bag. They took a woman.\"'**
+  String get sceneEightChoiceMakeTomaUnderstand;
+
+  /// No description provided for @sceneEightMakeTomaUnderstandOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'\"I did not know,\" Toma says. \"Now you do. That changes what you do next.\" At last he gives you the location and a grafting knife, explaining that the cage has a soft hinge pin. Nešo does not thank him; he has not earned that. But he takes the knife.'**
+  String get sceneEightMakeTomaUnderstandOutput;
+
+  /// No description provided for @sceneEightChoiceFindCamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the old ford'**
+  String get sceneEightChoiceFindCamp;
+
+  /// No description provided for @sceneEightFindRiverCampOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Two lightning-split willows hide an old ferry camp: four men, two reed huts, a dead boat, and a cage built from merchant-cart parts. Dunja sits bound but upright. Vidan stands by the fire. Something inside you moves before you fully see his face. Your body remembers him.'**
+  String get sceneEightFindRiverCampOutput;
+
+  /// No description provided for @sceneEightChoiceObserveCamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Observe the camp'**
+  String get sceneEightChoiceObserveCamp;
+
+  /// No description provided for @sceneEightObserveBanditCampOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'From the reeds you learn the four men\'s positions, the boat, and the old winch rope that could fall between fire and cage. The lock is small and the hinge pin soft. Dunja has already drawn a needle from her hem and works at the rope. She is not waiting for rescue. She is making time.'**
+  String get sceneEightObserveBanditCampOutput;
+
+  /// No description provided for @sceneEightChoiceRecognizeVidan.
+  ///
+  /// In en, this message translates to:
+  /// **'Study the familiar bandit'**
+  String get sceneEightChoiceRecognizeVidan;
+
+  /// No description provided for @sceneEightRecognizeVidanOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Vidan touches his knife three times and the world folds: rain, wet rope, crates sealed with church wax. Your old voice orders that the last must not cross. Your hand cuts the ferry line; three crates and gleaming bottles vanish into the flood. Someone shouts your name, but the memory swallows it. You return to the reeds with a knife in hand.'**
+  String get sceneEightRecognizeVidanOutput;
+
+  /// No description provided for @sceneEightChoiceAskVidanMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Where do I know you from?\"'**
+  String get sceneEightChoiceAskVidanMemory;
+
+  /// No description provided for @sceneEightAskVidanMemoryOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Vidan recognizes you. \"Gray Ford. Seven nights before the church. I held the ferry for your people—clean boots, church wax, crates. Then you cut the line, burned the ledger, and sent half their blessing downriver.\" He thought you dead. Now he knows many people will pay to learn they were wrong.'**
+  String get sceneEightAskVidanMemoryOutput;
+
+  /// No description provided for @sceneEightChoiceShowKeyVidan.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Vidan the dark key'**
+  String get sceneEightChoiceShowKeyVidan;
+
+  /// No description provided for @sceneEightShowKeyToVidanOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Vidan\'s smile dies when he sees the key. \"Put it away.\" He does not know what it opens, but he knows the mark. \"People carrying that sign do not open doors. They decide who stays behind them.\" Dunja notices that the leader is uncertain for the first time.'**
+  String get sceneEightShowKeyToVidanOutput;
+
+  /// No description provided for @sceneEightChoicePreparedFight.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack with a plan'**
+  String get sceneEightChoicePreparedFight;
+
+  /// No description provided for @sceneEightPreparedFightSuccessOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not attack four men. You attack their arrangement. The winch crashes through camp; Dunja drives her needle into the guard\'s hand, and Nešo\'s ruined tambourine steals their eyes. Your body reads Vidan\'s feint before it begins. When the fight ends, two men are dead, a third cannot run, and Vidan kneels disarmed. Dunja opens her own cage. \"You are late,\" she tells Nešo, then embraces him.'**
+  String get sceneEightPreparedFightSuccessOutput;
+
+  /// No description provided for @sceneEightChoiceRecklessFight.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack without preparation'**
+  String get sceneEightChoiceRecklessFight;
+
+  /// No description provided for @sceneEightRecklessFightDeathOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You move before you understand their positions. That is the whole mistake. Your body can remember battle; it cannot invent blood, armor, or an angle you never studied. You fall into shallow water as Nešo cries Dunja\'s name. Vidan says, \"He should have stayed dead.\" The river carries away the rest.'**
+  String get sceneEightRecklessFightDeathOutput;
+
+  /// No description provided for @sceneEightChoiceShonelicaDistract.
+  ///
+  /// In en, this message translates to:
+  /// **'Have Shonelica distract them with a song'**
+  String get sceneEightChoiceShonelicaDistract;
+
+  /// No description provided for @sceneEightShonelicaDistractionOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Nešo walks onto the path singing something obscenely cheerful. \"I seek four bandits, one sister, and an audience with very low standards!\" Two men move toward him, Vidan turns, and the guard laughs. Dunja does not. She hears her brother sing the verses in the wrong order and reaches for the hinge. She is ready.'**
+  String get sceneEightShonelicaDistractionOutput;
+
+  /// No description provided for @sceneEightChoiceUnlockCage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the cage lock'**
+  String get sceneEightChoiceUnlockCage;
+
+  /// No description provided for @sceneEightUnlockCageOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The pick enters the lock while Nešo sings. Dunja catches the door before it squeals, slips through the reeds, and retrieves her bag. Vidan turns as her scarf vanishes behind a willow. He recognizes you. You raise a finger to your lips like an old command. One breath passes without alarm. It is enough.'**
+  String get sceneEightUnlockCageOutput;
+
+  /// No description provided for @sceneEightChoiceCutCagePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut the cage pin with a knife'**
+  String get sceneEightChoiceCutCagePin;
+
+  /// No description provided for @sceneEightCutCagePinOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Your knife works beneath the soft pin while Dunja presses from the far side with her needle. \"On three.\" The pin breaks before two. She squeezes through as Nešo misses a note so horribly that the bandits\' laughter covers the metal falling into mud.'**
+  String get sceneEightCutCagePinOutput;
+
+  /// No description provided for @sceneEightChoiceNegotiateBlueSalt.
+  ///
+  /// In en, this message translates to:
+  /// **'Bargain with the blue salt'**
+  String get sceneEightChoiceNegotiateBlueSalt;
+
+  /// No description provided for @sceneEightNegotiateBlueSaltOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You claim Toma cannot use the salt without Dunja. \"Blue salt kills roots if used wrong,\" she lies without hesitation. Vidan releases her because a living person is more useful than a dead one, not because he remembered she was human. The bandits and Toma\'s trade survive with her.'**
+  String get sceneEightNegotiateBlueSaltOutput;
+
+  /// No description provided for @sceneEightChoiceRansomDunja.
+  ///
+  /// In en, this message translates to:
+  /// **'Ransom Dunja'**
+  String get sceneEightChoiceRansomDunja;
+
+  /// No description provided for @sceneEightRansomDunjaOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You lay coin and valuable equipment in the mud. Vidan counts everything twice and unlocks the cage. \"If she talks about us—\" — \"Then you sold her to the wrong man.\" For a moment he sees an old memory in your face, then releases Dunja.'**
+  String get sceneEightRansomDunjaOutput;
+
+  /// No description provided for @sceneEightChoiceTakeBanditCut.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Vidan\'s money and leave'**
+  String get sceneEightChoiceTakeBanditCut;
+
+  /// No description provided for @sceneEightTakeBanditCutOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Vidan throws you a heavy purse. Toma gets salt, they get resin, and you get a reason not to remember this bank. Dunja watches without begging. You take the money while Nešo\'s song beyond the willows still believes it is distracting them for you. He does not know it needed to distract you from the man inside you.'**
+  String get sceneEightTakeBanditCutOutput;
+
+  /// No description provided for @sceneEightChoiceSpareVidan.
+  ///
+  /// In en, this message translates to:
+  /// **'Spare Vidan'**
+  String get sceneEightChoiceSpareVidan;
+
+  /// No description provided for @sceneEightSpareVidanOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Vidan says he will tell the network you live, but gives you the clean-booted man\'s name: Orven, now in Lower Valley. You take his knife and release him. \"You still make the same mistake,\" he says. \"You leave witnesses.\" He vanishes before you decide whether it was threat or advice.'**
+  String get sceneEightSpareVidanOutput;
+
+  /// No description provided for @sceneEightChoiceKillVidan.
+  ///
+  /// In en, this message translates to:
+  /// **'Kill Vidan'**
+  String get sceneEightChoiceKillVidan;
+
+  /// No description provided for @sceneEightKillVidanOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Vidan knows before you show the choice. \"I knew they did not take everything from you.\" He does not beg. You finish quickly. As you wipe the knife, you see a younger Vidan holding the ferry line. Then you left him alive. Now you do not. You cannot tell which version of you was the mistake.'**
+  String get sceneEightKillVidanOutput;
+
+  /// No description provided for @sceneEightChoiceAskDunjaBlueSalt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Dunja about the blue salt'**
+  String get sceneEightChoiceAskDunjaBlueSalt;
+
+  /// No description provided for @sceneEightDunjaBlueSaltRevealOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Dunja empties the taken bag, then opens her skirt hem and draws out a second packet. She lied that more salt existed so the bandits would need her alive. \"Who told them what I carried?\" she asks. You and Nešo exchange a look. The truth is heavier than the packet in her hand.'**
+  String get sceneEightDunjaBlueSaltRevealOutput;
+
+  /// No description provided for @sceneEightChoiceReturnBlueSalt.
+  ///
+  /// In en, this message translates to:
+  /// **'Return the blue salt to Dunja'**
+  String get sceneEightChoiceReturnBlueSalt;
+
+  /// No description provided for @sceneEightReturnBlueSaltOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You give the packet to Dunja. Toma may lose his crop and the bandits may find another grower. \"Lovely when a good deed fixes everything,\" Nešo says. Dunja elbows him. \"It did not fix everything, but it fixed me.\" Less than victory. Enough.'**
+  String get sceneEightReturnBlueSaltOutput;
+
+  /// No description provided for @sceneEightChoiceGiveSaltToma.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the blue salt to Toma'**
+  String get sceneEightChoiceGiveSaltToma;
+
+  /// No description provided for @sceneEightGiveBlueSaltToTomaOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Toma takes the packet like a man given his breath back. Nešo no longer smiles. \"It was not her bargain.\" Toma brings silver, resin, and a river-trader token. \"For the road.\" — \"For somebody else\'s weakness,\" Dunja answers. The garden already looks greener because you know what it will become.'**
+  String get sceneEightGiveBlueSaltToTomaOutput;
+
+  /// No description provided for @sceneEightChoiceDestroyOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'Destroy the salt and Toma\'s garden'**
+  String get sceneEightChoiceDestroyOperation;
+
+  /// No description provided for @sceneEightDestroyTomaOperationOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'You pour the salt into the river and burn only the hidden rows, not the hut holding Toma\'s years and food. Waxy leaves burn with sweet black smoke. \"I could have stopped,\" Toma says. \"You did not.\" Perhaps you ended one trade, not the network, but this crop will poison no more nights.'**
+  String get sceneEightDestroyTomaOperationOutput;
+
+  /// No description provided for @sceneEightChoiceTakeReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the promised reward'**
+  String get sceneEightChoiceTakeReward;
+
+  /// No description provided for @sceneEightTakeShonelicaRewardOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Nešo places six silver coins on the chest. No bargaining, no false clasp. \"I said six.\" Dunja reties the tambourine string; her hands shake, but the knot holds. You take the money. \"Do not get used to it,\" Nešo says. \"Shonelica has a reputation.\"'**
+  String get sceneEightTakeShonelicaRewardOutput;
+
+  /// No description provided for @sceneEightChoiceRefuseLateReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Refuse the reward after all'**
+  String get sceneEightChoiceRefuseLateReward;
+
+  /// No description provided for @sceneEightRefuseLateRewardOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The silver stays on the chest. Dunja tries to name it payment for blood and equipment, but you refuse. At last she returns it to the purse. \"Fine. Then we owe you a favor,\" she says. \"That is usually more expensive.\"'**
+  String get sceneEightRefuseLateRewardOutput;
+
+  /// No description provided for @sceneEightChoiceAcceptShonelicaContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept Nešo\'s song and contact'**
+  String get sceneEightChoiceAcceptShonelicaContact;
+
+  /// No description provided for @sceneEightShonelicaAllyOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Nešo gives you a wooden token carved with a tambourine. At the market under three bells, show it to the woman who sells empty bottles. Dunja repairs the string while Nešo sings of a nameless man who cut the river before the river cut him. You dislike how good it sounds—and how your body knows the melody.'**
+  String get sceneEightShonelicaAllyOutput;
+
+  /// No description provided for @sceneEightChoiceLeaveForValley.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue into the Valley'**
+  String get sceneEightChoiceLeaveForValley;
+
+  /// No description provided for @sceneEightLeaveForValleyOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The river remains behind you, but not its sound. Gray Ford. Seven nights before the church. You cut the rope, and someone tried to erase you for it. Roofs, chimneys, and three roads emerge through the mist. Orven is somewhere ahead; perhaps others already know a dead man walks. You enter without a name, but no longer without a trail.'**
+  String get sceneEightLeaveForValleyOutput;
 }
 
 class _AppLocalizationsDelegate

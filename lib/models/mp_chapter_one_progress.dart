@@ -1,9 +1,13 @@
 import 'package:scripta/models/game_state.dart';
 import 'package:scripta/views/mp_chapter1_views/mp_story_flags.dart';
 
-const _mpChapterOneProgressStepCount = 101;
+const _mpChapterOneProgressStepCount = 116;
 
 double calculateMpChapterOneProgress(GameState gameState) {
+  if (gameState.hasStoryFlag(MpStoryFlags.sceneEightCompleted)) {
+    return 1.0;
+  }
+
   var completedSteps = 0;
 
   if (gameState.lookedAtSelf) completedSteps++;
@@ -150,6 +154,46 @@ double calculateMpChapterOneProgress(GameState gameState) {
   if (gameState.hasStoryFlag(MpStoryFlags.janaFlashbackUnlocked)) {
     completedSteps++;
   }
+  if (gameState.hasStoryFlag(MpStoryFlags.sceneEightSisterQuestActive) ||
+      gameState.hasStoryFlag(MpStoryFlags.sceneEightQuestRefused) ||
+      gameState.hasStoryFlag(MpStoryFlags.shonelicaRobbed)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.sceneEightCartSearched)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.sceneEightTrailFollowed)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.tomaMet)) completedSteps++;
+  if (gameState.hasStoryFlag(MpStoryFlags.tomaGardenInspected)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.tomaDrugTradeKnown)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.tomaLocationRevealed)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.banditCampFound)) completedSteps++;
+  if (gameState.hasStoryFlag(MpStoryFlags.banditCampObserved)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.vidanRecognized)) completedSteps++;
+  if (gameState.hasStoryFlag(MpStoryFlags.siviGazSabotageKnown)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.dunjaRescued) ||
+      gameState.hasStoryFlag(MpStoryFlags.dunjaAbandonedToBandits)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.dunjaHiddenBlueSaltRevealed)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.sceneEightSaltDecisionMade)) {
+    completedSteps++;
+  }
+  if (gameState.hasStoryFlag(MpStoryFlags.shonelicaAlly)) completedSteps++;
 
   return (completedSteps / _mpChapterOneProgressStepCount).clamp(0.0, 1.0);
 }

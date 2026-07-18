@@ -53,6 +53,69 @@ abstract final class MpStoryFlags {
   static const janaFlashbackUnlocked = 'jana_flashback_unlocked';
   static const janaConsensualIntimacy = 'jana_consensual_intimacy';
   static const quietVoiceInterest = 'quiet_voice_interest';
+
+  // Scene 8 - Pesma kod starog gaza.
+  static const sceneEightAttackNotSimple = 'scene_eight_attack_not_simple';
+  static const sceneEightAskedWhatHappened = 'scene_eight_asked_what_happened';
+  static const sceneEightAskedNickname = 'scene_eight_asked_nickname';
+  static const sceneEightSisterQuestActive = 'scene_eight_sister_quest_active';
+  static const sceneEightHelpForMoney = 'scene_eight_help_for_money';
+  static const sceneEightHelpWithoutReward = 'scene_eight_help_without_reward';
+  static const sceneEightQuestRefused = 'scene_eight_quest_refused';
+  static const shonelicaRobbed = 'shonelica_robbed';
+  static const shonelicaTrust = 'shonelica_trust';
+  static const shonelicaBetrayed = 'shonelica_betrayed';
+  static const shonelicaAlly = 'shonelica_ally';
+  static const vidanNameKnown = 'vidan_name_known';
+  static const riverMudClue = 'river_mud_clue';
+  static const sweetSmokeClue = 'sweet_smoke_clue';
+  static const blueSaltKnown = 'blue_salt_known';
+  static const targetedKidnappingSuspected = 'targeted_kidnapping_suspected';
+  static const sceneEightCartSearched = 'scene_eight_cart_searched';
+  static const sceneEightTrailFollowed = 'scene_eight_trail_followed';
+  static const tomaMet = 'toma_met';
+  static const blueSaltTomaLink = 'blue_salt_toma_link';
+  static const tomaGardenInspected = 'toma_garden_inspected';
+  static const tomaDrugTradeSuspected = 'toma_drug_trade_suspected';
+  static const tomaHutSearched = 'toma_hut_searched';
+  static const tomaDrugTradeKnown = 'toma_drug_trade_known';
+  static const oldFordMapFound = 'old_ford_map_found';
+  static const tomaConfessed = 'toma_confessed';
+  static const tomaIndirectGuiltKnown = 'toma_indirect_guilt_known';
+  static const tomaLocationRevealed = 'toma_location_revealed';
+  static const tomaHostile = 'toma_hostile';
+  static const tomaRemorseStarted = 'toma_remorse_started';
+  static const blueSaltBargainOpen = 'blue_salt_bargain_open';
+  static const banditCampFound = 'bandit_camp_found';
+  static const dunjaFound = 'dunja_found';
+  static const banditCampObserved = 'bandit_camp_observed';
+  static const banditCampDistracted = 'bandit_camp_distracted';
+  static const vidanRecognized = 'vidan_recognized';
+  static const siviGazMemoryStarted = 'sivi_gaz_memory_started';
+  static const siviGazSabotageKnown = 'sivi_gaz_sabotage_known';
+  static const vidanKnowsPlayerAlive = 'vidan_knows_player_alive';
+  static const sceneEightKeyShownToVidan = 'scene_eight_key_shown_to_vidan';
+  static const riverBanditsDefeated = 'river_bandits_defeated';
+  static const bandSurvivesSceneEight = 'scene_eight_band_survives';
+  static const dunjaRescued = 'dunja_rescued';
+  static const dunjaRescuedStealth = 'dunja_rescued_stealth';
+  static const dunjaRescuedByBargain = 'dunja_rescued_by_bargain';
+  static const dunjaRansomed = 'dunja_ransomed';
+  static const dunjaAbandonedToBandits = 'dunja_abandoned_to_bandits';
+  static const vidanSpared = 'vidan_spared';
+  static const vidanKilled = 'vidan_killed';
+  static const orvenNameKnown = 'orven_name_known';
+  static const dunjaHiddenBlueSaltRevealed = 'dunja_hidden_blue_salt_revealed';
+  static const dunjaKeptBlueSalt = 'dunja_kept_blue_salt';
+  static const tomaCropDeclines = 'toma_crop_declines';
+  static const tomaDrugRoutePreserved = 'toma_drug_route_preserved';
+  static const tomaOperationDestroyed = 'toma_operation_destroyed';
+  static const sceneEightSaltDecisionMade = 'scene_eight_salt_decision_made';
+  static const sceneEightTookReward = 'scene_eight_took_reward';
+  static const sceneEightRefusedLateReward = 'scene_eight_refused_late_reward';
+  static const dunjaAlly = 'dunja_ally';
+  static const sceneEightCompleted = 'scene_eight_completed';
+  static const mpEnteredValley = 'mp_entered_valley';
 }
 
 abstract final class MpInventoryFlags {
@@ -61,4 +124,9 @@ abstract final class MpInventoryFlags {
   static const blueRibbon = 'blue_ribbon';
   static const debtLedger = 'debt_ledger';
   static const roadToken = 'road_token';
+  static const graftingKnife = 'grafting_knife';
+  static const shonelicaToken = 'shonelica_token';
+  static const riverTradeToken = 'river_trade_token';
+  static const shonelicaLoot = 'shonelica_loot';
+  static const banditPayment = 'bandit_payment';
 }
