@@ -24,6 +24,16 @@ Ovaj skill čuva kompletan kontekst, arhitekturu, narativne kanone i trenutni na
     - **Struktura kampanja**: Dve odvojene kampanje (Valerija i MP) koje su u **Chapteru 1 potpuno nezavisne** (igrač bira koga igra i kojim redosledom), ali u kasnijim poglavljima postaju **međusobno isprepletane** (Valerijine odluke utiču na MP kampanju + uvodimo zaključavanje kasnijih poglavlja dok se ne pređe odgovarajuće poglavlje drugog lika).
     - **Odnos prema postojećem MP kodu**: Zadržava se veći deo dosadašnjih MP scena 1–8 (`introScene` + `sceneOne`–`sceneEight`) i prilagođava novim mehanikama.
     - **Valerijin koren u Chapteru 1**: Ključna figura njenog detinjstva je stariji mentor (deda / stric / prastric) od kog je još kao dete usvojila filozofiju o slobodi, ljudskom potencijalu, važnosti stvaralaštva i odbojnost prema crkvi i dogmi.
+  - **Stavke 6 i 7 iz `Trazena_Unapredjenja_Scripta.txt` (ZAVRŠENO 30.12.2026)**:
+    - Uklonjena crvena `DEBUG` traka (`debugShowCheckedModeBanner: false` na oba `MaterialApp` u `lib/main.dart`) i zaštićen `MobileAds` za Web (`!kIsWeb`).
+    - U Firebase Console (`scripta-development`) kreirana `(default)` Cloud Firestore baza na `europe-west3` sa objavljenim owner-only pravilima (`firestore.rules`), uključen **Google Sign-In** (uz **Email/Password** i javno ime projekta **Scripta**), dodati Android `SHA-1` i `SHA-256` otisci, ažuriran `android/app/google-services.json` (sa `oauth_client` klijentima) i dodat `android/app/src/main/res/raw/keep.xml`.
+  - **Stavke 2 i 3 — Vizuelni dizajn likova i facijalne ekspresije (ZAVRŠENO ZA VALERIJU I MP-A 30.12.2026)**:
+    - Zaključani likovi: **Princeza Valerija (22 god. — Hladna Aristokratkinja)** i **Muški protagonista (31 god. — Izlomljeni Senka-Agent)**.
+    - Izgenerisano i optimizovano svih **20 piksel-poravnatih portreta** (`1024x1536` WebP, ukupno `4.42 MB`):
+      - `assets/images/characters/valerija/`: `neutral_regal.webp`, `polite_mask.webp`, `ironic_smirk.webp`, `deep_thought.webp`, `cold_disdain.webp`, `inspiring_passion.webp`, `controlled_anger.webp`, `suspicion_alert.webp`, `sorrow_empathy.webp`, `shock_revelation.webp`.
+      - `assets/images/characters/mp/`: `neutral_guarded.webp`, `disoriented_fog.webp`, `physical_pain.webp`, `memory_flash.webp`, `analytical_focus.webp`, `empathy_mercy.webp`, `cold_ruthless.webp`, `combat_fury.webp`, `grim_smirk.webp`, `dread_realization.webp`.
+    - Kreirani enum modeli u `lib/models/character_expression.dart` (`ValerijaExpression`, `MpExpression`) i animirani vidžet `lib/widgets/animated_character_portrait.dart` (glatki crossfade prelaz između ekspresija + suptilna animacija disanja + dinamički okvir za okidač sećanja / bol). **Pravilo za sve buduće scene**: svaka scena i svaki narativni odgovor obavezno zadaje odgovarajuću ekspresiju iz ovog seta!
+    - *(Napomena za muziku iz stavki 3 i 8: ambijentalni muzički set koji prati atmosferu scene biće sledeći korak kada dođemo na stavku 8).*
 
 ---
 
