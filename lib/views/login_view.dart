@@ -6,10 +6,14 @@ import 'package:scripta/constants/routes.dart';
 import 'package:scripta/l10n/app_localizations.dart';
 import 'package:scripta/sevices/auth/auth_exceptions.dart';
 import 'package:scripta/sevices/auth/auth_service.dart';
-import 'package:scripta/sevices/local_storage_service.dart'; // Uvezen servis za proveru lokalne memorije
+import 'package:scripta/sevices/local_storage_service.dart';
+import 'package:scripta/views/register_view.dart';
+import 'package:scripta/widgets/crypt_altar_auth_layout.dart';
 
 class LoginView extends StatefulWidget {
-  const LoginView({super.key});
+  final AuthService? authService;
+
+  const LoginView({super.key, this.authService});
 
   @override
   State<LoginView> createState() => _LoginViewState();
@@ -18,8 +22,10 @@ class LoginView extends StatefulWidget {
 class _LoginViewState extends State<LoginView> {
   late final TextEditingController _email;
   late final TextEditingController _password;
-  // prati da li je lozinka vidljiva
   bool _obscurePassword = true;
+  bool _isSubmitting = false;
+
+  AuthService get _auth => widget.authService ?? AuthService.firebase();
 
   @override
   void initState() {
@@ -27,18 +33,14 @@ class _LoginViewState extends State<LoginView> {
     _password = TextEditingController();
     super.initState();
 
-    // miricV: Nakon što se LoginView bezbedno iscrta, proveravamo lokalni storage.
-    // Ako korisnik vec ima sacuvan jezik od ranije, necemo ga ponovo pitati.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkLanguagePreference();
     });
   }
 
-  // miricV: Pomocna asinhrona metoda koja proverava postojanje kesiranog jezika
   Future<void> _checkLanguagePreference() async {
     final savedLocale = await LocalStorageService.getCachedLocale();
     if (savedLocale == null && mounted) {
-      // Ako u uredjaju ne postoji upisan jezik (prvo pokretanje ikada), otvaramo dijalog za izbor
       showLanguageDialog(context);
     }
   }
@@ -50,150 +52,307 @@ class _LoginViewState extends State<LoginView> {
     super.dispose();
   }
 
-  // miricV: Cilj ovog Scaffold-a jeste da vrati izgled login stranice, kao i da definise njenu funkcionalnost.
-  // AppBar           -> Definise gornju traku ekrana sa lokalizovanim naslovom za prijavu.
-  // Body             -> Sredisnji deo stranice koji sadrži formu za prijavu.
-  // SingleChildScrollView -> Omogucava skrolovanje ekrana ukoliko se tastatura podigne, sprecavajući overflow greske.
-  // Card             -> Vizuelno izoluje formu pomocu senke i zaobljenih ivica radi lepseg korisnickog iskustva.
-  // Column           -> Vertikalno poravnava elemente unutar kartice i siri ih celom sirinom ekrana.
-  // Text (Login)     -> Glavni naslov unutar kartice koji jasno stavlja do znanja korisniku gde se nalazi.
-  // Email TextField  -> Tekstualno polje sa ikonicom koverte u koje korisnik unosi svoj email.
-  // Password TextField -> Polje sa ikonicom katanca za lozinku, koje podrzava sakrivanje i prikazivanje teksta na klik ikonice oka.
-  // ElevatedButton    -> Glavno dugme koje pokrece asinhroni Firebase proces prijave i proverava verifikaciju email-a.
-  // TextButton       -> Pomocno dugme na dnu koje preusmerava neregistrovane korisnike na stranicu za registraciju.
+  String _mapAuthError(AppLocalizations l10n, Object error) {
+    if (error is UserNotFoundAuthException) {
+      return l10n.errorUserNotFound;
+    } else if (error is WrongPasswordAuthException) {
+      return l10n.errorWrongCredentials;
+    } else if (error is InvalidEmailAuthException) {
+      return l10n.errorInvalidEmail;
+    } else if (error is TooManyRequestsAuthException) {
+      return l10n.errorTooManyRequests;
+    } else if (error is NetworkRequestFailedAuthException) {
+      return l10n.errorNetworkFailed;
+    } else if (error is AccountExistsWithDifferentCredentialAuthException) {
+      return l10n.errorAccountExistsDifferentCredential;
+    }
+    return l10n.errorAuthError;
+  }
+
+  Future<void> _handleEmailLogin() async {
+    final l10n = AppLocalizations.of(context)!;
+    final email = _email.text.trim();
+    final password = _password.text;
+
+    if (email.isEmpty) {
+      await showErrorDialog(context, l10n.errorEmptyEmail);
+      return;
+    }
+    if (password.isEmpty) {
+      await showErrorDialog(context, l10n.errorEmptyPassword);
+      return;
+    }
+
+    setState(() => _isSubmitting = true);
+    try {
+      await _auth.logIn(email: email, password: password);
+      if (mounted) {
+        Navigator.of(
+          context,
+        ).pushNamedAndRemoveUntil(mainMenuRoute, (route) => false);
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _isSubmitting = false);
+        await showErrorDialog(context, _mapAuthError(l10n, e));
+      }
+    } finally {
+      if (mounted && _isSubmitting) {
+        setState(() => _isSubmitting = false);
+      }
+    }
+  }
+
+  Future<void> _handleGoogleLogin() async {
+    final l10n = AppLocalizations.of(context)!;
+    setState(() => _isSubmitting = true);
+    try {
+      final user = await _auth.logInWithGoogle();
+      if (user != null && mounted) {
+        Navigator.of(
+          context,
+        ).pushNamedAndRemoveUntil(mainMenuRoute, (route) => false);
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _isSubmitting = false);
+        await showErrorDialog(context, _mapAuthError(l10n, e));
+      }
+    } finally {
+      if (mounted && _isSubmitting) {
+        setState(() => _isSubmitting = false);
+      }
+    }
+  }
+
+  Future<void> _showForgotPasswordDialog() async {
+    final l10n = AppLocalizations.of(context)!;
+    final resetController = TextEditingController(text: _email.text.trim());
+
+    final submittedEmail = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: const Color(0xFF120E0B),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: const BorderSide(color: CryptAltarColors.copper, width: 1.5),
+          ),
+          title: Text(
+            l10n.resetPasswordTitle,
+            style: const TextStyle(
+              color: CryptAltarColors.amber,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.resetPasswordDescription,
+                style: const TextStyle(
+                  color: CryptAltarColors.parchment,
+                  fontSize: 14,
+                ),
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: resetController,
+                keyboardType: TextInputType.emailAddress,
+                style: const TextStyle(color: CryptAltarColors.parchment),
+                decoration: buildCryptInputDecoration(
+                  label: l10n.email,
+                  hint: l10n.enterEmailHint,
+                  prefixIcon: Icons.email_outlined,
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(
+                l10n.cancel,
+                style: const TextStyle(color: CryptAltarColors.muted),
+              ),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: CryptAltarColors.copper,
+                foregroundColor: CryptAltarColors.obsidian,
+              ),
+              onPressed: () =>
+                  Navigator.of(dialogContext).pop(resetController.text.trim()),
+              child: Text(
+                l10n.sendResetLink,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+
+    resetController.dispose();
+    if (submittedEmail == null || !mounted) return;
+    if (submittedEmail.isEmpty) {
+      await showErrorDialog(context, l10n.errorEmptyEmail);
+      return;
+    }
+
+    setState(() => _isSubmitting = true);
+    try {
+      await _auth.sendPasswordReset(email: submittedEmail);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: const Color(0xFF1F3322),
+            content: Text(
+              l10n.passwordResetSent,
+              style: const TextStyle(color: CryptAltarColors.parchment),
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _isSubmitting = false);
+        await showErrorDialog(context, _mapAuthError(l10n, e));
+      }
+    } finally {
+      if (mounted && _isSubmitting) {
+        setState(() => _isSubmitting = false);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context)!.login)),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Center(
-          child: Card(
-            elevation: 4,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+    final l10n = AppLocalizations.of(context)!;
+
+    return CryptAltarAuthLayout(
+      logoHeight: 126,
+      sheetChild: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          CryptGoogleTopButton(
+            label: l10n.quickGoogleSignIn,
+            enabled: !_isSubmitting,
+            onPressed: _handleGoogleLogin,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            l10n.orViaEmail.toUpperCase(),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: CryptAltarColors.muted,
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 1.4,
             ),
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 8),
-                  Text(
-                    AppLocalizations.of(context)!.login,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    AppLocalizations.of(context)!.signInToContinue,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 14, color: Colors.black54),
-                  ),
-                  const SizedBox(height: 24),
-                  TextField(
-                    controller: _email,
-                    enableSuggestions: false,
-                    autocorrect: false,
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: InputDecoration(
-                      labelText: AppLocalizations.of(context)!.email,
-                      prefixIcon: const Icon(Icons.email),
-                      hintText: AppLocalizations.of(context)!.enterEmailHint,
-                      border: const OutlineInputBorder(),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextField(
-                    controller: _password,
-                    obscureText: _obscurePassword,
-                    enableSuggestions: false,
-                    autocorrect: false,
-                    decoration: InputDecoration(
-                      labelText: AppLocalizations.of(context)!.password,
-                      prefixIcon: const Icon(Icons.lock),
-                      hintText: AppLocalizations.of(context)!.enterPasswordHint,
-                      border: const OutlineInputBorder(),
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          _obscurePassword
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                        ),
-                        onPressed: () => setState(
-                          () => _obscurePassword = !_obscurePassword,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 48,
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        final email = _email.text;
-                        final password = _password.text;
-                        try {
-                          await AuthService.firebase().logIn(
-                            email: email,
-                            password: password,
-                          );
-                          final user = AuthService.firebase().currentUser;
-                          if (user?.isEmailVerified ?? false) {
-                            if (context.mounted) {
-                              Navigator.of(context).pushNamedAndRemoveUntil(
-                                mainMenuRoute,
-                                (route) => false,
-                              );
-                            }
-                          } else {
-                            if (context.mounted) {
-                              Navigator.of(context).pushNamedAndRemoveUntil(
-                                verifyEmailRoute,
-                                (route) => false,
-                              );
-                            }
-                          }
-                        } on UserNotFoundAuthException {
-                          await showErrorDialog(
-                            context,
-                            AppLocalizations.of(context)!.errorUserNotFound,
-                          );
-                        } on WrongPasswordAuthException {
-                          await showErrorDialog(
-                            context,
-                            AppLocalizations.of(context)!.errorWrongCredentials,
-                          );
-                        } on GenericAuthException {
-                          await showErrorDialog(
-                            context,
-                            AppLocalizations.of(context)!.errorAuthError,
-                          );
-                        }
-                      },
-                      child: Text(AppLocalizations.of(context)!.login),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pushNamedAndRemoveUntil(
-                        registerRoute,
-                        (route) => false,
-                      );
-                    },
-                    child: Text(AppLocalizations.of(context)!.notRegisteredYet),
-                  ),
-                ],
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _email,
+            enabled: !_isSubmitting,
+            enableSuggestions: false,
+            autocorrect: false,
+            keyboardType: TextInputType.emailAddress,
+            style: const TextStyle(color: CryptAltarColors.parchment),
+            decoration: buildCryptInputDecoration(
+              label: l10n.email,
+              hint: l10n.enterEmailHint,
+              prefixIcon: Icons.email_outlined,
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _password,
+            enabled: !_isSubmitting,
+            obscureText: _obscurePassword,
+            enableSuggestions: false,
+            autocorrect: false,
+            onSubmitted: (_) => _handleEmailLogin(),
+            style: const TextStyle(color: CryptAltarColors.parchment),
+            decoration: buildCryptInputDecoration(
+              label: l10n.password,
+              hint: l10n.enterPasswordHint,
+              prefixIcon: Icons.lock_outline,
+              suffixIcon: IconButton(
+                icon: Icon(
+                  _obscurePassword
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                  color: CryptAltarColors.copper,
+                ),
+                onPressed: () =>
+                    setState(() => _obscurePassword = !_obscurePassword),
               ),
             ),
           ),
-        ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.sessionKeptHint,
+                  style: const TextStyle(
+                    color: CryptAltarColors.muted,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+              TextButton(
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(48, 44),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                ),
+                onPressed: _isSubmitting ? null : _showForgotPasswordDialog,
+                child: Text(
+                  l10n.forgotPassword,
+                  style: const TextStyle(
+                    color: CryptAltarColors.amber,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          CryptPrimaryFlameButton(
+            label: l10n.login,
+            isLoading: _isSubmitting,
+            onPressed: _handleEmailLogin,
+          ),
+          const SizedBox(height: 12),
+          Center(
+            child: TextButton(
+              style: TextButton.styleFrom(minimumSize: const Size(48, 44)),
+              onPressed: _isSubmitting
+                  ? null
+                  : () {
+                      Navigator.of(context).pushAndRemoveUntil(
+                        buildCryptAltarRoute(
+                          RegisterView(authService: widget.authService),
+                          routeName: registerRoute,
+                        ),
+                        (route) => false,
+                      );
+                    },
+              child: Text(
+                l10n.notRegisteredYet,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: CryptAltarColors.amber,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

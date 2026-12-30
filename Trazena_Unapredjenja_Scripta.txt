@@ -1,0 +1,26 @@
+Trenutna Verzija: -- Priprema se MVP --
+
+1. Osmisliti mehanike igrice i smestiti ih u fajl za mehanike. Cvrsto se pridrzavati dogovorenih mehanika tokom prvi 5 chaptera.
+
+2. Posto je ovo ambicioznija igrica, treba mi napredna grafika. Ne zelim da ovo bude igrica kao jedno tekstualno polje i tu da ide tekst, vec cemo imati prave animirane(ili kako se vec kaze) likove. 
+    -> Pocinjemo sa dizajnom za princezu Valeriju i muskog protagonistu(njemu ime daje korisnik). zelim 3 primera izgleda za oboje pa cu izabrati jedno.
+
+3. Facijalne ekspresije likvoa treba da se menjaju shodno njihovim emocijama dok nesto govore
+    -> zelim da napravis po 10tak(ne mora tacno, ti proceni koje su sve emocije dovoljne za MVP-a) slika ova dva karaktera, da ih sacuvas negde i da kada god dodajemo nove scene, biras nek uizmedju njih koja odgovara datoj sceni
+    -> Dodatno, muzika bi trebala da ide u pozadini shodno tome kakva je trenutna atmosfera
+
+4. Posto je princezin chapter 1 dosta linearniji i manje turbulentan(vise sluzi za upoznavanje sa njenim mehanikama i likovima), bilo bi dobro da prvo osmislimo sve likove koji su na dvoru
+    -> Dodatno, ovde bi mogli da nadjemo checkpointe(ne u smislu da se tu sacuvava igra, vec story checkpoitne do kojih treba da dodjemo eventualno) za princezin chaoter 1
+
+5. Povezati igricu na AdMob i smisliti kako da se prikazuju reklame.   
+    -> Moj predlog je da kada dodje do game over-a se korisniku odmah prikaze reklama, tj. cim umre, prikazuje mu se reklama i posle toga ga vraca na checkpoint 
+    -> Takodje bih ubacio prikaz reklame na svakih 100 odluka/iterakcija sa necim (slicno kao sto smo na svakih 170 bacanja kockica prikazivali reklamu), samo treba utvrditi sta sve spada u interakciju i sta inkrementira brojac
+
+6. Kada sam pokrenuo igricu na web-u, u login screen-u vidim u gornjem desnom uglu nesto crvene boje sto pise debug, mozes li to da izbacis
+    -> Proveriti dodatno da li i na andoridu ovo ovako izgelda, ako da i tamo to porpaviti
+
+7. Ne radi google sign in (pretpostavljam ni obican log-in). Verovatno nisi dobro namestio firebase i firestore projekat, porpavi
+    -> Evo linka: https://console.firebase.google.com/project/scripta-development/firestore
+    orvori ga u vscode-u i sacekaj da se ulogujem, a zatim odradi sve sta treba, kako bi svako mogao uspesno da se uloguje 
+
+8. Muzicki set treba napraviti koji ce pratiti scene u zavisnosti od ambijenta.

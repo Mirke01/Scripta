@@ -63,6 +63,86 @@ class AppLocalizationsSr extends AppLocalizations {
   String get errorFailedToRegister => 'Neuspešna registracija';
 
   @override
+  String get continueWithGoogle => 'Nastavi uz Google';
+
+  @override
+  String get quickGoogleSignIn => 'Brzi ulaz uz Google nalog';
+
+  @override
+  String get orViaEmail => '— ili putem e-pošte —';
+
+  @override
+  String get authEpigraph => '„Svaka odluka ostavlja trag u kamenu ili krvi.”';
+
+  @override
+  String get sessionKeptHint => 'Sesija ostaje zapamćena';
+
+  @override
+  String get passwordStrengthLabel => 'Snaga pečata';
+
+  @override
+  String get passwordStrengthWeak => 'Iskra';
+
+  @override
+  String get passwordStrengthMedium => 'Plamen';
+
+  @override
+  String get passwordStrengthStrong => 'Lomača';
+
+  @override
+  String get orContinueWith => 'ili';
+
+  @override
+  String get confirmPassword => 'Potvrda lozinke';
+
+  @override
+  String get confirmPasswordHint => 'Ponovite vašu lozinku';
+
+  @override
+  String get forgotPassword => 'Zaboravili ste lozinku?';
+
+  @override
+  String get resetPasswordTitle => 'Resetovanje lozinke';
+
+  @override
+  String get resetPasswordDescription =>
+      'Unesite vašu e-poštu i poslaćemo vam link za promenu lozinke.';
+
+  @override
+  String get sendResetLink => 'Pošalji link';
+
+  @override
+  String get passwordResetSent =>
+      'Link za promenu lozinke je poslat na vašu e-poštu.';
+
+  @override
+  String get errorEmptyEmail => 'Unesite vašu adresu e-pošte.';
+
+  @override
+  String get errorEmptyPassword => 'Unesite vašu lozinku.';
+
+  @override
+  String get errorPasswordsDoNotMatch => 'Lozinke se ne poklapaju.';
+
+  @override
+  String get errorTooManyRequests =>
+      'Previše neuspelih pokušaja. Pokušajte ponovo za nekoliko minuta.';
+
+  @override
+  String get errorNetworkFailed =>
+      'Problem sa mrežom. Proverite internet vezu i pokušajte ponovo.';
+
+  @override
+  String get errorAccountExistsDifferentCredential =>
+      'Nalog sa ovom e-poštom već postoji putem drugog načina prijave.';
+
+  @override
+  String get errorDialogTitle => 'Obaveštenje';
+
+  @override
+  String get okButton => 'U redu';
+
+  @override
   String get verifyEmailTitle => 'Verifikacija e-pošte';
 
   @override

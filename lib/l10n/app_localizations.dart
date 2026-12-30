@@ -208,6 +208,156 @@ abstract class AppLocalizations {
   /// **'Failed to Register'**
   String get errorFailedToRegister;
 
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @quickGoogleSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick sign-in with Google'**
+  String get quickGoogleSignIn;
+
+  /// No description provided for @orViaEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'— or via email —'**
+  String get orViaEmail;
+
+  /// No description provided for @authEpigraph.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Every choice leaves its mark in stone or blood.\"'**
+  String get authEpigraph;
+
+  /// No description provided for @sessionKeptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Session stays signed in'**
+  String get sessionKeptHint;
+
+  /// No description provided for @passwordStrengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Seal strength'**
+  String get passwordStrengthLabel;
+
+  /// No description provided for @passwordStrengthWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Spark'**
+  String get passwordStrengthWeak;
+
+  /// No description provided for @passwordStrengthMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Flame'**
+  String get passwordStrengthMedium;
+
+  /// No description provided for @passwordStrengthStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgefire'**
+  String get passwordStrengthStrong;
+
+  /// No description provided for @orContinueWith.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get orContinueWith;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get confirmPassword;
+
+  /// No description provided for @confirmPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter your password'**
+  String get confirmPasswordHint;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @resetPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get resetPasswordTitle;
+
+  /// No description provided for @resetPasswordDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address and we will send you a password reset link.'**
+  String get resetPasswordDescription;
+
+  /// No description provided for @sendResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Link'**
+  String get sendResetLink;
+
+  /// No description provided for @passwordResetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'A password reset link has been sent to your email.'**
+  String get passwordResetSent;
+
+  /// No description provided for @errorEmptyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email address.'**
+  String get errorEmptyEmail;
+
+  /// No description provided for @errorEmptyPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password.'**
+  String get errorEmptyPassword;
+
+  /// No description provided for @errorPasswordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get errorPasswordsDoNotMatch;
+
+  /// No description provided for @errorTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many failed attempts. Please try again in a few minutes.'**
+  String get errorTooManyRequests;
+
+  /// No description provided for @errorNetworkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Network error. Please check your connection and try again.'**
+  String get errorNetworkFailed;
+
+  /// No description provided for @errorAccountExistsDifferentCredential.
+  ///
+  /// In en, this message translates to:
+  /// **'An account already exists with this email using a different sign-in method.'**
+  String get errorAccountExistsDifferentCredential;
+
+  /// No description provided for @errorDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice'**
+  String get errorDialogTitle;
+
+  /// No description provided for @okButton.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get okButton;
+
   /// No description provided for @verifyEmailTitle.
   ///
   /// In en, this message translates to:

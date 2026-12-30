@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:scripta/constants/routes.dart';
@@ -347,6 +349,11 @@ class _MainMenuViewState extends State<MainMenuView> {
   }
 
   void _loadRewardedAd() {
+    if (kIsWeb ||
+        (defaultTargetPlatform != TargetPlatform.android &&
+            defaultTargetPlatform != TargetPlatform.iOS)) {
+      return;
+    }
     RewardedAd.load(
       adUnitId: _adUnitId,
       request: const AdRequest(),

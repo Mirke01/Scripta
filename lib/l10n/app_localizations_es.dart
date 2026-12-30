@@ -63,6 +63,87 @@ class AppLocalizationsEs extends AppLocalizations {
   String get errorFailedToRegister => 'Error al registrarse';
 
   @override
+  String get continueWithGoogle => 'Continuar con Google';
+
+  @override
+  String get quickGoogleSignIn => 'Acceso rápido con Google';
+
+  @override
+  String get orViaEmail => '— o por correo electrónico —';
+
+  @override
+  String get authEpigraph =>
+      '«Cada decisión deja huella en la piedra o en la sangre.»';
+
+  @override
+  String get sessionKeptHint => 'La sesión permanece activa';
+
+  @override
+  String get passwordStrengthLabel => 'Fuerza del sello';
+
+  @override
+  String get passwordStrengthWeak => 'Chispa';
+
+  @override
+  String get passwordStrengthMedium => 'Llama';
+
+  @override
+  String get passwordStrengthStrong => 'Hoguera';
+
+  @override
+  String get orContinueWith => 'o';
+
+  @override
+  String get confirmPassword => 'Confirmar contraseña';
+
+  @override
+  String get confirmPasswordHint => 'Repite tu contraseña';
+
+  @override
+  String get forgotPassword => '¿Olvidaste tu contraseña?';
+
+  @override
+  String get resetPasswordTitle => 'Restablecer contraseña';
+
+  @override
+  String get resetPasswordDescription =>
+      'Introduce tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.';
+
+  @override
+  String get sendResetLink => 'Enviar enlace';
+
+  @override
+  String get passwordResetSent =>
+      'Se ha enviado un enlace para restablecer la contraseña a tu correo.';
+
+  @override
+  String get errorEmptyEmail => 'Por favor, introduce tu correo electrónico.';
+
+  @override
+  String get errorEmptyPassword => 'Por favor, introduce tu contraseña.';
+
+  @override
+  String get errorPasswordsDoNotMatch => 'Las contraseñas no coinciden.';
+
+  @override
+  String get errorTooManyRequests =>
+      'Demasiados intentos fallidos. Inténtalo de nuevo en unos minutos.';
+
+  @override
+  String get errorNetworkFailed =>
+      'Error de red. Comprueba tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get errorAccountExistsDifferentCredential =>
+      'Ya existe una cuenta con este correo mediante otro método de acceso.';
+
+  @override
+  String get errorDialogTitle => 'Aviso';
+
+  @override
+  String get okButton => 'Aceptar';
+
+  @override
   String get verifyEmailTitle => 'Verificar correo';
 
   @override

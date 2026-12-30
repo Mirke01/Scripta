@@ -63,6 +63,87 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorFailedToRegister => 'Failed to Register';
 
   @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get quickGoogleSignIn => 'Quick sign-in with Google';
+
+  @override
+  String get orViaEmail => '— or via email —';
+
+  @override
+  String get authEpigraph =>
+      '\"Every choice leaves its mark in stone or blood.\"';
+
+  @override
+  String get sessionKeptHint => 'Session stays signed in';
+
+  @override
+  String get passwordStrengthLabel => 'Seal strength';
+
+  @override
+  String get passwordStrengthWeak => 'Spark';
+
+  @override
+  String get passwordStrengthMedium => 'Flame';
+
+  @override
+  String get passwordStrengthStrong => 'Forgefire';
+
+  @override
+  String get orContinueWith => 'or';
+
+  @override
+  String get confirmPassword => 'Confirm Password';
+
+  @override
+  String get confirmPasswordHint => 'Re-enter your password';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get resetPasswordTitle => 'Reset Password';
+
+  @override
+  String get resetPasswordDescription =>
+      'Enter your email address and we will send you a password reset link.';
+
+  @override
+  String get sendResetLink => 'Send Link';
+
+  @override
+  String get passwordResetSent =>
+      'A password reset link has been sent to your email.';
+
+  @override
+  String get errorEmptyEmail => 'Please enter your email address.';
+
+  @override
+  String get errorEmptyPassword => 'Please enter your password.';
+
+  @override
+  String get errorPasswordsDoNotMatch => 'Passwords do not match.';
+
+  @override
+  String get errorTooManyRequests =>
+      'Too many failed attempts. Please try again in a few minutes.';
+
+  @override
+  String get errorNetworkFailed =>
+      'Network error. Please check your connection and try again.';
+
+  @override
+  String get errorAccountExistsDifferentCredential =>
+      'An account already exists with this email using a different sign-in method.';
+
+  @override
+  String get errorDialogTitle => 'Notice';
+
+  @override
+  String get okButton => 'OK';
+
+  @override
   String get verifyEmailTitle => 'Verify email';
 
   @override

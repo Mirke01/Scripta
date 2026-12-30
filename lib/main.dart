@@ -1,4 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:scripta/sevices/auth/auth_service.dart';
@@ -32,7 +34,11 @@ Future<void> main() async {
   // Inicilazijacije:
   WidgetsFlutterBinding.ensureInitialized();
   await NarrativeHistoryLocalizer.ensureInitialized();
-  MobileAds.instance.initialize();
+  if (!kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS)) {
+    await MobileAds.instance.initialize();
+  }
   runApp(const MainApp()); // Pokrećemo MainApp koji drži stanje jezika
 }
 
@@ -81,11 +87,18 @@ class _MainAppState extends State<MainApp> {
   Widget build(BuildContext context) {
     if (_isLoadingLanguage) {
       return const MaterialApp(
-        home: Scaffold(body: Center(child: CircularProgressIndicator())),
+        debugShowCheckedModeBanner: false,
+        home: Scaffold(
+          backgroundColor: Color(0xFF050404),
+          body: Center(
+            child: CircularProgressIndicator(color: Color(0xFFE8771A)),
+          ),
+        ),
       );
     }
 
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       locale: _locale,
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -180,20 +193,29 @@ GameSaveSnapshot? _snapshotFromRoute(BuildContext context) {
 class Scripta extends StatelessWidget {
   const Scripta({super.key});
 
+  Widget _buildLoadingScaffold() {
+    return const Scaffold(
+      backgroundColor: Color(0xFF070504),
+      body: Center(
+        child: CircularProgressIndicator(color: Color(0xFFE8771A)),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
       future: AuthService.firebase().initiliaze(),
       builder: (context, asyncSnapshot) {
         if (asyncSnapshot.connectionState != ConnectionState.done) {
-          return const Center(child: CircularProgressIndicator());
+          return _buildLoadingScaffold();
         }
 
         return StreamBuilder<User?>(
           stream: FirebaseAuth.instance.authStateChanges(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(child: CircularProgressIndicator());
+              return _buildLoadingScaffold();
             }
 
             final user = snapshot.data;
@@ -201,11 +223,7 @@ class Scripta extends StatelessWidget {
               return const LoginView();
             }
 
-            if (user.emailVerified) {
-              return const MainMenuView();
-            }
-
-            return const VerifyEmailView();
+            return const MainMenuView();
           },
         );
       },
